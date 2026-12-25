@@ -247,7 +247,7 @@ class QuestDialog(ui.ScriptWindow):
 	SKIN_NONE = 0
 	SKIN_CINEMA = 5
 	
-	QUEST_BUTTON_MAX_NUM = 8
+	QUEST_BUTTON_MAX_NUM = 6
 
 	def __init__(self,skin,idx):
 
@@ -482,7 +482,7 @@ class QuestDialog(ui.ScriptWindow):
 		global entire_questbutton_number
 		global entire_questpage_number
 		global cur_questpage_number
-		entire_questpage_number = ((n-2)//7)+1
+		entire_questpage_number = ((n - 1) // self.QUEST_BUTTON_MAX_NUM) + 1
 		entire_questbutton_number = n
 		
 		if not self.board:
@@ -513,7 +513,7 @@ class QuestDialog(ui.ScriptWindow):
 			button.SetText("a")
 			button.SetTextColor(0xff000000)
 		else:
-			i = i % 8
+			i = i % self.QUEST_BUTTON_MAX_NUM
 			button = BarButton("TOP_MOST")
 			button.SetParent(self.board)
 			button.SetSize(200,26)
@@ -543,7 +543,10 @@ class QuestDialog(ui.ScriptWindow):
 				self.btnAnswer[num].Hide()
 			num = num + 1
 
-		if cur_questpage_number == 1:
+		if entire_questpage_number <= 1:
+			self.prevbutton.Hide()
+			self.nextbutton.Hide()
+		elif cur_questpage_number == 1:
 			self.prevbutton.Hide()
 			self.nextbutton.Show()
 		elif cur_questpage_number == entire_questpage_number:
@@ -586,7 +589,7 @@ class QuestDialog(ui.ScriptWindow):
 			self.btnAnswer[idx].Show()
 		else:
 			self.btnAnswer[idx].Hide()
-		if entire_questbutton_number >= self.QUEST_BUTTON_MAX_NUM:
+		if entire_questbutton_number > self.QUEST_BUTTON_MAX_NUM:
 			self.nextbutton.Show()
 		
 	def FadeOut(self, speed):
