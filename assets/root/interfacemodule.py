@@ -356,6 +356,11 @@ class Interface(object):
 			type = tokens[0]
 			if "item" == type:
 				self.hyperlinkItemTooltip.SetHyperlinkItem(tokens)
+			elif "pm" == type and len(tokens) > 1:
+				targetName = tokens[1]
+				import player
+				if targetName and targetName != player.GetName():
+					self.OpenWhisperDialog(targetName)
 
 	## Make Windows & Dialogs
 	################################
