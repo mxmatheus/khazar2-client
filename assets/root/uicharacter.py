@@ -95,6 +95,13 @@ class CharacterWindow(ui.ScriptWindow):
 			"STR" : "/stat st",
 			"DEX" : "/stat dx",
 		}
+		if getattr(app, "ENABLE_STATUS_UP_RENEWAL", 0):
+			self.faststatusPlusCommandDict={
+				"HTH" : "/stat ht 10",
+				"INT" : "/stat iq 10",
+				"STR" : "/stat st 10",
+				"DEX" : "/stat dx 10",
+			}
 
 		self.statusMinusCommandDict={
 			"HTH-" : "/stat- ht",
@@ -460,7 +467,10 @@ class CharacterWindow(ui.ScriptWindow):
 
 	def __OnClickStatusPlusButton(self, statusKey):
 		try:
-			statusPlusCommand=self.statusPlusCommandDict[statusKey]
+			if getattr(app, "ENABLE_STATUS_UP_RENEWAL", 0) and app.IsPressed(app.DIK_LCONTROL):
+				statusPlusCommand=self.faststatusPlusCommandDict[statusKey]
+			else:
+				statusPlusCommand=self.statusPlusCommandDict[statusKey]
 			net.SendChatPacket(statusPlusCommand)
 		except KeyError as msg:
 			dbg.TraceError("CharacterWindow.__OnClickStatusPlusButton KeyError: %s", msg)
@@ -778,7 +788,13 @@ class CharacterWindow(ui.ScriptWindow):
 
 	def __OverInStatButton(self, stat):	
 		try:
-			self.__ShowStatToolTip(self.STAT_DESCRIPTION[stat])
+			if getattr(app, "ENABLE_STATUS_UP_RENEWAL", 0):
+				self.toolTip.ClearToolTip()
+				self.toolTip.AppendTextLine(self.STAT_DESCRIPTION[stat])
+				self.toolTip.AppendTextLine("|Eemoji/key_ctrl|e + |Eemoji/key_lclick|e ile +10 statü ver")
+				self.toolTip.Show()
+			else:
+				self.__ShowStatToolTip(self.STAT_DESCRIPTION[stat])
 		except KeyError:
 			pass
 

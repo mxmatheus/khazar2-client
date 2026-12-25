@@ -60,6 +60,10 @@ isItemQuestionDialog = 0
 whisperPCAlert = 0
 DISABLE_MODEL_PREVIEW = 0
 SORT_INVENTORY = True
+ENABLE_ANTI_EXP = True
+auto_shout_status = 0
+auto_shout_text = ""
+auto_shout_timer = 0
 
 def GET_ITEM_QUESTION_DIALOG_STATUS():
 	global isItemQuestionDialog

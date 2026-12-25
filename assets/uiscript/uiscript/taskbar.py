@@ -308,6 +308,19 @@ window = {
 
 		## Button
 		{
+			"name" : "AntiexpButton",
+			"type" : "button",
+
+			"x" : SCREEN_WIDTH - 178,
+			"y" : 3 + Y_ADD_POSITION,
+
+			"tooltip_text" : "Anti EXP",
+
+			"default_image" : ROOT + "TaskBar/anti_exp_01.png",
+			"over_image" : ROOT + "TaskBar/anti_exp_02.png",
+			"down_image" : ROOT + "TaskBar/anti_exp_03.png",
+		},
+		{
 			"name" : "CharacterButton",
 			"type" : "button",
 

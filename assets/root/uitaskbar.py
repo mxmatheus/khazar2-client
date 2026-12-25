@@ -242,6 +242,7 @@ class TaskBar(ui.ScriptWindow):
 	BUTTON_CHAT = 4
 	BUTTON_EXPAND = 4
 	IS_EXPANDED = False
+	BUTTON_ANTI_EXP = 5
 
 	MOUSE_BUTTON_LEFT = 0
 	MOUSE_BUTTON_RIGHT = 1
@@ -451,6 +452,11 @@ class TaskBar(ui.ScriptWindow):
 		toggleButtonDict[TaskBar.BUTTON_INVENTORY]=self.GetChild("InventoryButton")
 		toggleButtonDict[TaskBar.BUTTON_MESSENGER]=self.GetChild("MessengerButton")
 		toggleButtonDict[TaskBar.BUTTON_SYSTEM]=self.GetChild("SystemButton")
+		if constInfo.ENABLE_ANTI_EXP:
+			try:
+				toggleButtonDict[TaskBar.BUTTON_ANTI_EXP]=self.GetChild("AntiexpButton")
+			except Exception:
+				pass
 		
 		# Either ChatButton or ExpandButton must exist.
 		try:

@@ -323,6 +323,8 @@ class GameWindow(ui.ScriptWindow):
 		onPressKeyDict[app.DIK_F2]	= lambda: self.__PressQuickSlot(5)
 		onPressKeyDict[app.DIK_F3]	= lambda: self.__PressQuickSlot(6)
 		onPressKeyDict[app.DIK_F4]	= lambda: self.__PressQuickSlot(7)
+		if getattr(app, "AUTO_SHOUT", 0):
+			onPressKeyDict[app.DIK_F10]	= lambda: self.__ToggleAutoShoutWindow()
 
 		onPressKeyDict[app.DIK_LALT]		= lambda: self.ShowName()
 		onPressKeyDict[app.DIK_LCONTROL]	= lambda: self.ShowMouseImage()
@@ -1488,6 +1490,17 @@ class GameWindow(ui.ScriptWindow):
 			self.__XMasBoom_Update()
 
 		self.interface.BUILD_OnUpdate()
+		if getattr(app, "AUTO_SHOUT", 0) and constInfo.auto_shout_status == 1 and constInfo.auto_shout_text:
+			now = app.GetGlobalTime()
+			if now >= constInfo.auto_shout_timer:
+				constInfo.auto_shout_timer = now + 15000
+				net.SendChatPacket(constInfo.auto_shout_text, chat.CHAT_TYPE_SHOUT)
+
+	def __ToggleAutoShoutWindow(self):
+		if not hasattr(self, "wndAutoShout") or self.wndAutoShout is None:
+			import uiShout
+			self.wndAutoShout = uiShout.ShoutManager()
+		self.wndAutoShout.Toggle()
 		
 		
 	def UpdateDebugInfo(self):
