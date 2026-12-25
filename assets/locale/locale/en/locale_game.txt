@@ -899,3 +899,5 @@ TARGET_INFO_RESIST_BLEEDING	Bleeding Resistance : %d%%
 TARGET_INFO_RESIST_DARK	Darkness Resistance : %d%%
 TARGET_INFO_RESIST_ICE	Ice Resistance : %d%%
 TARGET_INFO_RESIST_EARTH	Earth Resistance : %d%%
+
+INVENTORY_DO_YOU_SORT	Do you want to sort your inventory?

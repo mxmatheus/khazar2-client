@@ -234,6 +234,12 @@ def __InitData():
 	chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_POISON, "", "d:/ymir work/effect/affect/damagevalue/poison.mse")
 	chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_MISS, "", "d:/ymir work/effect/affect/damagevalue/miss.mse")
 	chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_TARGETMISS, "", "d:/ymir work/effect/affect/damagevalue/target_miss.mse")
+	if getattr(app, "ENABLE_DAMAGE_PRINT_IMPROVE", 0):
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_DODGE, "", "d:/ymir work/effect/affect/damagevalue/dodge.mse")
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_BLOCK, "", "d:/ymir work/effect/affect/damagevalue/block.mse")
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_CRITICAL, "", "d:/ymir work/effect/affect/damagevalue/damage_critical.mse")
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_PENETRATE, "", "d:/ymir work/effect/affect/damagevalue/damage_penetration.mse")
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_MIX_CRITICAL_PENETRATE, "", "d:/ymir work/effect/affect/damagevalue/damage_mix.mse")
 	#chrmgr.RegisterCacheEffect(chrmgr.EFFECT_DAMAGE_CRITICAL, "", "d:/ymir work/effect/affect/damagevalue/critical.mse")
 
 	#chrmgr.RegisterCacheEffect(chrmgr.EFFECT_SUCCESS, "",			"season1/effect/success.mse")

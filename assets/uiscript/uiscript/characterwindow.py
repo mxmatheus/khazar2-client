@@ -10,6 +10,13 @@ FACE_SLOT_FILE = "d:/ymir work/ui/game/windows/box_face.sub"
 ROOT_PATH = "d:/ymir work/ui/game/windows/"
 
 LOCALE_PATH = uiScriptLocale.WINDOWS_PATH
+PATTERN_PATH = "d:/ymir work/ui/pattern/"
+QUEST_BOARD_WINDOW_WIDTH	= 231
+QUEST_BOARD_WINDOW_HEIGHT	= 297
+QUEST_BOARD_PATTERN_Y_COUNT = 16
+
+QUEST_BOARD_PATTERN_X_COUNT = 12
+
 
 window = {
 	"name" : "CharacterWindow",
@@ -19,7 +26,7 @@ window = {
 	"y" : (SCREEN_HEIGHT - 37 - 361) / 2,
 
 	"width" : 253,
-	"height" : 361,
+	"height" : 405,
 
 	"children" :
 	(
@@ -32,7 +39,7 @@ window = {
 			"y" : 0,
 
 			"width" : 253,
-			"height" : 361,
+			"height" : 405,
 
 			"children" :
 			(
@@ -92,7 +99,7 @@ window = {
 					"type" : "window",
 
 					"x" : 0,
-					"y" : 328,
+					"y" : 371,
 
 					"width" : 250,
 					"height" : 31,
@@ -110,7 +117,7 @@ window = {
 							"width" : 250,
 							"height" : 31,
 
-							"image" : LOCALE_PATH+"tab_1.sub",
+							"image" : ROOT_PATH+"char_tab_01.sub",
 						},
 						{
 							"name" : "Tab_02",
@@ -122,7 +129,7 @@ window = {
 							"width" : 250,
 							"height" : 31,
 
-							"image" : LOCALE_PATH+"tab_2.sub",
+							"image" : ROOT_PATH+"char_tab_02.sub",
 						},
 						{
 							"name" : "Tab_03",
@@ -134,7 +141,7 @@ window = {
 							"width" : 250,
 							"height" : 31,
 
-							"image" : LOCALE_PATH+"tab_3.sub",
+							"image" : ROOT_PATH+"char_tab_03.sub",
 						},
 						{
 							"name" : "Tab_04",
@@ -146,7 +153,7 @@ window = {
 							"width" : 250,
 							"height" : 31,
 
-							"image" : LOCALE_PATH+"tab_4.sub",
+							"image" : ROOT_PATH+"char_tab_04.sub",
 						},
 						## RadioButton
 						{
@@ -201,11 +208,11 @@ window = {
 					"x" : 0,
 					"y" : 0,
 
-					"width" : 250,
-					"height" : 304,
+					"width" : 253,
+					"height" : 371,
 
 					"children" :
-					(
+					[
 
 						## Title Area
 						{
@@ -221,7 +228,7 @@ window = {
 						{
 							"name" : "Guild_Name_Slot",
 							"type" : "image",
-							"x" : 60,
+							"x" : 63,
 							"y" :27+7,
 							"image" : LARGE_VALUE_FILE,
 
@@ -230,7 +237,7 @@ window = {
 								{
 									"name" : "Guild_Name",
 									"type":"text",
-									"text":"길드 이름",
+									"text":"±æµå ÀÌ¸§",
 									"x":0,
 									"y":0,
 									"r":1.0,
@@ -255,7 +262,7 @@ window = {
 								{
 									"name" : "Character_Name",
 									"type":"text",
-									"text":"캐릭터 이름",
+									"text":"Ä³¸¯ÅÍ ÀÌ¸§",
 									"x":0,
 									"y":0,
 									"r":1.0,
@@ -267,176 +274,229 @@ window = {
 							),
 						},
 
-						## Header
-						{ 
-							"name":"Status_Header", "type":"window", "x":3, "y":31, "width":0, "height":0, 
+						## Lv_Exp_BackImg
+						{ "name":"Lv_Exp_BackImg", "type":"image", "x":9, "y":60, "image":ROOT_PATH+"level_exp_info.sub" },
+
+						{ "name":"Lv_ToolTip", "type":"button", "x":9, "y":60, "width" : 55, "height" : 25, },
+						{ "name":"Exp_ToolTip", "type":"button", "x":61, "y":60, "width" : 180, "height" : 25, },
+
+						## Lv
+						{ "name":"Level_Value", "type":"text", "x":35, "y":84, "fontsize":"LARGE", "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+
+						## EXP
+						#{ "name":"Exp_Value", "type":"text", "x":165, "y":84, "fontsize":"LARGE", "text":"12345678901", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+
+						## EXP
+						{
+							"name":"Status_CurExp", "type":"window", "x":53+8, "y":84, "width":87, "height":42,
 							"children" :
 							(
-								## Lv
-								{
-									"name":"Status_Lv", "type":"window", "x":9, "y":30, "width":37, "height":42, 
-									"children" :
-									(
-										{ "name":"Level_Header", "type":"image", "x":0, "y":0, "image":LOCALE_PATH+"label_level.sub" },
-										{ "name":"Level_Value", "type":"text", "x":19, "y":19, "fontsize":"LARGE", "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-									),
-								},
-
-								## EXP
-								{
-									"name":"Status_CurExp", "type":"window", "x":53, "y":30, "width":87, "height":42,
-									"children" :
-									(
-										{ "name":"Exp_Slot", "type":"image", "x":0, "y":0, "image":LOCALE_PATH+"label_cur_exp.sub" },
-										{ "name":"Exp_Value", "type":"text", "x":46, "y":19, "fontsize":"LARGE", "text":"12345678901", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },									),
-								},
-
-								## REXP
-								{
-									"name":"Status_RestExp", "type":"window", "x":150, "y":30, "width":50, "height":20, 
-									"children" :
-									(
-										{ "name":"RestExp_Slot", "type":"image", "x":0, "y":0, "image":LOCALE_PATH+"label_last_exp.sub" },
-										{ "name":"RestExp_Value", "type":"text", "x":46, "y":19, "fontsize":"LARGE", "text":"12345678901", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-									),
-								},
+								#{ "name":"Exp_Slot", "type":"image", "x":0, "y":0, "image":LOCALE_PATH+"label_cur_exp.sub" },
+								{ "name":"Exp_Value", "type":"text", "x":46, "y":0, "fontsize":"LARGE", "text":"2500000000", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },									),
+						},
+						   
+						   
+						{ "name" : "slash", "type":"text", "text":"/", "x":152, "y":87, "text_horizontal_align" : "center", },
+								   
+						## REXP
+						{
+							"name":"Status_RestExp", "type":"window", "x":152, "y":84, "width":50, "height":20,
+							"children" :
+							(
+								#{ "name":"RestExp_Slot", "type":"image", "x":0, "y":0, "image":LOCALE_PATH+"label_last_exp.sub" },
+								{ "name":"RestExp_Value", "type":"text", "x":46, "y":0, "fontsize":"LARGE", "text":"2500000000", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
 							),
 						},
-
+								   
 						## Face Slot
 						{ "name" : "Face_Image", "type" : "image", "x" : 11, "y" : 11, "image" : "d:/ymir work/ui/game/windows/face_warrior.sub" },
 						{ "name" : "Face_Slot", "type" : "image", "x" : 7, "y" : 7, "image" : FACE_SLOT_FILE, },
 
-						## 기본 능력
+
+						## Á¤º¹ÀÚ º¯°æ ¹öÆ°
+						## if getattr(app, "ENABLE_CONQUEROR_LEVEL", 0):
+						## Passive Expanded Button
+						# { "name":"passive_expanded_btn", "type" : "button", "x":166, "y":107, "default_image" : ROOT_PATH+"passive_expanded_button_01.sub", "over_image" : ROOT_PATH+"passive_expanded_button_02.sub", "down_image" : ROOT_PATH+"passive_expanded_button_03.sub", },
+						   
+						# { "name":"change_base_button",		"type" : "radio_button",	"x":8, "y":107, "default_image" : ROOT_PATH+"old_level_btn_03.sub", "over_image" : ROOT_PATH+"old_level_btn_03.sub", "down_image" : ROOT_PATH+"old_level_btn_01.sub", },
+						# { "name":"change_conqueror_button",	"type" : "radio_button",	"x":87, "y":107, "default_image" : ROOT_PATH+"new_level_btn_03.sub", "over_image" : ROOT_PATH+"new_level_btn_03.sub", "down_image" : ROOT_PATH+"new_level_btn_01.sub", },
+						## else:
+						## Passive Expanded Button
+						{ "name":"passive_expanded_btn", "type" : "image", "x":166, "y":107, "image" : ROOT_PATH+"passive_expanded_button_01.sub"},
+						   
+						{ "name":"change_base_button",		"type" : "image",	"x":8, "y":107, "image" : ROOT_PATH+"old_level_btn_03.sub"},
+						{ "name":"change_conqueror_button",	"type" : "image",	"x":87, "y":107, "image" : ROOT_PATH+"new_level_btn_03.sub"},
+
+						## ±âº» ´É·Â
 						{
-							"name":"Status_Standard", "type":"window", "x":3, "y":100, "width":200, "height":250,
+							"name":"Status_Standard", "type":"window", "x":3, "y":125, "width":250, "height":250,
 							"children" :
-							(
-								## 기본 능력 제목
-								{ "name":"Character_Bar_01", "type":"horizontalbar", "x":12, "y":8, "width":223, },
-								{ "name":"Character_Bar_01_Text", "type" : "image", "x" : 13, "y" : 9, "image" : LOCALE_PATH+"label_std.sub", },
-								
-								## 능력 수련 수치
-								{ 
-									"name":"Status_Plus_Label", 
-									"type":"image", 
-									"x":150, "y":11, 
-									"image":LOCALE_PATH+"label_uppt.sub", 
-									
+							[
+								## ±âº» ´É·Â ¹Ù
+								{ "name":"Base_Info_bar", "type":"image", "x":6, "y":12-7, "image":ROOT_PATH+"base_info_bar.sub" },
+								{ "name":"Char_Info_Status_img", "type" : "image", "x" : 12, "y" : 14-7, "image" : ROOT_PATH+"char_info_status_img.sub", },
+								   
+								## ´É·Â ¼ö·Ã ¼öÄ¡
+								{
+									"name":"Status_Plus_Label",
+									"type":"image",
+									"x":191,
+									"y":15-7,
+									"image":ROOT_PATH+"char_info_status_plus_img.sub",
 									"children" :
-									(
-										{ "name":"Status_Plus_Value", "type":"text", "x":62, "y":0, "text":"99", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-									),
+									[
+										{ "name":"Status_Plus_Btn_Img", "type":"image", "x":19, "y":0, "image":ROOT_PATH+"char_info_status_value_img.sub", },
+										{ "name":"Status_Plus_Value", "type":"text", "x":30, "y":0, "text":"270", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+									],
 								},
 
-								## 기본 능력 아이템 리스트
-								{"name":"Status_Standard_ItemList1", "type" : "image", "x":17, "y":31, "image" : LOCALE_PATH+"label_std_item1.sub", },
-								{"name":"Status_Standard_ItemList2", "type" : "image", "x":100, "y":30, "image" : LOCALE_PATH+"label_std_item2.sub", },
+								## ±âº» ´É·ÂÄ¡
+								{
+									"name":"base_info", "type":"window", "x":0, "y":26, "width":150, "height":150,
+									"children" :
+									[
+										## HTH
+										{ "name":"HTH_Slot", "type":"image", "x":50, "y":0, "image":SMALL_VALUE_FILE },
+										{ "name":"HTH_Value", "type":"text", "x":70, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+										{ "name":"HTH_Plus", "type" : "button", "x":91, "y":3, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
 
-								## HTH
-								{
-									"name":"HTH_Label", "type":"window", "x":50, "y":32, "width":60, "height":20,
-									"children" :
-									(
-										{ "name":"HTH_Slot", "type":"image", "x":0, "y":0, "image":SMALL_VALUE_FILE },
-										{ "name":"HTH_Value", "type":"text", "x":20, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-										{ "name":"HTH_Plus", "type" : "button", "x":41, "y":3, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
-									),
-								},
-								## INT
-								{
-									"name":"INT_Label", "type":"window", "x":50, "y":32+23, "width":60, "height":20,
-									"children" :
-									(
-										{ "name":"INT_Slot", "type":"image", "x":0, "y":0, "image":SMALL_VALUE_FILE },
-										{ "name":"INT_Value", "type":"text", "x":20, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-										{ "name":"INT_Plus", "type" : "button", "x" : 41, "y" : 3, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
-									)
-								},
-								## STR
-								{
-									"name":"STR_Label", "type":"window", "x":50, "y":32+23*2, "width":60, "height":20,
-									"children" :
-									(
-										{ "name":"STR_Slot", "type":"image", "x":0, "y":0, "image":SMALL_VALUE_FILE },
-										{ "name":"STR_Value", "type":"text", "x":20, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-										{ "name":"STR_Plus", "type" : "button", "x" : 41, "y" : 3, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
-									)
-								},
-								## DEX
-								{
-									"name":"DEX_Label", "type":"window", "x":50, "y":32+23*3, "width":60, "height":20, 
-									"children" :
-									(
-										{ "name":"DEX_Slot", "type":"image", "x":0, "y":0, "image":SMALL_VALUE_FILE },
-										{ "name":"DEX_Value", "type":"text", "x":20, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-										{ "name":"DEX_Plus", "type" : "button", "x" : 41, "y" : 3, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
-									)
-								},
+										## INT
+										{ "name":"INT_Slot", "type":"image", "x":50, "y":31, "image":SMALL_VALUE_FILE },
+										{ "name":"INT_Value", "type":"text", "x":70, "y":34, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+										{ "name":"INT_Plus", "type" : "button", "x" : 91, "y" : 34, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
 
-								{ "name":"HTH_Minus", "type" : "button", "x":9, "y":35, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
-								{ "name":"INT_Minus", "type" : "button", "x":9, "y":35+23, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
-								{ "name":"STR_Minus", "type" : "button", "x":9, "y":35+23*2, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
-								{ "name":"DEX_Minus", "type" : "button", "x":9, "y":35+23*3, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
+										## STR
+										{ "name":"STR_Slot", "type":"image", "x":50, "y":62, "image":SMALL_VALUE_FILE },
+										{ "name":"STR_Value", "type":"text", "x":70, "y":65, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+										{ "name":"STR_Plus", "type" : "button", "x" : 91, "y" : 65, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
+
+										## DEX
+										{ "name":"DEX_Slot", "type":"image", "x":50, "y":93, "image":SMALL_VALUE_FILE },
+										{ "name":"DEX_Value", "type":"text", "x":70, "y":96, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+										{ "name":"DEX_Plus", "type" : "button", "x" : 91, "y" : 96, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
+
+										## ÀÌ¹ÌÁöµé
+										{ "name":"HTH_IMG", "type":"image",	"x":20, "y":-2, "image":ROOT_PATH+"char_info_con.sub" },
+										{ "name":"INT_IMG", "type":"image",	"x":20, "y":29, "image":ROOT_PATH+"char_info_int.sub" },
+										{ "name":"STR_IMG", "type":"image",	"x":20, "y":60, "image":ROOT_PATH+"char_info_str.sub" },
+										{ "name":"DEX_IMG", "type":"image",	"x":20, "y":91, "image":ROOT_PATH+"char_info_dex.sub" },
+									],
+								},
+							   
+
+								## if getattr(app, "ENABLE_CONQUEROR_LEVEL", 0):
+								# ## ¼º¸¶ ´É·ÂÄ¡
+								# {
+								#	 "name":"sungma_info", "type":"window", "x":0, "y":26, "width":150, "height":150,
+								#	 "children" :
+								#	 [
+								#		 ## SUNGMA_STR
+								#		 { "name":"sungma_str_slot",	"type":"image",	"x":50, "y":0, "image":SMALL_VALUE_FILE },
+								#		 { "name":"sungma_str_value","type":"text",	"x":70, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+								#		 { "name":"sungma_str_plus",	"type":"button","x":91, "y":3, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
+
+								#		 ## SUNGMA_HP
+								#		 { "name":"sungma_hp_slot",	"type":"image",	"x":50,	"y":31,	"image":SMALL_VALUE_FILE },
+								#		 { "name":"sungma_hp_value", "type":"text",	"x":70,	"y":34,	"text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+								#		 { "name":"sungma_hp_plus",	"type":"button","x":91,	"y":34,	"default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
+
+								#		 ## SUNGMA_MOVE
+								#		 { "name":"sungma_move_slot",	"type":"image", "x":50, "y":62, "image":SMALL_VALUE_FILE },
+								#		 { "name":"sungma_move_value",	"type":"text", "x":70, "y":65, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+								#		 { "name":"sungma_move_plus",	"type":"button", "x" : 91, "y" : 65, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
+
+								#		 ## SUNGMA_IMMUNE
+								#		 { "name":"sungma_immune_slot",	"type":"image", "x":50, "y":93, "image":SMALL_VALUE_FILE },
+								#		 { "name":"sungma_immune_value",	"type":"text", "x":70, "y":96, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+								#		 { "name":"sungma_immune_plus",	"type":"button", "x" : 91, "y" : 96, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
+
+								#		 ## ÀÌ¹ÌÁöµé
+								#		 { "name":"SUNGMA_STR_IMG",		"type":"image",	"x":20,	"y":-2,	"image":ROOT_PATH+"char_info_sungma_str.sub" },
+								#		 { "name":"SUNGMA_HP_IMG",		"type":"image",	"x":20,	"y":29,	"image":ROOT_PATH+"char_info_sungma_hp.sub" },
+								#		 { "name":"SUNGMA_MOVE_IMG",		"type":"image",	"x":20,	"y":60,	"image":ROOT_PATH+"char_info_sungma_move.sub" },
+								#		 { "name":"SUNGMA_IMMUNE_IMG",	"type":"image",	"x":20,	"y":91,"image":ROOT_PATH+"char_info_sungma_immune.sub" },
+								#	 ],
+								# },
+
+								## ¸¶ÀÌ³Ê½º ¹öÆ°
+								{ "name":"HTH_Minus", "type" : "button", "x":7, "y":36-7, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
+								{ "name":"INT_Minus", "type" : "button", "x":7, "y":67-7, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
+								{ "name":"STR_Minus", "type" : "button", "x":7, "y":98-7, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
+								{ "name":"DEX_Minus", "type" : "button", "x":7, "y":129-7, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
+
+								   
+								## »ı¸í·Â,Á¤½Å·Â,°ø°İ·Â,¹æ¾î·Â
+								{ "name":"HEL_IMG",	"type":"image",	"x":118, "y":31-7, "image":ROOT_PATH+"char_info_hp.sub" },
+								{ "name":"SP_IMG",	"type":"image",	"x":118, "y":62-7, "image":ROOT_PATH+"char_info_sp.sub" },
+								{ "name":"ATT_IMG",	"type":"image",	"x":118, "y":93-7, "image":ROOT_PATH+"char_info_att.sub" },
+								{ "name":"DEF_IMG",	"type":"image",	"x":118, "y":124-7, "image":ROOT_PATH+"char_info_def.sub" },
 
 								####
 
 								## HP
 								{
-									"name":"HEL_Label", "type":"window", "x":145, "y":32, "width":50, "height":20,
+									"name":"HEL_Label", "type":"window", "x":145, "y":33-7, "width":50, "height":20,
 									"children" :
-									(
+									[
 										{ "name":"HP_Slot", "type":"image", "x":0, "y":0, "image":LARGE_VALUE_FILE },
 										{ "name":"HP_Value", "type":"text", "x":45, "y":3, "text":"9999/9999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-									),
+									]
 								},
 								## SP
 								{
-									"name":"SP_Label", "type":"window", "x":145, "y":32+23, "width":50, "height":20, 
+									"name":"SP_Label", "type":"window", "x":145, "y":64-7, "width":50, "height":20,
 									"children" :
-									(
+									[
 										{ "name":"SP_Slot", "type":"image", "x":0, "y":0, "image":LARGE_VALUE_FILE },
 										{ "name":"SP_Value", "type":"text", "x":45, "y":3, "text":"9999/9999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-									)
+									]
 								},
 								## ATT
 								{
-									"name":"ATT_Label", "type":"window", "x":145, "y":32+23*2, "width":50, "height":20, 
+									"name":"ATT_Label", "type":"window", "x":145, "y":95-7, "width":50, "height":20,
 									"children" :
-									(
+									[
 										{ "name":"ATT_Slot", "type":"image", "x":0, "y":0, "image":LARGE_VALUE_FILE },
 										{ "name":"ATT_Value", "type":"text", "x":45, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-									),
+									]
 								},
 								## DEF
 								{
-									"name":"DEF_Label", "type":"window", "x":145, "y":32+23*3, "width":50, "height":20, 
+									"name":"DEF_Label", "type":"window", "x":145, "y":126-7, "width":50, "height":20,
 									"children" :
-									(
+									[
 										{ "name":"DEF_Slot", "type":"image", "x":0, "y":0, "image":LARGE_VALUE_FILE },
 										{ "name":"DEF_Value", "type":"text", "x":45, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-									)
+									]
 								},
-							),
+							],
 						},
-						
-						## 부가 능력
-						{ 
-							"name":"Status_Extent", "type":"window", "x":3, "y":221, "width":200, "height":50, 
+					   
+						## ºÎ°¡ ´É·Â
+						{
+							"name":"Status_Extent", "type":"window", "x":3, "y":270, "width":253, "height":125,
 							"children" :
 							(
+								## ºÎ°¡ ´É·Â Á¦¸ñ
+								#{ "name":"Status_Extent_Bar", "type":"horizontalbar", "x":12, "y":0, "width":223, },
+								{ "name":"Status_Extent_Label", "type" : "image", "x" : 13, "y" : 0, "image" : ROOT_PATH+"status_extent_bar.sub", },
 
-								## 부가 능력 제목
-								{ "name":"Status_Extent_Bar", "type":"horizontalbar", "x":12, "y":6, "width":223, },
-								{ "name":"Status_Extent_Label", "type" : "image", "x" : 13, "y" : 8, "image" : LOCALE_PATH+"label_ext.sub", },
 
-								## 기본 능력 아이템 리스트
-								{"name":"Status_Extent_ItemList1", "type" : "image", "x":11, "y":31, "image" : LOCALE_PATH+"label_ext_item1.sub", },
-								{"name":"Status_Extent_ItemList2", "type" : "image", "x":128, "y":32, "image" : LOCALE_PATH+"label_ext_item2.sub", },
+								{ "name":"MSPD_IMG", "type":"image", "x":20, "y":31 - 25, "image":ROOT_PATH+"char_info_movespeed.sub" },
+								{ "name":"ASPD_IMG", "type":"image", "x":20, "y":62 - 25, "image":ROOT_PATH+"char_info_attspeed.sub" },
+								{ "name":"CSPD_IMG", "type":"image", "x":20, "y":93 - 25, "image":ROOT_PATH+"char_info_magspeed.sub" },
+								{ "name":"MATT_IMG", "type":"image", "x":118, "y":31 - 25, "image":ROOT_PATH+"char_info_magatt.sub" },
+								{ "name":"MDEF_IMG", "type":"image", "x":118, "y":62 - 25, "image":ROOT_PATH+"char_info_magdef.sub" },
+								{ "name":"ER_IMG", "type":"image", "x":118, "y":93 - 25, "image":ROOT_PATH+"char_info_hitpct.sub" },
 
-								## MSPD - 이동 속도
+
+								## ±âº» ´É·Â ¾ÆÀÌÅÛ ¸®½ºÆ®
+								#{"name":"Status_Extent_ItemList1", "type" : "image", "x":11, "y":31, "image" : LOCALE_PATH+"label_ext_item1.sub", },
+								#{"name":"Status_Extent_ItemList2", "type" : "image", "x":128, "y":32, "image" : LOCALE_PATH+"label_ext_item2.sub", },
+
+								## MSPD - ÀÌµ¿ ¼Óµµ
 								{
-									"name":"MOV_Label", "type":"window", "x":66, "y":33, "width":50, "height":20, 
+									"name":"MOV_Label", "type":"window", "x":50, "y":33 - 25, "width":50, "height":20,
 									"children" :
 									(
 										{ "name":"MSPD_Slot", "type":"image", "x":0, "y":0, "image":MIDDLE_VALUE_FILE },
@@ -444,9 +504,9 @@ window = {
 									)
 								},
 
-								## ASPD - 공격 속도
+								## ASPD - °ø°İ ¼Óµµ
 								{
-									"name":"ASPD_Label", "type":"window", "x":66, "y":33+23, "width":50, "height":20, 
+									"name":"ASPD_Label", "type":"window", "x":50, "y":64 - 25, "width":50, "height":20,
 									"children" :
 									(
 										{ "name":"ASPD_Slot", "type":"image", "x":0, "y":0, "image":MIDDLE_VALUE_FILE },
@@ -454,9 +514,9 @@ window = {
 									)
 								},
 
-								## CSPD - 주문 속도
+								## CSPD - ÁÖ¹® ¼Óµµ
 								{
-									"name":"CSPD_Label", "type":"window", "x":66, "y":33+23*2, "width":50, "height":20, 
+									"name":"CSPD_Label", "type":"window", "x":50, "y":95 - 25, "width":50, "height":20,
 									"children" :
 									(
 										{ "name":"CSPD_Slot", "type":"image", "x":0, "y":0, "image":MIDDLE_VALUE_FILE },
@@ -464,9 +524,9 @@ window = {
 									)
 								},
 
-								## MATT - 마법 공격력
+								## MATT - ¸¶¹ı °ø°İ·Â
 								{
-									"name":"MATT_Label", "type":"window", "x":183, "y":33, "width":50, "height":20, 
+									"name":"MATT_Label", "type":"window", "x":148, "y":33 - 25, "width":50, "height":20,
 									"children" :
 									(
 										{ "name":"MATT_Slot", "type":"image", "x":0, "y":0, "image":MIDDLE_VALUE_FILE },
@@ -474,9 +534,9 @@ window = {
 									)
 								},
 
-								## MDEF - 마법 방어력
+								## MDEF - ¸¶¹ı ¹æ¾î·Â
 								{
-									"name":"MDEF_Label", "type":"window", "x":183, "y":33+23, "width":50, "height":20, 
+									"name":"MDEF_Label", "type":"window", "x":148, "y":64 - 25, "width":50, "height":20,
 									"children" :
 									(
 										{ "name":"MDEF_Slot", "type":"image", "x":0, "y":0, "image":MIDDLE_VALUE_FILE },
@@ -484,9 +544,9 @@ window = {
 									)
 								},
 
-								## 회피율
+								## È¸ÇÇÀ²
 								{
-									"name":"ER_Label", "type":"window", "x":183, "y":33+23*2, "width":50, "height":20, 
+									"name":"ER_Label", "type":"window", "x":148, "y":95 - 25, "width":50, "height":20,
 									"children" :
 									(
 										{ "name":"ER_Slot", "type":"image", "x":0, "y":0, "image":MIDDLE_VALUE_FILE },
@@ -496,7 +556,7 @@ window = {
 
 							),
 						},
-					),
+					],
 				},
 				{
 					"name" : "Skill_Page",
@@ -507,24 +567,29 @@ window = {
 					"y" : 24,
 
 					"width" : 250,
-					"height" : 304,
+					"height" : 350,
 
 					"children" :
 					(
 
 						{
-							"name":"Skill_Active_Title_Bar", "type":"horizontalbar", "x":15, "y":17, "width":223,
+							"name":"Skill_Active_Title_Bar", "type":"horizontalbar", "x":15, "y":9, "width":223,
 
 							"children" :
 							(
-								{ 
-									"name":"Active_Skill_Point_Label", "type":"image", "x":145, "y":3, "image":LOCALE_PATH+"label_uppt.sub",
+								{
+									"name":"Active_Skill_Point_Label",
+									"type":"image",
+									"x":180,
+									"y":3,
+									"image":ROOT_PATH+"char_info_status_plus_img.sub",
 									"children" :
 									(
-										{ "name":"Active_Skill_Point_Value", "type":"text", "x":62, "y":0, "text":"99", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+										{ "name":"Active_Skill_Plus_Img", "type":"image", "x":13, "y":0, "image":ROOT_PATH+"char_info_status_value_img.sub", },
+										{ "name":"Active_Skill_Point_Value", "type":"text", "x":25, "y":0, "text":"99", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
 									),
 								},
-
+								   
 								## Group Button
 								{
 									"name" : "Skill_Group_Button_1",
@@ -555,13 +620,11 @@ window = {
 									"over_image" : "d:/ymir work/ui/game/windows/skill_tab_button_02.sub",
 									"down_image" : "d:/ymir work/ui/game/windows/skill_tab_button_03.sub",
 								},
-
-								##horse skill page
 								{
 									"name" : "Skill_Group_Button_3",
 									"type" : "radio_button",
 
-									"x" : 95,
+									"x" : 98,
 									"y" : 2,
 
 									"text" : "Group3",
@@ -571,7 +634,6 @@ window = {
 									"over_image" : "d:/ymir work/ui/game/windows/skill_tab_button_02.sub",
 									"down_image" : "d:/ymir work/ui/game/windows/skill_tab_button_03.sub",
 								},
-
 								{
 									"name" : "Active_Skill_Group_Name",
 									"type" : "text",
@@ -589,33 +651,30 @@ window = {
 						},
 
 						{
-							"name":"Skill_ETC_Title_Bar", "type":"horizontalbar", "x":15, "y":200, "width":223,
-
+							"name":"Skill_ETC_Title_Bar", "type":"horizontalbar", "x":15, "y":200+22, "width":223,
 							"children" :
 							(
+								## Support_skill_Tooltip_icon
+								## ´É·Â ¼ö·Ã ¼öÄ¡
 								{
-									"name" : "Support_Skill_Group_Name",
-									"type" : "text",
-
-									"x" : 7,
-									"y" : 1,
-									"text" : uiScriptLocale.SKILL_SUPPORT_TITLE,
-
-									"vertical_align" : "center",
-									"text_vertical_align" : "center",
-									"color" : 0xFFFFE3AD,
-								},
-
-								{ 
-									"name":"Support_Skill_Point_Label", "type":"image", "x":145, "y":3, "image":LOCALE_PATH+"label_uppt.sub",
+									"name":"Support_Skill_Point_Label",
+									"type":"image",
+									"x":180,
+									"y":3,
+									"image":ROOT_PATH+"char_info_status_plus_img.sub",
 									"children" :
 									(
-										{ "name":"Support_Skill_Point_Value", "type":"text", "x":62, "y":0, "text":"99", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
+										{ "name":"Support_Skill_Plus_Img", "type":"image", "x":13, "y":0, "image":ROOT_PATH+"char_info_status_value_img.sub", },
+										{ "name":"Support_Skill_Point_Value", "type":"text", "x":25, "y":0, "text":"99", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
 									),
 								},
+								## º¸Á¶½ºÅ³ ÅøÆÁ
+								{ "name":"Support_Skill_ToolTip", "type":"image", "x":3, "y":3, "image":ROOT_PATH+"support_skill_bar_icon.sub", },
 							),
 						},
-						{ "name":"Skill_Board", "type":"image", "x":13, "y":38, "image":"d:/ymir work/ui/game/windows/skill_board.sub", },
+
+						{ "name":"Skill_Board", "type":"image", "x":13, "y":30, "image":"d:/ymir work/ui/game/windows/skill_board.sub", },
+						{ "name":"Skill_Board_expanded", "type":"image", "x":13, "y":179, "image":"d:/ymir work/ui/game/windows/skill_board_expanded.sub", },
 
 						## Active Slot
 						{
@@ -623,10 +682,10 @@ window = {
 							"type" : "slot",
 
 							"x" : 0 + 16,
-							"y" : 0 + 15 + 23,
+							"y" : 0 + 15 + 15,
 
 							"width" : 223,
-							"height" : 223,
+							"height" : 190,
 							"image" : ICON_SLOT_FILE,
 
 							"slot" :	(
@@ -645,6 +704,9 @@ window = {
 											{"index": 7, "x": 1, "y":112, "width":32, "height":32},
 											{"index":27, "x":38, "y":112, "width":32, "height":32},
 											{"index":47, "x":75, "y":112, "width":32, "height":32},
+											{"index": 9, "x": 1, "y":151, "width":32, "height":32},
+											{"index":29, "x":38, "y":151, "width":32, "height":32},
+											{"index":49, "x":75, "y":151, "width":32, "height":32},
 
 											####
 
@@ -671,10 +733,10 @@ window = {
 							"name" : "Skill_ETC_Slot",
 							"type" : "grid_table",
 							"x" : 18,
-							"y" : 221,
+							"y" : 221 + 22,
 							"start_index" : 101,
 							"x_count" : 6,
-							"y_count" : 2,
+							"y_count" : 3,
 							"x_step" : 32,
 							"y_step" : 32,
 							"x_blank" : 5,
@@ -697,7 +759,7 @@ window = {
 
 					"children" :
 					(
-						## 기본 액션 제목
+						## ?? ?? ??
 						{ "name":"Action_Bar", "type":"horizontalbar", "x":12, "y":11, "width":223, },
 						{ "name":"Action_Bar_Text", "type":"text", "x":15, "y":13, "text":uiScriptLocale.CHARACTER_NORMAL_ACTION },
 
@@ -718,25 +780,26 @@ window = {
 							"image" : ICON_SLOT_FILE,
 						},
 
-						## 상호 액션 제목
-						{ "name":"Reaction_Bar", "type":"horizontalbar", "x":12, "y":8+150, "width":223, },
-						{ "name":"Reaction_Bar_Text", "type":"text", "x":15, "y":10+150, "text":uiScriptLocale.CHARACTER_MUTUAL_ACTION },
+						## ?? ?? ??
+						{ "name":"Reaction_Bar", "type":"horizontalbar", "x":12, "y":8+130, "width":223, },
+						{ "name":"Reaction_Bar_Text", "type":"text", "x":15, "y":10+130, "text":uiScriptLocale.CHARACTER_MUTUAL_ACTION },
 
 						## Reaction Slot
 						{
 							"name" : "DualEmotionSlot",
 							"type" : "grid_table",
 							"x" : 30,
-							"y" : 180,
+							"y" : 160,
 							"start_index" : 51,
 							"x_count" : 6,
-							"y_count" : 3,
+							"y_count" : 1,
 							"x_step" : 32,
 							"y_step" : 32,
 							"x_blank" : 0,
 							"y_blank" : 0,
 							"image" : ICON_SLOT_FILE,
 						},
+					   
 					),
 				},
 				{
@@ -750,23 +813,47 @@ window = {
 					"width" : 250,
 					"height" : 304,
 
+
+
+
 					"children" :
 					(
+					## LeftTop 1
 						{
 							"name" : "Quest_Slot",
 							"type" : "grid_table",
+
 							"x" : 18,
 							"y" : 20,
+					## RightTop 2
+
+					## LeftBottom 3
+
 							"start_index" : 0,
+					## RightBottom 4
+
+					## topcenterImg 5
+
 							"x_count" : 1,
 							"y_count" : 5,
+					## leftcenterImg 6
+
 							"x_step" : 32,
 							"y_step" : 32,
+					## rightcenterImg 7
+
 							"y_blank" : 28,
+					## bottomcenterImg 8
+
 							"image" : QUEST_ICON_BACKGROUND,
 						},
+					## centerImg
+
 
 						{
+
+
+
 							"name" : "Quest_ScrollBar",
 							"type" : "scrollbar",
 
@@ -775,26 +862,25 @@ window = {
 							"size" : 290,
 							"horizontal_align" : "right",
 						},
+						{ "name" : "Quest_Name_00", "type" : "text", "text" : "?????", "x" : 60, "y" : 14 },
+						{ "name" : "Quest_LastTime_00", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 30 },
+						{ "name" : "Quest_LastCount_00", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 46 },
 
-						{ "name" : "Quest_Name_00", "type" : "text", "text" : "이름입니다", "x" : 60, "y" : 14 },
-						{ "name" : "Quest_LastTime_00", "type" : "text", "text" : "남은 시간 입니다", "x" : 60, "y" : 30 },
-						{ "name" : "Quest_LastCount_00", "type" : "text", "text" : "남은 개수 입니다", "x" : 60, "y" : 46 },
+						{ "name" : "Quest_Name_01", "type" : "text", "text" : "?????", "x" : 60, "y" : 74 },
+						{ "name" : "Quest_LastTime_01", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 90 },
+						{ "name" : "Quest_LastCount_01", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 106 },
 
-						{ "name" : "Quest_Name_01", "type" : "text", "text" : "이름입니다", "x" : 60, "y" : 74 },
-						{ "name" : "Quest_LastTime_01", "type" : "text", "text" : "남은 시간 입니다", "x" : 60, "y" : 90 },
-						{ "name" : "Quest_LastCount_01", "type" : "text", "text" : "남은 개수 입니다", "x" : 60, "y" : 106 },
+						{ "name" : "Quest_Name_02", "type" : "text", "text" : "?????", "x" : 60, "y" : 134 },
+						{ "name" : "Quest_LastTime_02", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 150 },
+						{ "name" : "Quest_LastCount_02", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 166 },
 
-						{ "name" : "Quest_Name_02", "type" : "text", "text" : "이름입니다", "x" : 60, "y" : 134 },
-						{ "name" : "Quest_LastTime_02", "type" : "text", "text" : "남은 시간 입니다", "x" : 60, "y" : 150 },
-						{ "name" : "Quest_LastCount_02", "type" : "text", "text" : "남은 개수 입니다", "x" : 60, "y" : 166 },
+						{ "name" : "Quest_Name_03", "type" : "text", "text" : "?????", "x" : 60, "y" : 194 },
+						{ "name" : "Quest_LastTime_03", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 210 },
+						{ "name" : "Quest_LastCount_03", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 226 },
 
-						{ "name" : "Quest_Name_03", "type" : "text", "text" : "이름입니다", "x" : 60, "y" : 194 },
-						{ "name" : "Quest_LastTime_03", "type" : "text", "text" : "남은 시간 입니다", "x" : 60, "y" : 210 },
-						{ "name" : "Quest_LastCount_03", "type" : "text", "text" : "남은 개수 입니다", "x" : 60, "y" : 226 },
-
-						{ "name" : "Quest_Name_04", "type" : "text", "text" : "이름입니다", "x" : 60, "y" : 254 },
-						{ "name" : "Quest_LastTime_04", "type" : "text", "text" : "남은 시간 입니다", "x" : 60, "y" : 270 },
-						{ "name" : "Quest_LastCount_04", "type" : "text", "text" : "남은 개수 입니다", "x" : 60, "y" : 286 },
+						{ "name" : "Quest_Name_04", "type" : "text", "text" : "?????", "x" : 60, "y" : 254 },
+						{ "name" : "Quest_LastTime_04", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 270 },
+						{ "name" : "Quest_LastCount_04", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 286 },
 
 					),
 				},

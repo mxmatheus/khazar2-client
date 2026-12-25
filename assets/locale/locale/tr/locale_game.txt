@@ -886,3 +886,5 @@ TARGET_INFO_RESIST_ELECT	Şimşek Direnci : %%%d
 TARGET_INFO_RESIST_MAGIC	Büyü Direnci : %%%d
 TARGET_INFO_RESIST_WIND	Rüzgar Direnci : %%%d
 TARGET_INFO_RESIST_POISON	Zehir Direnci : %%%d
+
+INVENTORY_DO_YOU_SORT	Envanteri düzenlemek istiyor musun?

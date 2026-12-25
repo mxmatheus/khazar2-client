@@ -319,3 +319,11 @@ FOV_OPTION_ON	On
 FOV_OPTION_OFF	Off
 FOV_OPTION_ON_TOOLTIP	Enable extended field of view
 FOV_OPTION_OFF_TOOLTIP	Disable extended field of view
+
+INVENTORY_SEPARATE	Sort Inventory
+
+CHARACTER_ACT	Emotions
+CHARACTER_MA	Status
+CHARACTER_SK	Skills
+CHARACTER_MUTUAL_ACT	Interactive
+CHARACTER_NORMAL_ACT	Normal

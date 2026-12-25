@@ -1570,11 +1570,17 @@ class GameWindow(ui.ScriptWindow):
 		if -1 != self.PickingItemIndex:
 			textTail.SelectItemName(self.PickingItemIndex)
 
-		grp.PopState()
-		grp.SetInterfaceRenderState()
+		if not getattr(app, "ENABLE_DAMAGE_PRINT_IMPROVE", 0):
+			grp.PopState()
+			grp.SetInterfaceRenderState()
 
 		textTail.Render()
 		textTail.HideAllTextTail()
+
+		if getattr(app, "ENABLE_DAMAGE_PRINT_IMPROVE", 0):
+			app.RenderDamageEffect()
+			grp.PopState()
+			grp.SetInterfaceRenderState()
 
 	def OnPressEscapeKey(self):
 		if app.TARGET == app.GetCursor():

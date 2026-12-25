@@ -59,6 +59,7 @@ QUICKSLOT_MAX_NUM = 36
 isItemQuestionDialog = 0
 whisperPCAlert = 0
 DISABLE_MODEL_PREVIEW = 0
+SORT_INVENTORY = True
 
 def GET_ITEM_QUESTION_DIALOG_STATUS():
 	global isItemQuestionDialog

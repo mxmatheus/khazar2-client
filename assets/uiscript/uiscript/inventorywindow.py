@@ -31,21 +31,51 @@ window = {
 
 			"children" :
 			(
+				## Separate
+				{
+					"name" : "SeparateBaseImage",
+					"type" : "image",
+					"style" : ("attach",),
+
+					"x" : 8,
+					"y" : 7,
+
+					"image" : "d:/ymir work/ui/game/inventory/titlebar_inv_refresh_baseframe.tga",
+
+					"children" :
+					(
+						{
+							"name" : "SortInventoryButton",
+							"type" : "button",
+
+							"x" : 11,
+							"y" : 3,
+
+							"tooltip_text" : uiScriptLocale.INVENTORY_SEPARATE,
+
+							"default_image" : "d:/ymir work/ui/game/inventory/refresh_small_button_01.sub",
+							"over_image" : "d:/ymir work/ui/game/inventory/refresh_small_button_02.sub",
+							"down_image" : "d:/ymir work/ui/game/inventory/refresh_small_button_03.sub",
+							"disable_image" : "d:/ymir work/ui/game/inventory/refresh_small_button_04.sub",
+						},
+					),
+				},
+
 				## Title
 				{
 					"name" : "TitleBar",
 					"type" : "titlebar",
 					"style" : ("attach",),
 
-					"x" : 8,
+					"x" : 46,
 					"y" : 7,
 
-					"width" : 161,
+					"width" : 123,
 					"color" : "yellow",
 
 					"children" :
 					(
-						{ "name":"TitleName", "type":"text", "x":77, "y":3, "text":uiScriptLocale.INVENTORY_TITLE, "text_horizontal_align":"center" },
+						{ "name":"TitleName", "type":"text", "x":58, "y":3, "text":uiScriptLocale.INVENTORY_TITLE, "text_horizontal_align":"center" },
 					),
 				},
 

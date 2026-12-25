@@ -305,6 +305,10 @@ class InventoryWindow(ui.ScriptWindow):
 			self.mallButton = self.GetChild2("MallButton")
 			self.DSSButton = self.GetChild2("DSSButton")
 			self.costumeButton = self.GetChild2("CostumeButton")
+			if getattr(constInfo, "SORT_INVENTORY", False):
+				self.sortInventoryButton = self.GetChild2("SortInventoryButton")
+			else:
+				self.sortInventoryButton = None
 			
 			self.inventoryTab = []
 			self.inventoryTab.append(self.GetChild("Inventory_Tab_01"))
@@ -385,6 +389,9 @@ class InventoryWindow(ui.ScriptWindow):
 		# Costume Button
 		if self.costumeButton:
 			self.costumeButton.SetEvent(ui.__mem_func__(self.ClickCostumeButton))
+
+		if getattr(constInfo, "SORT_INVENTORY", False) and self.sortInventoryButton:
+			self.sortInventoryButton.SetEvent(ui.__mem_func__(self.SortInventoryButton))
 
 		self.wndCostume = None
 		
@@ -504,6 +511,22 @@ class InventoryWindow(ui.ScriptWindow):
 		else:
 			self.wndCostume = CostumeWindow(self)
 			self.wndCostume.Show()
+
+	if getattr(constInfo, "SORT_INVENTORY", False):
+		def SortInventoryButton(self):
+			self.questionDialog = uiCommon.QuestionDialog()
+			self.questionDialog.SetText(localeInfo.INVENTORY_DO_YOU_SORT)
+			self.questionDialog.SetAcceptEvent(ui.__mem_func__(self.OnSortInventoryItems))
+			self.questionDialog.SetCancelEvent(ui.__mem_func__(self.OnCloseQuestionDialog))
+			self.questionDialog.Open()
+			constInfo.SET_ITEM_QUESTION_DIALOG_STATUS(1)
+
+		def OnSortInventoryItems(self):
+			if None == self.questionDialog:
+				return
+			net.SendChatPacket("/sort_inventory")
+			snd.PlaySound("sound/ui/pickup_item_in_inventory.wav")
+			self.OnCloseQuestionDialog()
 
 	def OpenPickMoneyDialog(self):
 

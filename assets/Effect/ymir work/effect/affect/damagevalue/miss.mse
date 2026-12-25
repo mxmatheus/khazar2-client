@@ -9,6 +9,7 @@ Group Particle
         0.000000 "MOVING_TYPE_DIRECT" 0.000000 0.000000 0.000000
     }
     
+    StaticRotation      0.000000 0.000000 0.000000
     Group EmitterProperty
     {
         MaxEmissionCount        1
@@ -40,7 +41,7 @@ Group Particle
         }
         List TimeEventEmittingDirectionZ
         {
-            0.000000 35.000000
+            0.000000 25.000000
         }
         List TimeEventEmittingVelocity
         {
@@ -83,6 +84,7 @@ Group Particle
         TexAniType                   0
         TexAniDelay                  0.030000
         TexAniRandomStartFrameEnable 0
+        EnableFrustum                0
     
         List TimeEventGravity
         {
