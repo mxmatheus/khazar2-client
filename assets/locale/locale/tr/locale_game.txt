@@ -654,8 +654,8 @@ TOOLTIP_APPLY_RESIST_SWORD	Kılıç Savunması %%%d	SA
 TOOLTIP_APPLY_RESIST_TWOHAND	Çift-El Savunma %%%d	SA
 TOOLTIP_APPLY_RESIST_WARRIOR	Savaşçı saldırılarına karşı savunma şansı: %%%d	SA
 TOOLTIP_APPLY_RESIST_WIND	Rüzgar Dayanıklılığı %%%d	SA
-TOOLTIP_APPLY_SKILL_BOOK_BONUS	Sonraki beceri kitabı okumasında başarı şansı %100.	SNA
-TOOLTIP_APPLY_SKILL_BOOK_NO_DELAY	Sonraki beceri kitabı okumasında bekleme süresi sıfırlanır.	SNA
+TOOLTIP_APPLY_SKILL_BOOK_BONUS	Beceri Kitabı: %100 başarı. Ruh Taşı: 2,5 kat başarı şansı.	SNA
+TOOLTIP_APPLY_SKILL_BOOK_NO_DELAY	Bir kez beklemeden Beceri Kitabı veya Ruh Taşı kullanabilirsin.	SNA
 TOOLTIP_APPLY_SLOW_PCT	Yavaşlama şansı: %%%d	SA
 TOOLTIP_APPLY_STEAL_HP	%%%d hasar, HP ile absorbe edilecek	SA
 TOOLTIP_APPLY_STEAL_SP	%%%d hasar, SP ile absorbe edilecek.	SA

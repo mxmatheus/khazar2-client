@@ -653,7 +653,7 @@
 39005	Büyülü Bakır	Bu demir maden ve kutsama kağıdı ile demircide savaş kağıdı yaptırılabilir. Bu eşya satılabilir.
 39006	Cesaret Pelerini	Savaşçılar bir zamanlar taşıdıkları bu renkli pelerin ile tüm yaratıkların dikkatini üzerlerine çekip kahramanlıklarını kanıtlamıştır. Bu eşya satılabilir.
 39007	Demircinin El Kitabı	Yaşlı bir demircinin ruhuyla bağlı olan bir kitap. Nesne yükseltme şansını artırır. Bu eşya satılabilir.
-39008	Kötü Ruh Kovma Kağıdı	Sonraki beceri kitabını beklemeden okumanı sağlar. Okuduğun becerinin bekleme süresi sıfırlanır. Bu eşya satılabilir.
+39008	Kötü Ruh Kovma Kağıdı	Bir kez beklemeden Beceri Kitabı veya Ruh Taşı kullanmanı sağlar. Sonraki kullanım için bekleme süresi yeniden başlar. Bu eşya satılabilir.
 39009	Beceri Sıfırlama Kağıdı	Herhangi bir yeteneğinin puanları bu nesne sayesinde yeniden dağıtılır. Bu eşya satılabilir.
 39010	Saldırı İksiri +10	Saldırı hızını 30 dakika boyunca %10 artırır. Bu eşya satılabilir.
 39011	Yaşam Kutsaması	HP'ni anında tamamen yenileyen bir kutsama. Bu eşya satılabilir.
@@ -675,7 +675,7 @@
 39027	Taş Sanatı Kitabı	Bir eşyada bulunan tüm kırık taşları çıkarır. Bu sayede bir kere daha silah ve zırhı yükseltme şansın olur. Bu eşya satılabilir.
 39028	Efsun Nesnesi	Eşyalarının birindeki bonusları siler ve yenilerini ekler. Bu eşya satılabilir.
 39029	Arttırma Kağıdı	Şans eseri, sana ait olan eşyaların birine yeni bir bonus eklenir (maks. 4 Bonus kadar). Bu eşya satılabilir.
-39030	Münzevi Tavsiyesi	Sonraki beceri kitabı okumasında başarı şansı %100 olur. Ruh Taşı ile kullanıldığında gereken okuma sayısını azaltır. Bu eşya satılabilir.
+39030	Münzevi Tavsiyesi	Sonraki beceri kitabı okumasında başarı şansı %100 olur. Ruh Taşı ile başarı şansını 2,5 kat artırır. Bu eşya satılabilir.
 39031	Soğutma İksiri	Becerilerinin soğuma süresi bu iksirle 30 dakika boyunca %20 azalır. Bu eşya satılabilir.
 39032	Yaşam Meyvesi	Sıralama puanını 2.000 artırır (soğuma süresi: 8 saat). Bu eşya satılabilir.
 39033	Düzeltme Kağıdı	Başarı bir şekilde en son yerleştirilmiş olan ruh taşı bu kağıtla nesneden çıkartılabilir. Bu eşya satılabilir.
@@ -1495,7 +1495,7 @@
 50263	Bağlama Parşömeni	Bu sözleşmeyle seçtiğin bir obje sıkıca karakterinin ruhuna bağlanır. Bu sözleşme devam ederken objeyle pazarlık yapılamaz, düşürülemez ve sihir uygulanamaz.
 50264	Ayırma Parşömeni	Ruhuna bağlı bir objeyi ruhundan ayırır.
 50265	Altın Futbol Topu	Yuvarlak ve altın renginde top.
-50300	Beceri Kitabı	Master beceride %20 başarı şansı sağlar. M1’den G1’e 55 başarılı okuma gerekir. Deneyim harcamaz. Aynı beceri için bekleme süresi 12 saattir.
+50300	Beceri Kitabı	M1’den G1’e 55 başarılı okuma gerekir. Deneyim harcamaz. Aynı beceri için bekleme süresi 24 saattir.
 50301	Sun zi Savaş Sanatı	3 Savaş stratejisi kitabından biri | Liderlik duygusunu arttırır | Kitap okundukan sonra yok olur.
 50302	Wu zi Savaş Sanatı	3 Savaş stratejisi kitabından biri | Liderlik duygusunu arttırır | Kitap okunduktan sonra yok olur.
 50303	WeiLiao Zi Savaş Sanatı	3 Savaş stratejisi kitabından biri | Liderlik duygusunu arttırır | Kitap okunduktan sonra yok olur.
@@ -1561,7 +1561,7 @@
 50510	Hız Klavuzu	Hız becerisinde ustalaşmak için kullanılır. Kitap okunduktan sonra yok olur.
 50511	Yüksek Saldırı Klavuzu	Saldırı becerisinde ustalaşmak için kullanılır. Kitap okunduktan sonra yok olur.
 50512	Gökkuşağı Taşı	Bu taş ruh gözlerini açar ve tüm becerileri ortaya çıkarır.
-50513	Ruh Taşı	Grandmaster becerilerini artıran efsanevi taş. Kullanıldıktan sonra yok olur.
+50513	Ruh Taşı	Grandmaster becerilerini geliştirmek için kullanılır. Derece puanı tüketir. Bekleme süresi 12 saattir.
 50530	Parçalama Kitabı	Parçalamayı başarıyla tamamlamak için kullanılır. Kitap okunduktan sonra kaybolur.
 50531	Kurt Nefesi Kitabı	Kurt nefesini başarıyla tamamlamak için kullanılır. Kitap okunduktan sonra kaybolur.
 50532	Kurt Atlayışı Kitabı	Kurt atlayışını başarıyla tamamlamak için kullanılır. Kitap okunduktan sonra kaybolur.
@@ -2065,7 +2065,7 @@
 70206	Siyah Saç Boyası	Saçı siyaha boyar.|Her 3 seviyede bir kez kullanabilirsiniz.
 70301	Söz Yüzüğü	Sevenleri belli eden yüzük.
 70302	Nikah Yüzüğü	Evli çiftleri belirleyen yüzük.
-71001	Kötü Ruh Kovma Kağıdı	Sonraki beceri kitabını beklemeden okumanı sağlar. Okuduğun becerinin bekleme süresi sıfırlanır.
+71001	Kötü Ruh Kovma Kağıdı	Bir kez beklemeden Beceri Kitabı veya Ruh Taşı kullanmanı sağlar. Sonraki kullanım için bekleme süresi yeniden başlar.
 71002	Statü Sıfırlama Kağıdı	Statü puanlarını sıfırlayarak karakterinizi başka yönde geliştirmenizi sağlar.
 71003	Beceri Sıfırlama Kağıdı	Beceri puanlarını sıfırlar.
 71004	Ejderha Madalyası	Bir sonraki canlandırmada tecrübe puanlarını kaybetmeni önler.
@@ -2154,7 +2154,7 @@
 71091	İşaret Bandı	Dükkan tabelanız için farklı bir renk seçebilirsiniz.
 71092	Dönüşüm Kitabı	Bu kitabı iyi öğrenenin dönüşüm yeteneği artar. Okunduktan sonra yok olur.
 71093	Dönüşüm Küresi	Bu küreyle bir yaratığa dönüşebilirsin.
-71094	Münzevi Tavsiyesi	Sonraki beceri kitabı okumasında başarı şansı %100 olur. Ruh Taşı ile kullanıldığında gereken okuma sayısını azaltır.
+71094	Münzevi Tavsiyesi	Sonraki beceri kitabı okumasında başarı şansı %100 olur. Ruh Taşı ile başarı şansını 2,5 kat artırır.
 71095	Geçit Bileti	Bu geçiş biletini yetkili bekçiye gösterdiğinde, Örümcek Zindanı'nın yanı sıra Kırmızı Ejderha Kalesi'nin bir katına daha girebilirsin.
 71096	Geçiş Tahtası	Bu madalyon geçişlerden geçmenizi sağlar.
 71099	Yer Değiştirme Yüzüğü	Lonca liderinin yer değişimi ayarlamasını sağlar.
