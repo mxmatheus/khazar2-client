@@ -272,30 +272,11 @@ window = {
 					"text" : uiScriptLocale.FOV_OPTION,
 				},
 				{
-					"name" : "fov_on",
-					"type" : "radio_button",
+					"name" : "fov_controller",
+					"type" : "sliderbar",
 
 					"x" : 110,
-					"y" : 210,
-
-					"text" : uiScriptLocale.FOV_OPTION_ON,
-
-					"default_image" : ROOT_PATH + "small_Button_01.sub",
-					"over_image" : ROOT_PATH + "small_Button_02.sub",
-					"down_image" : ROOT_PATH + "small_Button_03.sub",
-				},
-				{
-					"name" : "fov_off",
-					"type" : "radio_button",
-
-					"x" : 110 + 50,
-					"y" : 210,
-
-					"text" : uiScriptLocale.FOV_OPTION_OFF,
-
-					"default_image" : ROOT_PATH + "small_Button_01.sub",
-					"over_image" : ROOT_PATH + "small_Button_02.sub",
-					"down_image" : ROOT_PATH + "small_Button_03.sub",
+					"y" : 213,
 				},
 
 
