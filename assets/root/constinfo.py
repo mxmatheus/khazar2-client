@@ -57,6 +57,7 @@ QUICKSLOT_MAX_NUM = 36
 # MR-3: -- END OF -- Define max quickslot slots number for scripts
 
 isItemQuestionDialog = 0
+whisperPCAlert = 0
 
 def GET_ITEM_QUESTION_DIALOG_STATUS():
 	global isItemQuestionDialog

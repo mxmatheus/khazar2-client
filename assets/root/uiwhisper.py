@@ -6,6 +6,7 @@ import app
 import localeInfo
 import ime
 import chr
+import constInfo
 
 class WhisperButton(ui.Button):
 	def __init__(self):
@@ -222,6 +223,10 @@ class WhisperDialog(ui.ScriptWindow):
 		self.gamemasterMark.Hide()
 		self.minimizeButton.Show()
 
+		if constInfo.whisperPCAlert != 1:
+			chat.AppendWhisper(chat.WHISPER_TYPE_SYSTEM, targetName, "Hesap bilgilerinizi yetkililer dahil kimseye vermeyin...")
+			constInfo.whisperPCAlert = 1
+
 	def OpenWithoutTarget(self, event):
 		self.eventAcceptTarget = event
 		self.titleName.SetText("")
@@ -255,6 +260,8 @@ class WhisperDialog(ui.ScriptWindow):
 
 		if None != self.eventClose:
 			self.eventClose(self.targetName)
+
+		constInfo.whisperPCAlert = 0
 
 	def ReportViolentWhisper(self):
 		net.SendChatPacket("/reportviolentwhisper " + self.targetName)

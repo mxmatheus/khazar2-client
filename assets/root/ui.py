@@ -2880,6 +2880,8 @@ class PythonScriptLoader(object):
 	GAUGE_KEY_LIST = ( "width", "color", )
 	SCROLLBAR_KEY_LIST = ( "size", )
 	LIST_BOX_KEY_LIST = ( "width", "height", )
+	if getattr(app, "__BL_RENDER_TARGET__", 0):
+		RENDER_TARGET_KEY_LIST = ( "index", )
 
 	def __init__(self):
 		self.Clear()
@@ -2989,6 +2991,11 @@ class PythonScriptLoader(object):
 				parent.Children[Index] = Button()
 				parent.Children[Index].SetParent(parent)
 				self.LoadElementButton(parent.Children[Index], ElementValue, parent)
+			elif Type == "render_target":
+				if getattr(app, "__BL_RENDER_TARGET__", 0):
+					parent.Children[Index] = RenderTarget()
+					parent.Children[Index].SetParent(parent)
+					self.LoadElementRenderTarget(parent.Children[Index], ElementValue, parent)
 
 			elif Type == "radio_button":
 				parent.Children[Index] = RadioButton()
@@ -3485,6 +3492,24 @@ class PythonScriptLoader(object):
 		return True
 
 	## TitleBar
+	if getattr(app, "__BL_RENDER_TARGET__", 0):
+		def LoadElementRenderTarget(self, window, value, parentWindow):
+			if False == self.CheckKeyList(value["name"], value, self.RENDER_TARGET_KEY_LIST):
+				return False
+
+			window.SetSize(value["width"], value["height"])
+
+			if "style" in value:
+				for style in value["style"]:
+					window.AddFlag(style)
+
+			self.LoadDefaultData(window, value, parentWindow)
+
+			if "index" in value:
+				window.SetRenderTarget(int(value["index"]))
+
+			return True
+
 	def LoadElementTitleBar(self, window, value, parentWindow):
 
 		if False == self.CheckKeyList(value["name"], value, self.TITLE_BAR_KEY_LIST):
@@ -3760,3 +3785,19 @@ def GetHyperlink():
 	return wndMgr.GetHyperlink()
 
 RegisterToolTipWindow("TEXT", TextLine)
+
+if getattr(app, "__BL_RENDER_TARGET__", 0):
+	class RenderTarget(Window):
+		def __init__(self, layer = "UI"):
+			Window.__init__(self, layer)
+			self.number = -1
+
+		def __del__(self):
+			Window.__del__(self)
+
+		def RegisterWindow(self, layer):
+			self.hWnd = wndMgr.RegisterRenderTarget(self, layer)
+
+		def SetRenderTarget(self, number):
+			self.number = number
+			wndMgr.SetRenderTarget(self.hWnd, self.number)

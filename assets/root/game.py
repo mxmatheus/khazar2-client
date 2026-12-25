@@ -205,6 +205,10 @@ class GameWindow(ui.ScriptWindow):
 		app.ShowCursor()
 
 		net.SendEnterGamePacket()
+		if getattr(app, "__BL_RENDER_TARGET__", 0):
+			app.IllustratedCreate()
+			app.MyShopDecoBGCreate()
+			app.YutnoriCreate()
 
 		# START_GAME_ERROR_EXIT
 		try:
