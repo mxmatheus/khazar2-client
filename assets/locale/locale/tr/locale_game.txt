@@ -780,6 +780,13 @@ TOOLTIP_SHAMAN	Şaman
 TOOLTIP_SHIELD	Kalkan
 TOOLTIP_SHOES	Ayakkabı
 TOOLTIP_SKILLBOOK_NAME	Beceri Kitabı
+SKILL_BOOK_RESULT_INVALID	Bu kitapta geçerli bir beceri yok.
+SKILL_BOOK_RESULT_GROUP	Bu beceri seçtiğin beceri grubunda değil.
+SKILL_BOOK_RESULT_MASTER	Bu kitabı okumak için beceriyi Master seviyesine getir.
+SKILL_BOOK_RESULT_COMPLETE	Bu beceri Master seviyesini geçti. Grand Master için Ruh Taşı kullan.
+SKILL_BOOK_RESULT_BLOCKED	Deneyim puanını ve yeniden okuma süresini kontrol et.
+SKILL_BOOK_RESULT_LEVEL	Beceri seviyesi yükseldi.
+SKILL_BOOK_RESULT_READ	Kitabı okudun. Beceri seviyesi henüz yükselmedi.
 TOOLTIP_SKILL_AFFECT_ATT_GRADE	Saldırı Değeri: +
 TOOLTIP_SKILL_AFFECT_ATT_POWER	Saldırı Değeri:
 TOOLTIP_SKILL_AFFECT_ATT_SPEED	Saldırı Hızı: +

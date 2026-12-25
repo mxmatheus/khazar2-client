@@ -1892,6 +1892,7 @@ class GameWindow(ui.ScriptWindow):
 
 	def __ServerCommand_Build(self):
 		serverCommandList={
+			"SkillBookResult"		: self.__SkillBookResult,
 			"ConsoleEnable"			: self.__Console_Enable,
 			"DayMode"				: self.__DayMode_Update, 
 			"PRESERVE_DayMode"		: self.__PRESERVE_DayMode_Update, 
@@ -1941,6 +1942,27 @@ class GameWindow(ui.ScriptWindow):
 			self.serverCommander.SAFE_RegisterCallBack(
 				serverCommandItem[0], serverCommandItem[1]
 			)
+
+	def __SkillBookResult(self, skillIndex, result):
+		messages = {
+			"invalid": "This book has no valid skill.",
+			"group": "This skill is not in your selected skill group.",
+			"master": "The skill must reach Master before reading this book.",
+			"complete": "This skill is beyond Master. Use a Soul Stone.",
+			"blocked": "Check your experience and the waiting time before reading again.",
+			"level": "Skill level increased.",
+			"read": "Book read. The skill level has not increased yet.",
+		}
+		if result not in messages:
+			return
+
+		message = getattr(localeInfo, "SKILL_BOOK_RESULT_" + result.upper(), messages[result])
+		if int(skillIndex) > 0:
+			try:
+				message = skill.GetSkillName(int(skillIndex)) + ": " + message
+			except RuntimeError:
+				pass
+		chat.AppendChat(chat.CHAT_TYPE_INFO, message)
 
 	def BINARY_ServerCommand_Run(self, line):
 		#dbg.TraceError(line)

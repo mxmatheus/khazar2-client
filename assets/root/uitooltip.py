@@ -999,12 +999,15 @@ class ItemToolTip(ToolTip):
 					return
 
 		### Skill Book ###
-		elif 50300 == itemVnum:
-			if 0 != metinSlot:
+		if 50300 == itemVnum:
+			if metinSlot and metinSlot[0] > 0:
 				self.__SetSkillBookToolTip(metinSlot[0], localeInfo.TOOLTIP_SKILLBOOK_NAME, 1)
-
-				self.ShowToolTip()
-			return 
+			else:
+				self.SetTitle(item.GetItemName())
+			self.AppendDescription(item.GetItemDescription())
+			self.AppendDescription(item.GetItemSummary(), self.CONDITION_COLOR)
+			self.ShowToolTip()
+			return
 		elif 70037 == itemVnum:
 			if 0 != metinSlot:
 				self.__SetSkillBookToolTip(metinSlot[0], localeInfo.TOOLTIP_SKILL_FORGET_BOOK_NAME, 0)
@@ -1570,9 +1573,12 @@ class ItemToolTip(ToolTip):
 		# MR-10: -- END OF -- Fix element centering in tooltips
 
 	def __SetSkillBookToolTip(self, skillIndex, bookName, skillGrade):
-		skillName = skill.GetSkillName(skillIndex)
-
+		try:
+			skillName = skill.GetSkillName(skillIndex)
+		except RuntimeError:
+			skillName = ""
 		if not skillName:
+			self.SetTitle(bookName)
 			return
 
 		itemName = skillName + " " + bookName
