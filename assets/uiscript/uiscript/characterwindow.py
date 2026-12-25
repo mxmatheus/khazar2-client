@@ -312,24 +312,9 @@ window = {
 						{ "name" : "Face_Image", "type" : "image", "x" : 11, "y" : 11, "image" : "d:/ymir work/ui/game/windows/face_warrior.sub" },
 						{ "name" : "Face_Slot", "type" : "image", "x" : 7, "y" : 7, "image" : FACE_SLOT_FILE, },
 
-
-						## Á¤º¹ÀÚ º¯°æ ¹öÆ°
-						## if getattr(app, "ENABLE_CONQUEROR_LEVEL", 0):
-						## Passive Expanded Button
-						# { "name":"passive_expanded_btn", "type" : "button", "x":166, "y":107, "default_image" : ROOT_PATH+"passive_expanded_button_01.sub", "over_image" : ROOT_PATH+"passive_expanded_button_02.sub", "down_image" : ROOT_PATH+"passive_expanded_button_03.sub", },
-						   
-						# { "name":"change_base_button",		"type" : "radio_button",	"x":8, "y":107, "default_image" : ROOT_PATH+"old_level_btn_03.sub", "over_image" : ROOT_PATH+"old_level_btn_03.sub", "down_image" : ROOT_PATH+"old_level_btn_01.sub", },
-						# { "name":"change_conqueror_button",	"type" : "radio_button",	"x":87, "y":107, "default_image" : ROOT_PATH+"new_level_btn_03.sub", "over_image" : ROOT_PATH+"new_level_btn_03.sub", "down_image" : ROOT_PATH+"new_level_btn_01.sub", },
-						## else:
-						## Passive Expanded Button
-						{ "name":"passive_expanded_btn", "type" : "image", "x":166, "y":107, "image" : ROOT_PATH+"passive_expanded_button_01.sub"},
-						   
-						{ "name":"change_base_button",		"type" : "image",	"x":8, "y":107, "image" : ROOT_PATH+"old_level_btn_03.sub"},
-						{ "name":"change_conqueror_button",	"type" : "image",	"x":87, "y":107, "image" : ROOT_PATH+"new_level_btn_03.sub"},
-
 						## ±âº» ´É·Â
 						{
-							"name":"Status_Standard", "type":"window", "x":3, "y":125, "width":250, "height":250,
+							"name":"Status_Standard", "type":"window", "x":3, "y":113, "width":250, "height":250,
 							"children" :
 							[
 								## ±âº» ´É·Â ¹Ù
@@ -383,40 +368,6 @@ window = {
 									],
 								},
 							   
-
-								## if getattr(app, "ENABLE_CONQUEROR_LEVEL", 0):
-								# ## ¼º¸¶ ´É·ÂÄ¡
-								# {
-								#	 "name":"sungma_info", "type":"window", "x":0, "y":26, "width":150, "height":150,
-								#	 "children" :
-								#	 [
-								#		 ## SUNGMA_STR
-								#		 { "name":"sungma_str_slot",	"type":"image",	"x":50, "y":0, "image":SMALL_VALUE_FILE },
-								#		 { "name":"sungma_str_value","type":"text",	"x":70, "y":3, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-								#		 { "name":"sungma_str_plus",	"type":"button","x":91, "y":3, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
-
-								#		 ## SUNGMA_HP
-								#		 { "name":"sungma_hp_slot",	"type":"image",	"x":50,	"y":31,	"image":SMALL_VALUE_FILE },
-								#		 { "name":"sungma_hp_value", "type":"text",	"x":70,	"y":34,	"text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-								#		 { "name":"sungma_hp_plus",	"type":"button","x":91,	"y":34,	"default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
-
-								#		 ## SUNGMA_MOVE
-								#		 { "name":"sungma_move_slot",	"type":"image", "x":50, "y":62, "image":SMALL_VALUE_FILE },
-								#		 { "name":"sungma_move_value",	"type":"text", "x":70, "y":65, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-								#		 { "name":"sungma_move_plus",	"type":"button", "x" : 91, "y" : 65, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
-
-								#		 ## SUNGMA_IMMUNE
-								#		 { "name":"sungma_immune_slot",	"type":"image", "x":50, "y":93, "image":SMALL_VALUE_FILE },
-								#		 { "name":"sungma_immune_value",	"type":"text", "x":70, "y":96, "text":"999", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "text_horizontal_align":"center" },
-								#		 { "name":"sungma_immune_plus",	"type":"button", "x" : 91, "y" : 96, "default_image" : ROOT_PATH+"btn_plus_up.sub", "over_image" : ROOT_PATH+"btn_plus_over.sub", "down_image" : ROOT_PATH+"btn_plus_down.sub", },
-
-								#		 ## ÀÌ¹ÌÁöµé
-								#		 { "name":"SUNGMA_STR_IMG",		"type":"image",	"x":20,	"y":-2,	"image":ROOT_PATH+"char_info_sungma_str.sub" },
-								#		 { "name":"SUNGMA_HP_IMG",		"type":"image",	"x":20,	"y":29,	"image":ROOT_PATH+"char_info_sungma_hp.sub" },
-								#		 { "name":"SUNGMA_MOVE_IMG",		"type":"image",	"x":20,	"y":60,	"image":ROOT_PATH+"char_info_sungma_move.sub" },
-								#		 { "name":"SUNGMA_IMMUNE_IMG",	"type":"image",	"x":20,	"y":91,"image":ROOT_PATH+"char_info_sungma_immune.sub" },
-								#	 ],
-								# },
 
 								## ¸¶ÀÌ³Ê½º ¹öÆ°
 								{ "name":"HTH_Minus", "type" : "button", "x":7, "y":36-7, "default_image" : ROOT_PATH+"btn_minus_up.sub", "over_image" : ROOT_PATH+"btn_minus_over.sub", "down_image" : ROOT_PATH+"btn_minus_down.sub", },
@@ -474,7 +425,7 @@ window = {
 					   
 						## ºÎ°¡ ´É·Â
 						{
-							"name":"Status_Extent", "type":"window", "x":3, "y":270, "width":253, "height":125,
+							"name":"Status_Extent", "type":"window", "x":3, "y":258, "width":253, "height":125,
 							"children" :
 							(
 								## ºÎ°¡ ´É·Â Á¦¸ñ
