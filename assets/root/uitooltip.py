@@ -993,8 +993,8 @@ class ItemToolTip(ToolTip):
 				if metinSlot != 0 and metinSlot[0] == 0:
 					self.ClearToolTip()
 					self.SetTitle(item.GetItemName())
-					self.AppendDescription(item.GetItemDescription(), 26)
-					self.AppendDescription(item.GetItemSummary(), 26, self.CONDITION_COLOR)
+					self.AppendDescription(item.GetItemDescription())
+					self.AppendDescription(item.GetItemSummary(), self.CONDITION_COLOR)
 					self.ShowToolTip()
 					return
 

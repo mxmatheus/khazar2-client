@@ -152,7 +152,11 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			item.SelectItem(vnum)
 			itype = item.GetItemType()
 			if itype == item.ITEM_TYPE_METIN:
-				return ("metin", 0)
+				stone_id = vnum % 100
+				# Only official 14 stones (30..43); skip Lycan/non-official (0,4,8,12)
+				if stone_id < 30 or stone_id > 43:
+					return None
+				return ("metin", stone_id)
 			if itype == item.ITEM_TYPE_SKILLBOOK:
 				return ("book", 0)
 			if itype in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR):
@@ -167,6 +171,8 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			order = []
 			for _, _, vnum, count in raw_drop_list:
 				key = self.__GetGroupKey(vnum)
+				if key is None:
+					continue
 				if key not in groups:
 					groups[key] = []
 					order.append(key)
@@ -231,21 +237,12 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			gtype, variants = self.drop_dict[self.page][slot_num]
 			cur_vnum, cur_count = variants[self.slide_idx % len(variants)]
 			self.tooltip_item.SetItemToolTip(cur_vnum)
-			if len(variants) > 1:
-				if gtype == "metin":
-					self.tooltip_item.AppendSpace(5)
-					self.tooltip_item.AppendTextLine("Taş Çeşitleri (%d):" % len(variants), 0xFFFFE57F)
-					for v, _ in variants[:10]:
-						item.SelectItem(v)
-						self.tooltip_item.AppendTextLine("- " + item.GetItemName(), 0xFFD9D9D9)
-					if len(variants) > 10:
-						self.tooltip_item.AppendTextLine("... (+%d daha)" % (len(variants) - 10), 0xFFAAAAAA)
-				elif gtype == "book":
-					self.tooltip_item.AppendSpace(5)
-					self.tooltip_item.AppendTextLine("Beceri Kitapları (%d çeşit)" % len(variants), 0xFFFFE57F)
-					for v, _ in variants[:8]:
-						item.SelectItem(v)
-						self.tooltip_item.AppendTextLine("- " + item.GetItemName(), 0xFFD9D9D9)
+			if len(variants) > 1 and gtype == "book":
+				self.tooltip_item.AppendSpace(5)
+				self.tooltip_item.AppendTextLine("Beceri Kitapları (%d çeşit)" % len(variants), 0xFFFFE57F)
+				for v, _ in variants[:8]:
+					item.SelectItem(v)
+					self.tooltip_item.AppendTextLine("- " + item.GetItemName(), 0xFFD9D9D9)
 			self.tooltip_item.SetTop()
 			self.tooltip_item.Show()
 
