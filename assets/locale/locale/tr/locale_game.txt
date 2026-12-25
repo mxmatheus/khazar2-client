@@ -654,8 +654,8 @@ TOOLTIP_APPLY_RESIST_SWORD	Kılıç Savunması %%%d	SA
 TOOLTIP_APPLY_RESIST_TWOHAND	Çift-El Savunma %%%d	SA
 TOOLTIP_APPLY_RESIST_WARRIOR	Savaşçı saldırılarına karşı savunma şansı: %%%d	SA
 TOOLTIP_APPLY_RESIST_WIND	Rüzgar Dayanıklılığı %%%d	SA
-TOOLTIP_APPLY_SKILL_BOOK_BONUS	Kitaptan öğrenme şansı 2,5 arttı.	SNA
-TOOLTIP_APPLY_SKILL_BOOK_NO_DELAY	Öğrenme başarısız olursa, anında bir kere daha deneme şansına sahipsin.	SNA
+TOOLTIP_APPLY_SKILL_BOOK_BONUS	Sonraki beceri kitabı okumasında başarı şansı %100.	SNA
+TOOLTIP_APPLY_SKILL_BOOK_NO_DELAY	Sonraki beceri kitabı okumasında bekleme süresi sıfırlanır.	SNA
 TOOLTIP_APPLY_SLOW_PCT	Yavaşlama şansı: %%%d	SA
 TOOLTIP_APPLY_STEAL_HP	%%%d hasar, HP ile absorbe edilecek	SA
 TOOLTIP_APPLY_STEAL_SP	%%%d hasar, SP ile absorbe edilecek.	SA
@@ -784,9 +784,10 @@ SKILL_BOOK_RESULT_INVALID	Bu kitapta geçerli bir beceri yok.
 SKILL_BOOK_RESULT_GROUP	Bu beceri seçtiğin beceri grubunda değil.
 SKILL_BOOK_RESULT_MASTER	Bu kitabı okumak için beceriyi Master seviyesine getir.
 SKILL_BOOK_RESULT_COMPLETE	Bu beceri Master seviyesini geçti. Grand Master için Ruh Taşı kullan.
-SKILL_BOOK_RESULT_BLOCKED	Deneyim puanını ve yeniden okuma süresini kontrol et.
+SKILL_BOOK_RESULT_BLOCKED	Bu beceri için bekleme süresi dolmadı. Kötü Ruh Kovma Kağıdı kullanabilirsin.
 SKILL_BOOK_RESULT_LEVEL	Beceri seviyesi yükseldi.
-SKILL_BOOK_RESULT_READ	Kitabı okudun. Beceri seviyesi henüz yükselmedi.
+SKILL_BOOK_RESULT_READ	Okuma başarısız oldu. Beceri ilerlemen korundu.
+SKILL_BOOK_PROGRESS	Okuma başarılı. Sonraki seviye için %d başarılı okuma daha gerekiyor.
 TOOLTIP_SKILL_AFFECT_ATT_GRADE	Saldırı Değeri: +
 TOOLTIP_SKILL_AFFECT_ATT_POWER	Saldırı Değeri:
 TOOLTIP_SKILL_AFFECT_ATT_SPEED	Saldırı Hızı: +

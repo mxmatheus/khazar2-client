@@ -1893,6 +1893,7 @@ class GameWindow(ui.ScriptWindow):
 	def __ServerCommand_Build(self):
 		serverCommandList={
 			"SkillBookResult"		: self.__SkillBookResult,
+			"SkillBookProgress"		: self.__SkillBookProgress,
 			"ConsoleEnable"			: self.__Console_Enable,
 			"DayMode"				: self.__DayMode_Update, 
 			"PRESERVE_DayMode"		: self.__PRESERVE_DayMode_Update, 
@@ -1943,15 +1944,19 @@ class GameWindow(ui.ScriptWindow):
 				serverCommandItem[0], serverCommandItem[1]
 			)
 
+	def __SkillBookProgress(self, skillIndex, remaining):
+		message = getattr(localeInfo, "SKILL_BOOK_PROGRESS", "%d more successful readings needed.")
+		chat.AppendChat(chat.CHAT_TYPE_INFO, skill.GetSkillName(int(skillIndex)) + ": " + message % int(remaining))
+
 	def __SkillBookResult(self, skillIndex, result):
 		messages = {
 			"invalid": "This book has no valid skill.",
 			"group": "This skill is not in your selected skill group.",
 			"master": "The skill must reach Master before reading this book.",
 			"complete": "This skill is beyond Master. Use a Soul Stone.",
-			"blocked": "Check your experience and the waiting time before reading again.",
+			"blocked": "The waiting time has not expired. You can use an Exorcism Scroll.",
 			"level": "Skill level increased.",
-			"read": "Book read. The skill level has not increased yet.",
+			"read": "Reading failed. Your skill progress is unchanged.",
 		}
 		if result not in messages:
 			return
