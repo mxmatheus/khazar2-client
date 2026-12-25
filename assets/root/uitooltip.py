@@ -680,7 +680,7 @@ class ItemToolTip(ToolTip):
 			item.SelectItem(itemVnum)
 			if item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
 				self.AppendSpace(3)
-				self.AppendTextLine("|Eemoji/key_alt|e + |Eemoji/key_lclick|e - Sandık Önizle")
+				self.AppendTextLine("|Eemoji/key_alt|e + |Eemoji/key_rclick|e - Sandık Önizle")
 
 	def SetShopItem(self, slotIndex):
 		itemVnum = shop.GetItemID(slotIndex)
