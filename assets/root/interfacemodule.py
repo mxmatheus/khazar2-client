@@ -27,6 +27,8 @@ import uiToolTip
 import uiMiniMap
 import uiParty
 import uiSafebox
+if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0):
+	import uichestdrop
 import uiGuild
 import uiQuest
 import uiPrivateShopBuilder
@@ -72,6 +74,8 @@ class Interface(object):
 		self.wndExpandedTaskBar = None
 		self.wndDragonSoul = None
 		self.wndDragonSoulRefine = None
+		if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0):
+			self.dlgChestDrop = None
 		self.wndChat = None
 		self.wndMessenger = None
 		self.wndMiniMap = None
@@ -335,6 +339,11 @@ class Interface(object):
 		self.dlgShop.SetItemToolTip(self.tooltipItem)
 		self.dlgExchange.SetItemToolTip(self.tooltipItem)
 		self.privateShopBuilder.SetItemToolTip(self.tooltipItem)
+		if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0):
+			self.dlgChestDrop = uichestdrop.ChestDropWindow()
+			self.dlgChestDrop.SetItemToolTip(self.tooltipItem)
+		else:
+			self.dlgChestDrop = None
 
 		self.__InitWhisper()
 		self.DRAGON_SOUL_IS_QUALIFIED = False
@@ -387,6 +396,11 @@ class Interface(object):
 
 		if self.wndDragonSoulRefine:
 			self.wndDragonSoulRefine.Destroy()
+
+		if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0) and self.dlgChestDrop:
+			self.dlgChestDrop.Hide()
+			self.dlgChestDrop.Destroy()
+			self.dlgChestDrop = None
 
 		if self.dlgExchange:
 			self.dlgExchange.Destroy()
@@ -1697,6 +1711,15 @@ class Interface(object):
 
 	def EmptyFunction(self):
 		pass
+
+	if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0):
+		def AddChestDropInfo(self, chestVnum, pos_window, pos_cell, pageIndex, slotIndex, itemVnum, itemCount):
+			if self.dlgChestDrop:
+				self.dlgChestDrop.AddChestDropItem(int(chestVnum), int(pos_window), int(pos_cell), int(pageIndex), int(slotIndex), int(itemVnum), int(itemCount))
+
+		def RefreshChestDropInfo(self, chestVnum):
+			if self.dlgChestDrop:
+				self.dlgChestDrop.RefreshItems(chestVnum)
 
 	def UseDSSButtonEffect(self, enable):
 		if self.wndInventory:

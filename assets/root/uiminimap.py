@@ -330,6 +330,8 @@ class MiniMap(ui.ScriptWindow):
 			self.positionInfo = self.GetChild("PositionInfo")
 			self.observerCount = self.GetChild("ObserverCount")
 			self.serverInfo = self.GetChild("ServerInfo")
+			self.miniMapTime = self.GetChild("Vectors1")
+			self.miniMapDate = self.GetChild("Vectors2")
 		except:
 			import exception
 			exception.Abort("MiniMap.LoadWindow.Bind")
@@ -386,6 +388,9 @@ class MiniMap(ui.ScriptWindow):
 		miniMap.Update(x, y)
 
 		self.positionInfo.SetText("(%.0f, %.0f)" % (x // 100, y // 100))
+		import time
+		self.miniMapTime.SetText(time.strftime("|cffffe082%H:%M:%S"))
+		self.miniMapDate.SetText(time.strftime("|cffffe082%d.%m.%Y"))
 
 		if self.tooltipInfo:
 			if True == self.MiniMapWindow.IsIn():

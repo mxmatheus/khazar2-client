@@ -69,6 +69,9 @@ def SET_ITEM_QUESTION_DIALOG_STATUS(flag):
 import app
 import net
 
+if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0):
+	CHEST_DROP_INFO_DATA = {}
+
 # MR-10: Add accessorySocketTimeCache for real-time remaining time display of accessory sockets.
 # Cache for accessory/belt socket timers so they persist across UI reloads.
 if not hasattr(app, "_accessorySocketTimeCache"):

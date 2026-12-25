@@ -31,6 +31,24 @@ window = {
 					"y" : 0,
 					"image" : ROOT + "minimap.sub",
 				},
+				{
+					"name" : "Vectors1",
+					"type" : "text",
+					"text_horizontal_align" : "center",
+					"outline" : 1,
+					"x" : 70,
+					"y" : 155,
+					"text" : "",
+				},
+				{
+					"name" : "Vectors2",
+					"type" : "text",
+					"text_horizontal_align" : "center",
+					"outline" : 1,
+					"x" : 70,
+					"y" : 170,
+					"text" : "",
+				},
 				## MiniMapWindow
 				{
 					"name" : "MiniMapWindow",

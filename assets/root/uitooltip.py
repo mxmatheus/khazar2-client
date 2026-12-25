@@ -672,6 +672,20 @@ class ItemToolTip(ToolTip):
 		self.itemSlotIndex = slotIndex
 		self.AddItemData(itemVnum, metinSlot, attrSlot)
 
+		if window_type == player.INVENTORY and slotIndex < player.INVENTORY_SLOT_COUNT:
+			self.AppendSpace(5)
+			self.AppendTextLine("|Eemoji/key_ctrl|e + |Eemoji/key_x|e + |Eemoji/key_rclick|e - Hızlı Sat")
+
+		if player.GetItemCount(window_type, slotIndex) > 1:
+			self.AppendSpace(3)
+			self.AppendTextLine("|Eemoji/key_shift|e + |Eemoji/key_lclick|e - İtem Böl")
+
+		if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0):
+			item.SelectItem(itemVnum)
+			if item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
+				self.AppendSpace(3)
+				self.AppendTextLine("|Eemoji/key_alt|e + |Eemoji/key_lclick|e - Sandık Önizle")
+
 	def SetShopItem(self, slotIndex):
 		itemVnum = shop.GetItemID(slotIndex)
 		if 0 == itemVnum:

@@ -20,6 +20,7 @@ import ime
 import wndMgr
 
 ITEM_FLAG_APPLICABLE = 1 << 14
+ENABLE_SELF_STACK_SCROLLS = True
 
 class CostumeWindow(ui.ScriptWindow):
 
@@ -761,8 +762,12 @@ class InventoryWindow(ui.ScriptWindow):
 			return
 	         	
 		elif item.IsRefineScroll(srcItemVID):
-			self.RefineItem(srcItemSlotPos, dstItemSlotPos)
-			self.wndItem.SetUseMode(False)
+			dstItemVNum = player.GetItemIndex(dstItemSlotPos)
+			if ENABLE_SELF_STACK_SCROLLS and dstItemVNum == srcItemVID:
+				self.__SendMoveItemPacket(srcItemSlotPos, dstItemSlotPos, 0)
+			else:
+				self.RefineItem(srcItemSlotPos, dstItemSlotPos)
+				self.wndItem.SetUseMode(False)
 
 		elif item.IsMetin(srcItemVID):
 			self.AttachMetinToItem(srcItemSlotPos, dstItemSlotPos)
@@ -1199,6 +1204,14 @@ class InventoryWindow(ui.ScriptWindow):
 				self.wndDragonSoulRefine.AutoSetItem((player.INVENTORY, slotIndex), 1)
 				return
 
+		if app.IsPressed(app.DIK_LCONTROL) and app.IsPressed(app.DIK_X):
+			if uiPrivateShopBuilder.IsBuildingPrivateShop():
+				chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.DROP_ITEM_FAILURE_PRIVATE_SHOP)
+				return
+			net.SendItemSellPacket(slotIndex)
+			snd.PlaySound("sound/ui/money.wav")
+			return
+
 		self.__UseItem(slotIndex)
 		mouseModule.mouseController.DeattachObject()
 		self.OverOutItem()
@@ -1216,6 +1229,10 @@ class InventoryWindow(ui.ScriptWindow):
 		
 			constInfo.SET_ITEM_QUESTION_DIALOG_STATUS(1)
 
+		elif app.IsPressed(app.DIK_LALT) and item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
+			if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0) and self.interface and self.interface.dlgChestDrop:
+				self.interface.dlgChestDrop.Open(slotIndex)
+				net.SendChestDropInfo(ItemVNum, player.INVENTORY, slotIndex)
 		else:
 			self.__SendUseItemPacket(slotIndex)
 			#net.SendItemUsePacket(slotIndex)	

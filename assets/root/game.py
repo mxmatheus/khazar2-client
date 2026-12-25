@@ -1610,6 +1610,15 @@ class GameWindow(ui.ScriptWindow):
 		def BINARY_RefreshTargetMonsterDropInfo(self, raceNum):
 			if self.targetBoard:
 				self.targetBoard.RefreshMonsterInfoBoard()
+
+	if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0):
+		def BINARY_AddChestDropInfo(self, chestVnum, pos_window, pos_cell, pageIndex, slotIndex, itemVnum, itemCount):
+			if self.interface:
+				self.interface.AddChestDropInfo(chestVnum, pos_window, pos_cell, pageIndex, slotIndex, itemVnum, itemCount)
+
+		def BINARY_RefreshChestDropInfo(self, chestVnum):
+			if self.interface:
+				self.interface.RefreshChestDropInfo(chestVnum)
 	
 	# QUEST_CONFIRM
 	def BINARY_OnQuestConfirm(self, msg, timeout, pid):
