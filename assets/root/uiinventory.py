@@ -1204,14 +1204,6 @@ class InventoryWindow(ui.ScriptWindow):
 				self.wndDragonSoulRefine.AutoSetItem((player.INVENTORY, slotIndex), 1)
 				return
 
-		if app.IsPressed(app.DIK_LCONTROL) and app.IsPressed(app.DIK_X):
-			if uiPrivateShopBuilder.IsBuildingPrivateShop():
-				chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.DROP_ITEM_FAILURE_PRIVATE_SHOP)
-				return
-			net.SendItemSellPacket(slotIndex)
-			snd.PlaySound("sound/ui/money.wav")
-			return
-
 		self.__UseItem(slotIndex)
 		mouseModule.mouseController.DeattachObject()
 		self.OverOutItem()
