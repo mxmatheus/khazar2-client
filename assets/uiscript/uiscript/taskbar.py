@@ -311,7 +311,7 @@ window = {
 			"name" : "AntiexpButton",
 			"type" : "button",
 
-			"x" : SCREEN_WIDTH - 178,
+			"x" : 266,
 			"y" : 3 + Y_ADD_POSITION,
 
 			"tooltip_text" : "Anti EXP",
