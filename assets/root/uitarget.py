@@ -62,6 +62,9 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.page_count = 0
 			self.page = 0
 			self.drop_dict = {}
+			self.slide_time = 0.0
+			self.slide_idx = 0
+			self.hover_slot = -1
 			self.tooltip_item = uiToolTip.ItemToolTip()
 			self.__LoadWindow()
 
@@ -145,13 +148,113 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			page_text.Show()
 			self.page_text = page_text
 
+		def __GetGroupKey(self, vnum):
+			item.SelectItem(vnum)
+			itype = item.GetItemType()
+			if itype == item.ITEM_TYPE_METIN:
+				return ("metin", 0)
+			if itype == item.ITEM_TYPE_SKILLBOOK:
+				return ("book", 0)
+			if itype in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR):
+				# Group +0..+9 variants sharing base vnum
+				base = (vnum // 10) * 10
+				return ("equip", base)
+			return ("single", vnum)
+
+		def __BuildGroupedDropDict(self, raw_drop_list):
+			# raw_drop_list: list of (page, pos, vnum, count)
+			groups = {}
+			order = []
+			for _, _, vnum, count in raw_drop_list:
+				key = self.__GetGroupKey(vnum)
+				if key not in groups:
+					groups[key] = []
+					order.append(key)
+				if not any(v == vnum for v, _ in groups[key]):
+					groups[key].append((vnum, count))
+
+			# Sort equip variants by vnum (+0 -> +9)
+			for key in order:
+				if key[0] in ("equip", "metin"):
+					groups[key].sort(key=lambda x: x[0])
+
+			# Pack grouped entries cleanly into 5x8 grid pages
+			W = nonplayer.MAX_MOB_ITEM_DROP_GRID_SLOT_X
+			H = nonplayer.MAX_MOB_ITEM_DROP_GRID_SLOT_Y
+			def make_grid():
+				return [0] * (W * H)
+			def find_blank(grid, h):
+				if h <= 0 or h > H:
+					return -1
+				for y in range(H - h + 1):
+					for x in range(W):
+						if all(grid[(y + k) * W + x] == 0 for k in range(h)):
+							return y * W + x
+				return -1
+			def put(grid, pos, h):
+				x = pos % W
+				y = pos // W
+				for k in range(h):
+					if y + k < H:
+						grid[(y + k) * W + x] = 1
+
+			result = {0: {}}
+			grid = make_grid()
+			page = 0
+
+			for key in order:
+				variants = groups[key]
+				# Use max height across variants so sliding never overlaps neighbors
+				max_h = 1
+				for v, _ in variants:
+					item.SelectItem(v)
+					_, h = item.GetItemSize()
+					if h > max_h:
+						max_h = h
+				pos = find_blank(grid, max_h)
+				if pos < 0:
+					page += 1
+					result[page] = {}
+					grid = make_grid()
+					pos = find_blank(grid, max_h)
+				if pos >= 0:
+					put(grid, pos, max_h)
+					result[page][pos] = (key[0], variants)
+
+			return page, result
+
+		def __ShowSlotToolTip(self, slot_num):
+			if not self.tooltip_item or self.page not in self.drop_dict:
+				return
+			if slot_num not in self.drop_dict[self.page]:
+				return
+			gtype, variants = self.drop_dict[self.page][slot_num]
+			cur_vnum, cur_count = variants[self.slide_idx % len(variants)]
+			self.tooltip_item.SetItemToolTip(cur_vnum)
+			if len(variants) > 1:
+				if gtype == "metin":
+					self.tooltip_item.AppendSpace(5)
+					self.tooltip_item.AppendTextLine("Taş Çeşitleri (%d):" % len(variants), 0xFFFFE57F)
+					for v, _ in variants[:10]:
+						item.SelectItem(v)
+						self.tooltip_item.AppendTextLine("- " + item.GetItemName(), 0xFFD9D9D9)
+					if len(variants) > 10:
+						self.tooltip_item.AppendTextLine("... (+%d daha)" % (len(variants) - 10), 0xFFAAAAAA)
+				elif gtype == "book":
+					self.tooltip_item.AppendSpace(5)
+					self.tooltip_item.AppendTextLine("Beceri Kitapları (%d çeşit)" % len(variants), 0xFFFFE57F)
+					for v, _ in variants[:8]:
+						item.SelectItem(v)
+						self.tooltip_item.AppendTextLine("- " + item.GetItemName(), 0xFFD9D9D9)
+			self.tooltip_item.SetTop()
+			self.tooltip_item.Show()
+
 		def __OnOverInSlot(self, slot_num):
-			if self.tooltip_item and self.page in self.drop_dict:
-				if slot_num in self.drop_dict[self.page]:
-					vnum, count = self.drop_dict[self.page][slot_num]
-					self.tooltip_item.SetItemToolTip(vnum)
+			self.hover_slot = slot_num
+			self.__ShowSlotToolTip(slot_num)
 
 		def __OnOverOutSlot(self):
+			self.hover_slot = -1
 			if self.tooltip_item:
 				self.tooltip_item.HideToolTip()
 
@@ -160,8 +263,11 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 				self.slot_window.ClearSlot(i)
 
 			if self.page in self.drop_dict:
-				for pos, (vnum, count) in self.drop_dict[self.page].items():
-					self.slot_window.SetItemSlot(pos, vnum, count)
+				for pos, (gtype, variants) in self.drop_dict[self.page].items():
+					vnum, count = variants[self.slide_idx % len(variants)]
+					# Show stack count for single items; show variety count when grouped
+					show_count = count if len(variants) == 1 else count
+					self.slot_window.SetItemSlot(pos, vnum, show_count)
 
 			self.slot_window.RefreshSlot()
 
@@ -174,17 +280,46 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 
 		def Refresh(self):
 			self.page = 0
-			self.page_count, drop_list = nonplayer.GetMonsterItemDrop(self.race_vnum)
-			self.drop_dict = {i: {} for i in range(self.page_count + 1)}
-			for page, pos, vnum, count in drop_list:
-				self.drop_dict[page][pos] = (vnum, count)
+			self.slide_idx = 0
+			self.slide_time = app.GetTime()
+			_, raw_drop_list = nonplayer.GetMonsterItemDrop(self.race_vnum)
+			self.page_count, self.drop_dict = self.__BuildGroupedDropDict(raw_drop_list)
 			self.__SetPage(0)
 
-		def Open(self, race_vnum):
+		def OnUpdate(self):
+			if not self.IsShow():
+				return
+			now = app.GetTime()
+			if now - self.slide_time >= 1.2:
+				self.slide_time = now
+				self.slide_idx += 1
+				self.__RefreshItems()
+				if self.hover_slot >= 0:
+					self.__ShowSlotToolTip(self.hover_slot)
+
+		def Open(self, race_vnum, anchor_wnd=None):
 			self.race_vnum = race_vnum
 			name = nonplayer.GetMonsterName(self.race_vnum)
 			self.SetTitleName(name if name else _L("TARGET_INFO_ITEM_DROP", "Item Drops"))
-			self.SetCenterPosition()
+			if anchor_wnd is not None:
+				parent_wnd = getattr(anchor_wnd, "parent", None)
+				if parent_wnd is not None:
+					tx, ty = parent_wnd.GetGlobalPosition()
+					px = max(tx + parent_wnd.GetWidth() + 8, anchor_wnd.GetGlobalPosition()[0] + anchor_wnd.GetWidth() + 10)
+					py = ty + parent_wnd.GetHeight() + 4
+				else:
+					ax, ay = anchor_wnd.GetGlobalPosition()
+					px = ax + anchor_wnd.GetWidth() + 10
+					py = ay + 16
+				sw = wndMgr.GetScreenWidth()
+				sh = wndMgr.GetScreenHeight()
+				if px + self.BOARD_WIDTH > sw:
+					px = max(0, anchor_wnd.GetGlobalPosition()[0] - self.BOARD_WIDTH - 10)
+				if py + self.BOARD_HEIGHT > sh:
+					py = max(0, sh - self.BOARD_HEIGHT - 10)
+				self.SetPosition(px, py)
+			else:
+				self.SetCenterPosition()
 			self.SetTop()
 			self.Show()
 			self.Refresh()
@@ -220,6 +355,9 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.race_vnum = 0
 			self.attr_page = 0
 			self.attr_page_dict = {}
+			self.attr_show_null_value = False
+			self.attr_show_color = True
+			self.help_tooltip_height_dict = {}
 			self.children_list = []
 			self.height = 0
 			self.item_drop_window = MobItemDropWindow()
@@ -280,8 +418,84 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.__AutoAppendTextLine(text, 0xfffff2cc)
 
 		def __AutoAppendTextValueLine(self, fmt, value):
-			color = 0xFFFF6F61 if value > 0 else (0xFF98FB98 if value < 0 else 0)
+			if value == 0 and not self.attr_show_null_value:
+				return
+			if self.attr_show_color:
+				color = 0xFFFF6F61 if value > 0 else (0xFF98FB98 if value < 0 else 0)
+			else:
+				color = 0
 			self.__AutoAppendTextLine(fmt % value, color)
+
+		def __AppendCheckToggle(self, text, checked, on_toggle):
+			border = ui.Bar()
+			border.SetParent(self)
+			border.SetSize(14, 14)
+			border.SetPosition(32, self.height + 1)
+			border.SetColor(0xFFBBA972 if checked else 0xFF777777)
+			border.Show()
+
+			inner = ui.Bar()
+			inner.SetParent(border)
+			inner.SetSize(12, 12)
+			inner.SetPosition(1, 1)
+			inner.SetColor(0xFF2B2418 if checked else 0xFF141414)
+			inner.Show()
+
+			mark = ui.TextLine()
+			mark.SetParent(inner)
+			mark.SetPosition(0, -1)
+			mark.SetWindowHorizontalAlignCenter()
+			mark.SetHorizontalAlignCenter()
+			mark.SetText("X" if checked else "")
+			mark.SetPackedFontColor(0xFFFFD966)
+			mark.SetOutline(True)
+			mark.Show()
+
+			hit = ui.Button()
+			hit.SetParent(border)
+			hit.SetSize(14, 14)
+			hit.SetPosition(0, 0)
+			hit.SetEvent(ui.__mem_func__(on_toggle))
+			hit.Show()
+
+			lbl = ui.TextLine()
+			lbl.SetParent(self)
+			lbl.SetPosition(52, self.height + 1)
+			lbl.SetText(text)
+			lbl.SetPackedFontColor(0xfffffff1)
+			lbl.SetOutline(True)
+			lbl.Show()
+
+			self.__AppendChild(border, 0)
+			self.__AppendChild(inner, 0)
+			self.__AppendChild(mark, 0)
+			self.__AppendChild(hit, 0)
+			self.__AppendChild(lbl, 18)
+
+		def __AppendQuestionBtn(self, tooltip_lines, y_pos):
+			btn = ui.Button()
+			btn.SetParent(self)
+			btn.SetUpVisual("d:/ymir work/ui/pattern/q_mark_01.tga")
+			btn.SetOverVisual("d:/ymir work/ui/pattern/q_mark_02.tga")
+			btn.SetDownVisual("d:/ymir work/ui/pattern/q_mark_01.tga")
+			btn.SetPosition(18, y_pos - 12)
+			tt = uiToolTip.ToolTip()
+			tt.ClearToolTip()
+			for line in tooltip_lines:
+				tt.AutoAppendTextLine(line, self.THINBOARD_BAR_TEXT_COLOR)
+			tt.AlignHorizonalCenter()
+			btn.SetToolTipWindow(tt)
+			btn.Show()
+			self.__AppendChild(btn, 0)
+			self.__AppendChild(tt, 0)
+
+		def __ToggleShowAttrNull(self):
+			self.attr_show_null_value = not self.attr_show_null_value
+			self.Refresh()
+
+		def __ToggleShowAttrColor(self):
+			self.attr_show_color = not self.attr_show_color
+			self.Refresh()
 
 		def __AppendArrows(self, prev_func, next_func):
 			prev_btn = ui.Button()
@@ -385,23 +599,27 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 				self.attr_page = 0
 
 			self.__AppendHorizontalLine()
+			self.help_tooltip_height_dict["attr"] = self.height
+			self.__AppendCheckToggle(_L("TARGET_INFO_CHECKBOX_SHOW_ATTR_NULL_VALUE", "Show zero values"), self.attr_show_null_value, self.__ToggleShowAttrNull)
+			self.__AppendCheckToggle(_L("TARGET_INFO_CHECKBOX_SHOW_ATTR_COLOR", "Show colored values"), self.attr_show_color, self.__ToggleShowAttrColor)
+			self.__AppendSeperator(16)
 			if idx > 1:
 				self.__AppendArrows(self.__OnClickPrevResistDetails, self.__OnClickNextResistDetails)
 
 			page_key = self.attr_page_dict[self.attr_page]
 			self.__AutoAppendTitleLine(titles[page_key])
 			for fmt, val in attr_dict[page_key]:
-				if val != 0:
-					self.__AutoAppendTextValueLine(fmt, val)
+				self.__AutoAppendTextValueLine(fmt, val)
 
 		def __AppendRewardDetails(self):
 			self.__AppendHorizontalLine()
+			self.help_tooltip_height_dict["reward"] = self.height
 			my_level = player.GetStatus(player.LEVEL)
 			level = nonplayer.GetLevel()
 
 			exp_val = self.__CalculateValueLvDelta(my_level, level, nonplayer.GetExp())
 			self.__AutoAppendTextLine(_L("TARGET_INFO_EXP", "Experience : %s") % localeInfo.NumberToDecimal(exp_val))
-			self.__AutoAppendTextLine(_L("TARGET_INFO_GOLD_MIN_MAX", "Yang : %s - %s") % (localeInfo.NumberToMoneyString(nonplayer.GetMinGold()), localeInfo.NumberToMoneyString(nonplayer.GetMaxGold())))
+			self.__AutoAppendTextLine(_L("TARGET_INFO_GOLD_MIN_MAX", "Yang : %s - %s") % (localeInfo.NumberToDecimal(nonplayer.GetMinGold()), localeInfo.NumberToDecimal(nonplayer.GetMaxGold())))
 			self.__AppendHeight(4)
 
 			if nonplayer.GetDropMetinStone():
@@ -430,7 +648,7 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 
 		def __OnClickMobItemDropButton(self):
 			if self.item_drop_window:
-				self.item_drop_window.Open(self.race_vnum)
+				self.item_drop_window.Open(self.race_vnum, self)
 
 		def __OnClickPrevResistDetails(self):
 			if not self.attr_page_dict:
@@ -446,6 +664,7 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 
 		def Refresh(self):
 			self.children_list = []
+			self.help_tooltip_height_dict = {}
 			self.height = 0
 			self.__AppendSeperator()
 			if self.race_vnum != 0:
@@ -454,6 +673,18 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 				self.__AppendAttrDetails()
 				self.__AppendRewardDetails()
 				self.__AppendSeperator(14)
+				if "attr" in self.help_tooltip_height_dict:
+					self.__AppendQuestionBtn([
+						_L("TARGET_INFO_ATTR_TOOLTIP_TITLE", "Attributes"),
+						_L("TARGET_INFO_ATTR_TOOLTIP_LIST1", "Monster resistances and"),
+						_L("TARGET_INFO_ATTR_TOOLTIP_LIST2", "enchantments."),
+					], self.help_tooltip_height_dict["attr"])
+				if "reward" in self.help_tooltip_height_dict:
+					self.__AppendQuestionBtn([
+						_L("TARGET_INFO_REWARD_TOOLTIP_TITLE", "Rewards"),
+						_L("TARGET_INFO_REWARD_TOOLTIP_LIST1", "Experience scales with"),
+						_L("TARGET_INFO_REWARD_TOOLTIP_LIST2", "your character level."),
+					], self.help_tooltip_height_dict["reward"])
 
 		def Open(self, race_vnum):
 			self.race_vnum = race_vnum

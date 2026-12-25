@@ -989,7 +989,7 @@ class ItemToolTip(ToolTip):
 			return
 
 		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
-			if itemType == item.ITEM_TYPE_SKILLBOOK or itemType == item.ITEM_TYPE_SKILLFORGET:
+			if itemType == item.ITEM_TYPE_SKILLBOOK or itemType == getattr(item, "ITEM_TYPE_SKILLFORGET", -1):
 				if metinSlot != 0 and metinSlot[0] == 0:
 					self.ClearToolTip()
 					self.SetTitle(item.GetItemName())
