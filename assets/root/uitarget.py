@@ -13,7 +13,16 @@ import uiCommon
 
 if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 	import item
+	import skill
 	import uiToolTip
+
+	# Official 4-class skill IDs (Warrior, Ninja, Sura, Shaman) for Skill Book slide tooltip
+	_BK_SKILL_IDS = (
+		1, 2, 3, 4, 5, 16, 17, 18, 19, 20,
+		31, 32, 33, 34, 35, 46, 47, 48, 49, 50,
+		61, 62, 63, 64, 65, 66, 76, 77, 78, 79, 80, 81,
+		91, 92, 93, 94, 95, 96, 106, 107, 108, 109, 110, 111,
+	)
 
 	def _IS_SET(flag, bit):
 		return (flag & bit) != 0
@@ -236,13 +245,25 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 				return
 			gtype, variants = self.drop_dict[self.page][slot_num]
 			cur_vnum, cur_count = variants[self.slide_idx % len(variants)]
-			self.tooltip_item.SetItemToolTip(cur_vnum)
-			if len(variants) > 1 and gtype == "book":
-				self.tooltip_item.AppendSpace(5)
-				self.tooltip_item.AppendTextLine("Beceri Kitapları (%d çeşit)" % len(variants), 0xFFFFE57F)
-				for v, _ in variants[:8]:
-					item.SelectItem(v)
-					self.tooltip_item.AppendTextLine("- " + item.GetItemName(), 0xFFD9D9D9)
+			if gtype == "book" or cur_vnum == 50300:
+				item.SelectItem(cur_vnum)
+				sk_id = _BK_SKILL_IDS[self.slide_idx % len(_BK_SKILL_IDS)]
+				try:
+					sk_name = skill.GetSkillName(sk_id)
+				except Exception:
+					sk_name = ""
+				base_name = item.GetItemName()
+				self.tooltip_item.ClearToolTip()
+				self.tooltip_item.SetTitle((sk_name + " " + base_name) if sk_name else base_name)
+				desc = item.GetItemDescription()
+				if desc:
+					self.tooltip_item.AppendDescription(desc)
+				summary = item.GetItemSummary()
+				if summary:
+					self.tooltip_item.AppendDescription(summary, self.tooltip_item.CONDITION_COLOR)
+				self.tooltip_item.ShowToolTip()
+			else:
+				self.tooltip_item.SetItemToolTip(cur_vnum)
 			self.tooltip_item.SetTop()
 			self.tooltip_item.Show()
 
