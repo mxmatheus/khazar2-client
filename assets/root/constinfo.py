@@ -71,6 +71,15 @@ def SET_ITEM_QUESTION_DIALOG_STATUS(flag):
 import app
 import net
 
+if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+	IS_AUTO_REFINE = False
+	AUTO_REFINE_TYPE = 0
+	AUTO_REFINE_DATA = {
+		"ITEM" : [-1, -1],
+		"NPC" : [0, -1, -1, 0]
+	}
+	REFINE_ITEMS = {}
+
 if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0):
 	CHEST_DROP_INFO_DATA = {}
 
@@ -252,4 +261,40 @@ def IS_AUTO_POTION_SP(itemVnum):
 		return 1
 				
 	return 0
+
+def BlockItemMasx(vnum):
+	if 11901 <= vnum <= 11904:
+		return True
+	if 11911 <= vnum <= 11914:
+		return True
+	if vnum in (50201, 50202):
+		return True
+	return False
+
+def IsCana(v):
+	return 27400 <= v <= 27590 and (v - 27400) % 10 == 0
+
+def CanaVnum(vnum):
+	if IsCana(vnum):
+		return ((vnum - 27400) // 10) + 1
+	return 0
+
+def ObtainVnum(vnum):
+	if not IsCana(vnum):
+		return str(vnum % 10)
+	return str(CanaVnum(vnum))
+
+def ValidateObject(vnum):
+	if not vnum or BlockItemMasx(vnum):
+		return False
+	item.SelectItem(vnum)
+	itemType = item.GetItemType()
+	itemSubType = item.GetItemSubType()
+	if itemType == item.ITEM_TYPE_WEAPON and itemSubType == getattr(item, "WEAPON_ARROW", 6):
+		return False
+	if itemType in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR, getattr(item, "ITEM_TYPE_BELT", 34)):
+		return True
+	if IsCana(vnum):
+		return True
+	return False
 

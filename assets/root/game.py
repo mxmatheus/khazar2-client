@@ -1318,6 +1318,12 @@ class GameWindow(ui.ScriptWindow):
 					# MR-3: -- END OF -- Auto-deactivate auto potions before moving out
 					if chr.IsNPC(dstChrID):
 						net.SendGiveItemPacket(dstChrID, attachedInvenType, attachedItemSlotPos, attachedItemCount)
+						if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+							constInfo.AUTO_REFINE_TYPE = 2
+							constInfo.AUTO_REFINE_DATA["NPC"][0] = dstChrID
+							constInfo.AUTO_REFINE_DATA["NPC"][1] = attachedInvenType
+							constInfo.AUTO_REFINE_DATA["NPC"][2] = attachedItemSlotPos
+							constInfo.AUTO_REFINE_DATA["NPC"][3] = attachedItemCount
 					else:
 						net.SendExchangeStartPacket(dstChrID)
 						net.SendExchangeItemAddPacket(attachedInvenType, attachedItemSlotPos, 0)
@@ -2023,6 +2029,8 @@ class GameWindow(ui.ScriptWindow):
 	def RefineSuceededMessage(self, arg = None):
 		snd.PlaySound("sound/ui/make_soket.wav")
 		self.PopupMessage(localeInfo.REFINE_SUCCESS)
+		if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			self.interface.CheckRefineDialog(False)
 
 	def RefineFailedMessage(self, arg = None):
 		snd.PlaySound("sound/ui/jaeryun_fail.wav")
@@ -2040,6 +2048,8 @@ class GameWindow(ui.ScriptWindow):
 			self.PopupMessage(localeInfo.REFINE_FAILURE_GRADE_DOWN)
 		else:
 			self.PopupMessage(localeInfo.REFINE_FAILURE_DEL_ITEM)
+		if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			self.interface.CheckRefineDialog(True)
 	# MR-15: -- END OF -- Update refine messages
 
 	def CommandCloseSafebox(self):

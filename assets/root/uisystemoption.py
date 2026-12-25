@@ -24,6 +24,8 @@ class OptionDialog(ui.ScriptWindow):
 		ui.ScriptWindow.__init__(self)
 		self.__Initialize()
 		self.__Load()
+		if getattr(app, "ENABLE_FOV_OPTION", 0):
+			self.RefreshFOVOption()
 
 	def __del__(self):
 		ui.ScriptWindow.__del__(self)
@@ -42,6 +44,8 @@ class OptionDialog(ui.ScriptWindow):
 		self.fogModeButtonList = []
 		self.tilingModeButtonList = []
 		self.ctrlShadowQuality = 0
+		if getattr(app, "ENABLE_FOV_OPTION", 0):
+			self.fovButtonList = []
 		
 	def Destroy(self):
 		self.ClearDictionary()
@@ -73,6 +77,9 @@ class OptionDialog(ui.ScriptWindow):
 			self.tilingModeButtonList.append(GetObject("tiling_cpu"))
 			self.tilingModeButtonList.append(GetObject("tiling_gpu"))
 			self.tilingApplyButton=GetObject("tiling_apply")
+			if getattr(app, "ENABLE_FOV_OPTION", 0):
+				self.fovButtonList.append(GetObject("fov_on"))
+				self.fovButtonList.append(GetObject("fov_off"))
 			#self.ctrlShadowQuality = GetObject("shadow_bar")
 		except:
 			import exception
@@ -115,6 +122,10 @@ class OptionDialog(ui.ScriptWindow):
 		self.__ClickRadioButton(self.fogModeButtonList, systemSetting.GetFogLevel())
 		# MR-14: -- END OF -- Fog update by Alaric
 		self.__ClickRadioButton(self.cameraModeButtonList, constInfo.GET_CAMERA_MAX_DISTANCE_INDEX())
+		if getattr(app, "ENABLE_FOV_OPTION", 0):
+			self.fovButtonList[0].SAFE_SetEvent(self.__OnClickFOVButton, 1)
+			self.fovButtonList[1].SAFE_SetEvent(self.__OnClickFOVButton, 0)
+			self.__ClickRadioButton(self.fovButtonList, systemSetting.IsExtendedFOV())
 
 		if musicInfo.fieldMusic==musicInfo.METIN2THEMA:
 			self.selectMusicFile.SetText(uiSelectMusic.DEFAULT_THEMA)
@@ -193,6 +204,20 @@ class OptionDialog(ui.ScriptWindow):
 
 	def __OnClickFogModeLevel2Button(self):
 		self.__SetFogLevel(2)
+
+	if getattr(app, "ENABLE_FOV_OPTION", 0):
+		def __OnClickFOVButton(self, flag):
+			self.__ClickRadioButton(self.fovButtonList, flag)
+			systemSetting.SetExtendedFOV(flag)
+			self.RefreshFOVOption()
+
+		def RefreshFOVOption(self):
+			if systemSetting.IsExtendedFOV():
+				self.fovButtonList[1].SetUp()
+				self.fovButtonList[0].Down()
+			else:
+				self.fovButtonList[1].Down()
+				self.fovButtonList[0].SetUp()
 
 	def __OnChangeMusic(self, fileName):
 		self.selectMusicFile.SetText(fileName[:MUSIC_FILENAME_MAX_LEN])

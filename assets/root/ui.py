@@ -1018,6 +1018,85 @@ class AniImageBox(Window):
 	def OnEndFrame(self):
 		pass
 
+class CheckBoxRefine(Window):
+	def __init__(self):
+		Window.__init__(self)
+
+		self.backgroundImage = None
+		self.checkImage = None
+		self.textInfo = None
+
+		self.eventFunc = { "ON_CHECK" : None, "ON_UNCKECK" : None }
+		self.eventArgs = { "ON_CHECK" : None, "ON_UNCKECK" : None }
+
+		self.CreateElements()
+
+	def __del__(self):
+		Window.__del__(self)
+
+		self.backgroundImage = None
+		self.checkImage = None
+		self.textInfo = None
+		self.eventFunc = { "ON_CHECK" : None, "ON_UNCKECK" : None }
+		self.eventArgs = { "ON_CHECK" : None, "ON_UNCKECK" : None }
+
+	def CreateElements(self):
+		self.backgroundImage = ImageBox()
+		self.backgroundImage.SetParent(self)
+		self.backgroundImage.AddFlag("not_pick")
+		self.backgroundImage.SetPosition(0, -2)
+		self.backgroundImage.LoadImage("d:/ymir work/ui/game/checkbox/checkbox.tga")
+		self.backgroundImage.Show()
+
+		self.checkImage = ImageBox()
+		self.checkImage.SetParent(self)
+		self.checkImage.AddFlag("not_pick")
+		self.checkImage.SetPosition(0, -2)
+		self.checkImage.LoadImage("d:/ymir work/ui/game/checkbox/checked.tga")
+		self.checkImage.Hide()
+
+		self.textInfo = TextLine()
+		self.textInfo.SetParent(self)
+		self.textInfo.SetPosition(20, -2)
+		self.textInfo.Show()
+
+		self.SetSize(self.backgroundImage.GetWidth() + self.textInfo.GetTextSize()[0], self.backgroundImage.GetHeight() + self.textInfo.GetTextSize()[1])
+
+	def SetTextInfo(self, info):
+		if self.textInfo:
+			self.textInfo.SetText(info)
+		self.SetSize(self.backgroundImage.GetWidth() + self.textInfo.GetTextSize()[0], self.backgroundImage.GetHeight() + self.textInfo.GetTextSize()[1])
+
+	def SetCheckStatus(self, flag):
+		if self.checkImage:
+			if flag:
+				self.checkImage.Show()
+			else:
+				self.checkImage.Hide()
+
+	def GetCheckStatus(self):
+		if self.checkImage:
+			return self.checkImage.IsShow()
+		return False
+
+	def SetEvent(self, func, *args):
+		if args and args[0] in self.eventFunc:
+			self.eventFunc[args[0]] = func
+			self.eventArgs[args[0]] = args
+		else:
+			print("[ERROR] ui.py CheckBoxRefine.SetEvent, Can't find key: %s" % (args[0] if args else None))
+
+	def OnMouseLeftButtonUp(self):
+		if self.checkImage:
+			if self.checkImage.IsShow():
+				self.checkImage.Hide()
+				if self.eventFunc["ON_UNCKECK"]:
+					self.eventFunc["ON_UNCKECK"](*self.eventArgs["ON_UNCKECK"])
+			else:
+				self.checkImage.Show()
+				if self.eventFunc["ON_CHECK"]:
+					self.eventFunc["ON_CHECK"](*self.eventArgs["ON_CHECK"])
+
 class Button(Window):
 	def __init__(self, layer = "UI"):
 		Window.__init__(self, layer)
@@ -1521,6 +1600,9 @@ class SlotWindow(Window):
 
 	def SetSlotCount(self, slotNumber, count):
 		wndMgr.SetSlotCount(self.hWnd, slotNumber, count)
+
+	def SetValueItem(self, slotNumber, number):
+		wndMgr.GetValue(self.hWnd, slotNumber, str(number))
 
 	def SetSlotCountNew(self, slotNumber, grade, count):
 		wndMgr.SetSlotCountNew(self.hWnd, slotNumber, grade, count)

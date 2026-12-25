@@ -587,6 +587,7 @@ class InventoryWindow(ui.ScriptWindow):
 				else:
 					self.wndItem.DeactivateSlot(slotNumber)			
 					
+		self.RefreshValue()
 		self.wndItem.RefreshSlot()
 
 		if self.wndBelt:
@@ -619,9 +620,33 @@ class InventoryWindow(ui.ScriptWindow):
 		if self.wndCostume:
 			self.wndCostume.RefreshCostumeSlot()
 
+	def RefreshValue(self):
+		getItemVNum = player.GetItemIndex
+		for i in range(player.INVENTORY_PAGE_SIZE):
+			slotNumber = self.__InventoryLocalSlotPosToGlobalSlotPos(i)
+			vnum = getItemVNum(slotNumber)
+			if constInfo.ValidateObject(vnum):
+				self.wndItem.SetValueItem(i, constInfo.ObtainVnum(vnum))
+
+	def RefreshValue2(self):
+		getItemVNum = player.GetItemIndex
+		for i in range(player.EQUIPMENT_PAGE_COUNT):
+			slotNumber = player.EQUIPMENT_SLOT_START + i
+			vnum = getItemVNum(slotNumber)
+			if constInfo.ValidateObject(vnum):
+				self.wndEquip.SetValueItem(slotNumber, constInfo.ObtainVnum(vnum))
+
+		if app.ENABLE_NEW_EQUIPMENT_SYSTEM:
+			for i in range(player.NEW_EQUIPMENT_SLOT_COUNT):
+				slotNumber = player.NEW_EQUIPMENT_SLOT_START + i
+				vnum = getItemVNum(slotNumber)
+				if constInfo.ValidateObject(vnum):
+					self.wndEquip.SetValueItem(slotNumber, constInfo.ObtainVnum(vnum))
+
 	def RefreshItemSlot(self):
 		self.RefreshBagSlotWindow()
 		self.RefreshEquipSlotWindow()
+		self.RefreshValue2()
 
 	def RefreshStatus(self):
 		money = player.GetElk()
@@ -848,6 +873,11 @@ class InventoryWindow(ui.ScriptWindow):
 
 		if player.REFINE_OK != player.CanRefine(scrollIndex, targetSlotPos):
 			return
+
+		if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			constInfo.AUTO_REFINE_TYPE = 1
+			constInfo.AUTO_REFINE_DATA["ITEM"][0] = scrollSlotPos
+			constInfo.AUTO_REFINE_DATA["ITEM"][1] = targetSlotPos
 
 		###########################################################
 		self.__SendUseItemToItemPacket(scrollSlotPos, targetSlotPos)

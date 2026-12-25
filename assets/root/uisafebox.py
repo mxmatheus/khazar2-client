@@ -387,7 +387,16 @@ class SafeboxWindow(ui.ScriptWindow):
 				itemCount = 0
 			setItemID(i, getItemID(slotIndex), itemCount)
 
+		self.RefreshValue()
 		self.wndItem.RefreshSlot()
+
+	def RefreshValue(self):
+		getItemID = safebox.GetItemID
+		for i in range(safebox.SAFEBOX_PAGE_SIZE):
+			slotIndex = self.__LocalPosToGlobalPos(i)
+			vnum = getItemID(slotIndex)
+			if constInfo.ValidateObject(vnum):
+				self.wndItem.SetValueItem(i, constInfo.ObtainVnum(vnum))
 
 	def RefreshSafeboxMoney(self):
 		pass

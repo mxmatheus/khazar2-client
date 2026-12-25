@@ -9,6 +9,12 @@ import localeInfo
 import uiCommon
 import constInfo
 
+if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+	TOOLTIP_DATA = {
+		'materials' : [],
+		'slot_count': 0
+	}
+
 class RefineDialog(ui.ScriptWindow):
 	makeSocketSuccessPercentage = ( 100, 33, 20, 15, 10, 5, 0 )
 	upgradeStoneSuccessPercentage = ( 30, 29, 28, 27, 26, 25, 24, 23, 22 )
@@ -250,6 +256,20 @@ class RefineDialogNew(ui.ScriptWindow):
 		self.titleBar.SetCloseEvent(ui.__mem_func__(self.CancelRefine))
 		self.isLoaded = True
 
+		if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			self.tooltipItem = uiToolTip.ItemToolTip()
+			self.tooltipItem.Hide()
+			self.checkBoxRefine = ui.CheckBoxRefine()
+			self.checkBoxRefine.SetParent(self)
+			self.checkBoxRefine.SetPosition(0, 85)
+			self.checkBoxRefine.SetWindowHorizontalAlignCenter()
+			self.checkBoxRefine.SetWindowVerticalAlignBottom()
+			self.checkBoxRefine.SetEvent(ui.__mem_func__(self.AutoRefine), "ON_CHECK", True)
+			self.checkBoxRefine.SetEvent(ui.__mem_func__(self.AutoRefine), "ON_UNCKECK", False)
+			self.checkBoxRefine.SetCheckStatus(constInfo.IS_AUTO_REFINE)
+			self.checkBoxRefine.SetTextInfo("Pencere açık kalsın.")
+			self.checkBoxRefine.Show()
+
 	def __del__(self):
 		ui.ScriptWindow.__del__(self)
 
@@ -296,7 +316,10 @@ class RefineDialogNew(ui.ScriptWindow):
 		if False == self.isLoaded:
 			self.__LoadScript()
 
-		self.__Initialize()
+		if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			self.__InitializeOpen()
+		else:
+			self.__Initialize()
 
 		self.targetItemPos = targetItemPos
 		self.vnum = nextGradeItemVnum
@@ -334,7 +357,14 @@ class RefineDialogNew(ui.ScriptWindow):
 		self.dialogHeight = self.toolTip.GetHeight() + 46
 		self.UpdateDialog()
 
-		self.SetTop()
+		if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			constInfo.REFINE_ITEMS[0] = targetItemPos
+			if constInfo.AUTO_REFINE_TYPE == 2:
+				self.checkBoxRefine.Hide()
+			else:
+				self.checkBoxRefine.Show()
+		else:
+			self.SetTop()
 		self.Show()
 
 	def Close(self):
@@ -347,16 +377,20 @@ class RefineDialogNew(ui.ScriptWindow):
 		self.Hide()
 
 	def AppendMaterial(self, vnum, count):
-		slot = self.__MakeSlot()
-
-		slot.SetParent(self)
-		slot.SetPosition(15, self.dialogHeight)
-
-		itemImage = self.__MakeItemImage()
-
-		itemImage.SetParent(slot)
-		item.SelectItem(vnum)
-		itemImage.LoadImage(item.GetIconImageFileName())
+		if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			slotIndex = len(TOOLTIP_DATA['materials'])
+			slot = self.__MakeItemSlot(slotIndex)
+			slot.SetPosition(15, self.dialogHeight)
+			slot.SetItemSlot(slotIndex, vnum, count)
+			TOOLTIP_DATA['materials'].append(vnum)
+		else:
+			slot = self.__MakeSlot()
+			slot.SetParent(self)
+			slot.SetPosition(15, self.dialogHeight)
+			itemImage = self.__MakeItemImage()
+			itemImage.SetParent(slot)
+			item.SelectItem(vnum)
+			itemImage.LoadImage(item.GetIconImageFileName())
 
 		thinBoard = self.__MakeThinBoard()
 
@@ -438,12 +472,82 @@ class RefineDialogNew(ui.ScriptWindow):
 
 	def Accept(self):
 		net.SendRefinePacket(self.targetItemPos, self.type)
-		self.Close()
+		if not getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			self.Close()
 
 	def CancelRefine(self):
 		net.SendRefinePacket(255, 255)
 		self.Close()
+		if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+			constInfo.AUTO_REFINE_TYPE = 0
+			constInfo.AUTO_REFINE_DATA = {
+				"ITEM" : [-1, -1],
+				"NPC" : [0, -1, -1, 0]
+			}
 
 	def OnPressEscapeKey(self):
 		self.CancelRefine()
 		return True
+
+	if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+		def __MakeItemSlot(self, slotIndex):
+			slot = ui.SlotWindow()
+			slot.SetParent(self)
+			slot.SetSize(32, 32)
+			slot.SetSlotBaseImage("d:/ymir work/ui/public/Slot_Base.sub", 1.0, 1.0, 1.0, 1.0)
+			slot.AppendSlot(slotIndex, 0, 0, 32, 32)
+			slot.SetOverInItemEvent(ui.__mem_func__(self.OverInItem))
+			slot.SetOverOutItemEvent(ui.__mem_func__(self.OverOutItem))
+			slot.RefreshSlot()
+			slot.Show()
+			self.children.append(slot)
+			return slot
+
+		def OverInItem(self, slotIndex):
+			if slotIndex < 0 or slotIndex >= len(TOOLTIP_DATA['materials']):
+				return
+			if self.tooltipItem:
+				self.tooltipItem.ClearToolTip()
+				metinSlot = [0] * player.METIN_SOCKET_MAX_NUM
+				self.tooltipItem.AddItemData(TOOLTIP_DATA['materials'][slotIndex], metinSlot)
+				self.tooltipItem.AlignHorizonalCenter()
+				self.tooltipItem.ShowToolTip()
+
+		def OverOutItem(self):
+			if self.tooltipItem:
+				self.tooltipItem.HideToolTip()
+
+		def __InitializeOpen(self):
+			self.children = []
+			self.vnum = 0
+			self.targetItemPos = 0
+			self.dialogHeight = 0
+			self.cost = 0
+			self.percentage = 0
+			self.type = 0
+			self.xRefineStart = 0
+			self.yRefineStart = 0
+			TOOLTIP_DATA['materials'] = []
+			TOOLTIP_DATA['slot_count'] = 0
+			constInfo.REFINE_ITEMS = {}
+
+		def AutoRefine(self, checkType, autoFlag):
+			constInfo.IS_AUTO_REFINE = autoFlag
+
+		def CheckRefine(self, isFail):
+			if constInfo.IS_AUTO_REFINE:
+				if constInfo.AUTO_REFINE_TYPE == 1:
+					if constInfo.AUTO_REFINE_DATA["ITEM"][0] != -1 and constInfo.AUTO_REFINE_DATA["ITEM"][1] != -1:
+						net.SendItemUseToItemPacket(constInfo.AUTO_REFINE_DATA["ITEM"][0], constInfo.AUTO_REFINE_DATA["ITEM"][1])
+				elif constInfo.AUTO_REFINE_TYPE == 2:
+					npcData = constInfo.AUTO_REFINE_DATA["NPC"]
+					if npcData[0] != 0 and npcData[1] != -1 and npcData[2] != -1 and npcData[3] != 0:
+						itemIndex = player.GetItemIndex(npcData[1], npcData[2])
+						if (itemIndex % 10 == 8 and not isFail) or isFail:
+							self.Close()
+						else:
+							net.SendGiveItemPacket(npcData[0], npcData[1], npcData[2], npcData[3])
+				else:
+					self.Close()
+			else:
+				self.Close()

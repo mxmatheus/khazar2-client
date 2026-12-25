@@ -314,3 +314,9 @@ CHEST_WINDOW_OPEN_BAR_1	Sandığı Aç(1 adet)
 CHEST_WINDOW_OPEN_BAR_2	Sandığı Aç(10 adet)
 CHEST_WINDOW_OPEN_BAR_3	Sandığı Aç(50 adet)
 CHEST_WINDOW_OPEN_BAR_4	Sandığı Aç(100 adet)
+
+FOV_OPTION	Geniş Görüş
+FOV_OPTION_ON	Aç
+FOV_OPTION_OFF	Kapa
+FOV_OPTION_ON_TOOLTIP	Görünümü genişlet
+FOV_OPTION_OFF_TOOLTIP	Görünümü normale çevir

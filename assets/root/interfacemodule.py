@@ -826,6 +826,10 @@ class Interface(object):
 	def AppendMaterialToRefineDialog(self, vnum, count):
 		self.dlgRefineNew.AppendMaterial(vnum, count)
 
+	if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
+		def CheckRefineDialog(self, isFail):
+			self.dlgRefineNew.CheckRefine(isFail)
+
 	## Show & Hide
 	def ShowDefaultWindows(self):
 		self.wndTaskBar.Show()
