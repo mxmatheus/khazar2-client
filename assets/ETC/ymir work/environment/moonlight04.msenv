@@ -78,11 +78,11 @@ Group SkyBox
 
 Group LensFlare
 {
-    Enable                     1
+    Enable                     0
     BrightnessColor            1.000000 0.886275 0.886275 1.000000
     MaxBrightness              0.740000
-    MainFlareEnable            1
-    MainFlareTextureFileName   "D:\YMIR WORK\environment\clouds_zone01.tga"
+    MainFlareEnable            0
+    MainFlareTextureFileName   "D:\Ymir Work\environment\sunflare.dds"
     MainFlareSize              0.340000
 }
 

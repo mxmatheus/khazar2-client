@@ -261,7 +261,7 @@ class RefineDialogNew(ui.ScriptWindow):
 			self.tooltipItem.Hide()
 			self.checkBoxRefine = ui.CheckBoxRefine()
 			self.checkBoxRefine.SetParent(self)
-			self.checkBoxRefine.SetPosition(0, 72)
+			self.checkBoxRefine.SetPosition(0, 82)
 			self.checkBoxRefine.SetWindowHorizontalAlignCenter()
 			self.checkBoxRefine.SetWindowVerticalAlignBottom()
 			self.checkBoxRefine.SetEvent(ui.__mem_func__(self.AutoRefine), "ON_CHECK", True)
@@ -423,7 +423,7 @@ class RefineDialogNew(ui.ScriptWindow):
 	def UpdateDialog(self):
 		newWidth = self.toolTip.GetWidth() + 60
 		# MR-15: Adjust button padding for refine window
-		newHeight = self.dialogHeight + (103 if getattr(app, "ENABLE_REFINE_RENEWAL", 0) else 79)
+		newHeight = self.dialogHeight + (115 if getattr(app, "ENABLE_REFINE_RENEWAL", 0) else 79)
 		# MR-15: -- END OF -- Adjust button padding for refine window
 
 		newHeight -= 8
