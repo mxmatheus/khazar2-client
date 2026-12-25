@@ -11,6 +11,472 @@ import localeInfo
 import constInfo
 import uiCommon
 
+if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+	import item
+	import uiToolTip
+
+	def _IS_SET(flag, bit):
+		return (flag & bit) != 0
+
+	def _L(name, default):
+		return getattr(localeInfo, name, default)
+
+	# Standard Metin2 race flag / resist / enchant indices (matches m2dev TMobTable)
+	_RACE_FLAG_DICT = (
+		(1 << 0, "TARGET_INFO_RACE_ANIMAL", "Animal"),
+		(1 << 1, "TARGET_INFO_RACE_UNDEAD", "Undead"),
+		(1 << 2, "TARGET_INFO_RACE_DEVIL", "Devil"),
+		(1 << 3, "TARGET_INFO_RACE_HUMAN", "Half Human"),
+		(1 << 4, "TARGET_INFO_RACE_ORC", "Orc"),
+		(1 << 5, "TARGET_INFO_RACE_MILGYO", "Mystic"),
+		(1 << 6, "TARGET_INFO_RACE_INSECT", "Insect"),
+		(1 << 9, "TARGET_INFO_RACE_DESERT", "Desert"),
+		(1 << 10, "TARGET_INFO_RACE_TREE", "Tree"),
+	)
+
+	_MOB_ENCHANT_SLOW = 1
+	_MOB_ENCHANT_POISON = 2
+	_MOB_ENCHANT_STUN = 3
+	_MOB_ENCHANT_CRITICAL = 4
+	_MOB_ENCHANT_PENETRATE = 5
+
+	_MOB_RESIST_SWORD = 0
+	_MOB_RESIST_TWOHAND = 1
+	_MOB_RESIST_DAGGER = 2
+	_MOB_RESIST_BELL = 3
+	_MOB_RESIST_FAN = 4
+	_MOB_RESIST_BOW = 5
+	_MOB_RESIST_FIRE = 6
+	_MOB_RESIST_ELECT = 7
+	_MOB_RESIST_MAGIC = 8
+	_MOB_RESIST_WIND = 9
+	_MOB_RESIST_POISON = 10
+
+	class MobItemDropWindow(ui.BoardWithTitleBar):
+		BOARD_WIDTH = 200
+		BOARD_HEIGHT = 355
+
+		def __init__(self):
+			ui.BoardWithTitleBar.__init__(self)
+			self.race_vnum = 0
+			self.page_count = 0
+			self.page = 0
+			self.drop_dict = {}
+			self.tooltip_item = uiToolTip.ItemToolTip()
+			self.__LoadWindow()
+
+		def __del__(self):
+			ui.BoardWithTitleBar.__del__(self)
+
+		def __LoadWindow(self):
+			self.SetWindowName("MobItemDropWindow")
+			self.AddFlag("movable")
+			self.AddFlag("float")
+
+			self.SetSize(self.BOARD_WIDTH, self.BOARD_HEIGHT)
+			self.SetCenterPosition()
+			self.SetCloseEvent(ui.__mem_func__(self.Close))
+			self.SetTitleName(_L("TARGET_INFO_ITEM_DROP", "Item Drops"))
+
+			panel = ui.ThinBoard()
+			panel.SetParent(self)
+			panel.SetPosition(10, 32)
+			panel.SetSize(self.BOARD_WIDTH - 20, self.BOARD_HEIGHT - 44)
+			panel.Show()
+			self.panel = panel
+
+			slot_window = ui.GridSlotWindow()
+			slot_window.SetParent(self.panel)
+			slot_window.SetWindowHorizontalAlignCenter()
+			slot_window.SetPosition(0, 10)
+			slot_window.ArrangeSlot(
+				0,
+				nonplayer.MAX_MOB_ITEM_DROP_GRID_SLOT_X,
+				nonplayer.MAX_MOB_ITEM_DROP_GRID_SLOT_Y,
+				32, 32, 0, 0
+			)
+			slot_window.SetSlotBaseImage("d:/ymir work/ui/public/Slot_Base.sub", 1.0, 1.0, 1.0, 1.0)
+			slot_window.RefreshSlot()
+			slot_window.SetOverInItemEvent(ui.__mem_func__(self.__OnOverInSlot))
+			slot_window.SetOverOutItemEvent(ui.__mem_func__(self.__OnOverOutSlot))
+			slot_window.Show()
+			self.slot_window = slot_window
+
+			prev_button = ui.Button()
+			prev_button.SetParent(self.panel)
+			prev_button.SetPosition(-40, 28)
+			prev_button.SetWindowHorizontalAlignCenter()
+			prev_button.SetWindowVerticalAlignBottom()
+			prev_button.SetUpVisual("d:/ymir work/ui/public/public_intro_btn/prev_btn_01.sub")
+			prev_button.SetOverVisual("d:/ymir work/ui/public/public_intro_btn/prev_btn_02.sub")
+			prev_button.SetDownVisual("d:/ymir work/ui/public/public_intro_btn/prev_btn_01.sub")
+			prev_button.SetEvent(ui.__mem_func__(self.__SetPage), -1)
+			prev_button.Show()
+			self.prev_button = prev_button
+
+			next_button = ui.Button()
+			next_button.SetParent(self.panel)
+			next_button.SetPosition(40, 28)
+			next_button.SetWindowHorizontalAlignCenter()
+			next_button.SetWindowVerticalAlignBottom()
+			next_button.SetUpVisual("d:/ymir work/ui/public/public_intro_btn/next_btn_01.sub")
+			next_button.SetOverVisual("d:/ymir work/ui/public/public_intro_btn/next_btn_02.sub")
+			next_button.SetDownVisual("d:/ymir work/ui/public/public_intro_btn/next_btn_01.sub")
+			next_button.SetEvent(ui.__mem_func__(self.__SetPage), 1)
+			next_button.Show()
+			self.next_button = next_button
+
+			page_bar = ui.Bar()
+			page_bar.SetParent(self.panel)
+			page_bar.SetSize(32, 18)
+			page_bar.SetPosition(0, 29)
+			page_bar.SetWindowHorizontalAlignCenter()
+			page_bar.SetWindowVerticalAlignBottom()
+			page_bar.SetColor(0x99000000)
+			page_bar.Show()
+			self.page_bar = page_bar
+
+			page_text = ui.TextLine()
+			page_text.SetParent(self.page_bar)
+			page_text.SetPosition(0, 2)
+			page_text.SetWindowHorizontalAlignCenter()
+			page_text.SetHorizontalAlignCenter()
+			page_text.SetText("1 / 1")
+			page_text.Show()
+			self.page_text = page_text
+
+		def __OnOverInSlot(self, slot_num):
+			if self.tooltip_item and self.page in self.drop_dict:
+				if slot_num in self.drop_dict[self.page]:
+					vnum, count = self.drop_dict[self.page][slot_num]
+					self.tooltip_item.SetItemToolTip(vnum)
+
+		def __OnOverOutSlot(self):
+			if self.tooltip_item:
+				self.tooltip_item.HideToolTip()
+
+		def __RefreshItems(self):
+			for i in range(nonplayer.MAX_MOB_ITEM_DROP_GRID_SIZE):
+				self.slot_window.ClearSlot(i)
+
+			if self.page in self.drop_dict:
+				for pos, (vnum, count) in self.drop_dict[self.page].items():
+					self.slot_window.SetItemSlot(pos, vnum, count)
+
+			self.slot_window.RefreshSlot()
+
+		def __SetPage(self, delta):
+			next_page = self.page + delta
+			if 0 <= next_page <= self.page_count:
+				self.page = next_page
+				self.page_text.SetText("%d/%d" % (self.page + 1, self.page_count + 1))
+				self.__RefreshItems()
+
+		def Refresh(self):
+			self.page = 0
+			self.page_count, drop_list = nonplayer.GetMonsterItemDrop(self.race_vnum)
+			self.drop_dict = {i: {} for i in range(self.page_count + 1)}
+			for page, pos, vnum, count in drop_list:
+				self.drop_dict[page][pos] = (vnum, count)
+			self.__SetPage(0)
+
+		def Open(self, race_vnum):
+			self.race_vnum = race_vnum
+			name = nonplayer.GetMonsterName(self.race_vnum)
+			self.SetTitleName(name if name else _L("TARGET_INFO_ITEM_DROP", "Item Drops"))
+			self.SetCenterPosition()
+			self.SetTop()
+			self.Show()
+			self.Refresh()
+
+		def Close(self):
+			self.__OnOverOutSlot()
+			self.Hide()
+
+		def OnPressEscapeKey(self):
+			self.Close()
+			return True
+
+	class TargetDetailsThinBoard(ui.ThinBoard):
+		BOARD_WIDTH = 280
+		PERCENT_BY_DELTA_LEVEL = (
+			1, 5, 10, 20, 30, 50, 70, 80, 85, 90,
+			92, 94, 96, 98, 100, 100, 105, 110, 115, 120,
+			125, 130, 135, 140, 145, 150, 155, 160, 165, 170,
+			180
+		)
+		THINBOARD_BAR_GAP = 3
+		THINBOARD_BAR_COLOR = 0x66111111
+		THINBOARD_BAR_TEXT_COLOR = 0xffFFFFE0
+
+		def __init__(self, parent):
+			ui.ThinBoard.__init__(self)
+			self.SetSize(self.BOARD_WIDTH, 0)
+			self.HideCorners(self.LT)
+			self.HideCorners(self.RT)
+			self.HideLine(self.T)
+
+			self.parent = parent
+			self.race_vnum = 0
+			self.attr_page = 0
+			self.attr_page_dict = {}
+			self.children_list = []
+			self.height = 0
+			self.item_drop_window = MobItemDropWindow()
+
+			self.SetWindowName("TargetDetailsThinBoard")
+			self.SetPosition(0, 34)
+			self.SetWindowHorizontalAlignCenter()
+
+		def __del__(self):
+			ui.ThinBoard.__del__(self)
+
+		def __AppendHeight(self, h):
+			self.height += h
+			self.SetSize(self.BOARD_WIDTH, self.height)
+
+		def __AppendChild(self, child, h):
+			self.children_list.append(child)
+			self.__AppendHeight(h)
+
+		def __AppendSeperator(self, space=22):
+			image = ui.ImageBox()
+			image.SetParent(self)
+			image.AddFlag("not_pick")
+			image.LoadImage("d:/ymir work/ui/pattern/seperator.tga")
+			image.SetPosition(0, self.height + image.GetTop() - 10)
+			image.SetWindowHorizontalAlignCenter()
+			image.Show()
+			self.__AppendChild(image, space)
+
+		def __AppendHorizontalLine(self, line_size=0):
+			if line_size == 0:
+				line_size = self.BOARD_WIDTH - 50
+			for i in range(2):
+				line = ui.Line()
+				line.SetParent(self)
+				line.SetSize(line_size, 0)
+				line.SetColor(0x66c7c7c7 if i == 0 else 0xff000000)
+				line.SetPosition((self.BOARD_WIDTH // 2) - (line_size // 2), self.height + 2 + i)
+				line.Show()
+				self.__AppendChild(line, 0)
+			self.__AppendHeight(7)
+
+		def __AutoAppendTextLine(self, text, font_color=0):
+			text_line = ui.TextLine()
+			text_line.SetParent(self)
+			text_line.SetPosition(0, self.height)
+			text_line.SetWindowHorizontalAlignCenter()
+			text_line.SetHorizontalAlignCenter()
+			text_line.SetText(text)
+			if font_color != 0:
+				text_line.SetPackedFontColor(font_color)
+			text_line.SetOutline(True)
+			text_line.Show()
+			self.__AppendChild(text_line, 16)
+			return text_line
+
+		def __AutoAppendTitleLine(self, text):
+			self.__AutoAppendTextLine(text, 0xfffff2cc)
+
+		def __AutoAppendTextValueLine(self, fmt, value):
+			color = 0xFFFF6F61 if value > 0 else (0xFF98FB98 if value < 0 else 0)
+			self.__AutoAppendTextLine(fmt % value, color)
+
+		def __AppendArrows(self, prev_func, next_func):
+			prev_btn = ui.Button()
+			prev_btn.SetParent(self)
+			prev_btn.SetPosition(25, self.height + 4)
+			prev_btn.SetUpVisual("d:/ymir work/ui/public/public_intro_btn/prev_btn_01.sub")
+			prev_btn.SetOverVisual("d:/ymir work/ui/public/public_intro_btn/prev_btn_02.sub")
+			prev_btn.SetDownVisual("d:/ymir work/ui/public/public_intro_btn/prev_btn_01.sub")
+			prev_btn.SetEvent(ui.__mem_func__(prev_func))
+			prev_btn.Show()
+
+			next_btn = ui.Button()
+			next_btn.SetParent(self)
+			next_btn.SetPosition(self.BOARD_WIDTH - 45, self.height + 4)
+			next_btn.SetUpVisual("d:/ymir work/ui/public/public_intro_btn/next_btn_01.sub")
+			next_btn.SetOverVisual("d:/ymir work/ui/public/public_intro_btn/next_btn_02.sub")
+			next_btn.SetDownVisual("d:/ymir work/ui/public/public_intro_btn/next_btn_01.sub")
+			next_btn.SetEvent(ui.__mem_func__(next_func))
+			next_btn.Show()
+
+			self.__AppendChild(prev_btn, 0)
+			self.__AppendChild(next_btn, 0)
+			self.__AppendHeight(4)
+
+		def __MakeSimpleTooltip(self, text):
+			tt = uiToolTip.ToolTip()
+			tt.ClearToolTip()
+			tt.AutoAppendTextLine(text, self.THINBOARD_BAR_TEXT_COLOR)
+			tt.AlignHorizonalCenter()
+			return tt
+
+		def __CalculateValueLvDelta(self, player_level, victim_level, exp):
+			idx = min(max(0, (victim_level + 15) - player_level), len(self.PERCENT_BY_DELTA_LEVEL) - 1)
+			return (exp * self.PERCENT_BY_DELTA_LEVEL[idx]) // 100
+
+		def __AppendDefaultDetails(self):
+			race_flag = nonplayer.GetRaceFlag()
+			race_names = [_L(k, d) for bit, k, d in _RACE_FLAG_DICT if _IS_SET(race_flag, bit)]
+			if race_names:
+				self.__AutoAppendTextLine(_L("TARGET_INFO_RACE", "Race : %s") % ", ".join(race_names))
+			elif nonplayer.IsStone():
+				self.__AutoAppendTextLine(_L("TARGET_INFO_RACE", "Race : %s") % _L("TARGET_INFO_RACE_METIN", "Metin Stone"))
+			else:
+				self.__AutoAppendTextLine(_L("TARGET_INFO_RACE", "Race : %s") % _L("TARGET_INFO_RACE_UNKNOWN", "Unknown"))
+
+			max_hp = nonplayer.GetMaxHP()
+			regen_pct = nonplayer.GetRegenPercent()
+			regen_cycle = nonplayer.GetRegenCycle()
+			regen_hp = max(1, (max_hp * regen_pct) // 100)
+
+			self.__AutoAppendTextLine(_L("TARGET_INFO_MAX_HP", "Max. HP : %s") % localeInfo.NumberToDecimal(max_hp))
+			self.__AutoAppendTextLine(_L("TARGET_INFO_HP_REGEN", "HP Regen : %d%% (%s) / %d sec.") % (regen_pct, localeInfo.NumberToDecimal(regen_hp), regen_cycle))
+			self.__AppendHeight(4)
+
+		def __AppendAttrDetails(self):
+			if nonplayer.IsStone():
+				return
+
+			attr_dict = {
+				0: [
+					(_L("TARGET_INFO_RESIST_SWORD", "Sword Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_SWORD)),
+					(_L("TARGET_INFO_RESIST_TWOHAND", "Two-Hand Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_TWOHAND)),
+					(_L("TARGET_INFO_RESIST_DAGGER", "Dagger Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_DAGGER)),
+					(_L("TARGET_INFO_RESIST_BOW", "Bow Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_BOW)),
+					(_L("TARGET_INFO_RESIST_BELL", "Bell Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_BELL)),
+					(_L("TARGET_INFO_RESIST_FAN", "Fan Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_FAN)),
+				],
+				1: [
+					(_L("TARGET_INFO_RESIST_FIRE", "Fire Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_FIRE)),
+					(_L("TARGET_INFO_RESIST_ELECT", "Lightning Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_ELECT)),
+					(_L("TARGET_INFO_RESIST_MAGIC", "Magic Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_MAGIC)),
+					(_L("TARGET_INFO_RESIST_WIND", "Wind Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_WIND)),
+					(_L("TARGET_INFO_RESIST_POISON", "Poison Resist : %d%%"), nonplayer.GetResist(_MOB_RESIST_POISON)),
+				],
+				2: [
+					(_L("TARGET_INFO_ENCHANT_SLOW", "Slow chance %d%%"), nonplayer.GetEnchant(_MOB_ENCHANT_SLOW)),
+					(_L("TARGET_INFO_ENCHANT_STUN", "Stun chance %d%%"), nonplayer.GetEnchant(_MOB_ENCHANT_STUN)),
+					(_L("TARGET_INFO_ENCHANT_POISON", "Poison chance %d%%"), nonplayer.GetEnchant(_MOB_ENCHANT_POISON)),
+					(_L("TARGET_INFO_ENCHANT_CRITICAL", "Critical chance +%d%%"), nonplayer.GetEnchant(_MOB_ENCHANT_CRITICAL)),
+					(_L("TARGET_INFO_ENCHANT_PENETRATE", "Piercing chance %d%%"), nonplayer.GetEnchant(_MOB_ENCHANT_PENETRATE)),
+				],
+			}
+
+			titles = {
+				0: _L("TARGET_INFO_RESIST_WEAPON_TITLE", "Weapon Resistances"),
+				1: _L("TARGET_INFO_RESIST_ELEMENT_TITLE", "Element Resistances"),
+				2: _L("TARGET_INFO_ENCHANT_TITLE", "Enchantments"),
+			}
+
+			self.attr_page_dict = {}
+			idx = 0
+			for k, items in attr_dict.items():
+				if any(val != 0 for _, val in items):
+					self.attr_page_dict[idx] = k
+					idx += 1
+
+			if idx == 0:
+				return
+
+			if self.attr_page >= idx:
+				self.attr_page = 0
+
+			self.__AppendHorizontalLine()
+			if idx > 1:
+				self.__AppendArrows(self.__OnClickPrevResistDetails, self.__OnClickNextResistDetails)
+
+			page_key = self.attr_page_dict[self.attr_page]
+			self.__AutoAppendTitleLine(titles[page_key])
+			for fmt, val in attr_dict[page_key]:
+				if val != 0:
+					self.__AutoAppendTextValueLine(fmt, val)
+
+		def __AppendRewardDetails(self):
+			self.__AppendHorizontalLine()
+			my_level = player.GetStatus(player.LEVEL)
+			level = nonplayer.GetLevel()
+
+			exp_val = self.__CalculateValueLvDelta(my_level, level, nonplayer.GetExp())
+			self.__AutoAppendTextLine(_L("TARGET_INFO_EXP", "Experience : %s") % localeInfo.NumberToDecimal(exp_val))
+			self.__AutoAppendTextLine(_L("TARGET_INFO_GOLD_MIN_MAX", "Yang : %s - %s") % (localeInfo.NumberToMoneyString(nonplayer.GetMinGold()), localeInfo.NumberToMoneyString(nonplayer.GetMaxGold())))
+			self.__AppendHeight(4)
+
+			if nonplayer.GetDropMetinStone():
+				self.__AutoAppendTextLine(_L("TARGET_INFO_METIN_STONE_DROP", "Possible drop of a Metin Stone."))
+				self.__AppendHeight(4)
+
+			button = ui.Button()
+			button.SetParent(self)
+			button.SetDisableVisual("d:/ymir work/ui/game/treasure_hunt/event/reward_list/reward_off_btn_default.sub")
+			button.SetUpVisual("d:/ymir work/ui/game/treasure_hunt/event/reward_list/reward_on_btn_default.sub")
+			button.SetOverVisual("d:/ymir work/ui/game/treasure_hunt/event/reward_list/reward_on_btn_over.sub")
+			button.SetDownVisual("d:/ymir work/ui/game/treasure_hunt/event/reward_list/reward_on_btn_down.sub")
+			button.SetPosition(0, self.height)
+			button.SetWindowHorizontalAlignCenter()
+			button.SetEvent(ui.__mem_func__(self.__OnClickMobItemDropButton))
+
+			if nonplayer.HasMonsterItemDrop(self.race_vnum):
+				button.SetToolTipWindow(self.__MakeSimpleTooltip(_L("TARGET_INFO_ITEM_DROP", "Item Drops")))
+				button.Enable()
+			else:
+				button.Disable()
+				button.SetToolTipWindow(self.__MakeSimpleTooltip(_L("TARGET_INFO_NO_ITEM_DROP", "No item drops.")))
+
+			button.Show()
+			self.__AppendChild(button, button.GetHeight() + 5)
+
+		def __OnClickMobItemDropButton(self):
+			if self.item_drop_window:
+				self.item_drop_window.Open(self.race_vnum)
+
+		def __OnClickPrevResistDetails(self):
+			if not self.attr_page_dict:
+				return
+			self.attr_page = (self.attr_page - 1) % len(self.attr_page_dict)
+			self.Refresh()
+
+		def __OnClickNextResistDetails(self):
+			if not self.attr_page_dict:
+				return
+			self.attr_page = (self.attr_page + 1) % len(self.attr_page_dict)
+			self.Refresh()
+
+		def Refresh(self):
+			self.children_list = []
+			self.height = 0
+			self.__AppendSeperator()
+			if self.race_vnum != 0:
+				nonplayer.SelectMob(self.race_vnum)
+				self.__AppendDefaultDetails()
+				self.__AppendAttrDetails()
+				self.__AppendRewardDetails()
+				self.__AppendSeperator(14)
+
+		def Open(self, race_vnum):
+			self.race_vnum = race_vnum
+			self.attr_page = 0
+			self.SetTop()
+			self.Show()
+			self.Refresh()
+
+		def Close(self):
+			if self.item_drop_window:
+				self.item_drop_window.Close()
+			self.Hide()
+
+		def Destroy(self):
+			if self.item_drop_window:
+				self.item_drop_window.Close()
+				self.item_drop_window = None
+			self.children_list = []
+
+		def OnPressEscapeKey(self):
+			self.Close()
+			return True
+
 class TargetBoard(ui.ThinBoard):
 
 	# Locale-independent button identifiers (never use translated strings as dict keys)
@@ -102,6 +568,20 @@ class TargetBoard(ui.ThinBoard):
 		closeButton.SetEvent(ui.__mem_func__(self.OnPressedCloseButton))
 		closeButton.Show()
 
+		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+			target_details_button = ui.Button()
+			target_details_button.SetParent(self)
+			target_details_button.SetUpVisual("d:/ymir work/ui/pattern/q_mark_01.tga")
+			target_details_button.SetOverVisual("d:/ymir work/ui/pattern/q_mark_02.tga")
+			target_details_button.SetDownVisual("d:/ymir work/ui/pattern/q_mark_01.tga")
+			target_details_button.SetEvent(ui.__mem_func__(self.__OnClickTargetDetailsButton))
+			target_details_button.Hide()
+			self.target_details_button = target_details_button
+
+			target_details_thinboard = TargetDetailsThinBoard(self)
+			target_details_thinboard.Hide()
+			self.target_details_thinboard = target_details_thinboard
+
 		self.buttonDict = {}
 		self.showingButtonList = []
 
@@ -167,6 +647,8 @@ class TargetBoard(ui.ThinBoard):
 		self.nameLength = 0
 		self.vid = 0
 		self.isShowButton = False
+		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+			self.race_vnum = 0
 
 	def Destroy(self):
 		self.eventWhisper = None
@@ -175,7 +657,26 @@ class TargetBoard(ui.ThinBoard):
 		self.buttonDict = None
 		self.name = None
 		self.hpGauge = None
+		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+			self.target_details_button = None
+			if getattr(self, "target_details_thinboard", None):
+				self.target_details_thinboard.Destroy()
+				self.target_details_thinboard = None
 		self.__Initialize()
+
+	if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+		def RefreshMonsterInfoBoard(self):
+			if self.target_details_thinboard and self.target_details_thinboard.IsShow():
+				self.target_details_thinboard.Refresh()
+
+		def __OnClickTargetDetailsButton(self):
+			if not self.target_details_thinboard:
+				return
+			net.RequestTargetInfo(self.vid)
+			if self.target_details_thinboard.IsShow():
+				self.target_details_thinboard.Close()
+			else:
+				self.target_details_thinboard.Open(self.race_vnum)
 
 	def OnPressedCloseButton(self):
 		player.ClearTarget()
@@ -183,6 +684,9 @@ class TargetBoard(ui.ThinBoard):
 
 	def Close(self):
 		self.__Initialize()
+		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+			if getattr(self, "target_details_thinboard", None):
+				self.target_details_thinboard.Close()
 		self.Hide()
 
 	def Open(self, vid, name):
@@ -264,6 +768,10 @@ class TargetBoard(ui.ThinBoard):
 		self.name.SetHorizontalAlignCenter()
 		self.name.SetWindowHorizontalAlignCenter()
 		self.hpGauge.Hide()
+		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+			self.target_details_button.Hide()
+			if getattr(self, "target_details_thinboard", None):
+				self.target_details_thinboard.Close()
 		self.SetSize(250, 40)
 
 	def SetTargetVID(self, vid):
@@ -283,6 +791,15 @@ class TargetBoard(ui.ThinBoard):
 			nameFront += "(" + self.GRADE_NAME[grade] + ") "
 
 		self.SetTargetName(nameFront + name)
+
+		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+			race_vnum = nonplayer.GetRaceByVID(vid)
+			if race_vnum >= 101:
+				self.race_vnum = race_vnum
+				text_width, text_height = self.name.GetTextSize()
+				self.target_details_button.SetPosition(text_width + 25, 12)
+				self.target_details_button.SetWindowHorizontalAlignLeft()
+				self.target_details_button.Show()
 
 	def GetTargetVID(self):
 		return self.vid

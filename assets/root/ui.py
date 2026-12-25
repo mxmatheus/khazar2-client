@@ -186,6 +186,20 @@ class Window(object):
 	def GetLocalPosition(self):
 		return wndMgr.GetWindowLocalPosition(self.hWnd)
 
+	def GetLeft(self):
+		x, y = self.GetLocalPosition()
+		return x
+
+	def GetRight(self):
+		return self.GetLeft() + self.GetWidth()
+
+	def GetTop(self):
+		x, y = self.GetLocalPosition()
+		return y
+
+	def GetBottom(self):
+		return self.GetTop() + self.GetHeight()
+
 	def GetGlobalPosition(self):
 		return wndMgr.GetWindowGlobalPosition(self.hWnd)
 
@@ -1865,6 +1879,22 @@ class Board(Window):
 		self.Lines[self.L].SetPosition(0, self.CORNER_HEIGHT)
 		self.Lines[self.T].SetPosition(self.CORNER_WIDTH, 0)
 
+	def ShowCorner(self, corner):
+		self.Corners[corner].Show()
+		self.SetSize(self.GetWidth(), self.GetHeight())
+
+	def HideCorners(self, corner):
+		self.Corners[corner].Hide()
+		self.SetSize(self.GetWidth(), self.GetHeight())
+
+	def ShowLine(self, line):
+		self.Lines[line].Show()
+		self.SetSize(self.GetWidth(), self.GetHeight())
+
+	def HideLine(self, line):
+		self.Lines[line].Hide()
+		self.SetSize(self.GetWidth(), self.GetHeight())
+
 	def MakeBase(self):
 		self.Base = ExpandedImageBox()
 		self.Base.AddFlag("not_pick")
@@ -1996,6 +2026,22 @@ class ThinBoard(Window):
 
 		self.Lines[self.L].SetPosition(0, self.CORNER_HEIGHT)
 		self.Lines[self.T].SetPosition(self.CORNER_WIDTH, 0)
+
+	def ShowCorner(self, corner):
+		self.Corners[corner].Show()
+		self.SetSize(self.GetWidth(), self.GetHeight())
+
+	def HideCorners(self, corner):
+		self.Corners[corner].Hide()
+		self.SetSize(self.GetWidth(), self.GetHeight())
+
+	def ShowLine(self, line):
+		self.Lines[line].Show()
+		self.SetSize(self.GetWidth(), self.GetHeight())
+
+	def HideLine(self, line):
+		self.Lines[line].Hide()
+		self.SetSize(self.GetWidth(), self.GetHeight())
 
 	def __del__(self):
 		Window.__del__(self)

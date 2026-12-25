@@ -988,6 +988,16 @@ class ItemToolTip(ToolTip):
 				self.ShowToolTip()
 			return
 
+		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+			if itemType == item.ITEM_TYPE_SKILLBOOK or itemType == item.ITEM_TYPE_SKILLFORGET:
+				if metinSlot != 0 and metinSlot[0] == 0:
+					self.ClearToolTip()
+					self.SetTitle(item.GetItemName())
+					self.AppendDescription(item.GetItemDescription(), 26)
+					self.AppendDescription(item.GetItemSummary(), 26, self.CONDITION_COLOR)
+					self.ShowToolTip()
+					return
+
 		### Skill Book ###
 		elif 50300 == itemVnum:
 			if 0 != metinSlot:

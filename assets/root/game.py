@@ -1605,6 +1605,11 @@ class GameWindow(ui.ScriptWindow):
 		if self.affectShower:
 			self.affectShower.OnUpdateLovePoint(lovePoint)
 	# END_OF_WEDDING
+
+	if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
+		def BINARY_RefreshTargetMonsterDropInfo(self, raceNum):
+			if self.targetBoard:
+				self.targetBoard.RefreshMonsterInfoBoard()
 	
 	# QUEST_CONFIRM
 	def BINARY_OnQuestConfirm(self, msg, timeout, pid):
