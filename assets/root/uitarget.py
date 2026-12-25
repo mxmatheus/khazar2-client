@@ -445,10 +445,17 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.__AutoAppendTextLine(fmt % value, color)
 
 		def __AppendCheckToggle(self, text, checked, on_toggle):
+			lbl = ui.TextLine()
+			lbl.SetParent(self)
+			lbl.SetText(text)
+			lbl_w, _ = lbl.GetTextSize()
+			total_w = 14 + 6 + lbl_w
+			start_x = max(8, (self.GetWidth() - total_w) // 2)
+
 			border = ui.Bar()
 			border.SetParent(self)
 			border.SetSize(14, 14)
-			border.SetPosition(32, self.height + 1)
+			border.SetPosition(start_x, self.height + 1)
 			border.SetColor(0xFFBBA972 if checked else 0xFF777777)
 			border.Show()
 
@@ -476,10 +483,7 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			hit.SetEvent(ui.__mem_func__(on_toggle))
 			hit.Show()
 
-			lbl = ui.TextLine()
-			lbl.SetParent(self)
-			lbl.SetPosition(52, self.height + 1)
-			lbl.SetText(text)
+			lbl.SetPosition(start_x + 20, self.height + 1)
 			lbl.SetPackedFontColor(0xfffffff1)
 			lbl.SetOutline(True)
 			lbl.Show()
