@@ -250,7 +250,7 @@ class CharacterWindow(ui.ScriptWindow):
 			"ER"		: self.GetChild("ER_IMG"),
 		}
 		for (statKey, statIcon) in list(self.statIconDict.items()):
-			statIcon.SAFE_SetStringEvent("MOUSE_OVER_IN", lambda key=statKey: self.__ShowStatIconToolTip(key))
+			statIcon.eventDict["MOUSE_OVER_IN"] = lambda key=statKey: self.__ShowStatIconToolTip(key)
 			statIcon.SAFE_SetStringEvent("MOUSE_OVER_OUT", self.__HideStatIconToolTip)
 
 		self.skillPageDict = {
