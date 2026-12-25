@@ -2628,6 +2628,7 @@
 90011	Gövde	Lonca binaları için inşaat malzemesi
 90012	Kontrplak	Lonca binaları için inşaat malzemesi
 90013		
+89000	Bronz Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89001	Gümüş Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89002	Altın Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89004	Efsanevi Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.

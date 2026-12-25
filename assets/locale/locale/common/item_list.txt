@@ -6610,6 +6610,7 @@
 53220	ETC	icon/item/53008.tga
 53221	ETC	icon/item/53008.tga
 53026	ETC	icon/item/53026.tga
+89000	ETC	icon/item/89000.tga
 89001	ETC	icon/item/89001.tga
 89002	ETC	icon/item/89002.tga
 89004	ETC	icon/item/89004.tga
