@@ -1495,7 +1495,7 @@
 50263	Bağlama Parşömeni	Bu sözleşmeyle seçtiğin bir obje sıkıca karakterinin ruhuna bağlanır. Bu sözleşme devam ederken objeyle pazarlık yapılamaz, düşürülemez ve sihir uygulanamaz.
 50264	Ayırma Parşömeni	Ruhuna bağlı bir objeyi ruhundan ayırır.
 50265	Altın Futbol Topu	Yuvarlak ve altın renginde top.
-50300	Beceri Kitabı	M1’den G1’e 55 başarılı okuma gerekir. Deneyim harcamaz. Aynı beceri için bekleme süresi 24 saattir.
+50300	Beceri Kitabı	Master beceri seviyesini arttırır.
 50301	Sun zi Savaş Sanatı	3 Savaş stratejisi kitabından biri | Liderlik duygusunu arttırır | Kitap okundukan sonra yok olur.
 50302	Wu zi Savaş Sanatı	3 Savaş stratejisi kitabından biri | Liderlik duygusunu arttırır | Kitap okunduktan sonra yok olur.
 50303	WeiLiao Zi Savaş Sanatı	3 Savaş stratejisi kitabından biri | Liderlik duygusunu arttırır | Kitap okunduktan sonra yok olur.
