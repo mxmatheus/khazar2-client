@@ -2048,7 +2048,7 @@
 70054	Karma Muskası3	Kötü şanstan korunmak için Budistler tarafından kullanılan büyü.
 70056	Nar Suyu+	HP'ni anında 1000 puana çıkaran bir içecek.
 70057	Cesaret Pelerini	Bir zamanlar savaşçıların, birçok canavar çektiği için cesaretlerini kanıtladıkları renkli bir pelerin. Bu eşya satılabilir.
-70058	Işınlama yüzüğü	Bu yüzük seni 50 kez, krallığının içinde istediğin bir yere ışınlar. Satılamaz.
+70058	Işınlanma Yüzüğü	Sağ tıklayıp bir hedef seç. Seviye sınırı ve bekleme süresi olmadan sınırsız kez ışınlanabilirsin. Satılamaz.
 70063	Köstümü dönüştür	Kostümlerinden birinin bonuslarını kaldırır ve yenilerini ekler. Şansın yaver giderse bu arada bonuslarının sayısı değişir. (en fazla 3 olacak kadar)
 70064	Kostümü efsunla	Kostümlerinden birinin bonuslarını kaldırır ve yenilerini ekler.
 70065	Konstüm Bonusu Aktarımı	Bir kostümdeki bonusu başka bir kostüme aktarır. Bu işlemde kostümlerden biri yok edilir.
