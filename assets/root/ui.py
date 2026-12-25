@@ -162,6 +162,20 @@ class Window(object):
 	def Hide(self):
 		wndMgr.Hide(self.hWnd)
 
+	if getattr(app, "__BL_CLIP_MASK__", 0):
+		def SetClippingMaskRect(self, left, top, right, bottom):
+			wndMgr.SetClippingMaskRect(self.hWnd, left, top, right, bottom)
+
+		def SetClippingMaskWindow(self, clipping_mask_window):
+			wndMgr.SetClippingMaskWindow(self.hWnd, clipping_mask_window.hWnd)
+
+	if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):
+		def SetWheelTopWindow(self):
+			wndMgr.SetWheelTopWindow(self.hWnd)
+
+		def ClearWheelTopWindow(self):
+			wndMgr.ClearWheelTopWindow()
+
 	def Lock(self):
 		wndMgr.Lock(self.hWnd)
 
@@ -1115,6 +1129,20 @@ class Button(Window):
 
 	def RegisterWindow(self, layer):
 		self.hWnd = wndMgr.RegisterButton(self, layer)
+
+	def SetListText(self, text, x = 8):
+		if not self.ButtonText:
+			textLine = TextLine()
+			textLine.SetParent(self)
+			textLine.SetPosition(x, self.GetHeight() // 2)
+			textLine.SetVerticalAlignCenter()
+			textLine.SetHorizontalAlignLeft()
+			textLine.Show()
+			self.ButtonText = textLine
+		self.ButtonText.SetText(text)
+
+	def SetRenderingRect(self, left, top, right, bottom):
+		wndMgr.SetRenderingRect(self.hWnd, left, top, right, bottom)
 
 	def SetUpVisual(self, filename):
 		wndMgr.SetUpVisual(self.hWnd, filename)
@@ -2428,6 +2456,89 @@ class SmallThinScrollBar(ScrollBar):
 	def UpdateBarSlot(self):
 		pass
 
+class SliderBar_AdvancedGameOptions(Window):
+	def __init__(self):
+		Window.__init__(self)
+		self.curPos = 1.0
+		self.pageSize = 1.0
+		self.eventChange = None
+		self.__CreateBackGroundImage()
+		self.__CreateCursor()
+		self.__CreatePercentage()
+
+	def __del__(self):
+		Window.__del__(self)
+
+	def __CreateBackGroundImage(self):
+		img = ExpandedImageBox()
+		img.SetParent(self)
+		img.LoadImage("d:/ymir work/ui/game/advanced_game_options/sliderbar.png")
+		img.Show()
+		self.backGroundImage = img
+		self.SetSize(self.backGroundImage.GetWidth(), self.backGroundImage.GetHeight())
+
+	def __CreateCursor(self):
+		cursor = DragButton()
+		cursor.AddFlag("movable")
+		cursor.AddFlag("restrict_y")
+		cursor.SetParent(self)
+		cursor.SetMoveEvent(__mem_func__(self.__OnMove))
+		cursor.SetUpVisual("d:/ymir work/ui/game/advanced_game_options/sliderbar_cursor.png")
+		cursor.SetOverVisual("d:/ymir work/ui/game/advanced_game_options/sliderbar_cursor.png")
+		cursor.SetDownVisual("d:/ymir work/ui/game/advanced_game_options/sliderbar_cursor.png")
+		cursor.Show()
+		self.cursor = cursor
+		self.cursor.SetRestrictMovementArea(0, 0, self.backGroundImage.GetWidth(), 0)
+		self.pageSize = max(1, self.backGroundImage.GetWidth() - self.cursor.GetWidth())
+
+	def __CreatePercentage(self):
+		text = TextLine()
+		text.SetParent(self)
+		text.SetPosition(self.backGroundImage.GetWidth() + 10, 0)
+		(xLocal, yLocal) = self.cursor.GetLocalPosition()
+		self.curPos = float(xLocal) / float(self.pageSize)
+		text.SetText("0%")
+		text.Show()
+		self.percentage = text
+
+	def __OnMove(self):
+		(xLocal, yLocal) = self.cursor.GetLocalPosition()
+		self.curPos = float(xLocal) / float(self.pageSize)
+		self.percentage.SetText(str(int(self.curPos * 100)) + "%")
+		if self.eventChange:
+			self.eventChange()
+
+	def SetSliderPos(self, pos):
+		self.curPos = pos
+		self.cursor.SetPosition(int(self.pageSize * pos), 0)
+		self.percentage.SetText(str(int(self.curPos * 100)) + "%")
+
+	def GetSliderPos(self):
+		return self.curPos
+
+	def SetEvent(self, event):
+		self.eventChange = event
+
+	def Enable(self):
+		self.cursor.Show()
+
+	def Disable(self):
+		self.cursor.Hide()
+
+	def SetBackgroundVisual(self, filename):
+		if self.backGroundImage:
+			self.backGroundImage.LoadImage(filename)
+			self.SetSize(self.backGroundImage.GetWidth(), self.backGroundImage.GetHeight())
+			self.pageSize = max(1, self.backGroundImage.GetWidth() - self.cursor.GetWidth())
+		if self.cursor:
+			self.cursor.SetRestrictMovementArea(0, 0, self.backGroundImage.GetWidth(), 0)
+
+	def SetButtonVisual(self, path, up, over, down):
+		if self.cursor:
+			self.cursor.SetUpVisual(path + up)
+			self.cursor.SetOverVisual(path + over)
+			self.cursor.SetDownVisual(path + down)
+
 class SliderBar(Window):
 
 	def __init__(self):
@@ -3198,6 +3309,11 @@ class PythonScriptLoader(object):
 				parent.Children[Index] = SmallThinScrollBar()
 				parent.Children[Index].SetParent(parent)
 				self.LoadElementScrollBar(parent.Children[Index], ElementValue, parent)
+
+			elif Type == "sliderbar_advancedgameoptions":
+				parent.Children[Index] = SliderBar_AdvancedGameOptions()
+				parent.Children[Index].SetParent(parent)
+				self.LoadElementSliderBar(parent.Children[Index], ElementValue, parent)
 
 			elif Type == "sliderbar":
 				parent.Children[Index] = SliderBar()

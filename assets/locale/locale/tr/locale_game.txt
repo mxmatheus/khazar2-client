@@ -888,3 +888,13 @@ TARGET_INFO_RESIST_WIND	Rüzgar Direnci : %%%d
 TARGET_INFO_RESIST_POISON	Zehir Direnci : %%%d
 
 INVENTORY_DO_YOU_SORT	Envanteri düzenlemek istiyor musun?
+
+NEW_EXCHANGE_ADDED	%s %s ekledi.
+NEW_EXCHANGE_YOU_READY	%s Ticarete hazırsın.
+NEW_EXCHANGE_YOU_ACCEPT	%s Ticareti kabul ettin.
+NEW_EXCHANGE_ACCEPT	%s %s ticareti kabul etti.
+NEW_EXCHANGE_YOU_ABORT	%s Ticareti iptal ettin.
+NEW_EXCHANGE_ABORT	%s %s ticareti iptal etti.
+NEW_EXCHANGE_LEVEL	Lv. %d
+NEW_EXCHANGE_ALERT1	Karşılığında hiçbir şey almadan eşya/yang veriyorsun,
+NEW_EXCHANGE_ALERT2	daha sonra geri alamayacaksın.

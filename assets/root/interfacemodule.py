@@ -937,6 +937,12 @@ class Interface(object):
 		import net
 		net.SendChatPacket("/anti_exp")
 
+	def openSkillChoose(self, raceNum):
+		if not hasattr(self, "wndSkillChoose") or self.wndSkillChoose is None:
+			import uiskillchoose
+			self.wndSkillChoose = uiskillchoose.SkillChoose()
+		self.wndSkillChoose.Open(raceNum)
+
 	def ToggleMessenger(self):
 		if self.wndMessenger.IsShow():
 			self.wndMessenger.Hide()

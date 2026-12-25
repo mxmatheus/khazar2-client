@@ -1501,6 +1501,10 @@ class GameWindow(ui.ScriptWindow):
 			import uiShout
 			self.wndAutoShout = uiShout.ShoutManager()
 		self.wndAutoShout.Toggle()
+
+	def BINARY_SkillChoose(self, raceNum):
+		if self.interface:
+			self.interface.openSkillChoose(raceNum)
 		
 		
 	def UpdateDebugInfo(self):

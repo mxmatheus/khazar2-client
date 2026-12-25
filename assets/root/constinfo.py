@@ -64,6 +64,7 @@ ENABLE_ANTI_EXP = True
 auto_shout_status = 0
 auto_shout_text = ""
 auto_shout_timer = 0
+channel_idx = 1
 
 def GET_ITEM_QUESTION_DIALOG_STATUS():
 	global isItemQuestionDialog

@@ -24,6 +24,7 @@ class SystemDialog(ui.ScriptWindow):
 		self.eventOpenHelpWindow = None
 		self.systemOptionDlg = None
 		self.gameOptionDlg = None
+		self.moveChannelDlg = None
 		
 		
 	def LoadDialog(self):	
@@ -44,6 +45,11 @@ class SystemDialog(ui.ScriptWindow):
 		self.GetChild("help_button").SAFE_SetEvent(self.__ClickHelpButton)
 		self.GetChild("cancel_button").SAFE_SetEvent(self.Close)
 		self.GetChild("mall_button").SAFE_SetEvent(self.__ClickInGameShopButton)
+		if getattr(app, "ENABLE_CHANNEL_SWITCH_SYSTEM", 0):
+			try:
+				self.GetChild("movechannel_button").SAFE_SetEvent(self.__ClickMoveChannelButton)
+			except Exception:
+				pass
 
 	def __LoadSystemMenu_ForPortal(self):
 		pyScrLoader = ui.PythonScriptLoader()
@@ -65,6 +71,10 @@ class SystemDialog(ui.ScriptWindow):
 			
 		if self.systemOptionDlg:
 			self.systemOptionDlg.Destroy()
+
+		if self.moveChannelDlg:
+			self.moveChannelDlg.Close()
+			self.moveChannelDlg = None
 			
 		self.__Initialize()
 
@@ -107,11 +117,21 @@ class SystemDialog(ui.ScriptWindow):
 
 		self.systemOptionDlg.Show()
 
+	def __ClickMoveChannelButton(self):
+		self.Close()
+		if not self.moveChannelDlg:
+			self.moveChannelDlg = MoveChannelDialog()
+		self.moveChannelDlg.Show()
+
 	def __ClickGameOptionButton(self):
 		self.Close()
 
 		if not self.gameOptionDlg:
-			self.gameOptionDlg = uiGameOption.OptionDialog()
+			if getattr(app, "ENABLE_ADVANCED_GAME_OPTIONS", 0):
+				import uiAdvancedGameOptions
+				self.gameOptionDlg = uiAdvancedGameOptions.AdvancedGameOptionsWindow()
+			else:
+				self.gameOptionDlg = uiGameOption.OptionDialog()
 
 		self.gameOptionDlg.Show()
 
@@ -148,6 +168,86 @@ class SystemDialog(ui.ScriptWindow):
 	def OnPressEscapeKey(self):
 		self.Close()
 		return True
+
+class MoveChannelDialog(ui.ScriptWindow):
+	def __init__(self):
+		ui.ScriptWindow.__init__(self)
+		self.StartChannelNumber = 1
+		self.ChangeChannelNumber = 1
+		self.IsShowFlag = False
+		self.__LoadDialog()
+
+	def __del__(self):
+		ui.ScriptWindow.__del__(self)
+
+	def __LoadDialog(self):
+		try:
+			pyScrLoader = ui.PythonScriptLoader()
+			pyScrLoader.LoadScriptFile(self, "UIScript/MoveChannelDialog.py")
+		except Exception:
+			import exception
+			exception.Abort("MoveChannelDialog.__LoadDialog")
+
+		self.ParentBoard = self.GetChild("MoveChannelBoard")
+		self.ChildBoard = self.GetChild("BlackBoard")
+		self.GetChild("MoveChannelTitle").SetCloseEvent(ui.__mem_func__(self.Close))
+
+		self.ChannelList = []
+		cnt = 4
+		self.DlgWidth = 190
+		self.BlackBoardHeight = 23 * cnt + 5 * (cnt - 1) + 13
+		self.DlgHeight = self.BlackBoardHeight + 75
+
+		self.AcceptBtn = ui.MakeButton(self.ParentBoard, 13, self.DlgHeight - 33, "", "d:/ymir work/ui/public/", "acceptbutton00.sub", "acceptbutton01.sub", "acceptbutton02.sub")
+		self.AcceptBtn.SetEvent(ui.__mem_func__(self.AcceptButton))
+		self.CloseBtn = ui.MakeButton(self.ParentBoard, self.DlgWidth - 73, self.DlgHeight - 33, "", "d:/ymir work/ui/public/", "canclebutton00.sub", "canclebutton01.sub", "canclebutton02.sub")
+		self.CloseBtn.SetEvent(ui.__mem_func__(self.Close))
+
+		for i in range(cnt):
+			btn = ui.MakeButton(self.ChildBoard, 8, 6 + i * 28, "", "d:/ymir work/ui/game/myshop_deco/", "select_btn_01.sub", "select_btn_02.sub", "select_btn_03.sub")
+			btn.SetText("Kanal %d" % (i + 1))
+			btn.SetEvent(ui.__mem_func__(self.__SelectChannel), i + 1)
+			self.ChannelList.append(btn)
+
+		self.ParentBoard.SetSize(self.DlgWidth, self.DlgHeight)
+		self.ChildBoard.SetSize(self.DlgWidth - 26, self.BlackBoardHeight)
+		self.SetSize(self.DlgWidth, self.DlgHeight)
+		self.UpdateRect()
+
+	def __SelectChannel(self, idx):
+		if idx < 1 or idx > len(self.ChannelList):
+			idx = 1
+		self.ChangeChannelNumber = idx
+		for btn in self.ChannelList:
+			btn.SetUp()
+			btn.Enable()
+		self.ChannelList[idx - 1].Down()
+		self.ChannelList[idx - 1].Disable()
+
+	def AcceptButton(self):
+		if self.ChangeChannelNumber == self.StartChannelNumber:
+			return
+		net.SendChatPacket("/channel " + str(self.ChangeChannelNumber))
+		self.Close()
+
+	def Show(self):
+		ui.ScriptWindow.Show(self)
+		self.StartChannelNumber = getattr(constInfo, "channel_idx", 1)
+		self.__SelectChannel(self.StartChannelNumber)
+		self.SetCenterPosition()
+		self.SetTop()
+		self.IsShowFlag = True
+
+	def Close(self):
+		self.Hide()
+		self.IsShowFlag = False
+
+	def OnPressEscapeKey(self):
+		self.Close()
+		return True
+
+	def IsShowWindow(self):
+		return self.IsShowFlag
 
 if __name__ == "__main__":
 
