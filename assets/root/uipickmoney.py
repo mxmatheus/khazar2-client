@@ -10,6 +10,8 @@ class PickMoneyDialog(ui.ScriptWindow):
 		self.unitValue = 1
 		self.maxValue = 0
 		self.eventAccept = 0
+		self.isMultiSplit = False
+		self.multiSplitCheckBox = None
 
 	def __del__(self):
 		ui.ScriptWindow.__del__(self)
@@ -38,6 +40,18 @@ class PickMoneyDialog(ui.ScriptWindow):
 		self.cancelButton.SetEvent(ui.__mem_func__(self.Close))
 		self.board.SetCloseEvent(ui.__mem_func__(self.Close))
 
+		self.multiSplitCheckBox = ui.CheckBoxRefine()
+		self.multiSplitCheckBox.SetParent(self.board)
+		self.multiSplitCheckBox.SetPosition(22, 59)
+		self.multiSplitCheckBox.SetTextInfo("Toplu ayır")
+		self.multiSplitCheckBox.SetCheckStatus(False)
+		self.multiSplitCheckBox.SetEvent(ui.__mem_func__(self.__OnToggleMultiSplit), "ON_CHECK", True)
+		self.multiSplitCheckBox.SetEvent(ui.__mem_func__(self.__OnToggleMultiSplit), "ON_UNCKECK", False)
+		self.multiSplitCheckBox.Hide()
+
+	def __OnToggleMultiSplit(self, eventType, flag):
+		self.isMultiSplit = flag
+
 	def Destroy(self):
 		self.ClearDictionary()
 		self.eventAccept = 0
@@ -45,6 +59,8 @@ class PickMoneyDialog(ui.ScriptWindow):
 		self.pickValueEditLine = 0		
 		self.acceptButton = 0
 		self.cancelButton = 0
+		self.multiSplitCheckBox = None
+		self.isMultiSplit = False
 		self.board = None
 
 	def SetTitleName(self, text):
@@ -56,7 +72,23 @@ class PickMoneyDialog(ui.ScriptWindow):
 	def SetMax(self, max):
 		self.pickValueEditLine.SetMax(max)
 
-	def Open(self, maxValue, unitValue = 1):
+	def Open(self, maxValue, unitValue = 1, enableMultiSplit = False):
+		self.isMultiSplit = False
+		if self.multiSplitCheckBox:
+			self.multiSplitCheckBox.SetCheckStatus(False)
+			if enableMultiSplit:
+				self.SetSize(170, 114)
+				self.board.SetSize(170, 114)
+				self.acceptButton.SetPosition(170/2 - 61 - 5, 82)
+				self.cancelButton.SetPosition(170/2 + 5, 82)
+				self.multiSplitCheckBox.Show()
+			else:
+				self.SetSize(170, 90)
+				self.board.SetSize(170, 90)
+				self.acceptButton.SetPosition(170/2 - 61 - 5, 58)
+				self.cancelButton.SetPosition(170/2 + 5, 58)
+				self.multiSplitCheckBox.Hide()
+
 		width = self.GetWidth()
 		(mouseX, mouseY) = wndMgr.GetMousePosition()
 
@@ -96,6 +128,11 @@ class PickMoneyDialog(ui.ScriptWindow):
 
 			money = int(text)
 			money = min(money, self.maxValue)
+
+			if self.multiSplitCheckBox and self.multiSplitCheckBox.IsShow():
+				self.isMultiSplit = bool(self.multiSplitCheckBox.GetCheckStatus())
+			else:
+				self.isMultiSplit = False
 
 			if money > 0:
 				if self.eventAccept:

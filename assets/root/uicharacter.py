@@ -44,6 +44,7 @@ class CharacterWindow(ui.ScriptWindow):
 
 	SKILL_GROUP_NAME_DICT = {}
 	STAT_DESCRIPTION = {}
+	STAT_ICON_TOOLTIP = {}
 	STAT_MINUS_DESCRIPTION = ""
 
 	@staticmethod
@@ -59,6 +60,22 @@ class CharacterWindow(ui.ScriptWindow):
 			"INT" : localeInfo.STAT_TOOLTIP_INT,
 			"STR" : localeInfo.STAT_TOOLTIP_STR,
 			"DEX" : localeInfo.STAT_TOOLTIP_DEX,
+		}
+		CharacterWindow.STAT_ICON_TOOLTIP = {
+			"HTH"	: (getattr(localeInfo, "CHARACTER_HTH", "Canlılık (VIT)"), localeInfo.STAT_TOOLTIP_CON),
+			"INT"	: (getattr(localeInfo, "CHARACTER_INT", "Zeka (INT)"), localeInfo.STAT_TOOLTIP_INT),
+			"STR"	: (getattr(localeInfo, "CHARACTER_STR", "Güç (STR)"), localeInfo.STAT_TOOLTIP_STR),
+			"DEX"	: (getattr(localeInfo, "CHARACTER_DEX", "Çeviklik (DEX)"), localeInfo.STAT_TOOLTIP_DEX),
+			"HEL"	: ("HP (Hayat Puanı)", "Maksimum HP miktarını gösterir."),
+			"SP"	: ("SP (Büyü Puanı)", "Beceriler için gereken maksimum SP miktarını gösterir."),
+			"ATT"	: ("Saldırı Değeri", "Fiziksel saldırı gücü aralığını gösterir."),
+			"DEF"	: ("Savunma", "Alınan fiziksel hasarı azaltır."),
+			"MSPD"	: ("Hareket Hızı", "Karakterin yürüme ve koşma hızını belirler."),
+			"ASPD"	: ("Saldırı Hızı", "Silahla yapılan saldırıların hızını belirler."),
+			"CSPD"	: ("Büyü Hızı", "Becerilerin bekleme süresini azaltır."),
+			"MATT"	: ("Büyülü Saldırı Değeri", "Büyü becerilerinin hasar gücünü belirler."),
+			"MDEF"	: ("Büyü Savunması", "Alınan büyü hasarını azaltır."),
+			"ER"	: ("Savuşturma Değeri", "Alınan fiziksel hasarı azaltma oranını etkiler."),
 		}
 		CharacterWindow.STAT_MINUS_DESCRIPTION = localeInfo.STAT_MINUS_DESCRIPTION
 
@@ -215,6 +232,26 @@ class CharacterWindow(ui.ScriptWindow):
 			"STR-"		: self.GetChild("STR_Minus"),
 			"DEX-"		: self.GetChild("DEX_Minus"),
 		}
+
+		self.statIconDict = {
+			"HTH"		: self.GetChild("HTH_IMG"),
+			"INT"		: self.GetChild("INT_IMG"),
+			"STR"		: self.GetChild("STR_IMG"),
+			"DEX"		: self.GetChild("DEX_IMG"),
+			"HEL"		: self.GetChild("HEL_IMG"),
+			"SP"		: self.GetChild("SP_IMG"),
+			"ATT"		: self.GetChild("ATT_IMG"),
+			"DEF"		: self.GetChild("DEF_IMG"),
+			"MSPD"		: self.GetChild("MSPD_IMG"),
+			"ASPD"		: self.GetChild("ASPD_IMG"),
+			"CSPD"		: self.GetChild("CSPD_IMG"),
+			"MATT"		: self.GetChild("MATT_IMG"),
+			"MDEF"		: self.GetChild("MDEF_IMG"),
+			"ER"		: self.GetChild("ER_IMG"),
+		}
+		for (statKey, statIcon) in list(self.statIconDict.items()):
+			statIcon.SAFE_SetStringEvent("MOUSE_OVER_IN", lambda key=statKey: self.__ShowStatIconToolTip(key))
+			statIcon.SAFE_SetStringEvent("MOUSE_OVER_OUT", self.__HideStatIconToolTip)
 
 		self.skillPageDict = {
 			"ACTIVE" : self.GetChild("Skill_Active_Slot"),
@@ -1138,6 +1175,23 @@ class CharacterWindow(ui.ScriptWindow):
 
 	def __HideAlignmentToolTip(self):
 		self.toolTipAlignment.HideToolTip()
+
+	def __ShowStatIconToolTip(self, statKey):
+		if not self.toolTip:
+			return
+		info = self.STAT_ICON_TOOLTIP.get(statKey)
+		if not info:
+			return
+		title, desc = info
+		self.toolTip.ClearToolTip()
+		self.toolTip.SetTitle(title)
+		self.toolTip.AutoAppendTextLine(desc)
+		self.toolTip.AlignHorizonalCenter()
+		self.toolTip.ShowToolTip()
+
+	def __HideStatIconToolTip(self):
+		if self.toolTip:
+			self.toolTip.HideToolTip()
 
 	def RefreshCharacter(self):
 

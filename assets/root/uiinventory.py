@@ -553,11 +553,19 @@ class InventoryWindow(ui.ScriptWindow):
 			self.dlgPickMoney.SetMax(7) # Fixed inventory 990000 limit bug
 
 	def OnPickMoney(self, money):
+		self.multiSplitMode = False
+		self.multiSplitCount = 0
 		mouseModule.mouseController.AttachMoney(self, player.SLOT_TYPE_INVENTORY, money)
 
 	def OnPickItem(self, count):
 		itemSlotIndex = self.dlgPickMoney.itemGlobalSlotIndex
 		selectedItemVNum = player.GetItemIndex(itemSlotIndex)
+		if getattr(self.dlgPickMoney, "isMultiSplit", False):
+			self.multiSplitMode = True
+			self.multiSplitCount = count
+		else:
+			self.multiSplitMode = False
+			self.multiSplitCount = 0
 		mouseModule.mouseController.AttachObject(self, player.SLOT_TYPE_INVENTORY, itemSlotIndex, selectedItemVNum, count)
 
 	def __InventoryLocalSlotPosToGlobalSlotPos(self, local):
@@ -719,7 +727,25 @@ class InventoryWindow(ui.ScriptWindow):
 			if player.SLOT_TYPE_INVENTORY == attachedSlotType:
 				itemCount = player.GetItemCount(attachedSlotPos)
 				attachedCount = mouseModule.mouseController.GetAttachedItemCount()
-				self.__SendMoveItemPacket(attachedSlotPos, selectedSlotPos, attachedCount)
+				if getattr(self, "multiSplitMode", False) and getattr(self, "multiSplitCount", 0) > 0:
+					splitCount = self.multiSplitCount
+					self.multiSplitMode = False
+					self.multiSplitCount = 0
+					if itemCount > splitCount:
+						remaining = itemCount
+						totalSlots = getattr(player, "INVENTORY_SLOT_COUNT", player.INVENTORY_PAGE_SIZE * getattr(player, "INVENTORY_PAGE_COUNT", 2))
+						for dstPos in range(selectedSlotPos, totalSlots):
+							if remaining <= splitCount:
+								break
+							if dstPos == attachedSlotPos:
+								continue
+							if player.GetItemIndex(dstPos) == 0:
+								self.__SendMoveItemPacket(attachedSlotPos, dstPos, splitCount)
+								remaining -= splitCount
+					else:
+						self.__SendMoveItemPacket(attachedSlotPos, selectedSlotPos, attachedCount)
+				else:
+					self.__SendMoveItemPacket(attachedSlotPos, selectedSlotPos, attachedCount)
 
 				if item.IsRefineScroll(attachedItemIndex):
 					self.wndItem.SetUseMode(False)
@@ -751,6 +777,8 @@ class InventoryWindow(ui.ScriptWindow):
 		itemSlotIndex = self.__InventoryLocalSlotPosToGlobalSlotPos(itemSlotIndex)
 
 		if mouseModule.mouseController.isAttached():
+			self.multiSplitMode = False
+			self.multiSplitCount = 0
 			attachedSlotType = mouseModule.mouseController.GetAttachedType()
 			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
 			attachedItemVID = mouseModule.mouseController.GetAttachedItemIndex()
@@ -779,7 +807,7 @@ class InventoryWindow(ui.ScriptWindow):
 				if itemCount > 1:
 					self.dlgPickMoney.SetTitleName(localeInfo.PICK_ITEM_TITLE)
 					self.dlgPickMoney.SetAcceptEvent(ui.__mem_func__(self.OnPickItem))
-					self.dlgPickMoney.Open(itemCount)
+					self.dlgPickMoney.Open(itemCount, 1, True)
 					self.dlgPickMoney.itemGlobalSlotIndex = itemSlotIndex
 				#else:
 					#selectedItemVNum = player.GetItemIndex(itemSlotIndex)
