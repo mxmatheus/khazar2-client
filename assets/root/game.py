@@ -1503,6 +1503,8 @@ class GameWindow(ui.ScriptWindow):
 		self.wndAutoShout.Toggle()
 
 	def BINARY_SkillChoose(self, raceNum):
+		if net.GetMainActorSkillGroup() != 0:
+			return
 		if self.interface:
 			self.interface.openSkillChoose(raceNum)
 		

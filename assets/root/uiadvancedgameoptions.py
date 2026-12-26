@@ -1397,7 +1397,7 @@ class ScrollBarNew(ui.Window):
 		(xLocal, yLocal) = self.middleBar.GetLocalPosition()
 		self.curPos = float(yLocal - self.SCROLL_BTN_YDIST) / float(self.pageSize)
 		if self.eventScroll:
-			apply(self.eventScroll, self.eventArgs)
+			self.eventScroll(*self.eventArgs)
 	def OnMouseLeftButtonDown(self):
 		(xMouseLocalPosition, yMouseLocalPosition) = self.GetMouseLocalPosition()
 		newPos = float(yMouseLocalPosition) / float(self.GetHeight())
