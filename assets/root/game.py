@@ -366,6 +366,8 @@ class GameWindow(ui.ScriptWindow):
 		#onPressKeyDict[app.DIK_B]			= lambda state = "EMOTICON": self.interface.ToggleCharacterWindow(state)
 		onPressKeyDict[app.DIK_N]			= lambda state = "QUEST": self.interface.ToggleCharacterWindow(state)
 		onPressKeyDict[app.DIK_I]			= lambda: self.interface.ToggleInventoryWindow()
+		if getattr(app, "WJ_SPLIT_INVENTORY_SYSTEM", 0):
+			onPressKeyDict[app.DIK_K]		= lambda: self.interface.ToggleExtendedInventoryWindow()
 		onPressKeyDict[app.DIK_O]			= lambda: self.interface.ToggleDragonSoulWindowWithNoInfo()
 		onPressKeyDict[app.DIK_M]			= lambda: self.interface.PressMKey()
 		#onPressKeyDict[app.DIK_H]			= lambda: self.interface.OpenHelpWindow()
@@ -1940,6 +1942,10 @@ class GameWindow(ui.ScriptWindow):
 			"SkillBookProgress"		: self.__SkillBookProgress,
 			"ConsoleEnable"			: self.__Console_Enable,
 			"DayMode"				: self.__DayMode_Update, 
+			"refreshinven"			: self.Update_inventory_ref,
+			"update_envanter_lazim"	: self.Update_inventory_lazim,
+			"bkekranac"				: self.OpenBkDialog,
+			"ruhtasiekranac"		: self.OpenRuhTasiDialog,
 			"PRESERVE_DayMode"		: self.__PRESERVE_DayMode_Update, 
 			"CloseRestartWindow"	: self.__RestartDialog_Close,
 			"OpenPrivateShop"		: self.__PrivateShop_Open,
@@ -2309,4 +2315,31 @@ class GameWindow(ui.ScriptWindow):
 
 	def	SkillClearCoolTime(self, slotIndex):
 		self.interface.SkillClearCoolTime(slotIndex)
+
+	def Update_inventory_ref(self):
+		if self.interface:
+			self.interface.SetInventoryPageKilit()
+
+	def Update_inventory_lazim(self, lazim):
+		self.wndPopupDialog = uiCommon.PopupDialog()
+		self.wndPopupDialog.SetText(str(lazim) + " " + localeInfo.ENVANTER_ANAH_LAZIM)
+		self.wndPopupDialog.Open()
+
+	def OpenBkDialog(self):
+		if not getattr(app, "ENABLE_SKILL_BOOK_READING", 0):
+			return
+		import uiBKOku
+		if not getattr(self, "wndBkOku", None):
+			self.wndBkOku = uiBKOku.BKOku()
+		self.wndBkOku.Show()
+		self.wndBkOku.SetTop()
+
+	def OpenRuhTasiDialog(self):
+		if not getattr(app, "ENABLE_SPIRIT_STONE_READING", 0):
+			return
+		import uiRuhTasi
+		if not getattr(self, "wndRuhTasi", None):
+			self.wndRuhTasi = uiRuhTasi.RuhTasi()
+		self.wndRuhTasi.Show()
+		self.wndRuhTasi.SetTop()
 

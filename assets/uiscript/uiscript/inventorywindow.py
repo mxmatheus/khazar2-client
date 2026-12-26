@@ -1,7 +1,7 @@
 import uiScriptLocale
 import item
 
-EQUIPMENT_START_INDEX = 90
+EQUIPMENT_START_INDEX = 180
 
 window = {
 	"name" : "InventoryWindow",
@@ -228,9 +228,9 @@ window = {
 					"x" : 10,
 					"y" : 33 + 191,
 
-					"default_image" : "d:/ymir work/ui/game/windows/tab_button_large_01.sub",
-					"over_image" : "d:/ymir work/ui/game/windows/tab_button_large_02.sub",
-					"down_image" : "d:/ymir work/ui/game/windows/tab_button_large_03.sub",
+					"default_image" : "d:/ymir work/ui/game/windows/tab_button_small_01.sub",
+					"over_image" : "d:/ymir work/ui/game/windows/tab_button_small_02.sub",
+					"down_image" : "d:/ymir work/ui/game/windows/tab_button_small_03.sub",
 					"tooltip_text" : uiScriptLocale.INVENTORY_PAGE_BUTTON_TOOLTIP_1,
 
 					"children" :
@@ -252,12 +252,12 @@ window = {
 					"name" : "Inventory_Tab_02",
 					"type" : "radio_button",
 
-					"x" : 10 + 78,
+					"x" : 10 + 39,
 					"y" : 33 + 191,
 
-					"default_image" : "d:/ymir work/ui/game/windows/tab_button_large_01.sub",
-					"over_image" : "d:/ymir work/ui/game/windows/tab_button_large_02.sub",
-					"down_image" : "d:/ymir work/ui/game/windows/tab_button_large_03.sub",
+					"default_image" : "d:/ymir work/ui/game/windows/tab_button_small_01.sub",
+					"over_image" : "d:/ymir work/ui/game/windows/tab_button_small_02.sub",
+					"down_image" : "d:/ymir work/ui/game/windows/tab_button_small_03.sub",
 					"tooltip_text" : uiScriptLocale.INVENTORY_PAGE_BUTTON_TOOLTIP_2,
 
 					"children" :
@@ -272,6 +272,60 @@ window = {
 							"all_align" : "center",
 
 							"text" : "II",
+						},
+					),
+				},
+				{
+					"name" : "Inventory_Tab_03",
+					"type" : "radio_button",
+
+					"x" : 10 + 78,
+					"y" : 33 + 191,
+
+					"default_image" : "d:/ymir work/ui/game/windows/tab_button_small_01.sub",
+					"over_image" : "d:/ymir work/ui/game/windows/tab_button_small_02.sub",
+					"down_image" : "d:/ymir work/ui/game/windows/tab_button_small_03.sub",
+					"tooltip_text" : uiScriptLocale.INVENTORY_PAGE_BUTTON_TOOLTIP_3,
+
+					"children" :
+					(
+						{
+							"name" : "Inventory_Tab_03_Print",
+							"type" : "text",
+
+							"x" : 0,
+							"y" : 0,
+
+							"all_align" : "center",
+
+							"text" : "III",
+						},
+					),
+				},
+				{
+					"name" : "Inventory_Tab_04",
+					"type" : "radio_button",
+
+					"x" : 10 + 117,
+					"y" : 33 + 191,
+
+					"default_image" : "d:/ymir work/ui/game/windows/tab_button_small_01.sub",
+					"over_image" : "d:/ymir work/ui/game/windows/tab_button_small_02.sub",
+					"down_image" : "d:/ymir work/ui/game/windows/tab_button_small_03.sub",
+					"tooltip_text" : uiScriptLocale.INVENTORY_PAGE_BUTTON_TOOLTIP_4,
+
+					"children" :
+					(
+						{
+							"name" : "Inventory_Tab_04_Print",
+							"type" : "text",
+
+							"x" : 0,
+							"y" : 0,
+
+							"all_align" : "center",
+
+							"text" : "IV",
 						},
 					),
 				},
@@ -291,6 +345,97 @@ window = {
 					"y_step" : 32,
 
 					"image" : "d:/ymir work/ui/public/Slot_Base.sub"
+				},
+				# Extendable inventory lock rows (pages 3 & 4)
+				{
+					"name":"engel_01_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_01_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
+				},
+				{
+					"name":"engel_02_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319 - 32,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_02_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319 - 32,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
+				},
+				{
+					"name":"engel_03_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319 - 64,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_03_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319 - 64,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
+				},
+				{
+					"name":"engel_04_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319 - 96,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_04_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319 - 96,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
+				},
+				{
+					"name":"engel_05_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319 - 128,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_05_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319 - 128,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
+				},
+				{
+					"name":"engel_06_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319 - 160,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_06_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319 - 160,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
+				},
+				{
+					"name":"engel_07_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319 - 192,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_07_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319 - 192,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
+				},
+				{
+					"name":"engel_08_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319 - 224,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_08_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319 - 224,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
+				},
+				{
+					"name":"engel_09_open", "type":"button", "vertical_align":"bottom", "x":8, "y":319 - 256,
+					"default_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"over_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+					"down_image":"d:/ymir work/ui/ex_inven_cover_button_open.sub",
+				},
+				{
+					"name":"engel_09_close", "type":"image", "vertical_align":"bottom", "x":8, "y":319 - 256,
+					"image":"d:/ymir work/ui/ex_inven_cover_button_close.sub",
 				},
 
 				## Print
