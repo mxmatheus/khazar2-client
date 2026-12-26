@@ -305,4 +305,5 @@ def ValidateObject(vnum):
 	return False
 
 envanter = 0
+K_INVENTORY_OPEN_WITH_NORMAL = 1
 

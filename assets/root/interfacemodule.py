@@ -177,6 +177,10 @@ class Interface(object):
 		wndCharacter = uiCharacter.CharacterWindow()
 		wndInventory = uiInventory.InventoryWindow()
 		wndInventory.BindInterfaceClass(self)
+		wndExtendedInventory = None
+		if getattr(app, "WJ_SPLIT_INVENTORY_SYSTEM", 0):
+			wndExtendedInventory = uiInventory.ExtendedInventoryWindow()
+			wndExtendedInventory.BindInterfaceClass(self)
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			wndDragonSoul = uiDragonSoul.DragonSoulWindow()	
 			wndDragonSoul.BindInterfaceClass(self)
@@ -198,6 +202,7 @@ class Interface(object):
 		
 		self.wndCharacter = wndCharacter
 		self.wndInventory = wndInventory
+		self.wndExtendedInventory = wndExtendedInventory
 		self.wndDragonSoul = wndDragonSoul
 		self.wndDragonSoulRefine = wndDragonSoulRefine
 		self.wndMiniMap = wndMiniMap
@@ -316,6 +321,8 @@ class Interface(object):
 		self.wndMessenger.InitializeHandler()
 
 		self.wndInventory.SetItemToolTip(self.tooltipItem)
+		if getattr(self, "wndExtendedInventory", None):
+			self.wndExtendedInventory.SetItemToolTip(self.tooltipItem)
 
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.SetItemToolTip(self.tooltipItem)
@@ -384,6 +391,10 @@ class Interface(object):
 
 		if self.wndChat:
 			self.wndChat.Destroy()
+
+		if getattr(self, "wndExtendedInventory", None):
+			self.wndExtendedInventory.Destroy()
+			self.wndExtendedInventory = None
 
 		if self.wndTaskBar:
 			self.wndTaskBar.Destroy()
@@ -594,6 +605,8 @@ class Interface(object):
 	def RefreshInventory(self):
 		self.wndTaskBar.RefreshQuickSlot()
 		self.wndInventory.RefreshItemSlot()
+		if getattr(self, "wndExtendedInventory", None):
+			self.wndExtendedInventory.RefreshItemSlot()
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.RefreshItemSlot()
 
@@ -1014,9 +1027,26 @@ class Interface(object):
 			if False == self.wndInventory.IsShow():
 				self.wndInventory.Show()
 				self.wndInventory.SetTop()
+				if getattr(constInfo, "K_INVENTORY_OPEN_WITH_NORMAL", 1) and getattr(self, "wndExtendedInventory", None):
+					ix, iy = self.wndInventory.GetGlobalPosition()
+					self.wndExtendedInventory.SetPosition(max(0, ix - 178), iy)
+					self.wndExtendedInventory.Show()
+					self.wndExtendedInventory.SetTop()
 			else:
 				self.wndInventory.OverOutItem()
 				self.wndInventory.Close()
+				if getattr(constInfo, "K_INVENTORY_OPEN_WITH_NORMAL", 1) and getattr(self, "wndExtendedInventory", None) and self.wndExtendedInventory.IsShow():
+					self.wndExtendedInventory.Close()
+
+	def ToggleExtendedInventoryWindow(self):
+		if not getattr(app, "WJ_SPLIT_INVENTORY_SYSTEM", 0):
+			return
+		if False == player.IsObserverMode() and getattr(self, "wndExtendedInventory", None):
+			if False == self.wndExtendedInventory.IsShow():
+				self.wndExtendedInventory.Show()
+				self.wndExtendedInventory.SetTop()
+			else:
+				self.wndExtendedInventory.Close()
 	
 	def ToggleExpandedButton(self):
 		if False == player.IsObserverMode():

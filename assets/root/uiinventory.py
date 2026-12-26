@@ -1434,4 +1434,264 @@ class InventoryWindow(ui.ScriptWindow):
 		if self.wndBelt:
 #			print "Belt Global Pos : ", self.wndBelt.GetGlobalPosition()
 			self.wndBelt.AdjustPositionAndSize()
+
+
+class ExtendedInventoryWindow(ui.ScriptWindow):
+	CATEGORY_CONFIG = (
+		("SkillBookButton", "SKILL_BOOK_INVENTORY_SLOT_START", "SLOT_TYPE_SKILL_BOOK_INVENTORY"),
+		("UpgradeItemsButton", "UPGRADE_ITEMS_INVENTORY_SLOT_START", "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY"),
+		("StoneButton", "STONE_INVENTORY_SLOT_START", "SLOT_TYPE_STONE_INVENTORY"),
+		("BoxButton", "BOX_INVENTORY_SLOT_START", "SLOT_TYPE_BOX_INVENTORY"),
+		("EfsunButton", "EFSUN_INVENTORY_SLOT_START", "SLOT_TYPE_EFSUN_INVENTORY"),
+		("CicekButton", "CICEK_INVENTORY_SLOT_START", "SLOT_TYPE_CICEK_INVENTORY"),
+	)
+
+	def __init__(self):
+		ui.ScriptWindow.__init__(self)
+		self.isLoaded = 0
+		self.interface = None
+		self.tooltipItem = None
+		self.pageIndex = 0
+		self.categoryIndex = 0
+		self.wndItem = None
+		self.dlgPickMoney = None
+		self.infoButton = None
+		self.infoToolTip = None
+		self.pageTabs = []
+		self.categoryBtns = []
+		self.__LoadWindow()
+
+	def __del__(self):
+		ui.ScriptWindow.__del__(self)
+
+	def BindInterfaceClass(self, interface):
+		self.interface = interface
+
+	def SetItemToolTip(self, tooltipItem):
+		self.tooltipItem = tooltipItem
+
+	def __LoadWindow(self):
+		if self.isLoaded == 1:
+			return
+		self.isLoaded = 1
+		try:
+			pyScrLoader = ui.PythonScriptLoader()
+			pyScrLoader.LoadScriptFile(self, "UIScript/ExtendedInventoryWindow.py")
+		except Exception:
+			import exception
+			exception.Abort("ExtendedInventoryWindow.LoadWindow.LoadObject")
+
+		try:
+			self.GetChild("TitleBar").SetCloseEvent(ui.__mem_func__(self.Close))
+			self.wndItem = self.GetChild("ItemSlot")
+			self.sortInventoryButton = self.GetChild2("SortInventoryButton")
+			if self.sortInventoryButton:
+				self.sortInventoryButton.SetEvent(ui.__mem_func__(self.ClickSortInventoryButton))
+			self.openWithNormalCheck = self.GetChild2("OpenWithNormalInvCheck")
+			if self.openWithNormalCheck:
+				self.openWithNormalCheck.SetToggleUpEvent(ui.__mem_func__(self.__OnToggleOpenWithNormal))
+				self.openWithNormalCheck.SetToggleDownEvent(ui.__mem_func__(self.__OnToggleOpenWithNormal))
+				if getattr(constInfo, "K_INVENTORY_OPEN_WITH_NORMAL", 1):
+					self.openWithNormalCheck.Down()
+				else:
+					self.openWithNormalCheck.SetUp()
+			self.infoButton = self.GetChild2("MalzemeDeposuInfo")
+			if self.infoButton:
+				import uiToolTip
+				self.infoToolTip = uiToolTip.ToolTip()
+				self.infoToolTip.Hide()
+				self.infoButton.SetOverEvent(ui.__mem_func__(self.__ShowInfoToolTip))
+				self.infoButton.SetOverOutEvent(ui.__mem_func__(self.__HideInfoToolTip))
+			self.dlgPickMoney = uiPickMoney.PickMoneyDialog()
+			self.dlgPickMoney.LoadDialog()
+			self.dlgPickMoney.Hide()
+			self.pageTabs = [
+				self.GetChild("Inventory_Tab_01"),
+				self.GetChild("Inventory_Tab_02"),
+				self.GetChild("Inventory_Tab_03"),
+			]
+			self.categoryBtns = [self.GetChild(cfg[0]) for cfg in self.CATEGORY_CONFIG]
+		except Exception:
+			import exception
+			exception.Abort("ExtendedInventoryWindow.LoadWindow.BindObject")
+
+		for i, tab in enumerate(self.pageTabs):
+			tab.SetEvent(lambda arg=i: self.SetInventoryPage(arg))
+		for i, btn in enumerate(self.categoryBtns):
+			btn.SetEvent(lambda arg=i: self.SetCategory(arg))
+
+		self.wndItem.SetSelectEmptySlotEvent(ui.__mem_func__(self.SelectEmptySlot))
+		self.wndItem.SetSelectItemSlotEvent(ui.__mem_func__(self.SelectItemSlot))
+		self.wndItem.SetUnselectItemSlotEvent(ui.__mem_func__(self.UseItemSlot))
+		self.wndItem.SetUseSlotEvent(ui.__mem_func__(self.UseItemSlot))
+		self.wndItem.SetOverInItemEvent(ui.__mem_func__(self.OverInItem))
+		self.wndItem.SetOverOutItemEvent(ui.__mem_func__(self.OverOutItem))
+
+		self.SetCategory(0)
+		self.SetInventoryPage(0)
+
+	def Destroy(self):
+		self.ClearDictionary()
+		self.tooltipItem = None
+		self.interface = None
+		self.wndItem = None
+		self.pageTabs = []
+		self.categoryBtns = []
+
+	def Show(self):
+		self.__LoadWindow()
+		self.RefreshItemSlot()
+		ui.ScriptWindow.Show(self)
+		self.SetTop()
+
+	def Close(self):
+		if self.tooltipItem:
+			self.tooltipItem.HideToolTip()
+		self.Hide()
+
+	def OnPressEscapeKey(self):
+		self.Close()
+		return True
+
+	def ClickSortInventoryButton(self):
+		net.SendChatPacket("/sort_k_inventory %d" % self.categoryIndex)
+
+	def __OnToggleOpenWithNormal(self):
+		if self.openWithNormalCheck:
+			constInfo.K_INVENTORY_OPEN_WITH_NORMAL = 1 if self.openWithNormalCheck.IsDown() else 0
+
+	def __ShowInfoToolTip(self):
+		if not self.infoToolTip:
+			return
+		self.infoToolTip.ClearToolTip()
+		self.infoToolTip.SetTitle(getattr(localeInfo, "MALZEME_DEPOSU", "Bilgi:"))
+		self.infoToolTip.AppendTextLine(getattr(localeInfo, "BK_ENVANTER_TEXT1", "Bu envanter, normal envanterden bağımsız çalışır."))
+		self.infoToolTip.AppendTextLine(getattr(localeInfo, "BK_ENVANTER_TEXT2", "Bu envanterden, normal envantere nesneyi sürükleyemezsin."))
+		self.infoToolTip.AppendTextLine(getattr(localeInfo, "BK_ENVANTER_TEXT3", "Ayrıca normal envanterden bu envanterede nesne sürükleyemezsin."))
+		self.infoToolTip.AppendTextLine(getattr(localeInfo, "BK_ENVANTER_TEXT4", "Her nesnenin kendine özel bölmesi vardır."))
+		self.infoToolTip.AppendTextLine(getattr(localeInfo, "BK_ENVANTER_TEXT5", "Her bölmeninde kendine ait 3 adet stoklaması mevcuttur."))
+		self.infoToolTip.ShowToolTip()
+
+	def __HideInfoToolTip(self):
+		if self.infoToolTip:
+			self.infoToolTip.HideToolTip()
+
+	def __OnSplitItem(self, count):
+		if count <= 0:
+			return
+		slotPos = self.dlgPickMoney.slotIndex
+		itemVnum = player.GetItemIndex(slotPos)
+		if itemVnum:
+			mouseModule.mouseController.AttachObject(self, self._GetSlotType(), slotPos, itemVnum, count)
+
+	def _GetCategoryStart(self):
+		return getattr(item, self.CATEGORY_CONFIG[self.categoryIndex][1], 0)
+
+	def _GetSlotType(self):
+		return getattr(player, self.CATEGORY_CONFIG[self.categoryIndex][2], player.SLOT_TYPE_INVENTORY)
+
+	def _LocalToGlobal(self, localSlot):
+		return self._GetCategoryStart() + self.pageIndex * player.INVENTORY_PAGE_SIZE + localSlot
+
+	def SetCategory(self, idx):
+		self.categoryIndex = idx
+		for i, btn in enumerate(self.categoryBtns):
+			btn.Down() if i == idx else btn.SetUp()
+		self.RefreshItemSlot()
+
+	def SetInventoryPage(self, page):
+		self.pageIndex = page
+		for i, tab in enumerate(self.pageTabs):
+			tab.Down() if i == page else tab.SetUp()
+		self.RefreshItemSlot()
+
+	def RefreshItemSlot(self):
+		if not self.wndItem:
+			return
+		getItemVNum = player.GetItemIndex
+		getItemCount = player.GetItemCount
+		base = self._GetCategoryStart() + self.pageIndex * player.INVENTORY_PAGE_SIZE
+		for i in range(player.INVENTORY_PAGE_SIZE):
+			slotNumber = base + i
+			itemCount = getItemCount(slotNumber)
+			if itemCount <= 1:
+				itemCount = 0
+			self.wndItem.SetItemSlot(i, getItemVNum(slotNumber), itemCount)
+		self.wndItem.RefreshSlot()
+
+	def SelectEmptySlot(self, selectedSlotPos):
+		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS() == 1:
+			return
+		dstPos = self._LocalToGlobal(selectedSlotPos)
+		if mouseModule.mouseController.isAttached():
+			attachedSlotType = mouseModule.mouseController.GetAttachedType()
+			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
+			attachedItemCount = mouseModule.mouseController.GetAttachedItemCount()
+			if attachedSlotType in (
+				player.SLOT_TYPE_INVENTORY,
+				getattr(player, "SLOT_TYPE_SKILL_BOOK_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_BOX_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -1),
+			):
+				if uiPrivateShopBuilder.IsBuildingPrivateShop():
+					chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.MOVE_ITEM_FAILURE_PRIVATE_SHOP)
+				else:
+					net.SendItemMovePacket(attachedSlotPos, dstPos, attachedItemCount)
+			elif player.SLOT_TYPE_SAFEBOX == attachedSlotType:
+				net.SendSafeboxCheckoutPacket(attachedSlotPos, dstPos)
+			elif player.SLOT_TYPE_MALL == attachedSlotType:
+				net.SendMallCheckoutPacket(attachedSlotPos, dstPos)
+			mouseModule.mouseController.DeattachObject()
+
+	def SelectItemSlot(self, itemSlotIndex):
+		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS() == 1:
+			return
+		slotPos = self._LocalToGlobal(itemSlotIndex)
+		if mouseModule.mouseController.isAttached():
+			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
+			attachedItemCount = mouseModule.mouseController.GetAttachedItemCount()
+			if attachedSlotPos != slotPos:
+				net.SendItemMovePacket(attachedSlotPos, slotPos, attachedItemCount)
+			mouseModule.mouseController.DeattachObject()
+		else:
+			itemVnum = player.GetItemIndex(slotPos)
+			itemCount = player.GetItemCount(slotPos)
+			if not itemVnum:
+				return
+			if (app.IsPressed(app.DIK_LSHIFT) or app.IsPressed(app.DIK_RSHIFT)) and itemCount > 1 and self.dlgPickMoney:
+				self.dlgPickMoney.SetTitleName(localeInfo.PICK_ITEM_TITLE)
+				self.dlgPickMoney.SetAcceptEvent(ui.__mem_func__(self.__OnSplitItem))
+				self.dlgPickMoney.Open(itemCount)
+				self.dlgPickMoney.slotIndex = slotPos
+				return
+			mouseModule.mouseController.AttachObject(self, self._GetSlotType(), slotPos, itemVnum, itemCount)
+
+	def UseItemSlot(self, slotIndex):
+		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS() == 1:
+			return
+		slotPos = self._LocalToGlobal(slotIndex)
+		itemVnum = player.GetItemIndex(slotPos)
+		if not itemVnum:
+			return
+		item.SelectItem(itemVnum)
+		if app.IsPressed(app.DIK_LALT) and item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
+			if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0) and self.interface and self.interface.dlgChestDrop:
+				self.interface.dlgChestDrop.Open(slotPos)
+				net.SendChestDropInfo(itemVnum, player.INVENTORY, slotPos)
+				return
+		if uiPrivateShopBuilder.IsBuildingPrivateShop():
+			chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.USE_ITEM_FAILURE_PRIVATE_SHOP)
+			return
+		net.SendItemUsePacket(slotPos)
+
+	def OverInItem(self, overSlotPos):
+		if self.tooltipItem:
+			self.tooltipItem.SetInventoryItem(self._LocalToGlobal(overSlotPos))
+
+	def OverOutItem(self):
+		if self.tooltipItem:
+			self.tooltipItem.HideToolTip()
 						

@@ -366,6 +366,8 @@ class GameWindow(ui.ScriptWindow):
 		#onPressKeyDict[app.DIK_B]			= lambda state = "EMOTICON": self.interface.ToggleCharacterWindow(state)
 		onPressKeyDict[app.DIK_N]			= lambda state = "QUEST": self.interface.ToggleCharacterWindow(state)
 		onPressKeyDict[app.DIK_I]			= lambda: self.interface.ToggleInventoryWindow()
+		if getattr(app, "WJ_SPLIT_INVENTORY_SYSTEM", 0):
+			onPressKeyDict[app.DIK_K]		= lambda: self.interface.ToggleExtendedInventoryWindow()
 		onPressKeyDict[app.DIK_O]			= lambda: self.interface.ToggleDragonSoulWindowWithNoInfo()
 		onPressKeyDict[app.DIK_M]			= lambda: self.interface.PressMKey()
 		#onPressKeyDict[app.DIK_H]			= lambda: self.interface.OpenHelpWindow()
