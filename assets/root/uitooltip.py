@@ -1488,8 +1488,7 @@ class ItemToolTip(ToolTip):
 
 		elif item.ITEM_TYPE_DS == itemType:
 			self.AppendTextLine(self.__DragonSoulInfoString(itemVnum))
-			self.__AppendAttributeInformation(attrSlot)
-			self.__AppendDragonSoulSetBonus()
+			self.__AppendDragonSoulAttributeInformation(itemVnum, attrSlot)
 		else:
 			self.__AppendLimitInformation()
 
@@ -1505,9 +1504,8 @@ class ItemToolTip(ToolTip):
 				
 		self.ShowToolTip()
 
-	def __AppendDragonSoulSetBonus(self):
-		# Check active 6-stone Dragon Soul set (grade 4 = Efsanevi, grade 5 = Mitsi)
-		minGrade = 99
+	def __GetActiveDragonSoulSetGrade(self):
+		# Returns 2 = Mitsi Set, 1 = Efsanevi Set, 0 = None (6 stones, no Amethyst)
 		for deck in (0, 1):
 			deckMin = 99
 			ok = True
@@ -1520,22 +1518,96 @@ class ItemToolTip(ToolTip):
 				grade = (vnum // 1000) % 10
 				if grade < deckMin:
 					deckMin = grade
+			if ok and deckMin >= 5:
+				return 2
 			if ok and deckMin >= 4:
-				minGrade = deckMin
-				break
+				return 1
+		return 0
 
-		if minGrade == 99:
+	def __GetDragonSoulSetAttrBonus(self, dsType, attrType, setGrade):
+		isMyth = (setGrade == 2)
+		table = {
+			0: {  # Elmas
+				item.APPLY_INT: (1, 3),
+				getattr(item, "APPLY_RESIST_ICE", -1): (1, 3),
+				getattr(item, "APPLY_SKILL_DAMAGE_BONUS", -1): (2, 5),
+				getattr(item, "APPLY_SKILL_DEFEND_BONUS", -1): (2, 5),
+				getattr(item, "APPLY_MAGIC_ATT_GRADE", -1): (2, 5),
+				getattr(item, "APPLY_MAGIC_DEF_GRADE", -1): (2, 5),
+			},
+			1: {  # Yakut
+				item.APPLY_STR: (1, 3),
+				getattr(item, "APPLY_RESIST_FIRE", -1): (1, 3),
+				getattr(item, "APPLY_NORMAL_HIT_DAMAGE_BONUS", -1): (2, 5),
+				getattr(item, "APPLY_NORMAL_HIT_DEFEND_BONUS", -1): (2, 5),
+				getattr(item, "APPLY_ATT_GRADE_BONUS", -1): (30, 90),
+				getattr(item, "APPLY_DEF_GRADE_BONUS", -1): (20, 60),
+			},
+			2: {  # Yeşim
+				getattr(item, "APPLY_MAX_SP", -1): (50, 150),
+				getattr(item, "APPLY_RESIST_WIND", -1): (1, 3),
+				getattr(item, "APPLY_MAX_HP", -1): (300, 900),
+				getattr(item, "APPLY_MAX_HP_PCT", -1): (2, 6),
+				getattr(item, "APPLY_HP_REGEN", -1): (1, 3),
+				getattr(item, "APPLY_STEAL_HP", -1): (1, 3),
+			},
+			3: {  # Safir
+				item.APPLY_DEX: (1, 3),
+				getattr(item, "APPLY_RESIST_EARTH", -1): (1, 3),
+				getattr(item, "APPLY_ATTBONUS_WARRIOR", -1): (2, 5),
+				getattr(item, "APPLY_ATTBONUS_ASSASSIN", -1): (2, 5),
+				getattr(item, "APPLY_ATTBONUS_SURA", -1): (2, 5),
+				getattr(item, "APPLY_ATTBONUS_SHAMAN", -1): (2, 5),
+				getattr(item, "APPLY_RESIST_WARRIOR", -1): (2, 5),
+				getattr(item, "APPLY_RESIST_ASSASSIN", -1): (2, 5),
+				getattr(item, "APPLY_RESIST_SURA", -1): (2, 5),
+				getattr(item, "APPLY_RESIST_SHAMAN", -1): (2, 5),
+			},
+			4: {  # Grena
+				getattr(item, "APPLY_MAX_HP", -1): (150, 450),
+				getattr(item, "APPLY_RESIST_ELEC", -1): (1, 3),
+				getattr(item, "APPLY_MAX_SP", -1): (150, 450),
+				getattr(item, "APPLY_MAX_SP_PCT", -1): (2, 2),
+				getattr(item, "APPLY_SP_REGEN", -1): (1, 3),
+				getattr(item, "APPLY_STEAL_SP", -1): (1, 3),
+			},
+			5: {  # Oniks
+				item.APPLY_CON: (1, 3),
+				getattr(item, "APPLY_RESIST_DARK", -1): (1, 3),
+				getattr(item, "APPLY_DODGE", -1): (1, 3),
+				getattr(item, "APPLY_REFLECT_MELEE", -1): (1, 3),
+				getattr(item, "APPLY_BLOCK", -1): (1, 3),
+			},
+		}
+		stoneMap = table.get(dsType, {})
+		pair = stoneMap.get(attrType, None)
+		if not pair:
+			return 0
+		return pair[1] if isMyth else pair[0]
+
+	def __AppendDragonSoulAttributeInformation(self, itemVnum, attrSlot):
+		if 0 == attrSlot:
 			return
-
-		self.AppendSpace(5)
-		if minGrade >= 5:
-			self.AppendTextLine("[Mitsi Set Bonusu]", grp.GenerateColor(0.35, 0.90, 1.0, 1.0))
-			self.AppendTextLine("+3000 HP | +100 SD | +100 Sav", grp.GenerateColor(0.35, 0.90, 1.0, 1.0))
-			self.AppendTextLine("+%10 Beceri | +%10 Ort. | +%10 Büyü Dir.", grp.GenerateColor(0.35, 0.90, 1.0, 1.0))
-		else:
-			self.AppendTextLine("[Efsanevi Set Bonusu]", grp.GenerateColor(1.0, 0.84, 0.25, 1.0))
-			self.AppendTextLine("+1500 HP | +50 SD | +50 Sav", grp.GenerateColor(1.0, 0.84, 0.25, 1.0))
-			self.AppendTextLine("+%5 Beceri | +%5 Ort. | +%5 Büyü Dir.", grp.GenerateColor(1.0, 0.84, 0.25, 1.0))
+		setGrade = self.__GetActiveDragonSoulSetGrade()
+		# vnum = 100000 + dsType * 10000 + ...
+		dsType = (itemVnum // 10000) % 10 - 1
+		GOLD_COLOR = grp.GenerateColor(1.0, 0.84, 0.25, 1.0)
+		for i in range(player.ATTRIBUTE_SLOT_MAX_NUM):
+			attrType = attrSlot[i][0]
+			attrValue = attrSlot[i][1]
+			if 0 == attrValue:
+				continue
+			affectString = self.__GetAffectString(attrType, attrValue)
+			if not affectString:
+				continue
+			affectColor = self.__GetAttributeColor(i, attrValue)
+			bonus = self.__GetDragonSoulSetAttrBonus(dsType, attrType, setGrade) if setGrade > 0 else 0
+			if bonus > 0:
+				isPct = "%" in affectString
+				suffix = " (+%%%d)" % bonus if isPct else " (+%d)" % bonus
+				self.AppendTextLine(affectString + suffix, GOLD_COLOR)
+			else:
+				self.AppendTextLine(affectString, affectColor)
 
 	def __DragonSoulInfoString (self, dwVnum):
 		step = (dwVnum // 100) % 10
