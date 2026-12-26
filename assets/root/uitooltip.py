@@ -1505,9 +1505,9 @@ class ItemToolTip(ToolTip):
 		self.ShowToolTip()
 
 	def __GetActiveDragonSoulSetGrade(self):
-		# Returns 2 = Mitsi Set, 1 = Efsanevi Set, 0 = None (6 stones, no Amethyst)
+		# Returns 2 = all 6 Mitsi, 1 = all 6 Efsanevi, 0 = none (no mixing allowed!)
 		for deck in (0, 1):
-			deckMin = 99
+			firstGrade = -1
 			ok = True
 			for i in range(6):
 				slotPos = player.DRAGON_SOUL_EQUIPMENT_SLOT_START + deck * player.DRAGON_SOUL_EQUIPMENT_FIRST_SIZE + i
@@ -1516,11 +1516,14 @@ class ItemToolTip(ToolTip):
 					ok = False
 					break
 				grade = (vnum // 1000) % 10
-				if grade < deckMin:
-					deckMin = grade
-			if ok and deckMin >= 5:
+				if firstGrade == -1:
+					firstGrade = grade
+				elif grade != firstGrade:
+					ok = False
+					break
+			if ok and firstGrade == 5:
 				return 2
-			if ok and deckMin >= 4:
+			if ok and firstGrade == 4:
 				return 1
 		return 0
 
@@ -1591,7 +1594,6 @@ class ItemToolTip(ToolTip):
 		setGrade = self.__GetActiveDragonSoulSetGrade()
 		# vnum = 100000 + dsType * 10000 + ...
 		dsType = (itemVnum // 10000) % 10 - 1
-		GOLD_COLOR = grp.GenerateColor(1.0, 0.84, 0.25, 1.0)
 		for i in range(player.ATTRIBUTE_SLOT_MAX_NUM):
 			attrType = attrSlot[i][0]
 			attrValue = attrSlot[i][1]
@@ -1604,8 +1606,8 @@ class ItemToolTip(ToolTip):
 			bonus = self.__GetDragonSoulSetAttrBonus(dsType, attrType, setGrade) if setGrade > 0 else 0
 			if bonus > 0:
 				isPct = "%" in affectString
-				suffix = " (+%%%d)" % bonus if isPct else " (+%d)" % bonus
-				self.AppendTextLine(affectString + suffix, GOLD_COLOR)
+				suffix = "(+%%%d)" % bonus if isPct else "(+%d)" % bonus
+				self.AppendTextLine(affectString + " |cFFFFD740" + suffix + "|r", affectColor)
 			else:
 				self.AppendTextLine(affectString, affectColor)
 
