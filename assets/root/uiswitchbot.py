@@ -282,8 +282,8 @@ class SwitchbotAttribute(ui.Window):
 	VALUE_WIDTH = 50
 
 	def __init__(self):
-		ui.Window.__init__(self)
 		self.__Initialize()
+		ui.Window.__init__(self)
 
 	def __del__(self):
 		ui.Window.__del__(self)
