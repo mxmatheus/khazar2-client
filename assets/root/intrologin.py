@@ -206,8 +206,7 @@ class LoginWindow(ui.ScriptWindow):
 			for bgName in ("bg1", "bg2"):
 				bgWnd = self.GetChild(bgName)
 				bgWnd.LoadImage(loginBgPath)
-				if bgWnd.GetWidth() > 0 and bgWnd.GetHeight() > 0:
-					bgWnd.SetScale(float(wndMgr.GetScreenWidth()) / float(bgWnd.GetWidth()), float(wndMgr.GetScreenHeight()) / float(bgWnd.GetHeight()))
+				bgWnd.SetScale(float(wndMgr.GetScreenWidth()) / 1024.0, float(wndMgr.GetScreenHeight()) / 768.0)
 		except Exception:
 			pass
 
