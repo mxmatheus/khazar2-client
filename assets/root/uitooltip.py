@@ -1548,7 +1548,10 @@ class ItemToolTip(ToolTip):
 			(45000 < itemVnum and itemVnum < 47000))
 
 	def __IsCostumeHair(self, itemVnum):
-		return app.ENABLE_COSTUME_SYSTEM and self.__IsNewHair3(itemVnum - 100000)
+		if not app.ENABLE_COSTUME_SYSTEM:
+			return False
+		item.SelectItem(itemVnum)
+		return item.GetItemType() == item.ITEM_TYPE_COSTUME and self.__IsNewHair3(itemVnum - 100000)
 		
 	def __AppendHairIcon(self, itemVnum):
 		itemImage = ui.ImageBox()
