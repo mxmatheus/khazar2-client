@@ -78,36 +78,7 @@ class LoadingWindow(ui.ScriptWindow):
 		self.errMsg.Hide()
 
 		# Loading merged together
-		imgFileNameDict = {
-			# Base
-			0 : "d:/ymir work/uiloading/base/background_loading_warrior.sub",
-			1 : "d:/ymir work/uiloading/base/background_loading_shaman.sub",
-			2 : "d:/ymir work/uiloading/base/background_loading_sura.sub",
-			3 : "d:/ymir work/uiloading/base/background_loading_assassin.sub",
-			4 : "d:/ymir work/uiloading/base/background_loading_assassin2.sub",
-			5 : "d:/ymir work/uiloading/base/background_loading_assassin3.sub",
-			6 : "d:/ymir work/uiloading/base/background_loading_sura2.sub",
-			7 : "d:/ymir work/uiloading/base/background_loading_assassin3.sub",
-			# Grotto
-			8 : "d:/ymir work/uiloading/grotto/background_loading_samahi1.sub",
-			9 : "d:/ymir work/uiloading/grotto/background_loading_warrior5.sub",
-			10 : "d:/ymir work/uiloading/grotto/background_loading_warriorghist1.sub",
-			# Catacomb
-			11 : "d:/ymir work/uiloading/catacomb/loading0.sub",
-			12 : "d:/ymir work/uiloading/catacomb/loading1.sub",
-			13 : "d:/ymir work/uiloading/catacomb/loading2.sub",
-			14 : "d:/ymir work/uiloading/catacomb/loading3.sub",
-			# Dark Dragons
-			15 : "d:/ymir work/uiloading/dark_dragons/loading0.sub",
-			16 : "d:/ymir work/uiloading/dark_dragons/loading1.sub",
-			17 : "d:/ymir work/uiloading/dark_dragons/loading2.sub",
-			18 : "d:/ymir work/uiloading/dark_dragons/loading3.sub",
-			# Purgatory
-			19 : "d:/ymir work/uiloading/purgatory/loading0.sub",
-			20 : "d:/ymir work/uiloading/purgatory/loading1.sub",
-			21 : "d:/ymir work/uiloading/purgatory/loading2.sub",
-			22 : "d:/ymir work/uiloading/purgatory/loading3.sub",
-		}
+		imgFileNameDict = {i: "d:/ymir work/uiloading/official/loading_%02d.jpg" % i for i in range(92)}
 
 		try:
 			imgFileName = imgFileNameDict[app.GetRandom(0, len(imgFileNameDict) - 1)]

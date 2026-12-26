@@ -201,6 +201,16 @@ class LoginWindow(ui.ScriptWindow):
 			dbg.TraceError("SelectCharacterWindow.Open - __LoadScript Error")
 			return
 
+		try:
+			loginBgPath = "d:/ymir work/ui/intro/login/official/login_%02d.jpg" % app.GetRandom(0, 13)
+			for bgName in ("bg1", "bg2"):
+				bgWnd = self.GetChild(bgName)
+				bgWnd.LoadImage(loginBgPath)
+				if bgWnd.GetWidth() > 0 and bgWnd.GetHeight() > 0:
+					bgWnd.SetScale(float(wndMgr.GetScreenWidth()) / float(bgWnd.GetWidth()), float(wndMgr.GetScreenHeight()) / float(bgWnd.GetHeight()))
+		except Exception:
+			pass
+
 		# Changed .xml -> .py because pack.Get does not allow .xml extension
 		self.__LoadLoginInfo("loginInfo.py")
 		

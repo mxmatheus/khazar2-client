@@ -599,7 +599,7 @@ class MessageWindow(ui.BoardWithTitleBar):
 		okBtn.SetDownVisual("d:/ymir work/ui/public/middle_button_03.sub")
 		okBtn.SetText(localeInfo.UI_OK)
 		okBtn.SetEvent(ui.__mem_func__(self.Destroy))
-		okBtn.SetPosition(105-(okBtn.GetWidth()/2),135)
+		okBtn.SetPosition(105 - (okBtn.GetWidth() // 2), 135)
 		self.children["okBtn"] = okBtn
 
 		self.SetCenterPosition()
@@ -627,8 +627,8 @@ class ItemTrailer(ui.Window):
 		if not currentImg:
 			currentImg = CreateWindow(ui.ImageBox(), self, (x, y))
 
-		currentImg.SAFE_SetStringEvent("MOUSE_OVER_OUT", self.__Over, "out")
-		currentImg.SAFE_SetStringEvent("MOUSE_OVER_IN", self.__Over, "in", itemVnum)
+		currentImg.OnMouseOverOut = lambda: self.__Over("out")
+		currentImg.OnMouseOverIn = lambda v=itemVnum: self.__Over("in", v)
 		currentImg.LoadImage(item.GetIconImageFileName())
 		currentImg.SetPosition(x, y)
 		currentImg.Show()
