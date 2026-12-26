@@ -1917,6 +1917,9 @@ class Gauge(Window):
 
 	def __init__(self):
 		Window.__init__(self)
+		self.__oldValue = 0.0
+		self.__newValue = 0.0
+		self.imgGaugeBack = None
 		self.width = 0
 	def __del__(self):
 		Window.__del__(self)
@@ -1943,6 +1946,13 @@ class Gauge(Window):
 		imgSlotCenter.SetRenderingRect(0.0, 0.0, float((width - self.SLOT_WIDTH*2) - self.SLOT_WIDTH) / self.SLOT_WIDTH, 0.0)
 		imgSlotCenter.SetPosition(self.SLOT_WIDTH, 0)
 
+		imgGaugeBack = ExpandedImageBox()
+		imgGaugeBack.SetParent(self)
+		imgGaugeBack.LoadImage("d:/ymir work/ui/pattern/gauge_yellow.tga")
+		imgGaugeBack.Hide()
+		imgGaugeBack.SetRenderingRect(0.0, 0.0, 0.0, 0.0)
+		imgGaugeBack.SetPosition(self.GAUGE_TEMPORARY_PLACE, 0)
+
 		imgGauge = ExpandedImageBox()
 		imgGauge.SetParent(self)
 		imgGauge.LoadImage("d:/ymir work/ui/pattern/gauge_" + color + ".tga")
@@ -1952,12 +1962,14 @@ class Gauge(Window):
 
 		imgSlotLeft.AddFlag("attach")
 		imgSlotCenter.AddFlag("attach")
+		imgGaugeBack.AddFlag("attach")
 		imgSlotRight.AddFlag("attach")
 
 		self.imgLeft = imgSlotLeft
 		self.imgCenter = imgSlotCenter
 		self.imgRight = imgSlotRight
 		self.imgGauge = imgGauge
+		self.imgGaugeBack = imgGaugeBack
 
 		self.SetSize(width, self.SLOT_HEIGHT)
 
@@ -1970,8 +1982,34 @@ class Gauge(Window):
 			percentage = 0.0
 		# END_OF_PERCENTAGE_MAX_VALUE_ZERO_DIVISION_ERROR
 
+		if percentage < self.__newValue:
+			if self.__oldValue < self.__newValue:
+				self.__oldValue = self.__newValue
+		else:
+			self.__oldValue = percentage
+		self.__newValue = percentage
+
 		gaugeSize = -1.0 + float(self.width - self.GAUGE_TEMPORARY_PLACE*2) * percentage / self.GAUGE_WIDTH
 		self.imgGauge.SetRenderingRect(0.0, 0.0, gaugeSize, 0.0)
+
+		self.SetPercentageBack(self.__oldValue, 1.0)
+
+	def SetPercentageBack(self, curValue, maxValue):
+		if not self.imgGaugeBack:
+			return
+		if not self.imgGaugeBack.IsShow():
+			self.imgGaugeBack.Show()
+		if maxValue > 0.0:
+			percentage = min(1.0, float(curValue) / float(maxValue))
+		else:
+			percentage = 0.0
+		gaugeSize = -1.0 + float(self.width - self.GAUGE_TEMPORARY_PLACE * 2) * percentage / self.GAUGE_WIDTH
+		self.imgGaugeBack.SetRenderingRect(0.0, 0.0, gaugeSize, 0.0)
+
+	def OnUpdate(self):
+		if self.IsShow() and self.__oldValue > self.__newValue:
+			self.__oldValue = max(self.__newValue, self.__oldValue - 0.008)
+			self.SetPercentageBack(self.__oldValue, 1.0)
 
 class Board(Window):
 
