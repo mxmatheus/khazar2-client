@@ -99,11 +99,12 @@ class CostumeWindow(ui.ScriptWindow):
 			for part, name in btnMap:
 				try:
 					btn = self.GetChild(name)
-					btn.SetToggleUpEvent(ui.__mem_func__(self.__ClickHideCostume), part, 0)
-					btn.SetToggleDownEvent(ui.__mem_func__(self.__ClickHideCostume), part, 1)
+					btn.SetToggleUpEvent(lambda p=part: self.__ClickHideCostume(p, 0))
+					btn.SetToggleDownEvent(lambda p=part: self.__ClickHideCostume(p, 1))
 					self.listHideCostumeButtons[part] = btn
-				except:
-					pass
+				except Exception as e:
+					import dbg
+					dbg.TraceError("CostumeWindow hide button %s error: %s" % (name, str(e)))
 			self.RefreshVisibleCostume()
 
 	def __ClickHideCostume(self, part, hidden):
