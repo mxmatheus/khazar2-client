@@ -1330,7 +1330,16 @@ class GameWindow(ui.ScriptWindow):
 		return True
 
 	def __PutItem(self, attachedType, attachedItemIndex, attachedItemSlotPos, attachedItemCount, dstChrID):
-		if player.SLOT_TYPE_INVENTORY == attachedType or player.SLOT_TYPE_DRAGON_SOUL_INVENTORY == attachedType:
+		if attachedType in (
+			player.SLOT_TYPE_INVENTORY,
+			player.SLOT_TYPE_DRAGON_SOUL_INVENTORY,
+			getattr(player, "SLOT_TYPE_SKILL_BOOK_INVENTORY", -1),
+			getattr(player, "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY", -1),
+			getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1),
+			getattr(player, "SLOT_TYPE_BOX_INVENTORY", -1),
+			getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1),
+			getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -1),
+		):
 			attachedInvenType = player.SlotTypeToInvenType(attachedType)
 			if True == chr.HasInstance(self.PickingCharacterIndex) and player.GetMainCharacterIndex() != dstChrID:
 				if player.IsEquipmentSlot(attachedItemSlotPos) and player.SLOT_TYPE_DRAGON_SOUL_INVENTORY != attachedType:
