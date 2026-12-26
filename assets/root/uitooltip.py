@@ -1489,6 +1489,7 @@ class ItemToolTip(ToolTip):
 		elif item.ITEM_TYPE_DS == itemType:
 			self.AppendTextLine(self.__DragonSoulInfoString(itemVnum))
 			self.__AppendAttributeInformation(attrSlot)
+			self.__AppendDragonSoulSetBonus()
 		else:
 			self.__AppendLimitInformation()
 
@@ -1503,6 +1504,38 @@ class ItemToolTip(ToolTip):
 				self.AppendTimerBasedOnWearLastTime(metinSlot, limitValue2)
 				
 		self.ShowToolTip()
+
+	def __AppendDragonSoulSetBonus(self):
+		# Check active 6-stone Dragon Soul set (grade 4 = Efsanevi, grade 5 = Mitsi)
+		minGrade = 99
+		for deck in (0, 1):
+			deckMin = 99
+			ok = True
+			for i in range(6):
+				slotPos = player.DRAGON_SOUL_EQUIPMENT_SLOT_START + deck * player.DRAGON_SOUL_EQUIPMENT_FIRST_SIZE + i
+				vnum = player.GetItemIndex(player.INVENTORY, slotPos)
+				if not vnum:
+					ok = False
+					break
+				grade = (vnum // 1000) % 10
+				if grade < deckMin:
+					deckMin = grade
+			if ok and deckMin >= 4:
+				minGrade = deckMin
+				break
+
+		if minGrade == 99:
+			return
+
+		self.AppendSpace(5)
+		if minGrade >= 5:
+			self.AppendTextLine("[Mitsi Set Bonusu]", grp.GenerateColor(0.35, 0.90, 1.0, 1.0))
+			self.AppendTextLine("+3000 HP | +100 SD | +100 Sav", grp.GenerateColor(0.35, 0.90, 1.0, 1.0))
+			self.AppendTextLine("+%10 Beceri | +%10 Ort. | +%10 Büyü Dir.", grp.GenerateColor(0.35, 0.90, 1.0, 1.0))
+		else:
+			self.AppendTextLine("[Efsanevi Set Bonusu]", grp.GenerateColor(1.0, 0.84, 0.25, 1.0))
+			self.AppendTextLine("+1500 HP | +50 SD | +50 Sav", grp.GenerateColor(1.0, 0.84, 0.25, 1.0))
+			self.AppendTextLine("+%5 Beceri | +%5 Ort. | +%5 Büyü Dir.", grp.GenerateColor(1.0, 0.84, 0.25, 1.0))
 
 	def __DragonSoulInfoString (self, dwVnum):
 		step = (dwVnum // 100) % 10

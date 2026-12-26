@@ -90,7 +90,10 @@ class LoadingWindow(ui.ScriptWindow):
 
 
 		width = float(wndMgr.GetScreenWidth()) / float(self.loadingImage.GetWidth())
-		height = float(wndMgr.GetScreenHeight()) / float(self.loadingImage.GetHeight())
+		imgH = float(self.loadingImage.GetHeight())
+		if self.loadingImage.GetWidth() == 1024 and self.loadingImage.GetHeight() == 1024:
+			imgH = 768.0
+		height = float(wndMgr.GetScreenHeight()) / imgH
 
 		self.loadingImage.SetScale(width, height)
 		self.loadingGage.SetPercentage(2, 100)

@@ -339,7 +339,8 @@ class DragonSoulWindow(ui.ScriptWindow):
 					break
 
 			if remain_time > 0:
-				self.wndEquip.ActivateSlot(player.DRAGON_SOUL_EQUIPMENT_SLOT_START + i)
+				# Arcadia2 colored aura/beam/ring effect replaces the classic white slot border
+				self.wndEquip.DeactivateSlot(player.DRAGON_SOUL_EQUIPMENT_SLOT_START + i)
 	# MR-17: -- END OF -- Improve slot activation for active Dragon Soul deck
    
 	def DeactivateEquipSlotWindow(self):
