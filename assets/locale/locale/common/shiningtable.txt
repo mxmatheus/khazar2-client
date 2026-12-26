@@ -1,0 +1,10 @@
+# vnum	effect1	effect2	effect3
+41901	"d:/ymir work/effect/plechito/weapons/christmas2026_05/costume_glow.mse"
+41902	"d:/ymir work/effect/plechito/weapons/christmas2026_05/costume_glow.mse"
+40901	"d:/ymir work/effect/plechito/weapons/christmas2026_05/sword_glow.mse"
+40902	"d:/ymir work/effect/plechito/weapons/christmas2026_05/dagger_glow.mse"
+40903	"d:/ymir work/effect/plechito/weapons/christmas2026_05/bow_glow.mse"
+40904	"d:/ymir work/effect/plechito/weapons/christmas2026_05/twohand_glow.mse"
+40905	"d:/ymir work/effect/plechito/weapons/christmas2026_05/bell_glow.mse"
+40906	"d:/ymir work/effect/plechito/weapons/christmas2026_05/fan_glow.mse"
+40907	"d:/ymir work/effect/plechito/weapons/christmas2026_05/sura_sword_glow.mse"
