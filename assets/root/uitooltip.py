@@ -1666,18 +1666,24 @@ class ItemToolTip(ToolTip):
 	def __AppendHairIcon(self, itemVnum):
 		itemImage = ui.ImageBox()
 		itemImage.SetParent(self)
-		itemImage.Show()			
 
-		if self.__IsOldHair(itemVnum):
-			itemImage.LoadImage("d:/ymir work/item/quest/" + str(itemVnum) + ".tga")
-		elif self.__IsNewHair3(itemVnum):
-			itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum))
-		elif self.__IsNewHair(itemVnum): # Use by linking to existing hair numbers. New items have numbers increased by 1000.
-			itemImage.LoadImage("d:/ymir work/item/quest/" + str(itemVnum - 1000) + ".tga")
-		elif self.__IsNewHair2(itemVnum):
-			itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum))
-		elif self.__IsCostumeHair(itemVnum):
-			itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum - 100000))
+		try:
+			if self.__IsOldHair(itemVnum):
+				itemImage.LoadImage("d:/ymir work/item/quest/" + str(itemVnum) + ".tga")
+			elif self.__IsNewHair3(itemVnum):
+				itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum))
+			elif self.__IsNewHair(itemVnum): # Use by linking to existing hair numbers. New items have numbers increased by 1000.
+				itemImage.LoadImage("d:/ymir work/item/quest/" + str(itemVnum - 1000) + ".tga")
+			elif self.__IsNewHair2(itemVnum):
+				itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum))
+			elif self.__IsCostumeHair(itemVnum):
+				itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum - 100000))
+			else:
+				return
+		except RuntimeError:
+			return
+
+		itemImage.Show()
 
 		# MR-10: Fix element centering in tooltips
 		self.hairIcon = itemImage

@@ -450,10 +450,12 @@ Group HairData
 
 	Group HairData61
 	{
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_05/hair/"
+
 		HairIndex			505
-		Model				"d:/ymir work/pc/plechito/christmas2026_05/hair/shaman_m.gr2"
-		SourceSkin			"d:/ymir work/pc/plechito/christmas2026_05/hair/plechito_tex_m.dds"
-		TargetSkin			"d:/ymir work/pc/plechito/christmas2026_05/hair/plechito_tex_m.dds"
+		Model				"shaman_m.gr2"
+		SourceSkin			"plechito_tex_m.dds"
+		TargetSkin			"plechito_tex_m.dds"
 	}
 
 }
@@ -1560,10 +1562,12 @@ Group ShapeData
 	}
 	Group ShapeData146
 	{
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_05/"
+
 		ShapeIndex			505
-		Model				"d:/ymir work/pc/plechito/christmas2026_05/shaman_m.gr2"
-		SourceSkin			"d:/ymir work/pc/plechito/christmas2026_05/plechito_tex_m.dds"
-		TargetSkin			"d:/ymir work/pc/plechito/christmas2026_05/plechito_tex_m.dds"
+		Model				"shaman_m.gr2"
+		SourceSkin			"plechito_tex_m.dds"
+		TargetSkin			"plechito_tex_m.dds"
 	}
 
 }
