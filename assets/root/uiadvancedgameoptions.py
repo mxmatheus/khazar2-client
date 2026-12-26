@@ -307,6 +307,7 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 			scriptChildrens = scriptWindow.Children
 			for child in scriptChildrens:
 				(_x,_y) = child.GetLocalPosition()
+				child.exPos = (_x, _y)
 				child.SetPosition(_x, _y)
 
 			scriptWindow.Show()
@@ -744,6 +745,7 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 			scriptChildrens = scriptWindow.Children
 			for child in scriptChildrens:
 				(_x,_y) = child.GetLocalPosition()
+				child.exPos = (_x, _y)
 				child.SetPosition(_x, _y)
 
 			scriptWindow.Show()
@@ -966,7 +968,8 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 
 		screenSize = 0
 		for child in scriptChildrens:
-			childHeight = child.exPos[1] + child.GetHeight()
+			(_cx, _cy) = getattr(child, "exPos", child.GetLocalPosition())
+			childHeight = _cy + child.GetHeight()
 			if childHeight > screenSize:
 				screenSize=childHeight
 
@@ -979,7 +982,7 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 			scrollLen = screenSize-windowHeight
 			basePos = int(scrollBar.GetPos()*scrollLen)
 			for child in scriptChildrens:
-				(_x,_y) = child.exPos
+				(_x,_y) = getattr(child, "exPos", child.GetLocalPosition())
 				child.SetPosition(_x,_y-basePos)
 
 			scrollBar.SetMiddleBarSize(float(windowHeight-(self.search_bg.GetHeight() + 10))/float(screenSize))

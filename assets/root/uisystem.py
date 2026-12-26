@@ -229,6 +229,11 @@ class MoveChannelDialog(ui.ScriptWindow):
 	def AcceptButton(self):
 		if self.ChangeChannelNumber == self.StartChannelNumber:
 			return
+		constInfo.channel_idx = self.ChangeChannelNumber
+		try:
+			net.SetServerInfo("Khazar2, CH%d" % self.ChangeChannelNumber)
+		except Exception:
+			pass
 		net.SendChatPacket("/channel " + str(self.ChangeChannelNumber))
 		self.Close()
 
