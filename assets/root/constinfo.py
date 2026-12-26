@@ -304,5 +304,3 @@ def ValidateObject(vnum):
 		return True
 	return False
 
-envanter = 0
-

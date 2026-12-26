@@ -46,13 +46,6 @@ class Title:
 
 	def SetY(self, y):
 		self.horizontalbar.SetPosition(TITLE_BAR_POS_X, int(y))
-
-	def UpdateVisibility(self, top, bottom):
-		_, y = self.horizontalbar.GetLocalPosition()
-		if y + LABEL_GAP <= top or y >= bottom:
-			self.horizontalbar.Hide()
-		else:
-			self.horizontalbar.Show()
 	
 	def GetGap(self):
 		return LABEL_GAP
@@ -100,19 +93,6 @@ class Label:
 	def SetY(self, y):
 		self.label_name.SetPosition(LABEL_NAME_POS_X, int(y))
 		self.label.SetPosition(LABEL_START_X, int(y + LABEL_GAP))
-
-	def UpdateVisibility(self, top, bottom):
-		_, name_y = self.label_name.GetLocalPosition()
-		if name_y + 21 <= top or name_y >= bottom:
-			self.label_name.Hide()
-		else:
-			self.label_name.Show()
-
-		_, val_y = self.label.GetLocalPosition()
-		if val_y + LABEL_HEIGHT <= top or val_y >= bottom:
-			self.label.Hide()
-		else:
-			self.label.Show()
 	
 	def GetGap(self):
 		return LABEL_GAP * 2
@@ -148,8 +128,7 @@ class CharacterDetailsUI(ui.ScriptWindow):
 		
 		self.Width = 253 - 3
 					
-		self.titleBar = self.GetChild("TitleBar")
-		self.titleBar.SetCloseEvent(ui.__mem_func__(self.OnClickClose))
+		self.GetChild("TitleBar").CloseButtonHide()
 		self.ScrollBar = self.GetChild("ScrollBar")
 		self.ScrollBar.SetScrollEvent(ui.__mem_func__(self.ArrangePosition))
 			
@@ -266,11 +245,6 @@ class CharacterDetailsUI(ui.ScriptWindow):
 		if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):
 			wndMgr.SetWheelTopWindow(self.hWnd)
 		
-	def OnClickClose(self):
-		self.Close()
-		if self.uiCharacterStatus and hasattr(self.uiCharacterStatus, "OnCloseDetailsWindow"):
-			self.uiCharacterStatus.OnCloseDetailsWindow()
-
 	def Close(self):
 		self.Hide()
 		if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):
@@ -303,11 +277,8 @@ class CharacterDetailsUI(ui.ScriptWindow):
 
 	def ArrangePosition(self):
 		y = -self.ScrollBar.GetPos() * max(0, self.total_gap - 350)
-		mask_top = 37
-		mask_bottom = 37 + 350
 		for obj in self.object_list:
 			obj.SetY(y + LABEL_START_Y)
-			obj.UpdateVisibility(mask_top, mask_bottom)
 			y += obj.GetGap()
 
 	if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):

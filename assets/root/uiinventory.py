@@ -313,26 +313,6 @@ class InventoryWindow(ui.ScriptWindow):
 			self.inventoryTab = []
 			self.inventoryTab.append(self.GetChild("Inventory_Tab_01"))
 			self.inventoryTab.append(self.GetChild("Inventory_Tab_02"))
-			tab3 = self.GetChild2("Inventory_Tab_03")
-			tab4 = self.GetChild2("Inventory_Tab_04")
-			if tab3:
-				self.inventoryTab.append(tab3)
-			if tab4:
-				self.inventoryTab.append(tab4)
-
-			self.engelOpenBtns = []
-			self.engelCloseImgs = []
-			if getattr(app, "ADD_INVENTORY", 0):
-				for idx in range(1, 10):
-					btnOpen = self.GetChild2("engel_%02d_open" % idx)
-					imgClose = self.GetChild2("engel_%02d_close" % idx)
-					self.engelOpenBtns.append(btnOpen)
-					self.engelCloseImgs.append(imgClose)
-					if btnOpen:
-						btnOpen.Hide()
-						btnOpen.SetEvent(ui.__mem_func__(self.en_ac))
-					if imgClose:
-						imgClose.Hide()
 
 			self.equipmentTab = []
 			self.equipmentTab.append(self.GetChild("Equipment_Tab_01"))
@@ -385,8 +365,8 @@ class InventoryWindow(ui.ScriptWindow):
 		## MoneySlot
 		self.wndMoneySlot.SetEvent(ui.__mem_func__(self.OpenPickMoneyDialog))
 
-		for idx, tab in enumerate(self.inventoryTab):
-			tab.SetEvent(lambda arg=idx: self.SetInventoryPage(arg))
+		self.inventoryTab[0].SetEvent(lambda arg=0: self.SetInventoryPage(arg))
+		self.inventoryTab[1].SetEvent(lambda arg=1: self.SetInventoryPage(arg))
 		self.inventoryTab[0].Down()
 
 		self.equipmentTab[0].SetEvent(lambda arg=0: self.SetEquipmentPage(arg))
@@ -457,8 +437,6 @@ class InventoryWindow(ui.ScriptWindow):
 			
 		self.inventoryTab = []
 		self.equipmentTab = []
-		self.engelOpenBtns = []
-		self.engelCloseImgs = []
 
 	def Hide(self):
 		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS():
@@ -485,84 +463,9 @@ class InventoryWindow(ui.ScriptWindow):
 	def Close(self):
 		self.Hide()
 
-	def RefreshInventoryLock(self):
-		if not getattr(app, "ADD_INVENTORY", 0):
-			return
-		if not getattr(self, "engelOpenBtns", None):
-			return
-		page = self.inventoryPageIndex
-		unlocked = player.GetEnvanter()
-		for i in range(9):
-			btnOpen = self.engelOpenBtns[i]
-			imgClose = self.engelCloseImgs[i]
-			if page == 2:
-				rowUnlocked = unlocked > i
-				isNext = unlocked == i
-			elif page == 3:
-				rowUnlocked = unlocked > (9 + i)
-				isNext = unlocked == (9 + i)
-			else:
-				rowUnlocked = True
-				isNext = False
-			if btnOpen:
-				if isNext:
-					btnOpen.Show()
-				else:
-					btnOpen.Hide()
-			if imgClose:
-				if not rowUnlocked and not isNext:
-					imgClose.Show()
-				else:
-					imgClose.Hide()
-
-	def _GetRequiredExpansionKeys(self):
-		cur = player.GetEnvanter()
-		if cur < 4:
-			return 2
-		elif cur < 6:
-			return 3
-		elif cur < 9:
-			return 4
-		elif cur < 12:
-			return 5
-		elif cur < 15:
-			return 6
-		elif cur < 18:
-			return 7
-		return 0
-
-	def en_ac(self):
-		if not getattr(app, "ADD_INVENTORY", 0):
-			return
-		lazim = self._GetRequiredExpansionKeys()
-		if lazim > 0:
-			self.questionDialog = uiCommon.QuestionDialog()
-			self.questionDialog.SetText(localeInfo.ENVANTER_GENIS_1 % lazim)
-			self.questionDialog.SetAcceptEvent(ui.__mem_func__(self.genislet))
-			self.questionDialog.SetCancelEvent(ui.__mem_func__(self.OnCloseQuestionDialog))
-			self.questionDialog.Open()
-		else:
-			self.wndPopupDialog = uiCommon.PopupDialog()
-			self.wndPopupDialog.SetText(localeInfo.ENVANTER_ZATEN_GENIS_3)
-			self.wndPopupDialog.Open()
-
-	def genislet(self):
-		if uiPrivateShopBuilder.IsBuildingPrivateShop():
-			chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.ENVANTER_UYARI)
-			return
-		net.Envanter_genislet()
-		self.OnCloseQuestionDialog()
-
 	def SetInventoryPage(self, page):
 		self.inventoryPageIndex = page
-		if getattr(app, "ADD_INVENTORY", 0):
-			constInfo.envanter = page
-		for idx, tab in enumerate(self.inventoryTab):
-			if idx == page:
-				tab.Down()
-			else:
-				tab.SetUp()
-		self.RefreshInventoryLock()
+		self.inventoryTab[1-page].SetUp()
 		self.RefreshBagSlotWindow()
 
 	def SetEquipmentPage(self, page):
@@ -1389,9 +1292,6 @@ class InventoryWindow(ui.ScriptWindow):
 	def __UseItem(self, slotIndex):
 		ItemVNum = player.GetItemIndex(slotIndex)
 		item.SelectItem(ItemVNum)
-		if getattr(app, "ADD_INVENTORY", 0) and ItemVNum == 72320:
-			self.en_ac()
-			return
 		if item.IsFlag(item.ITEM_FLAG_CONFIRM_WHEN_USE):
 			self.questionDialog = uiCommon.QuestionDialog()
 			self.questionDialog.SetText(localeInfo.INVENTORY_REALLY_USE_ITEM)
@@ -1450,207 +1350,4 @@ class InventoryWindow(ui.ScriptWindow):
 		if self.wndBelt:
 #			print "Belt Global Pos : ", self.wndBelt.GetGlobalPosition()
 			self.wndBelt.AdjustPositionAndSize()
-
-
-class ExtendedInventoryWindow(ui.ScriptWindow):
-	CATEGORY_CONFIG = (
-		("SkillBookButton", "SKILL_BOOK_INVENTORY_SLOT_START", "SLOT_TYPE_SKILL_BOOK_INVENTORY"),
-		("UpgradeItemsButton", "UPGRADE_ITEMS_INVENTORY_SLOT_START", "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY"),
-		("StoneButton", "STONE_INVENTORY_SLOT_START", "SLOT_TYPE_STONE_INVENTORY"),
-		("BoxButton", "BOX_INVENTORY_SLOT_START", "SLOT_TYPE_BOX_INVENTORY"),
-		("EfsunButton", "EFSUN_INVENTORY_SLOT_START", "SLOT_TYPE_EFSUN_INVENTORY"),
-		("CicekButton", "CICEK_INVENTORY_SLOT_START", "SLOT_TYPE_CICEK_INVENTORY"),
-	)
-
-	def __init__(self):
-		ui.ScriptWindow.__init__(self)
-		self.isLoaded = 0
-		self.interface = None
-		self.tooltipItem = None
-		self.pageIndex = 0
-		self.categoryIndex = 0
-		self.wndItem = None
-		self.pageTabs = []
-		self.categoryBtns = []
-		self.__LoadWindow()
-
-	def __del__(self):
-		ui.ScriptWindow.__del__(self)
-
-	def BindInterfaceClass(self, interface):
-		self.interface = interface
-
-	def SetItemToolTip(self, tooltipItem):
-		self.tooltipItem = tooltipItem
-
-	def __LoadWindow(self):
-		if self.isLoaded == 1:
-			return
-		self.isLoaded = 1
-		try:
-			pyScrLoader = ui.PythonScriptLoader()
-			pyScrLoader.LoadScriptFile(self, "UIScript/ExtendedInventoryWindow.py")
-		except Exception:
-			import exception
-			exception.Abort("ExtendedInventoryWindow.LoadWindow.LoadObject")
-
-		try:
-			self.GetChild("TitleBar").SetCloseEvent(ui.__mem_func__(self.Close))
-			self.wndItem = self.GetChild("ItemSlot")
-			self.pageTabs = [
-				self.GetChild("Inventory_Tab_01"),
-				self.GetChild("Inventory_Tab_02"),
-				self.GetChild("Inventory_Tab_03"),
-			]
-			self.categoryBtns = [self.GetChild(cfg[0]) for cfg in self.CATEGORY_CONFIG]
-		except Exception:
-			import exception
-			exception.Abort("ExtendedInventoryWindow.LoadWindow.BindObject")
-
-		for i, tab in enumerate(self.pageTabs):
-			tab.SetEvent(lambda arg=i: self.SetInventoryPage(arg))
-		for i, btn in enumerate(self.categoryBtns):
-			btn.SetEvent(lambda arg=i: self.SetCategory(arg))
-
-		self.wndItem.SetSelectEmptySlotEvent(ui.__mem_func__(self.SelectEmptySlot))
-		self.wndItem.SetSelectItemSlotEvent(ui.__mem_func__(self.SelectItemSlot))
-		self.wndItem.SetUnselectItemSlotEvent(ui.__mem_func__(self.UseItemSlot))
-		self.wndItem.SetUseSlotEvent(ui.__mem_func__(self.UseItemSlot))
-		self.wndItem.SetOverInItemEvent(ui.__mem_func__(self.OverInItem))
-		self.wndItem.SetOverOutItemEvent(ui.__mem_func__(self.OverOutItem))
-
-		self.SetCategory(0)
-		self.SetInventoryPage(0)
-
-	def Destroy(self):
-		self.ClearDictionary()
-		self.tooltipItem = None
-		self.interface = None
-		self.wndItem = None
-		self.pageTabs = []
-		self.categoryBtns = []
-
-	def Show(self):
-		self.__LoadWindow()
-		self.RefreshItemSlot()
-		ui.ScriptWindow.Show(self)
-		self.SetTop()
-
-	def Close(self):
-		if self.tooltipItem:
-			self.tooltipItem.HideToolTip()
-		self.Hide()
-
-	def OnPressEscapeKey(self):
-		self.Close()
-		return True
-
-	def _GetCategoryStart(self):
-		return getattr(item, self.CATEGORY_CONFIG[self.categoryIndex][1], 0)
-
-	def _GetSlotType(self):
-		return getattr(player, self.CATEGORY_CONFIG[self.categoryIndex][2], player.SLOT_TYPE_INVENTORY)
-
-	def _LocalToGlobal(self, localSlot):
-		return self._GetCategoryStart() + self.pageIndex * player.INVENTORY_PAGE_SIZE + localSlot
-
-	def SetCategory(self, idx):
-		self.categoryIndex = idx
-		for i, btn in enumerate(self.categoryBtns):
-			if i == idx:
-				btn.Down()
-			else:
-				btn.SetUp()
-		self.RefreshItemSlot()
-
-	def SetInventoryPage(self, page):
-		self.pageIndex = page
-		for i, tab in enumerate(self.pageTabs):
-			if i == page:
-				tab.Down()
-			else:
-				tab.SetUp()
-		self.RefreshItemSlot()
-
-	def RefreshItemSlot(self):
-		if not self.wndItem:
-			return
-		getItemVNum = player.GetItemIndex
-		getItemCount = player.GetItemCount
-		base = self._GetCategoryStart() + self.pageIndex * player.INVENTORY_PAGE_SIZE
-		for i in range(player.INVENTORY_PAGE_SIZE):
-			slotNumber = base + i
-			itemCount = getItemCount(slotNumber)
-			if itemCount <= 1:
-				itemCount = 0
-			self.wndItem.SetItemSlot(i, getItemVNum(slotNumber), itemCount)
-		self.wndItem.RefreshSlot()
-
-	def SelectEmptySlot(self, selectedSlotPos):
-		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS() == 1:
-			return
-		dstPos = self._LocalToGlobal(selectedSlotPos)
-		if mouseModule.mouseController.isAttached():
-			attachedSlotType = mouseModule.mouseController.GetAttachedType()
-			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
-			attachedItemCount = mouseModule.mouseController.GetAttachedItemCount()
-			if attachedSlotType in (
-				player.SLOT_TYPE_INVENTORY,
-				getattr(player, "SLOT_TYPE_SKILL_BOOK_INVENTORY", -1),
-				getattr(player, "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY", -1),
-				getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1),
-				getattr(player, "SLOT_TYPE_BOX_INVENTORY", -1),
-				getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1),
-				getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -1),
-			):
-				if uiPrivateShopBuilder.IsBuildingPrivateShop():
-					chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.MOVE_ITEM_FAILURE_PRIVATE_SHOP)
-				else:
-					net.SendItemMovePacket(attachedSlotPos, dstPos, attachedItemCount)
-			elif player.SLOT_TYPE_SAFEBOX == attachedSlotType:
-				net.SendSafeboxCheckoutPacket(attachedSlotPos, dstPos)
-			elif player.SLOT_TYPE_MALL == attachedSlotType:
-				net.SendMallCheckoutPacket(attachedSlotPos, dstPos)
-			mouseModule.mouseController.DeattachObject()
-
-	def SelectItemSlot(self, itemSlotIndex):
-		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS() == 1:
-			return
-		slotPos = self._LocalToGlobal(itemSlotIndex)
-		if mouseModule.mouseController.isAttached():
-			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
-			attachedItemCount = mouseModule.mouseController.GetAttachedItemCount()
-			net.SendItemMovePacket(attachedSlotPos, slotPos, attachedItemCount)
-			mouseModule.mouseController.DeattachObject()
-		else:
-			itemVnum = player.GetItemIndex(slotPos)
-			itemCount = player.GetItemCount(slotPos)
-			if itemVnum:
-				mouseModule.mouseController.AttachObject(self, self._GetSlotType(), slotPos, itemVnum, itemCount)
-
-	def UseItemSlot(self, slotIndex):
-		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS() == 1:
-			return
-		slotPos = self._LocalToGlobal(slotIndex)
-		itemVnum = player.GetItemIndex(slotPos)
-		if not itemVnum:
-			return
-		item.SelectItem(itemVnum)
-		if app.IsPressed(app.DIK_LALT) and item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
-			if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0) and self.interface and self.interface.dlgChestDrop:
-				self.interface.dlgChestDrop.Open(slotPos)
-				net.SendChestDropInfo(itemVnum, player.INVENTORY, slotPos)
-				return
-		if uiPrivateShopBuilder.IsBuildingPrivateShop():
-			chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.USE_ITEM_FAILURE_PRIVATE_SHOP)
-			return
-		net.SendItemUsePacket(slotPos)
-
-	def OverInItem(self, overSlotPos):
-		if self.tooltipItem:
-			self.tooltipItem.SetInventoryItem(self._LocalToGlobal(overSlotPos))
-
-	def OverOutItem(self):
-		if self.tooltipItem:
-			self.tooltipItem.HideToolTip()
 						

@@ -1037,13 +1037,6 @@ class CharacterWindow(ui.ScriptWindow):
 		self.MinimizeBtn.Hide()
 		self.ExpandBtn.Show()
 
-	def OnCloseDetailsWindow(self):
-		self.isOpenedDetailsWnd = False
-		if getattr(self, "MinimizeBtn", None):
-			self.MinimizeBtn.Hide()
-		if getattr(self, "ExpandBtn", None):
-			self.ExpandBtn.Show()
-
 	def OnMoveWindow(self, x, y):
 		if getattr(app, "ENABLE_DETAILS_UI", 0) and getattr(self, "chDetailsWnd", None):
 			self.chDetailsWnd.AdjustPosition(x, y)

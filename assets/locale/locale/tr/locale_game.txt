@@ -1079,9 +1079,3 @@ DETAILS_TOOLTIP_ATTBONUS_SWORD	Kılıç Savunmasının Kırılması: Düşmanın
 DETAILS_TOOLTIP_ATTBONUS_TWOHAND	Çift El Savunmasının Kırılması: Düşmanının çift el savunmasını azaltır.
 DETAILS_TOOLTIP_HIT_PCT	Rakibi vurma şansını yükseltir.
 DETAILS_TOOLTIP_RESIST_MOUNT_FALL	Düşmeye Karşı Dayanıklılık: Bineğinden düşme ihtimalini azaltır.
-
-ENVANTER_ANAH_LAZIM	envanter genişletmesine daha ihtiyacın var.
-ENVANTER_UYARI	Pazar açıkken envanter genişletemezsiniz.
-ENVANTER_GENIS_1	Envanterini %s envanter genişletmesiyle büyütmek mi istiyorsun?
-ENVANTER_ZATEN_GENIS_3	Zaten bütün envanterler genişletilmiş.
-CANNOT_MOVE_ITEM_THIS_WINDOW	Bu eşya bu envanter bölümüne taşınamaz.
