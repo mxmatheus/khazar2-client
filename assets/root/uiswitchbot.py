@@ -1,4 +1,5 @@
 import os
+import json
 import dbg
 import constInfo
 import app
@@ -1320,32 +1321,34 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 
 	def LoadConfigurations(self):
 		self.dict = {}
-		if os.path.exists("switchbot.pkl"):
-			f = None
+		cfgPath = "switchbot.json"
+		if os.path.exists(cfgPath):
 			try:
-				f = open("switchbot.pkl", "rb")
-				raw = f.read()
+				fd = os.open(cfgPath, os.O_RDONLY | getattr(os, "O_BINARY", 0))
+				try:
+					chunks = []
+					while True:
+						chunk = os.read(fd, 4096)
+						if not chunk:
+							break
+						chunks.append(chunk)
+				finally:
+					os.close(fd)
+				raw = b"".join(chunks).decode("utf-8")
 				if raw:
-					self.dict = pickle.loads(raw)
-			except Exception:
+					data = json.loads(raw)
+					self.dict = {int(k): v for k, v in data.items()}
+			except Exception as e:
+				dbg.TraceError("Switchbot LoadConfigurations error: " + str(e))
 				self.dict = {}
-			finally:
-				if f is not None:
-					try:
-						f.close()
-					except Exception:
-						pass
 
 		self.listBox.RemoveAllItems()
 		self.listItems = {}
 
-		lineWidth = self.listBox.GetWidth()
-		if len(self.dict) > self.__GetViewItemCount():
-			lineWidth -= 20
-
 		self.__AdjustScrollbar()
 
-		for key in list(self.dict.keys()):
+		lineWidth = self.listBox.GetWidth()
+		for key in sorted(self.dict.keys()):
 			config = self.dict.get(key, None)
 			if not config:
 				continue
@@ -1358,12 +1361,14 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 			self.listItems[key] = line
 
 	def SaveConfigurations(self):
-		raw = pickle.dumps(self.dict)
-		f = open("switchbot.pkl", "wb")
+		cfgPath = "switchbot.json"
+		raw = json.dumps({str(k): v for k, v in self.dict.items()}, ensure_ascii=False).encode("utf-8")
+		flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0)
+		fd = os.open(cfgPath, flags)
 		try:
-			f.write(raw)
+			os.write(fd, raw)
 		finally:
-			f.close()
+			os.close(fd)
 
 	def __OnApplyConfiguration(self, key):
 		config = self.dict.get(key, None)
@@ -1404,10 +1409,11 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 		return self.container.GetHeight() // (self.ConfigurationLine.LIST_ITEM_HEIGHT + 1)
 
 	def __AdjustScrollbar(self):
+		containerH = self.container.GetHeight()
 		if len(self.dict) > self.__GetViewItemCount():
 			listBoxWidth = self.GetWidth() - (BORDER_SPACE * 2) - 20
-			self.container.SetSize(listBoxWidth, self.container.GetHeight())
-			self.listBox.SetSize(listBoxWidth - 4, self.listBox.GetHeight() - 4)
+			self.container.SetSize(listBoxWidth, containerH)
+			self.listBox.SetSize(listBoxWidth - 4, containerH - 4)
 			self.listBox.SetItemSize(listBoxWidth - 4, self.ConfigurationLine.LIST_ITEM_HEIGHT)
 			attachmentCount = len(self.dict)
 			scrollBarHeight = min(float(self.__GetViewItemCount()) / float(attachmentCount), 1.0)
@@ -1415,8 +1421,8 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 			self.scrollBar.Show()
 		else:
 			listBoxWidth = self.GetWidth() - (BORDER_SPACE * 2)
-			self.container.SetSize(listBoxWidth, self.container.GetHeight())
-			self.listBox.SetSize(listBoxWidth - 4, self.listBox.GetHeight() - 4)
+			self.container.SetSize(listBoxWidth, containerH)
+			self.listBox.SetSize(listBoxWidth - 4, containerH - 4)
 			self.listBox.SetItemSize(listBoxWidth - 4, self.ConfigurationLine.LIST_ITEM_HEIGHT)
 			self.scrollBar.Hide()
 

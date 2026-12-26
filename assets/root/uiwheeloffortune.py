@@ -250,9 +250,12 @@ class WheelofFortune(ui.BoardWithTitleBar):
 		gamePresent = self.__children["gamePresent"] if "gamePresent" in self.__children else None
 		if status:
 			if not gameIcon:
-				gameIcon = CreateWindow(ui.ImageBox(), None, (wndMgr.GetScreenWidth()-250,20), "ibrahimgokalp/animation/wheel4.png")
+				gameIcon = CreateWindow(ui.Button(), None, (wndMgr.GetScreenWidth()-250, 20))
+				gameIcon.SetUpVisual("ibrahimgokalp/animation/wheel4.png")
+				gameIcon.SetOverVisual("ibrahimgokalp/animation/wheel4.png")
+				gameIcon.SetDownVisual("ibrahimgokalp/animation/wheel4.png")
 				gameIcon.AddFlag("float")
-				gameIcon.SetEvent(ui.__mem_func__(self.__ClickEvent), "mouse_click")
+				gameIcon.SetEvent(ui.__mem_func__(self.__ClickEvent))
 				self.__children["gameIcon"] = gameIcon
 			gameIcon.Show()
 			gameIcon.SetTop()
