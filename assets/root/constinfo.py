@@ -81,6 +81,9 @@ auto_shout_status = 0
 auto_shout_text = ""
 auto_shout_timer = 0
 channel_idx = 1
+HIDDEN_BODY_COSTUME = 0
+HIDDEN_HAIR_COSTUME = 0
+HIDDEN_WEAPON_COSTUME = 0
 
 def GET_ITEM_QUESTION_DIALOG_STATUS():
 	global isItemQuestionDialog

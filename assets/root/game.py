@@ -2067,6 +2067,12 @@ class GameWindow(ui.ScriptWindow):
 		if getattr(app, "ENABLE_SKILL_BOOK_READING", 0):
 			serverCommandList["bkekranac"] = self.bkac
 
+		if getattr(app, "ENABLE_HIDE_COSTUME_SYSTEM", 0):
+			serverCommandList["SetBodyCostumeHidden"] = self.SetBodyCostumeHidden
+			serverCommandList["SetHairCostumeHidden"] = self.SetHairCostumeHidden
+			if getattr(app, "ENABLE_WEAPON_COSTUME_SYSTEM", 0):
+				serverCommandList["SetWeaponCostumeHidden"] = self.SetWeaponCostumeHidden
+
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in list(serverCommandList.items()):
 			self.serverCommander.SAFE_RegisterCallBack(
@@ -2411,4 +2417,20 @@ class GameWindow(ui.ScriptWindow):
 	def RefreshSwitchbotItem(self, slot):
 		if self.interface:
 			self.interface.RefreshSwitchbotItem(slot)
+
+	if getattr(app, "ENABLE_HIDE_COSTUME_SYSTEM", 0):
+		def SetBodyCostumeHidden(self, hidden):
+			constInfo.HIDDEN_BODY_COSTUME = int(hidden)
+			if self.interface:
+				self.interface.RefreshVisibleCostume()
+
+		def SetHairCostumeHidden(self, hidden):
+			constInfo.HIDDEN_HAIR_COSTUME = int(hidden)
+			if self.interface:
+				self.interface.RefreshVisibleCostume()
+
+		def SetWeaponCostumeHidden(self, hidden):
+			constInfo.HIDDEN_WEAPON_COSTUME = int(hidden)
+			if self.interface:
+				self.interface.RefreshVisibleCostume()
 

@@ -1893,6 +1893,10 @@ class Interface(object):
 		if self.wndInventory:
 			self.wndInventory.UseDSSButtonEffect(enable)
 
+	def RefreshVisibleCostume(self):
+		if self.wndInventory:
+			self.wndInventory.RefreshVisibleCostume()
+
 if __name__ == "__main__":
 
 	import app

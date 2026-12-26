@@ -39,6 +39,8 @@ class CostumeWindow(ui.ScriptWindow):
 
 		self.isLoaded = 0
 		self.wndInventory = wndInventory
+		self.listHighlightedSlot = []
+		self.listHideCostumeButtons = {}
 
 		self.__LoadWindow()
 
@@ -85,6 +87,44 @@ class CostumeWindow(ui.ScriptWindow):
 
 		self.wndEquip = wndEquip
 
+		if getattr(app, "ENABLE_HIDE_COSTUME_SYSTEM", 0):
+			self.listHideCostumeButtons = {}
+			btnMap = [
+				(1, "BodyToolTipButton"),
+				(2, "HairToolTipButton"),
+			]
+			if getattr(app, "ENABLE_WEAPON_COSTUME_SYSTEM", 0):
+				btnMap.append((4, "WeaponToolTipButton"))
+
+			for part, name in btnMap:
+				try:
+					btn = self.GetChild(name)
+					btn.SetToggleUpEvent(ui.__mem_func__(self.__ClickHideCostume), part, 0)
+					btn.SetToggleDownEvent(ui.__mem_func__(self.__ClickHideCostume), part, 1)
+					self.listHideCostumeButtons[part] = btn
+				except:
+					pass
+			self.RefreshVisibleCostume()
+
+	def __ClickHideCostume(self, part, hidden):
+		net.SendChatPacket("/hide_costume %d %d" % (part, hidden))
+
+	def RefreshVisibleCostume(self):
+		if not getattr(app, "ENABLE_HIDE_COSTUME_SYSTEM", 0):
+			return
+		states = {
+			1: getattr(constInfo, "HIDDEN_BODY_COSTUME", 0),
+			2: getattr(constInfo, "HIDDEN_HAIR_COSTUME", 0),
+			4: getattr(constInfo, "HIDDEN_WEAPON_COSTUME", 0),
+		}
+		for part, btn in self.listHideCostumeButtons.items():
+			if states.get(part, 0):
+				btn.Down()
+				btn.SetToolTipText(getattr(localeInfo, "SHOW_COSTUME", "Göster"))
+			else:
+				btn.SetUp()
+				btn.SetToolTipText(getattr(localeInfo, "HIDE_COSTUME", "Gizle"))
+
 	def RefreshCostumeSlot(self):
 		getItemVNum=player.GetItemIndex
 		
@@ -92,7 +132,11 @@ class CostumeWindow(ui.ScriptWindow):
 			slotNumber = item.COSTUME_SLOT_START + i
 			self.wndEquip.SetItemSlot(slotNumber, getItemVNum(slotNumber), 0)
 
+		if getattr(app, "ENABLE_WEAPON_COSTUME_SYSTEM", 0) and hasattr(item, "COSTUME_SLOT_WEAPON"):
+			self.wndEquip.SetItemSlot(item.COSTUME_SLOT_WEAPON, getItemVNum(item.COSTUME_SLOT_WEAPON), 0)
+
 		self.wndEquip.RefreshSlot()
+		self.RefreshVisibleCostume()
 		
 class BeltInventoryWindow(ui.ScriptWindow):
 
@@ -759,6 +803,10 @@ class InventoryWindow(ui.ScriptWindow):
 		
 		if self.wndCostume:
 			self.wndCostume.RefreshCostumeSlot()
+
+	def RefreshVisibleCostume(self):
+		if self.wndCostume:
+			self.wndCostume.RefreshVisibleCostume()
 
 	def RefreshValue(self):
 		getItemVNum = player.GetItemIndex

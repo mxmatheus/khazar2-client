@@ -1109,12 +1109,15 @@ class ItemToolTip(ToolTip):
 		isCostumeItem = 0
 		isCostumeHair = 0
 		isCostumeBody = 0
+		isCostumeWeapon = 0
 			
 		if app.ENABLE_COSTUME_SYSTEM:
 			if item.ITEM_TYPE_COSTUME == itemType:
 				isCostumeItem = 1
 				isCostumeHair = item.COSTUME_TYPE_HAIR == itemSubType
 				isCostumeBody = item.COSTUME_TYPE_BODY == itemSubType
+				if getattr(app, "ENABLE_WEAPON_COSTUME_SYSTEM", 0):
+					isCostumeWeapon = item.COSTUME_TYPE_WEAPON == itemSubType
 				
 				#dbg.TraceError("IS_COSTUME_ITEM! body(%d) hair(%d)" % (isCostumeBody, isCostumeHair))
 
