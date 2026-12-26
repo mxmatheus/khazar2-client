@@ -1023,6 +1023,8 @@ class CharacterWindow(ui.ScriptWindow):
 		self.titleBarDict[stateKey].Show()
 		self.tabDict[stateKey].Show()
 		self.pageDict[stateKey].Show()
+		if stateKey == "QUEST":
+			self.RefreshQuest()
 		
 
 	def GetState(self):

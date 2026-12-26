@@ -80,7 +80,7 @@ window = {
 							"x" : TOGGLE_BUTTON_TEXT_X,
 							"y" : 0,
 							"text_horizontal_align":"left",
-							"text" : "Chat",
+							"text" : "Sohbet Satırı",
 							"color" : PRIMARY_COLOR,
 						},
 						{
@@ -89,7 +89,7 @@ window = {
 							"x" : TOGGLE_BUTTON_TEXT_X,
 							"y" : 15,
 							"text_horizontal_align":"left",
-							"text" : "Disable / Enable chat box at the bottom center of the game window.",
+							"text" : "Oyun içi sohbet satırını aç veya kapat.",
 							"color" : SECONDARY_COLOR,
 						},			
 					),
@@ -264,7 +264,7 @@ window = {
 				{
 					"name" : "block_party_request_button",
 					"type" : "toggle_button",
-					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1,
+					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1+20,
 					"y" : 33+20,
 					"text" : uiScriptLocale.OPTION_BLOCK_PARTY_REQUEST,
 					"text_x" : RADIO_BUTTON_TEXT_X,
@@ -319,7 +319,7 @@ window = {
 				{
 					"name" : "name_color_empire",
 					"type" : "radio_button",
-					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1,
+					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1+15,
 					"y" : 33,
 					"text" : uiScriptLocale.OPTION_NAME_COLOR_EMPIRE,
 					"text_x" : RADIO_BUTTON_TEXT_X,
@@ -437,7 +437,7 @@ window = {
 							"x" : TOGGLE_BUTTON_TEXT_X,
 							"y" : 15,
 							"text_horizontal_align":"left",
-							"text" : "Disable / Enable damage display for both your and monsters damage.",
+							"text" : "Hasar ve efekt gösterimini aç veya kapat.",
 							"color" : SECONDARY_COLOR,
 						},			
 					),
@@ -486,7 +486,7 @@ window = {
 				{
 					"name" : "camera_long",
 					"type" : "radio_button",
-					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1,
+					"x" : OPTION_START_X+120,
 					"y" : 33,
 					"text" : uiScriptLocale.OPTION_CAMERA_DISTANCE_LONG,
 					"text_x" : RADIO_BUTTON_TEXT_X,
@@ -585,7 +585,7 @@ window = {
 							"x" : TITLE_IMAGE_TEXT_X,
 							"y" : TITLE_IMAGE_TEXT_Y,
 							"text_horizontal_align":"left",
-							"text" : "Volume", #uiScriptLocale.OPTION_SOUND
+							"text" : "Ses Ayarları",
 						},
 					),
 				},
@@ -668,6 +668,41 @@ window = {
 					"down_image" : IMG_DIR + "btn_2.png",
 				},
 			),
-		},                
+		},
+		{
+			"name" : "fov_option_window",
+			"type" : "window",
+			"x" : 0,
+			"y" : 5,
+			"width":304,
+			"height":SLIDER_OPTION_HEIGHT,
+			"children":
+			(
+				{
+					"name" : "fov_title_img",
+					"type" : "expanded_image",
+					"x" : 5,
+					"y" : 0,
+					"image" : IMG_DIR+"option_title.png",
+					"children":
+					(
+						{
+							"name" : "title_fov",
+							"type" : "text",
+							"x" : TITLE_IMAGE_TEXT_X,
+							"y" : TITLE_IMAGE_TEXT_Y,
+							"text_horizontal_align":"left",
+							"text" : uiScriptLocale.FOV_OPTION,
+						},
+					),
+				},
+				{
+					"name" : "fov_controller",
+					"type" : "sliderbar_advancedgameoptions",
+					"x" : OPTION_START_X,
+					"y" : SLIDER_START_Y,
+				},
+			),
+		},
     ),
 }
