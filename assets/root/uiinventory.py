@@ -258,6 +258,7 @@ class InventoryWindow(ui.ScriptWindow):
 
 		self.isOpenedBeltWindowWhenClosingInventory = 0		# Whether belt inventory was open when closing inventory
 
+		self.dssActiveFx = None
 		self.__LoadWindow()
 
 	def __del__(self):
@@ -404,7 +405,8 @@ class InventoryWindow(ui.ScriptWindow):
 			self.mallButton.SetEvent(ui.__mem_func__(self.ClickMallButton))
 
 		if self.DSSButton:
-			self.DSSButton.SetEvent(ui.__mem_func__(self.ClickDSSButton)) 
+			self.DSSButton.SetEvent(ui.__mem_func__(self.ClickDSSButton))
+			self.__CreateDSSActiveEffect()
 		
 		# Costume Button
 		if self.costumeButton:
@@ -443,6 +445,7 @@ class InventoryWindow(ui.ScriptWindow):
 		self.wndMoneySlot = 0
 		self.questionDialog = None
 		self.mallButton = None
+		self.dssActiveFx = None
 		self.DSSButton = None
 		self.DSSButtonEffect = None
 		self.interface = None
@@ -562,6 +565,31 @@ class InventoryWindow(ui.ScriptWindow):
 	def ClickDSSButton(self):
 		print("click_dss_button")
 		self.interface.ToggleDragonSoulWindow()
+
+	## Arcadia2 Global | Author: Tyolduran - Simya Aktif Efekti
+	def __CreateDSSActiveEffect(self):
+		if self.dssActiveFx or not self.DSSButton:
+			return
+
+		fx = ui.AniImageBox()
+		fx.SetParent(self.DSSButton)
+		fx.AddFlag("not_pick")
+		fx.SetPosition(-8, -8)
+		fx.SetSize(54, 50)
+		fx.SetDelay(7)
+		for i in range(32):
+			fx.AppendImage("d:/ymir work/ui/dragonsoul/active/dss_%02d.tga" % i)
+		fx.Hide()
+		self.dssActiveFx = fx
+
+	def SetDragonSoulActiveEffect(self, isActive):
+		if not self.dssActiveFx:
+			return
+
+		if isActive:
+			self.dssActiveFx.Show()
+		else:
+			self.dssActiveFx.Hide()
 
 	def UseDSSButtonEffect(self, enable):
 		if self.DSSButton:

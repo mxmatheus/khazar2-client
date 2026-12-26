@@ -27,6 +27,9 @@ ITEM_FLAG_APPLICABLE = 1 << 14
 # A: Reserved numbers	
 
 class DragonSoulWindow(ui.ScriptWindow):
+	## Arcadia2 Global | Author: Tyolduran - Simya Aktif Efekti
+	DS_FX_SLOT_COUNT = 6
+	DS_FX_GLOW_GRADE = 5
 	KIND_TAP_TITLES = [uiScriptLocale.DRAGONSOUL_TAP_TITLE_1, uiScriptLocale.DRAGONSOUL_TAP_TITLE_2,
 			uiScriptLocale.DRAGONSOUL_TAP_TITLE_3, uiScriptLocale.DRAGONSOUL_TAP_TITLE_4, uiScriptLocale.DRAGONSOUL_TAP_TITLE_5, uiScriptLocale.DRAGONSOUL_TAP_TITLE_6]
 	def __init__(self):
@@ -41,6 +44,7 @@ class DragonSoulWindow(ui.ScriptWindow):
 		self.tabButtonDict = None
 		self.deckPageIndex = 0
 		self.inventoryPageIndex = 0
+		self.dsActiveFx = None
 		self.SetWindowName("DragonSoulWindow")
 		self.__LoadWindow()
 
@@ -88,6 +92,15 @@ class DragonSoulWindow(ui.ScriptWindow):
 
 			wndItem = self.GetChild("ItemSlot")
 			wndEquip = self.GetChild("EquipmentSlot")
+			self.dsActiveFx = {
+				"ring" : self.GetChild("DSActiveRing"),
+				"aura" : [self.GetChild("DSActiveAura%d" % i) for i in range(self.DS_FX_SLOT_COUNT)],
+				"beam" : [self.GetChild("DSActiveBeam%d" % i) for i in range(self.DS_FX_SLOT_COUNT)],
+				"myth" : [self.GetChild("DSActiveMyth%d" % i) for i in range(self.DS_FX_SLOT_COUNT)],
+			}
+			self.dsActiveFx["ring"].Hide()
+			for fx in self.dsActiveFx["aura"] + self.dsActiveFx["beam"] + self.dsActiveFx["myth"]:
+				fx.Hide()
 			self.activateButton = self.GetChild("activate")
 			self.arindirButton = self.GetChild("arindir")
 			self.deckTab = []
@@ -239,6 +252,35 @@ class DragonSoulWindow(ui.ScriptWindow):
 	def RefreshItemSlot(self):
 		self.RefreshBagSlotWindow()
 		self.RefreshEquipSlotWindow()
+		self.__RefreshActiveEffect()
+
+	## Arcadia2 Global | Author: Tyolduran - Simya Aktif Efekti
+	def __RefreshActiveEffect(self):
+		if not self.dsActiveFx:
+			return
+
+		if self.isActivated:
+			self.dsActiveFx["ring"].Show()
+		else:
+			self.dsActiveFx["ring"].Hide()
+
+		for i in range(self.DS_FX_SLOT_COUNT):
+			itemVnum = 0
+			if self.isActivated:
+				slotNumber = self.__InventoryLocalSlotPosToGlobalSlotPos(player.INVENTORY, player.DRAGON_SOUL_EQUIPMENT_SLOT_START + i)
+				itemVnum = player.GetItemIndex(slotNumber)
+
+			for key in ("aura", "beam"):
+				if itemVnum:
+					self.dsActiveFx[key][i].Show()
+				else:
+					self.dsActiveFx[key][i].Hide()
+
+			# vnum = tip*10000 + sinif*1000 + basamak*100 + guc*10
+			if itemVnum and (itemVnum // 1000) % 10 >= self.DS_FX_GLOW_GRADE:
+				self.dsActiveFx["myth"][i].Show()
+			else:
+				self.dsActiveFx["myth"][i].Hide()
 		
 	def RefreshEquipSlotWindow(self):
 		for i in range(6):
@@ -739,6 +781,7 @@ class DragonSoulWindow(ui.ScriptWindow):
 
 		self.RefreshEquipSlotWindow()
 		self.ActivateEquipSlotWindow(deck)
+		self.__RefreshActiveEffect()
 		if self.interface:
 			self.interface.UseDSSButtonEffect(self.isActivated)
 		self.__WarmDragonSoulTimeCache(deck)
@@ -747,6 +790,7 @@ class DragonSoulWindow(ui.ScriptWindow):
 		self.isActivated = False
 		self.activateButton.SetUp()
 		self.DeactivateEquipSlotWindow()
+		self.__RefreshActiveEffect()
 		if self.interface:
 			self.interface.UseDSSButtonEffect(self.isActivated)
 

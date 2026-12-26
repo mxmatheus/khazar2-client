@@ -1078,10 +1078,14 @@ class Interface(object):
 	def DragonSoulActivate(self, deck):
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.ActivateDragonSoulByExtern(deck)
+			if self.wndInventory:
+				self.wndInventory.SetDragonSoulActiveEffect(True)
 
 	def DragonSoulDeactivate(self):
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.DeactivateDragonSoul()
+			if self.wndInventory:
+				self.wndInventory.SetDragonSoulActiveEffect(False)
 
 	def Highligt_Item(self, inven_type, inven_pos):
 		if player.DRAGON_SOUL_INVENTORY == inven_type:

@@ -1,5 +1,23 @@
 import uiScriptLocale
 
+## Arcadia2 Global | Author: Tyolduran - Simya Aktif Efekti
+DS_ACTIVE_FRAMES = 32
+DS_ACTIVE_BEAM_BOX = ((133, 59, 21, 103), (65, 99, 89, 63), (65, 142, 89, 63), (133, 142, 21, 103), (133, 142, 87, 63), (133, 99, 87, 63))
+DS_ACTIVE_SLOT_POS = ((128, 53), (59, 93), (59, 179), (128, 219), (194, 179), (194, 93))
+DS_ACTIVE_RING_POS = (33, 42)
+
+def __DSActiveFx(name, prefix, x, y, w, h):
+	return {
+		"name" : name, "type" : "ani_image", "style" : ("not_pick",),
+		"x" : x, "y" : y, "width" : w, "height" : h, "delay" : 7,
+		"images" : tuple("d:/ymir work/ui/dragonsoul/active/%s_%02d.tga" % (prefix, i) for i in range(DS_ACTIVE_FRAMES)),
+	}
+
+DS_ACTIVE_FX = (__DSActiveFx("DSActiveRing", "ring", DS_ACTIVE_RING_POS[0], DS_ACTIVE_RING_POS[1], 220, 220),) \
+	+ tuple(__DSActiveFx("DSActiveAura%d" % i, "aura%d" % i, DS_ACTIVE_SLOT_POS[i][0] - 12, DS_ACTIVE_SLOT_POS[i][1] - 12, 56, 56) for i in range(len(DS_ACTIVE_SLOT_POS))) \
+	+ tuple(__DSActiveFx("DSActiveBeam%d" % i, "beam%d" % i, *DS_ACTIVE_BEAM_BOX[i]) for i in range(len(DS_ACTIVE_SLOT_POS))) \
+	+ tuple(__DSActiveFx("DSActiveMyth%d" % i, "myth", DS_ACTIVE_SLOT_POS[i][0] - 8, DS_ACTIVE_SLOT_POS[i][1] - 8, 48, 48) for i in range(len(DS_ACTIVE_SLOT_POS)))
+
 import  app
 
 
@@ -206,6 +224,7 @@ if app.ENABLE_DS_GRADE_MYTH:
 
 					},
 
+					) + DS_ACTIVE_FX + (
 					{
 
 						"name" : "EquipmentSlot",
@@ -1069,6 +1088,7 @@ else:
 
 					},
 
+					) + DS_ACTIVE_FX + (
 					{
 
 						"name" : "EquipmentSlot",
