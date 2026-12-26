@@ -210,7 +210,7 @@ class WheelofFortune(ui.BoardWithTitleBar):
 	def __ClickEvent(self, *unusedArgs):
 		gamePresent = self.__children["gamePresent"] if "gamePresent" in self.__children else None
 		if not gamePresent:
-			gamePresent = CreateWindow(ui.ThinBoardGold(), None, (0, 0))
+			gamePresent = CreateWindow(ui.ThinBoard(), None, (0, 0))
 			gamePresent.AddFlag("float")
 			self.__children["gamePresent"] = gamePresent
 			global whellConfig
