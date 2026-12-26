@@ -709,18 +709,8 @@ class DragonSoulWindow(ui.ScriptWindow):
 	def __OpenQuestionDialog(self, Equip, srcItemPos, dstItemPos):
 		self.srcItemPos = srcItemPos
 		self.dstItemPos = dstItemPos
-		
-		self.dlgQuestion.SetAcceptEvent(ui.__mem_func__(self.__Accept))
-		self.dlgQuestion.SetCancelEvent(ui.__mem_func__(self.__Cancel))
-
-		if Equip:
-			self.dlgQuestion.SetText1(localeInfo.DRAGON_SOUL_EQUIP_WARNING1)
-			self.dlgQuestion.SetText2(localeInfo.DRAGON_SOUL_EQUIP_WARNING2)
-		else:
-			self.dlgQuestion.SetText1(localeInfo.DRAGON_SOUL_UNEQUIP_WARNING1)
-			self.dlgQuestion.SetText2(localeInfo.DRAGON_SOUL_UNEQUIP_WARNING2)
- 
-		self.dlgQuestion.Open()
+		# Pullout is 100% success and never breaks Dragon Soul stones — skip warning dialog
+		self.__Accept()
 		
 	def __Accept(self):
 		if (-1, -1) == self.dstItemPos:
