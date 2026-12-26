@@ -1,7 +1,7 @@
 import app
 
 if app.ENABLE_CHANNEL_SWITCH_SYSTEM:
-	import localeInfo
+	import uiScriptLocale
 
 	window = {
 		"name" : "MoveChannelDialog",
@@ -39,7 +39,7 @@ if app.ENABLE_CHANNEL_SWITCH_SYSTEM:
 						
 						"children" :
 						(
-							{ "name" : "TitleName", "type" : "text", "x" : 0, "y" : 0, "text": localeInfo.MOVE_CHANNEL_TITLE, "all_align":"center" },
+							{ "name" : "TitleName", "type" : "text", "x" : 0, "y" : 0, "text": uiScriptLocale.MOVE_CHANNEL_TITLE, "all_align":"center" },
 						),
 					},
 

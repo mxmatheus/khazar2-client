@@ -135,19 +135,26 @@ window = {
 							"image" : "d:/ymir work/ui/public/slot_base.sub",
 						},
 						{
+							"name" : "Owner_Money_Icon",
+							"type" : "image",
+							"x" : 2,
+							"y" : 3,
+							"image" : "d:/ymir work/ui/game/windows/money_icon.sub",
+						},
+						{
 							"name" : "Owner_Money",
 							"type" : "button",
-							"x" : 0,
+							"x" : 19,
 							"y" : 1,
-							"default_image" : "d:/ymir work/ui/public/parameter_slot_04.sub",
-							"over_image" : "d:/ymir work/ui/public/parameter_slot_04.sub",
-							"down_image" : "d:/ymir work/ui/public/parameter_slot_04.sub",
+							"default_image" : "d:/ymir work/ui/public/parameter_slot_05.sub",
+							"over_image" : "d:/ymir work/ui/public/parameter_slot_05.sub",
+							"down_image" : "d:/ymir work/ui/public/parameter_slot_05.sub",
 							"children" :
 							(
 								{
 									"name" : "Owner_Money_Value",
 									"type" : "text",
-									"x" : 112,
+									"x" : 126,
 									"y" : 2,
 									"text" : "1234567",
 									"text_horizontal_align" : "right",
@@ -180,17 +187,24 @@ window = {
 							"image" : "d:/ymir work/ui/public/slot_base.sub",
 						},
 						{
+							"name" : "Target_Money_Icon",
+							"type" : "image",
+							"x" : 2,
+							"y" : 3,
+							"image" : "d:/ymir work/ui/game/windows/money_icon.sub",
+						},
+						{
 							"name" : "Target_Money",
 							"type" : "image",
-							"x" : 0,
+							"x" : 19,
 							"y" : 1,
-							"image" : "d:/ymir work/ui/public/parameter_slot_04.sub",
+							"image" : "d:/ymir work/ui/public/parameter_slot_05.sub",
 							"children" :
 							(
 								{
 									"name" : "Target_Money_Value",
 									"type" : "text",
-									"x" : 112,
+									"x" : 126,
 									"y" : 2,
 									"text" : "1234567",
 									"text_horizontal_align" : "right",

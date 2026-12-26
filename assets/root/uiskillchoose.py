@@ -1,74 +1,65 @@
 import ui
 import uiScriptLocale
-import event
-import chat
 import net
 import app
+
 SKILL_NAMES = {
-	0	:	[uiScriptLocale.skillchoose_warrior1,	uiScriptLocale.skillchoose_warrior2],
-	1	:	[uiScriptLocale.skillchoose_ninja1,		uiScriptLocale.skillchoose_ninja2],
-	2	:	[uiScriptLocale.skillchoose_sura1,		uiScriptLocale.skillchoose_sura2],
-	3	:	[uiScriptLocale.skillchoose_shaman1,	uiScriptLocale.skillchoose_shaman2],
-	4	:	[uiScriptLocale.skillchoose_wolfman1,	''],
+	0 : [getattr(uiScriptLocale, "skillchoose_warrior1", "Bedensel Savaşçı"), getattr(uiScriptLocale, "skillchoose_warrior2", "Zihinsel Savaşçı")],
+	1 : [getattr(uiScriptLocale, "skillchoose_ninja1", "Yakın Dövüş"), getattr(uiScriptLocale, "skillchoose_ninja2", "Uzak Dövüş")],
+	2 : [getattr(uiScriptLocale, "skillchoose_sura1", "Büyülü Silah"), getattr(uiScriptLocale, "skillchoose_sura2", "Kara Büyü")],
+	3 : [getattr(uiScriptLocale, "skillchoose_shaman1", "Ejderha Gücü"), getattr(uiScriptLocale, "skillchoose_shaman2", "İyileştirme")],
 }
 
 class SkillChoose(ui.ScriptWindow):
 	def __init__(self):
-
 		ui.ScriptWindow.__init__(self)
-
-		self.titleBar = 0
-		self.isLoaded = FALSE
+		self.titleBar = None
+		self.selectbutton1 = None
+		self.selectbutton2 = None
+		self.isLoaded = False
 		self.raceNum = 0
-		self.isAlreadyCancel = False
-		if app.ENABLE_ANIMATION_UI:
+		if getattr(app, "ENABLE_ANIMATION_UI", 0):
 			self.AddFlag("animation")
 
 	def __LoadWindow(self, raceNum):
-		if (self.isLoaded == True):
+		if self.isLoaded:
 			return
-
 		self.isLoaded = True
 		try:
-			PythonScriptLoader = ui.PythonScriptLoader()
-			PythonScriptLoader.LoadScriptFile(self, "UIScript/skillchoosewindow.py")
-		except:
+			pyScrLoader = ui.PythonScriptLoader()
+			pyScrLoader.LoadScriptFile(self, "UIScript/skillchoosewindow.py")
+		except Exception:
 			import exception
-			exception.Abort("SelectJob.LoadWindow.LoadObject")
+			exception.Abort("SkillChoose.LoadWindow.LoadObject")
 
 		try:
-			self.__BindObjects()
-		except:
+			self.titleBar = self.GetChild("titlebar")
+			self.selectbutton1 = self.GetChild("SelectButton1")
+			self.selectbutton2 = self.GetChild("SelectButton2")
+		except Exception:
 			import exception
-			exception.Abort("SelectJob.LoadWindow.BindObject")
+			exception.Abort("SkillChoose.LoadWindow.BindObject")
 
-		self.__BindEvents(raceNum)
-
-	def __BindObjects(self):
-		GetObject = self.GetChild
-		self.titleBar = GetObject("titlebar")
-		self.selectbutton1 = self.GetChild("SelectButton1")
-		self.selectbutton2 = self.GetChild("SelectButton2")
-		# self.closeButton = self.GetChild("CloseButton")
-
-	def __BindEvents(self, raceNum):
 		self.titleBar.SetCloseEvent(ui.__mem_func__(self.Close))
-		self.selectbutton1.SetEvent(lambda arg = 1 : self.clickButtons(arg))
-		self.selectbutton2.SetEvent(lambda arg = 2 : self.clickButtons(arg))
-		# self.closeButton.SetEvent(ui.__mem_func__(self.CloseEx))
+		self.selectbutton1.SetEvent(lambda arg=1: self.clickButtons(arg))
+		self.selectbutton2.SetEvent(lambda arg=2: self.clickButtons(arg))
+		self._UpdateButtonTexts(raceNum)
 
-		self.selectbutton1.SetText(SKILL_NAMES[raceNum][0])
-		self.selectbutton2.SetText(SKILL_NAMES[raceNum][1])
+	def _UpdateButtonTexts(self, raceNum):
+		names = SKILL_NAMES.get(raceNum, SKILL_NAMES[0])
+		if self.selectbutton1:
+			self.selectbutton1.SetText(names[0])
+		if self.selectbutton2:
+			self.selectbutton2.SetText(names[1])
 
 	def clickButtons(self, arg):
 		net.SendSkillChooseInfo(arg)
-		self.Destroy()
+		self.Close()
 
 	def Open(self, raceNum):
-		if self.isAlreadyCancel == True:
-			return
-		self.isAlreadyCancel = False
+		self.raceNum = raceNum
 		self.__LoadWindow(raceNum)
+		self._UpdateButtonTexts(raceNum)
 		self.SetCenterPosition()
 		self.SetTop()
 		self.Show()
@@ -76,13 +67,13 @@ class SkillChoose(ui.ScriptWindow):
 	def Close(self):
 		self.Hide()
 
-	def CloseEx(self):
-		self.isAlreadyCancel = True
-		self.Close()
-
 	def Destroy(self):
 		self.Hide()
-		self.Close()
+		self.ClearDictionary()
+		self.titleBar = None
+		self.selectbutton1 = None
+		self.selectbutton2 = None
+		self.isLoaded = False
 
 	def OnPressEscapeKey(self):
 		self.Close()

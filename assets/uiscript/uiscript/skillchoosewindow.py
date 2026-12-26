@@ -1,7 +1,7 @@
 import uiScriptLocale
 
 UI_WIDTH	= 377
-UI_HEIGHT	= 189
+UI_HEIGHT	= 112
 
 window = {
 	"name" : "MainWindow",
@@ -42,24 +42,19 @@ window = {
 					),
 				},
 				{
-					"name" : "header",
-					"type" : "image",
-					"image" : "d:/ymir work/ui/skill.png",
-					"x" : 8,
-					"y" : 29,
+					"name" : "ChooseText",
+					"type" : "text",
+					"x" : 0,
+					"y" : 38,
+					"horizontal_align" : "center",
+					"text_horizontal_align" : "center",
+					"text" : "Bir beceri sınıfı seçin:",
 				},
-				# {
-					# "name" : "ChooseText",
-					# "type" : "text",
-					# "x" : 123,
-					# "y" : 27,
-					# "text" : uiScriptLocale.skillchoose_text,
-				# },
 				{
 					"name" : "SelectButton1",
 					"type" : "button",
 					"x" : 8,
-					"y" : 142,
+					"y" : 64,
 					"text" : "",
 					"default_image" : "d:/ymir work/ui/public/myshop_deco/newlarge2.png",
 					"over_image" : "d:/ymir work/ui/public/myshop_deco/newlarge33.png",
@@ -69,7 +64,7 @@ window = {
 					"name" : "SelectButton2",
 					"type" : "button",
 					"x" : 187,
-					"y" : 142,
+					"y" : 64,
 					"text" : "",
 					"default_image" : "d:/ymir work/ui/public/myshop_deco/newlarge2.png",
 					"over_image" : "d:/ymir work/ui/public/myshop_deco/newlarge33.png",

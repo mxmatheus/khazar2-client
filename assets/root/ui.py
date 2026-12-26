@@ -1141,6 +1141,19 @@ class Button(Window):
 			self.ButtonText = textLine
 		self.ButtonText.SetText(text)
 
+	def SetTextAlignLeft(self, text, x = 8, y = 0):
+		if not self.ButtonText:
+			textLine = TextLine()
+			textLine.SetParent(self)
+			textLine.SetPosition(x, self.GetHeight() // 2 + y)
+			textLine.SetVerticalAlignCenter()
+			textLine.SetHorizontalAlignLeft()
+			textLine.Show()
+			self.ButtonText = textLine
+		else:
+			self.ButtonText.SetPosition(x, self.GetHeight() // 2 + y)
+		self.ButtonText.SetText(text)
+
 	def SetRenderingRect(self, left, top, right, bottom):
 		wndMgr.SetRenderingRect(self.hWnd, left, top, right, bottom)
 
