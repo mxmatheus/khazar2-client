@@ -449,6 +449,10 @@ PVP_LEVEL5	Agresif
 PVP_LEVEL6	Hileli
 PVP_LEVEL7	Kötü Niyetli
 PVP_LEVEL8	Zalim
+PVP_LEVEL9	Yüce
+PVP_LEVEL10	İhtişamlı
+PVP_LEVEL11	Destansı
+PVP_LEVEL12	Efsanevi
 PVP_MODE_GUILD	PvP - Lonca etkinleştirildi
 PVP_MODE_KILL	PvP - Serbest etkinleştirildi
 PVP_MODE_NORMAL	PvP - Barış etkinleştirildi.

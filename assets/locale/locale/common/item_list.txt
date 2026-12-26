@@ -6652,3 +6652,14 @@
 900015	ETC	icon/item/gumus_coin_parcacigi.png
 900016	ETC	icon/item/altin_coin_parcacigi.png
 900017	ETC	icon/item/bronz_coin_parcacigi.png
+41901	ARMOR	icon/item/ch2026_05_costume_m.tga
+41902	ARMOR	icon/item/ch2026_05_costume_w.tga
+45901	ARMOR	icon/item/ch2026_05_costume_m_h.tga
+45902	ARMOR	icon/item/ch2026_05_costume_w_h.tga
+40901	WEAPON	icon/item/ch2026_05_sword.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_sword.gr2
+40902	WEAPON	icon/item/ch2026_05_dagger.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_dagger.gr2
+40903	WEAPON	icon/item/ch2026_05_bow.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_bow.gr2
+40904	WEAPON	icon/item/ch2026_05_twohand.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_twohand.gr2
+40905	WEAPON	icon/item/ch2026_05_bell.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_bell.gr2
+40906	WEAPON	icon/item/ch2026_05_fan.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_fan.gr2
+40907	WEAPON	icon/item/ch2026_05_sura_sword.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_sura_sword.gr2

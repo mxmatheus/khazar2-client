@@ -266,7 +266,11 @@ class LoadingWindow(ui.ScriptWindow):
 								colorInfo.TITLE_RGB_EVIL_1,
 								colorInfo.TITLE_RGB_EVIL_2,
 								colorInfo.TITLE_RGB_EVIL_3,
-								colorInfo.TITLE_RGB_EVIL_4,	)
+								colorInfo.TITLE_RGB_EVIL_4,
+								colorInfo.TITLE_RGB_GOOD_5,
+								colorInfo.TITLE_RGB_GOOD_6,
+								colorInfo.TITLE_RGB_GOOD_7,
+								colorInfo.TITLE_RGB_GOOD_8,	)
 		count = 0
 		for rgb in TITLE_COLOR_DICT:
 			chrmgr.RegisterTitleColor(count, rgb[0], rgb[1], rgb[2])

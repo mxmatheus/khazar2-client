@@ -212,7 +212,7 @@ def _RebuildDerivedData():
 	# Mode of pvp options
 	MODE_NAME_LIST = (PVP_OPTION_NORMAL, PVP_OPTION_REVENGE, PVP_OPTION_KILL, PVP_OPTION_PROTECT,)
 	# Title name of alignment
-	TITLE_NAME_LIST = (PVP_LEVEL0, PVP_LEVEL1, PVP_LEVEL2, PVP_LEVEL3, PVP_LEVEL4, PVP_LEVEL5, PVP_LEVEL6, PVP_LEVEL7, PVP_LEVEL8,)
+	TITLE_NAME_LIST = (PVP_LEVEL0, PVP_LEVEL1, PVP_LEVEL2, PVP_LEVEL3, PVP_LEVEL4, PVP_LEVEL5, PVP_LEVEL6, PVP_LEVEL7, PVP_LEVEL8, PVP_LEVEL9, PVP_LEVEL10, PVP_LEVEL11, PVP_LEVEL12,)
 
 	# Horse levels
 	LEVEL_LIST = (str(), HORSE_LEVEL1, HORSE_LEVEL2, HORSE_LEVEL3)
@@ -407,7 +407,15 @@ def NumberToSecondaryCoinString(n):
 
 # Return the title of alignment by points.
 def GetAlignmentTitleName(alignment):
-	if alignment >= 12000:
+	if alignment >= 100000:
+		return TITLE_NAME_LIST[12]
+	elif alignment >= 75000:
+		return TITLE_NAME_LIST[11]
+	elif alignment >= 50000:
+		return TITLE_NAME_LIST[10]
+	elif alignment >= 25000:
+		return TITLE_NAME_LIST[9]
+	elif alignment >= 12000:
 		return TITLE_NAME_LIST[0]
 	elif alignment >= 8000:
 		return TITLE_NAME_LIST[1]

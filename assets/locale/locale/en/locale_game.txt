@@ -447,6 +447,10 @@ PVP_LEVEL5	Aggressive
 PVP_LEVEL6	Fraudulent	
 PVP_LEVEL7	Malicious	
 PVP_LEVEL8	Cruel	
+PVP_LEVEL9	Supreme	
+PVP_LEVEL10	Glorious	
+PVP_LEVEL11	Mythic	
+PVP_LEVEL12	Legendary	
 PVP_MODE_GUILD	PvP - Guild activated
 PVP_MODE_KILL	PvP - Free activated
 PVP_MODE_NORMAL	PvP - Peace activated

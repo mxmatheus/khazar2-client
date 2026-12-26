@@ -1212,13 +1212,48 @@ class CharacterWindow(ui.ScriptWindow):
 						5 : colorInfo.TITLE_RGB_EVIL_1,
 						6 : colorInfo.TITLE_RGB_EVIL_2,
 						7 : colorInfo.TITLE_RGB_EVIL_3,
-						8 : colorInfo.TITLE_RGB_EVIL_4, }
+						8 : colorInfo.TITLE_RGB_EVIL_4,
+						9 : colorInfo.TITLE_RGB_GOOD_5,
+						10 : colorInfo.TITLE_RGB_GOOD_6,
+						11 : colorInfo.TITLE_RGB_GOOD_7,
+						12 : colorInfo.TITLE_RGB_GOOD_8, }
 		colorList = COLOR_DICT.get(grade, colorInfo.TITLE_RGB_NORMAL)
 		gradeColor = ui.GenerateColor(colorList[0], colorList[1], colorList[2])
 
 		self.toolTipAlignment.ClearToolTip()
 		self.toolTipAlignment.AutoAppendTextLine(localeInfo.TITLE_NAME_LIST[grade], gradeColor)
 		self.toolTipAlignment.AutoAppendTextLine(localeInfo.ALIGNMENT_NAME + ": " + str(point))
+
+		bonusColor = ui.GenerateColor(140, 235, 140)
+		nextColor = ui.GenerateColor(180, 180, 180)
+		if point >= 100000:
+			bonus = (20, 100, 3000)
+			nextTier = None
+		elif point >= 75000:
+			bonus = (15, 75, 2000)
+			nextTier = 100000
+		elif point >= 50000:
+			bonus = (10, 50, 1500)
+			nextTier = 75000
+		elif point >= 25000:
+			bonus = (7, 30, 1000)
+			nextTier = 50000
+		elif point >= 12000:
+			bonus = (4, 15, 500)
+			nextTier = 25000
+		else:
+			bonus = None
+			nextTier = 12000
+
+		if bonus:
+			self.toolTipAlignment.AppendSpace(5)
+			self.toolTipAlignment.AutoAppendTextLine("Canavarlara karşı güçlü: +%%%d" % bonus[0], bonusColor)
+			self.toolTipAlignment.AutoAppendTextLine("Saldırı Değeri: +%d" % bonus[1], bonusColor)
+			self.toolTipAlignment.AutoAppendTextLine("Max. HP: +%d" % bonus[2], bonusColor)
+		if nextTier:
+			self.toolTipAlignment.AppendSpace(3)
+			self.toolTipAlignment.AutoAppendTextLine("Sonraki kademe: %d" % nextTier, nextColor)
+
 		self.toolTipAlignment.AlignHorizonalCenter()
 
 	def __ShowStatusMinusButtonList(self):
