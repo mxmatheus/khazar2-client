@@ -87,7 +87,6 @@ class SwitchbotItemTab(ui.ThinBoardCircle):
 
 		self.lastSelectAlpha = 255
 		self.lastSelectAlphaDir = 1
-		self.activeSlotBox = None
 		self._lastItemVnum = 0
 
 	def __LoadItemTab(self):
@@ -122,14 +121,6 @@ class SwitchbotItemTab(ui.ThinBoardCircle):
 		self.itemSlot.SetWindowHorizontalAlignCenter()
 		self.itemSlot.SetPosition(0, 30)
 		self.itemSlot.Show()
-
-		self.activeSlotBox = ui.Box()
-		self.activeSlotBox.SetParent(self.itemSlot)
-		self.activeSlotBox.AddFlag("not_pick")
-		self.activeSlotBox.SetPosition(0, 0)
-		self.activeSlotBox.SetSize(32, 32)
-		self.activeSlotBox.SetColor(grp.GenerateColor(1.0, 0.78, 0.25, 1.0))
-		self.activeSlotBox.Hide()
 
 	def __BindEvents(self):
 		self.itemSlot.SetOverInItemEvent(ui.__mem_func__(self.OverInItem))
@@ -222,10 +213,7 @@ class SwitchbotItemTab(ui.ThinBoardCircle):
 			self._lastItemVnum = 0
 			switchbot.ClearSlot(self.slot_num)
 			self.itemSlot.ClearSlot(0)
-			for s in range(3):
-				self.itemSlot.DeactivateSlot(s)
-			if self.activeSlotBox:
-				self.activeSlotBox.Hide()
+			self.itemSlot.DeactivateSlot(0)
 			self.statusBar.Hide()
 		else:
 			itemCount = player.GetItemCount(player.SWITCHBOT, self.slot_num)
@@ -236,26 +224,12 @@ class SwitchbotItemTab(ui.ThinBoardCircle):
 
 			self.itemSlot.SetItemSlot(0, itemVnum, itemCount)
 
-			itemHeight = 1
-			try:
-				item.SelectItem(itemVnum)
-				_, itemHeight = item.GetItemSize()
-			except Exception:
-				itemHeight = 1
-			itemHeight = max(1, min(3, int(itemHeight)))
-
 			self.statusBar.Show()
-			for s in range(3):
-				self.itemSlot.DeactivateSlot(s)
 			if self.IsActive():
-				if self.activeSlotBox:
-					self.activeSlotBox.SetPosition(0, 0)
-					self.activeSlotBox.SetSize(32, 32 * itemHeight)
-					self.activeSlotBox.Show()
+				self.itemSlot.ActivateSlot(0)
 				self.statusBar.SetColor(COLOR_ACTIVE)
 			else:
-				if self.activeSlotBox:
-					self.activeSlotBox.Hide()
+				self.itemSlot.DeactivateSlot(0)
 				if self.IsFinished():
 					self.statusBar.SetColor(COLOR_FINISHED)
 				else:
@@ -301,7 +275,7 @@ class SwitchbotItemTab(ui.ThinBoardCircle):
 			if self.onSelectEvent:
 				self.onSelectEvent(self.slot_num)
 
-		if self.selectBox.IsShow() or (self.activeSlotBox and self.activeSlotBox.IsShow()):
+		if self.selectBox.IsShow():
 			rate = 3
 			self.lastSelectAlpha -= (rate * self.lastSelectAlphaDir)
 
@@ -312,11 +286,7 @@ class SwitchbotItemTab(ui.ThinBoardCircle):
 				self.lastSelectAlpha = 255
 				self.lastSelectAlphaDir = 1
 
-			alpha = float(self.lastSelectAlpha) / 255.0
-			if self.selectBox.IsShow():
-				self.selectBox.SetColor(grp.GenerateColor(1.0, 1.0, 1.0, alpha))
-			if self.activeSlotBox and self.activeSlotBox.IsShow():
-				self.activeSlotBox.SetColor(grp.GenerateColor(1.0, 0.78, 0.25, alpha))
+			self.selectBox.SetColor(grp.GenerateColor(1.0, 1.0, 1.0, float(self.lastSelectAlpha) / 255.0))
 
 
 class SwitchbotAttribute(ui.Window):

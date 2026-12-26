@@ -17,40 +17,40 @@ IMG_DIR = "whell_of_fortune/"
 whellConfig = {
 	0 : {
 		"design_directory" : "design_0",
-		"spin_name" : "Cevir# Cark Anahtari Premium",
-		"title" : "Kader Carki",
+		"spin_name" : "Çevir# Çark Anahtarı Premium",
+		"title" : "Kader Çarkı",
 		"name" : "Anahtar",
 		"item" : 900009,
 		"reward" : [],
 	},
 	49 : {
 		"design_directory" : "design_1",
-		"spin_name" : "Cevir",
-		"title" : "Bronz Cark Odulleri",
+		"spin_name" : "Çevir",
+		"title" : "Bronz Çark Ödülleri",
 		"name" : "Bronz Çark",
 		"item" : 900013,
 		"reward" : [],
 	},
 	19 : {
 		"design_directory" : "design_2",
-		"spin_name" : "Cevir",
-		"title" : "Gumus Cark Odulleri",
+		"spin_name" : "Çevir",
+		"title" : "Gümüş Çark Ödülleri",
 		"name" : "Gümüş Çark",
 		"item" : 900011,
 		"reward" : [],
 	},
 	29 : {
 		"design_directory" : "design_3",
-		"spin_name" : "Cevir",
-		"title" : "Altin Cark Odulleri",
+		"spin_name" : "Çevir",
+		"title" : "Altın Çark Ödülleri",
 		"name" : "Altın Çark",
 		"item" : 900012,
 		"reward" : [],
 	},
 	39 : {
 		"design_directory" : "design_4",
-		"spin_name" : "Cevir",
-		"title" : "Zumrut Cark Odulleri",
+		"spin_name" : "Çevir",
+		"title" : "Zümrüt Çark Ödülleri",
 		"name" : "Zümrüt Çark",
 		"item" : 900010,
 		"reward" : [],
@@ -107,14 +107,14 @@ class WheelofFortune(ui.BoardWithTitleBar):
 		wheelBtn.SetEvent(ui.__mem_func__(self.__StartWheel))
 		self.__children["wheelBtn"] = wheelBtn
 
-		wheelBtnText = CreateWindow(ui.MultiTextLine(), wheelBtn, (wheelBtn.GetWidth() // 2, wheelBtn.GetHeight() // 2))
+		wheelBtnText = CreateWindow(ui.MultiTextLine(), wheelBtn, (wheelBtn.GetWidth() // 2, wheelBtn.GetHeight() // 2 + 12))
 		wheelBtnText.AddFlag("not_pick")
 		wheelBtnText.SetTextType("horizontal#center")
 		wheelBtnText.SetOutline(True)
-		wheelBtnText.SetText("Spin#1x Cark Anahtari Premium")
+		wheelBtnText.SetText("Çevir")
 		self.__children["wheelBtnText"] = wheelBtnText
 
-		wheelBtnItem = CreateWindow(ui.ImageBox(), wheelBtn, (wheelBtn.GetWidth() // 2 - 16, wheelBtn.GetHeight() // 2 - 30), "icon/item/pass.png")
+		wheelBtnItem = CreateWindow(ui.ImageBox(), wheelBtn, (wheelBtn.GetWidth() // 2 - 16, wheelBtn.GetHeight() // 2 - 20), "icon/item/pass.png")
 		wheelBtnItem.AddFlag("not_pick")
 		self.__children["wheelBtnItem"] = wheelBtnItem
 
