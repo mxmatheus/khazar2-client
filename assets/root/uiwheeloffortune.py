@@ -107,14 +107,14 @@ class WheelofFortune(ui.BoardWithTitleBar):
 		wheelBtn.SetEvent(ui.__mem_func__(self.__StartWheel))
 		self.__children["wheelBtn"] = wheelBtn
 
-		wheelBtnText = CreateWindow(ui.MultiTextLine(), wheelBtn, (wheelBtn.GetWidth() / 2, wheelBtn.GetHeight() / 2))
+		wheelBtnText = CreateWindow(ui.MultiTextLine(), wheelBtn, (wheelBtn.GetWidth() // 2, wheelBtn.GetHeight() // 2))
 		wheelBtnText.AddFlag("not_pick")
 		wheelBtnText.SetTextType("horizontal#center")
 		wheelBtnText.SetOutline(True)
 		wheelBtnText.SetText("Spin#1x Cark Anahtari Premium")
 		self.__children["wheelBtnText"] = wheelBtnText
 
-		wheelBtnItem = CreateWindow(ui.ImageBox(), wheelBtn, (wheelBtn.GetWidth() / 2 - 16, wheelBtn.GetHeight() / 2 - 30), "icon/item/pass.png")
+		wheelBtnItem = CreateWindow(ui.ImageBox(), wheelBtn, (wheelBtn.GetWidth() // 2 - 16, wheelBtn.GetHeight() // 2 - 30), "icon/item/pass.png")
 		wheelBtnItem.AddFlag("not_pick")
 		self.__children["wheelBtnItem"] = wheelBtnItem
 
@@ -128,7 +128,7 @@ class WheelofFortune(ui.BoardWithTitleBar):
 		animationText.SetOutline()
 		self.__children["animationText"] = animationText
 
-		titleBg = CreateWindow(ui.ImageBox(), self, ((self.GetWidth() / 2) - 197, 28 + board.GetHeight() + 10), NEW_IMG_DIR + "title_bg.tga")
+		titleBg = CreateWindow(ui.ImageBox(), self, ((self.GetWidth() // 2) - 197, 28 + board.GetHeight() + 10), NEW_IMG_DIR + "title_bg.tga")
 		titleBg.AddFlag("not_pick")
 		self.__children["titleBg"] = titleBg
 

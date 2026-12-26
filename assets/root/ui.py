@@ -4277,14 +4277,14 @@ class MouseReflector(Window):
 		grp.RenderBar(x + 2, y + 2, self.GetWidth() - 4, self.GetHeight() - 4)
 
 class CheckBoxNew(ImageBox):
-	def __init__(self, parent, x, y, event, filename = "d:/ymir work/ui/chat/chattingoption_check_box_off.sub"):
+	def __init__(self, parent, x, y, event, filename = "d:/ymir work/ui/game/checkbox/checkbox.tga"):
 		ImageBox.__init__(self)
 		self.SetParent(parent)
 		self.SetPosition(x, y)
 		self.LoadImage(filename)
 		self.mouseReflector = MouseReflector(self)
 		self.mouseReflector.SetSize(self.GetWidth(), self.GetHeight())
-		image = MakeImageBox(self, "d:/ymir work/ui/public/check_image.sub", 0, 0)
+		image = MakeImageBox(self, "d:/ymir work/ui/game/checkbox/checked.tga", 0, 0)
 		image.AddFlag("not_pick")
 		image.SetWindowHorizontalAlignCenter()
 		image.SetWindowVerticalAlignCenter()

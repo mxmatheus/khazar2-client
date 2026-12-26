@@ -1300,7 +1300,7 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 		self.container = ui.ThinBoardCircle()
 		self.container.SetParent(self)
 		self.container.SetPosition(BORDER_SPACE, BORDER_SPACE_TOP + INPUT_HEIGHT)
-		self.container.SetSize(BOARD_WIDTH - (BORDER_SPACE * 2), height)
+		self.container.SetSize(self.BOARD_WIDTH - (BORDER_SPACE * 2), height)
 		self.container.Show()
 
 		listBoxHeight = self.container.GetHeight()
@@ -1324,8 +1324,10 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 			f = None
 			try:
 				f = open("switchbot.pkl", "rb")
-				self.dict = pickle.load(f)
-			except (IOError, OSError, EOFError, pickle.UnpicklingError, TypeError):
+				raw = f.read()
+				if raw:
+					self.dict = pickle.loads(raw)
+			except Exception:
 				self.dict = {}
 			finally:
 				if f is not None:
@@ -1356,9 +1358,10 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 			self.listItems[key] = line
 
 	def SaveConfigurations(self):
+		raw = pickle.dumps(self.dict)
 		f = open("switchbot.pkl", "wb")
 		try:
-			pickle.dump(self.dict, f)
+			f.write(raw)
 		finally:
 			f.close()
 
