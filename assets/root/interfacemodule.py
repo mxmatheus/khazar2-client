@@ -330,6 +330,8 @@ class Interface(object):
 		# END_OF_ITEM_MALL
 
 		self.wndCharacter.SetSkillToolTip(self.tooltipSkill)
+		if hasattr(self.wndCharacter, "SetQuestLetterList"):
+			self.wndCharacter.SetQuestLetterList(self.questButtonList)
 		self.wndTaskBar.SetItemToolTip(self.tooltipItem)
 		self.wndTaskBar.SetSkillToolTip(self.tooltipSkill)
 		self.wndGuild.SetSkillToolTip(self.tooltipSkill)
@@ -1386,6 +1388,8 @@ class Interface(object):
 
 		self.questButtonList.insert(0, btn)
 		self.__ArrangeQuestButton()
+		if self.wndCharacter and self.wndCharacter.isLoaded:
+			self.wndCharacter.RefreshQuest()
 
 		#chat.AppendChat(chat.CHAT_TYPE_NOTICE, localeInfo.QUEST_APPEND)
 
@@ -1435,6 +1439,8 @@ class Interface(object):
 		btn.SetEvent(0)
 		self.questButtonList.remove(btn)
 		self.__ArrangeQuestButton()
+		if self.wndCharacter and self.wndCharacter.isLoaded:
+			self.wndCharacter.RefreshQuest()
 
 	def HideAllQuestButton(self):
 		for btn in self.questButtonList:

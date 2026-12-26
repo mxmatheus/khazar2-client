@@ -184,11 +184,12 @@ class QuestDescObject(ui.Window):
 			self.__UpdateQuestClock()
 
 class QuestObject(ui.Window):
-	def __init__(self, parent, quest_index, is_confirmed):
+	def __init__(self, parent, quest_index, is_confirmed, is_letter = False):
 		ui.Window.__init__(self)
 		self.parent = parent
 		self.quest_index = quest_index
 		self.is_confirmed = is_confirmed
+		self.is_letter = is_letter
 		self.desc_list = []
 
 		self.SetParent(self.parent)
@@ -283,7 +284,10 @@ class QuestObject(ui.Window):
 
 	def __ClickQuest(self):
 		import event
-		event.QuestButtonClick(-2147483648 + self.quest_index)
+		if self.is_letter:
+			event.QuestButtonClick(self.quest_index)
+		else:
+			event.QuestButtonClick(-2147483648 + self.quest_index)
 		self.is_confirmed = True
 		self.new_image.Hide()
 		if self.parent:
@@ -416,11 +420,12 @@ class QuestCategory(ui.Window):
 				return
 		self.new_image.Hide()
 
-	def ReplaceQuest(self, quest_index, is_confirmed, desc_data_list):
+	def ReplaceQuest(self, quest_index, is_confirmed, desc_data_list, is_letter = False):
 		if quest_index not in self.quest_dict:
-			quest_obj = QuestObject(self, quest_index, is_confirmed)
+			quest_obj = QuestObject(self, quest_index, is_confirmed, is_letter)
 		else:
 			quest_obj = self.quest_dict[quest_index]
+			quest_obj.is_letter = is_letter
 		quest_obj.ReplaceDesc(desc_data_list)
 		if getattr(app, "__BL_CLIP_MASK__", 0):
 			quest_obj.SetClippingMaskWindow(self.clipping_mask_window)
@@ -512,9 +517,9 @@ class QuestCategoryGroup(ui.Window):
 		self.__Arrange()
 		self.__RefreshScroll()
 
-	def ReplaceQuest(self, quest_type, quest_index, is_confirmed, desc_data_list):
+	def ReplaceQuest(self, quest_type, quest_index, is_confirmed, desc_data_list, is_letter = False):
 		if quest_type in self.quest_category_dict:
-			self.quest_category_dict[quest_type].ReplaceQuest(quest_index, is_confirmed, desc_data_list)
+			self.quest_category_dict[quest_type].ReplaceQuest(quest_index, is_confirmed, desc_data_list, is_letter)
 
 	def DeleteQuest(self, quest_type, quest_index):
 		if quest_type in self.quest_category_dict:
@@ -982,6 +987,9 @@ class CharacterWindow(ui.ScriptWindow):
 	def SetSkillToolTip(self, toolTipSkill):
 		self.toolTipSkill = toolTipSkill
 
+	def SetQuestLetterList(self, questLetterList):
+		self.questLetterList = questLetterList
+
 	def __OnClickStatusPlusButton(self, statusKey):
 		try:
 			if getattr(app, "ENABLE_STATUS_UP_RENEWAL", 0) and app.IsPressed(app.DIK_LCONTROL):
@@ -1229,6 +1237,7 @@ class CharacterWindow(ui.ScriptWindow):
 			pass
 
 		self.questCategoryGroup.ClearAll()
+		seenNames = set()
 		qcount = quest.GetQuestCount()
 		for i in range(qcount):
 			try:
@@ -1236,9 +1245,27 @@ class CharacterWindow(ui.ScriptWindow):
 				(quest_name, quest_icon, quest_counter_name, quest_counter_value) = quest.GetQuestData(i)
 				(last_clock_name, last_clock_time) = quest.GetQuestLastTime(i)
 				qt = _ClassifyQuestType(quest_name)
-				self.questCategoryGroup.ReplaceQuest(qt, qidx, False, [quest_name, [last_clock_name, last_clock_time], [quest_counter_name, quest_counter_value]])
+				seenNames.add((quest_name or "").strip().lower())
+				self.questCategoryGroup.ReplaceQuest(qt, qidx, False, [quest_name, [last_clock_name, last_clock_time], [quest_counter_name, quest_counter_value]], False)
 			except Exception:
 				continue
+
+		letterList = getattr(self, "questLetterList", None)
+		if letterList:
+			for btn in list(letterList):
+				try:
+					bname = getattr(btn, "name", "") or ""
+					bidx = getattr(btn, "index", None)
+					if bidx is None or not bname:
+						continue
+					keyName = bname.strip().lower()
+					if keyName in seenNames:
+						continue
+					seenNames.add(keyName)
+					qt = _ClassifyQuestType(bname)
+					self.questCategoryGroup.ReplaceQuest(qt, bidx, False, [bname], True)
+				except Exception:
+					continue
 
 	def DeleteQuest(self, quest_type, quest_index):
 		if self.questCategoryGroup:

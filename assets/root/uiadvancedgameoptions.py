@@ -256,11 +256,12 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 		if not self.searchEdit:
 			return
 		
-		if not self.searchEdit.IsShowCursor() or self.searchEdit.GetText() == "":
+		if self.searchEdit.GetText() == "":
 			self.OnPressEscapeKey()
 		else:
 			self.searchEdit.SetText("")
 			self.ShowHideCancelSearchButton()
+			self.StartSearch()
 
 	def StartSearch(self):
 		searchText = self.searchEdit.GetText().strip().lower()
