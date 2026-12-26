@@ -47,7 +47,7 @@ window = {
 							"name" : "TitleName",
 							"type" : "text",
 							"x" : 0,
-							"y" : 3,
+							"y" : -1,
 							"text" : uiScriptLocale.EXCHANGE_TITLE,
 							"all_align" : "center"
 						},
