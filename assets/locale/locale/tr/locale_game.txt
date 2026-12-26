@@ -898,3 +898,184 @@ NEW_EXCHANGE_ABORT	%s %s ticareti iptal etti.
 NEW_EXCHANGE_LEVEL	Lv. %d
 NEW_EXCHANGE_ALERT1	Karşılığında hiçbir şey almadan eşya/yang veriyorsun,
 NEW_EXCHANGE_ALERT2	daha sonra geri alamayacaksın.
+DETAILS_0	Metine karşı güçlü
+DETAILS_1	Yr. insanl. krş. gç.
+DETAILS_10	Çöl cana. krş. güçlü
+DETAILS_11	Böcekl. karşı güçlü
+DETAILS_12	Saldırı değeri
+DETAILS_13	Savunma değeri
+DETAILS_14	Ortalama hasar
+DETAILS_15	Ortl. hasar direnci
+DETAILS_16	Beceri hasarı
+DETAILS_17	Dayanıklılık beceri hsr.
+DETAILS_18	Büyü/yakın sav. sal.
+DETAILS_19	Büyü saldırısı
+DETAILS_2	Yarı insan direnci
+DETAILS_20	Krit. isabet şansı
+DETAILS_21	Delici isabet
+DETAILS_22	Kritik vuruş direnci
+DETAILS_23	Del. isabet direnci
+DETAILS_24	Şimşek direnci
+DETAILS_25	Buz direnci
+DETAILS_26	Karanlığa kr. direnç
+DETAILS_27	Ateşe karşı direnç
+DETAILS_28	Rüzgara karşı direnç
+DETAILS_29	Toprak direnci
+DETAILS_3	Orklara karşı güçlü
+DETAILS_30	Şimşeklerin gücü
+DETAILS_31	Buzun gücü
+DETAILS_32	Karanlığın gücü
+DETAILS_33	Ateşin gücü
+DETAILS_34	Rüzgarın gücü
+DETAILS_35	Toprağın gücü
+DETAILS_36	Savaşçı. krş. güçlü
+DETAILS_37	Ninjal. krş. güçlü
+DETAILS_38	Suralara karşı güçlü
+DETAILS_39	Şamanl. karşı güçlü
+DETAILS_4	Ölümsüz. karşı güçlü
+DETAILS_40	Lycanl. karşı güçlü
+DETAILS_41	Savaşçıl. krş. sav.
+DETAILS_42	Ninjal. karşı savun.
+DETAILS_43	Sural. karşı savunma
+DETAILS_44	Şamanlara karşı sav.
+DETAILS_45	Lycan. karşı savunma
+DETAILS_46	Kılıç savunması
+DETAILS_47	Çift el savunması
+DETAILS_48	Hançer savunması
+DETAILS_49	Pençe savunması
+DETAILS_5	Canavarl. krş. güçlü
+DETAILS_50	Çan savunması
+DETAILS_51	Yelpaze savunması
+DETAILS_52	Ok savunması
+DETAILS_53	Bayılma olasılığı
+DETAILS_54	Yavaşlama şansı
+DETAILS_55	Zehirlenme olasılığı
+DETAILS_56	Zehir direnci
+DETAILS_57	Kanama saldırısı
+DETAILS_58	Kanama saldır. dir.
+DETAILS_59	Hayat yağması
+DETAILS_6	Zod. canv. krş. güç.
+DETAILS_60	SP yağması
+DETAILS_61	HP yükleme
+DETAILS_62	SP yükleme
+DETAILS_63	Saldırı engelleme
+DETAILS_64	Ok saldır. sıyrılma
+DETAILS_65	Yak. dövüş yansıması
+DETAILS_66	Öldürmede HP yenile.
+DETAILS_67	Öldürmede SP yenile.
+DETAILS_68	2 kat EXP
+DETAILS_69	2 kat Yang
+DETAILS_7	Hayvanl. karşı güçlü
+DETAILS_70	Düşürme şansı
+DETAILS_71	Saldırı değeri
+DETAILS_72	Savunma
+DETAILS_73	EXP
+DETAILS_74	Düşürme şansı
+DETAILS_75	2 kat Yang
+DETAILS_76	Büyüye karşı direnç
+DETAILS_77	Büyü bozma
+DETAILS_8	Mistikl. karşı güçlü
+DETAILS_9	Şeytanl. karşı güçlü
+DETAILS_ATTBONUS_BELL	Çanın Kırılması
+DETAILS_ATTBONUS_BOW	Okun Kırılması
+DETAILS_ATTBONUS_CLAW	Pençenin Kırılması
+DETAILS_ATTBONUS_DAGGER	Hançerin Kırılması
+DETAILS_ATTBONUS_FAN	Yelpazenin Kırılması
+DETAILS_ATTBONUS_SWORD	Kılıcın Kırılması
+DETAILS_ATTBONUS_TWOHAND	Çift Elin Kırılması
+DETAILS_CATE_1	Hasar/savunma
+DETAILS_CATE_2	Temel bonuslar
+DETAILS_CATE_3	Sınıf bonusları
+DETAILS_CATE_4	Silah bonusları
+DETAILS_CATE_5	Diğer bonuslar
+DETAILS_CATE_6	Özel bonuslar
+DETAILS_HIT_PCT	Tamlık
+DETAILS_RESIST_MOUNT_FALL	Düşmeye Karşı Dayanıklılık
+DETAILS_TITLE	Ayrıntılar
+DETAILS_TOOLTIP_0	Metin karşısında güçlü: Metin taşlarına daha büyük hasar verir.
+DETAILS_TOOLTIP_1	Yarı insanlara karşı güçlü: Yarı insanlara daha büyük hasar verir.
+DETAILS_TOOLTIP_10	Çöl canavarına karşı güçlü: Çöl canavarlarına daha büyük hasar verir.
+DETAILS_TOOLTIP_11	Böceklere karşı güçlü: Böceklere daha büyük hasar verir.
+DETAILS_TOOLTIP_12	Saldırı değerini artırır.
+DETAILS_TOOLTIP_13	Savunma değerini artırır.
+DETAILS_TOOLTIP_14	Rakiplere saldırırken verdiğin ortalama hasarı yükseltir.
+DETAILS_TOOLTIP_15	Ortalama hasara karşı direnç: Bir saldırıda aldığın hasarı düşürür.
+DETAILS_TOOLTIP_16	Bir becerinin meydana getirdiği hasarı artırır.
+DETAILS_TOOLTIP_17	Beceri hasarına direnç: Sana bir yetenekle verilen hasarı düşürür.
+DETAILS_TOOLTIP_18	Hem bedensel hem de büyü saldırı değeri yükselir.
+DETAILS_TOOLTIP_19	Rakiplere bir büyü saldırısıyla verdiğin hasarı yükseltir.
+DETAILS_TOOLTIP_2	Yarı insanlara karşı direnç: Yarı insanlardan alınan hasarı düşürür.
+DETAILS_TOOLTIP_20	Bir kritik vuruş meydana getirme şansını yükseltir.
+DETAILS_TOOLTIP_21	Delici isabet şansı: Delici isabet yapma şansını artırır.
+DETAILS_TOOLTIP_22	Kritik isabete karşı direnç: Bir kritik vuruşla meydana getirilen hasarı düşürür.
+DETAILS_TOOLTIP_23	Delici isabete karşı direnç: Bir delici isabetle meydana getirilen hasarı düşürür.
+DETAILS_TOOLTIP_24	Belli canavarlardan alınan hasarı düşürür.
+DETAILS_TOOLTIP_25	Belli canavarlardan alınan hasarı düşürür.
+DETAILS_TOOLTIP_26	Karanlığa karşı direnç: Belli canavarlardan alınan hasarı düşürür.
+DETAILS_TOOLTIP_27	Belli canavarlardan alınan hasarı düşürür.
+DETAILS_TOOLTIP_28	Belli canavarlardan alınan hasarı düşürür.
+DETAILS_TOOLTIP_29	Belli canavarlardan alınan hasarı düşürür.
+DETAILS_TOOLTIP_3	Orklar karşısında güçlü: Orklara daha çok hasar verir.
+DETAILS_TOOLTIP_30	Şimşeklerin gücüyle verdiğin hasarı artırır.
+DETAILS_TOOLTIP_31	Buzun gücüyle verdiğin hasarı artırır.
+DETAILS_TOOLTIP_32	Karanlığın gücüyle verdiğin hasarı artırır.
+DETAILS_TOOLTIP_33	Ateşin gücüyle verdiğin hasarı artırır.
+DETAILS_TOOLTIP_34	Rüzgarın gücüyle verdiğin hasarı artırır.
+DETAILS_TOOLTIP_35	Toprağın gücüyle verdiğin hasarı artırır.
+DETAILS_TOOLTIP_36	Savaşçılar karşısında güçlü: Savaşçılara daha çok hasar verir.
+DETAILS_TOOLTIP_37	Ninjalar karşısında güçlü: Ninjalara daha çok hasar verir.
+DETAILS_TOOLTIP_38	Sura karşısında güçlü: Suralara daha çok hasar verir.
+DETAILS_TOOLTIP_39	Şamanlar karşısında güçlü: Şamanlara daha çok hasar verir.
+DETAILS_TOOLTIP_4	Ölümsüzler karşısında güçlü: Ölümsüzlere daha çok hasar verir.
+DETAILS_TOOLTIP_40	Lycanlar karşısında güçlü: Lycanlara daha çok hasar verir.
+DETAILS_TOOLTIP_41	Savaşçı saldırılarını savuşturma şansı: Savaşçılardan alınan hasarı azaltır.
+DETAILS_TOOLTIP_42	Ninja saldırılarını savuşturma şansı: Ninjalardan alınan hasarı azaltır.
+DETAILS_TOOLTIP_43	Sura saldırılarını savuşturma şansı: Suralardan alınan hasarı azaltır.
+DETAILS_TOOLTIP_44	Şaman saldırılarını savuşturma şansı: Şamanlardan alınan hasarı azaltır.
+DETAILS_TOOLTIP_45	Lycan saldırılarını savuşturma şansı: Lycanlardan alınan hasarı azaltır.
+DETAILS_TOOLTIP_46	Bir kılıçtan alınan hasarı düşürür.
+DETAILS_TOOLTIP_47	Bir çift el silahtan alınan hasarı düşürür.
+DETAILS_TOOLTIP_48	Bir hançerden alınan hasarı düşürür.
+DETAILS_TOOLTIP_49	Bir pençeden alınan hasarı düşürür.
+DETAILS_TOOLTIP_5	Canavarlar karşısında güçlü: Canavarlara daha çok hasar verir.
+DETAILS_TOOLTIP_50	Bir çandan alınan hasarı düşürür.
+DETAILS_TOOLTIP_51	Bir yelpazeden alınan hasarı düşürür.
+DETAILS_TOOLTIP_52	Bir ok veya yaydan alınan hasarı düşürür.
+DETAILS_TOOLTIP_53	Rakibi bayıltma şansını yükseltir.
+DETAILS_TOOLTIP_54	Rakibi yavaşlama şansını yükseltir.
+DETAILS_TOOLTIP_55	Rakibi zehirleme şansını yükseltir.
+DETAILS_TOOLTIP_56	Bir zehirden alınan hasarı düşürür.
+DETAILS_TOOLTIP_57	Bir kanama saldırısı meydana getirme şansını yükseltir.
+DETAILS_TOOLTIP_58	Kanama saldırısı karşısında güçlü: Bir kanama saldırısından alınan hasarı düşürür.
+DETAILS_TOOLTIP_59	Rakibinle karşılaştığında ondan HP çeker.
+DETAILS_TOOLTIP_6	Zodyak canavarlarına karşı güçlü: Zodyaük canavarlarına daha büyük hasar verir.
+DETAILS_TOOLTIP_60	Rakibinle karşılaştığında ondan SP çeker.
+DETAILS_TOOLTIP_61	Hayat puanlarının yenilenmesini hızlandırır.
+DETAILS_TOOLTIP_62	Mana puanlarının yenilenmesini hızlandırır.
+DETAILS_TOOLTIP_63	Yakın dövüş saldırılarını bloklama şansı: Bir yakın dövüş saldırısından sıyrılma şansını artırır.
+DETAILS_TOOLTIP_64	Ok saldırılarını bloklama şansı: Bir canavarın ok veya uzak saldırısından sıyrılma şansını artırır.
+DETAILS_TOOLTIP_65	Yakın dövüş vuruşlarını yansıtma şansı: Yakın dövüş vuruşlarının bir kısmı rakibe geri yansıtılır.
+DETAILS_TOOLTIP_66	Öldürmede HP yenilemesi: Bir rakip öldürdüğünde hayat puanların yükselir.
+DETAILS_TOOLTIP_67	Öldürmede SP yenilemesi: Bir rakip öldürdüğünde mana puanların yükselir.
+DETAILS_TOOLTIP_68	İki kat tecrübe kazanma şansı: Rakibini yendiğinde EXP bonusu kazanma şansını artırır.
+DETAILS_TOOLTIP_69	İki kat Yang düşürme şansı: İki kat Yang elde etme şansını artırır.
+DETAILS_TOOLTIP_7	Hayvanlar karşısında güçlü: Vahşi hayvanlara daha çok hasar verir.
+DETAILS_TOOLTIP_70	Nesne düşürme şansı: Nesneleri çift çift elde etme şansını artırır.
+DETAILS_TOOLTIP_71	Saldırı değerini artırır.
+DETAILS_TOOLTIP_72	Savunma değerini artırır.
+DETAILS_TOOLTIP_73	Tecrübe toplamayı artırır.
+DETAILS_TOOLTIP_74	Nesne düşürme şansı: Nesne elde etme şansını artırır.
+DETAILS_TOOLTIP_75	Yang düşürme şansı: Daha fazla Yang elde etme şansını artırır.
+DETAILS_TOOLTIP_76	Büyü saldırısıyla aldığın hasarı düşürür.
+DETAILS_TOOLTIP_77	Rakibinin büyü direncini düşürür.
+DETAILS_TOOLTIP_8	Mistikler karşısında güçlü: Mistiklere daha çok hasar verir.
+DETAILS_TOOLTIP_9	Şeytanlar karşısında güçlü: Canavarlara daha çok hasar verir.
+DETAILS_TOOLTIP_ATTBONUS_BELL	Çan Savunmasının Kırılması: Düşmanının çan savunmasını azaltır.
+DETAILS_TOOLTIP_ATTBONUS_BOW	Ok Savunmasının Kırılması: Düşmanının ok savunmasını azaltır.
+DETAILS_TOOLTIP_ATTBONUS_CLAW	Pençe Savunmasının Kırılması: Düşmanının pençe savunmasını azaltır.
+DETAILS_TOOLTIP_ATTBONUS_DAGGER	Hançer Savunmasının Kırılması: Düşmanının hançer savunmasını azaltır.
+DETAILS_TOOLTIP_ATTBONUS_FAN	Yelpaze Savunmasının Kırılması: Düşmanının yelpaze savunmasını azaltır.
+DETAILS_TOOLTIP_ATTBONUS_SWORD	Kılıç Savunmasının Kırılması: Düşmanının kılıç savunmasını azaltır.
+DETAILS_TOOLTIP_ATTBONUS_TWOHAND	Çift El Savunmasının Kırılması: Düşmanının çift el savunmasını azaltır.
+DETAILS_TOOLTIP_HIT_PCT	Rakibi vurma şansını yükseltir.
+DETAILS_TOOLTIP_RESIST_MOUNT_FALL	Düşmeye Karşı Dayanıklılık: Bineğinden düşme ihtimalini azaltır.

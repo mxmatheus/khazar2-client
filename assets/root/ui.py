@@ -1120,12 +1120,36 @@ class Button(Window):
 
 		self.ButtonText = None
 		self.ToolTipText = None
+		self.overFunc = None
+		self.overArgs = None
+		self.overOutFunc = None
+		self.overOutArgs = None
 
 	def __del__(self):
 		Window.__del__(self)
 
 		self.eventFunc = None
 		self.eventArgs = None
+		self.overFunc = None
+		self.overArgs = None
+		self.overOutFunc = None
+		self.overOutArgs = None
+
+	def OnMouseOverIn(self):
+		if self.overFunc:
+			self.overFunc(*self.overArgs)
+
+	def OnMouseOverOut(self):
+		if self.overOutFunc:
+			self.overOutFunc(*self.overOutArgs)
+
+	def SetOverEvent(self, func, *args):
+		self.overFunc = func
+		self.overArgs = args
+
+	def SetOverOutEvent(self, func, *args):
+		self.overOutFunc = func
+		self.overOutArgs = args
 
 	def RegisterWindow(self, layer):
 		self.hWnd = wndMgr.RegisterButton(self, layer)
@@ -1827,6 +1851,17 @@ class TitleBar(Window):
 	def SetCloseEvent(self, event):
 		self.btnClose.SetEvent(event)
 
+	def CloseButtonHide(self):
+		try:
+			if app.IsRTL():
+				self.imgLeft.LoadImage("d:/ymir work/ui/pattern/titlebar_right_02.tga")
+				self.imgLeft.LeftRightReverse()
+			else:
+				self.imgRight.LoadImage("d:/ymir work/ui/pattern/titlebar_right_02.tga")
+		except Exception:
+			pass
+		self.btnClose.Hide()
+
 class HorizontalBar(Window):
 
 	BLOCK_WIDTH = 32
@@ -2093,6 +2128,21 @@ class BoardWithTitleBar(Board):
 	def SetCloseEvent(self, event):
 		self.titleBar.SetCloseEvent(event)
 
+class ThinBoardCircle(Bar):
+	def __init__(self, layer = "UI"):
+		Bar.__init__(self, layer)
+		self.SetColor(0xff101010)
+		self.border = Box()
+		self.border.SetParent(self)
+		self.border.AddFlag("not_pick")
+		self.border.SetColor(0xff5a4a3a)
+		self.border.Show()
+
+	def SetSize(self, width, height):
+		Bar.SetSize(self, width, height)
+		if getattr(self, "border", None):
+			self.border.SetSize(width, height)
+
 class ThinBoard(Window):
 
 	CORNER_WIDTH = 16
@@ -2213,6 +2263,7 @@ class ScrollBar(Window):
 	MIDDLE_BAR_UPPER_PLACE = 3
 	MIDDLE_BAR_DOWNER_PLACE = 4
 	TEMP_SPACE = MIDDLE_BAR_UPPER_PLACE + MIDDLE_BAR_DOWNER_PLACE
+	SMOOTH_RATIO = 10.0
 
 	class MiddleBar(DragButton):
 		def __init__(self):
@@ -2260,6 +2311,9 @@ class ScrollBar(Window):
 		self.eventScroll = lambda *arg: None
 		self.lockFlag = False
 		self.scrollStep = 0.20
+		self.smooth_mode = False
+		self.actual_pos = 0.0
+		self.target_pos = 0.0
 
 
 		self.CreateScrollBar()
@@ -2353,10 +2407,18 @@ class ScrollBar(Window):
 		return self.scrollStep
 		
 	def OnUp(self):
-		self.SetPos(self.curPos-self.scrollStep)
+		if getattr(self, "smooth_mode", False):
+			self.actual_pos = min(1.0, max(0.0, self.curPos))
+			self.target_pos = min(1.0, max(0.0, self.curPos - self.scrollStep))
+		else:
+			self.SetPos(self.curPos-self.scrollStep)
 
 	def OnDown(self):
-		self.SetPos(self.curPos+self.scrollStep)
+		if getattr(self, "smooth_mode", False):
+			self.actual_pos = min(1.0, max(0.0, self.curPos))
+			self.target_pos = min(1.0, max(0.0, self.curPos + self.scrollStep))
+		else:
+			self.SetPos(self.curPos+self.scrollStep)
 
 	def OnMove(self):
 
@@ -2375,13 +2437,33 @@ class ScrollBar(Window):
 		(xMouseLocalPosition, yMouseLocalPosition) = self.GetMouseLocalPosition()
 		pickedPos = yMouseLocalPosition - self.SCROLLBAR_BUTTON_HEIGHT - self.SCROLLBAR_MIDDLE_HEIGHT/2
 		newPos = float(pickedPos) / float(self.pageSize)
-		self.SetPos(newPos)
+		if getattr(self, "smooth_mode", False):
+			self.actual_pos = min(1.0, max(0.0, self.curPos))
+			self.target_pos = min(1.0, max(0.0, newPos))
+		else:
+			self.SetPos(newPos)
 
 	def LockScroll(self):
 		self.lockFlag = True
 
 	def UnlockScroll(self):
 		self.lockFlag = False
+
+	def EnableSmoothMode(self):
+		self.smooth_mode = True
+
+	def OnUpdate(self):
+		if not getattr(self, "smooth_mode", False) or self.lockFlag or 0 == self.pageSize:
+			return
+		if self.actual_pos == self.target_pos:
+			return
+		distance = abs(self.actual_pos - self.target_pos)
+		smooth_step = max(distance / ScrollBar.SMOOTH_RATIO, 0.005)
+		if self.actual_pos < self.target_pos:
+			self.actual_pos = min(self.actual_pos + smooth_step, self.target_pos)
+		elif self.actual_pos > self.target_pos:
+			self.actual_pos = max(self.actual_pos - smooth_step, self.target_pos)
+		self.SetPos(self.actual_pos)
 
 class ThinScrollBar(ScrollBar):
 
@@ -3283,6 +3365,11 @@ class PythonScriptLoader(object):
 				parent.Children[Index].SetParent(parent)
 				self.LoadElementThinBoard(parent.Children[Index], ElementValue, parent)
 
+			elif Type == "thinboard_circle":
+				parent.Children[Index] = ThinBoardCircle()
+				parent.Children[Index].SetParent(parent)
+				self.LoadElementThinBoard(parent.Children[Index], ElementValue, parent)
+
 			elif Type == "box":
 				parent.Children[Index] = Box()
 				parent.Children[Index].SetParent(parent)
@@ -3849,6 +3936,8 @@ class PythonScriptLoader(object):
 			return False
 
 		window.SetScrollBarSize(value["size"])
+		if value.get("smooth"):
+			window.EnableSmoothMode()
 		self.LoadDefaultData(window, value, parentWindow)
 
 		return True

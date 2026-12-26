@@ -870,7 +870,10 @@ class Interface(object):
 			self.wndEnergyBar.Hide()
 
 		if self.wndCharacter:
-			self.wndCharacter.Hide()
+			if getattr(app, "ENABLE_DETAILS_UI", 0):
+				self.wndCharacter.Close()
+			else:
+				self.wndCharacter.Hide()
 
 		if self.wndInventory:
 			self.wndInventory.Hide()
@@ -986,7 +989,10 @@ class Interface(object):
 			else:
 				if state == self.wndCharacter.GetState():
 					self.wndCharacter.OverOutItem()
-					self.wndCharacter.Hide()
+					if getattr(app, "ENABLE_DETAILS_UI", 0):
+						self.wndCharacter.Close()
+					else:
+						self.wndCharacter.Hide()
 				else:
 					self.wndCharacter.SetState(state)
 

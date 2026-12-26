@@ -703,6 +703,10 @@ class CharacterWindow(ui.ScriptWindow):
 		self.__LoadWindow()
 
 		ui.ScriptWindow.Show(self)
+		if getattr(app, "ENABLE_DETAILS_UI", 0):
+			self.__InitCharacterDetailsUIButton()
+			if getattr(self, "chDetailsWnd", None) and getattr(self, "isOpenedDetailsWnd", False):
+				self.chDetailsWnd.Show()
 		if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):
 			self.SetTop()
 			wndMgr.SetWheelTopWindow(self.hWnd)
@@ -833,6 +837,13 @@ class CharacterWindow(ui.ScriptWindow):
 		self.questPageBoardWnd = self.GetChild("quest_object_board_window")
 		self.questCategoryGroup = QuestCategoryGroup(self.questPageBoardWnd, self.questScrollBar)
 
+		if getattr(app, "ENABLE_DETAILS_UI", 0):
+			self.MainBoard = self.GetChild("board")
+			self.ExpandBtn = ui.MakeButton(self.MainBoard, 240, 120, "", "d:/ymir work/ui/game/belt_inventory/", "btn_minimize_normal.tga", "btn_minimize_over.tga", "btn_minimize_down.tga")
+			self.ExpandBtn.SetEvent(ui.__mem_func__(self.__ClickExpandButton))
+			self.MinimizeBtn = ui.MakeButton(self.MainBoard, 240, 120, "", "d:/ymir work/ui/game/belt_inventory/", "btn_expand_normal.tga", "btn_expand_over.tga", "btn_expand_down.tga")
+			self.MinimizeBtn.SetEvent(ui.__mem_func__(self.__ClickMinimizeButton))
+
 	def __SetSkillSlotEvent(self):
 		for skillPageValue in list(self.skillPageDict.values()):
 			skillPageValue.SetSlotStyle(wndMgr.SLOT_STYLE_NONE)
@@ -949,7 +960,10 @@ class CharacterWindow(ui.ScriptWindow):
 			statusMinusButton.HideToolTip = lambda arg=statusMinusKey: self.__OverOutStatMinusButton()
 
 		for titleBarValue in list(self.titleBarDict.values()):
-			titleBarValue.SetCloseEvent(ui.__mem_func__(self.Hide))
+			if getattr(app, "ENABLE_DETAILS_UI", 0):
+				titleBarValue.SetCloseEvent(ui.__mem_func__(self.Close))
+			else:
+				titleBarValue.SetCloseEvent(ui.__mem_func__(self.Hide))
 
 		# Quest renewal uses QuestObject click handler
 
@@ -983,9 +997,49 @@ class CharacterWindow(ui.ScriptWindow):
 		if 0 != self.toolTipSkill:
 			self.toolTipSkill.Hide()
 
+		if getattr(app, "ENABLE_DETAILS_UI", 0):
+			if getattr(self, "chDetailsWnd", None) and self.chDetailsWnd.IsShow():
+				self.chDetailsWnd.Hide()
+
 		self.Hide()
 		if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):
 			wndMgr.ClearWheelTopWindow()
+
+	def OnTop(self):
+		if getattr(app, "ENABLE_DETAILS_UI", 0) and getattr(self, "chDetailsWnd", None):
+			self.chDetailsWnd.SetTop()
+
+	def Hide(self):
+		if getattr(app, "ENABLE_DETAILS_UI", 0) and getattr(self, "chDetailsWnd", None):
+			self.isOpenedDetailsWnd = self.chDetailsWnd.IsShow()
+			self.chDetailsWnd.Close()
+		wndMgr.Hide(self.hWnd)
+
+	def __InitCharacterDetailsUIButton(self):
+		if getattr(self, "ExpandBtn", None):
+			self.ExpandBtn.Show()
+		if getattr(self, "MinimizeBtn", None):
+			self.MinimizeBtn.Hide()
+
+	def __ClickExpandButton(self):
+		if not getattr(self, "chDetailsWnd", None):
+			import uiCharacterDetails
+			self.chDetailsWnd = uiCharacterDetails.CharacterDetailsUI(self)
+		self.chDetailsWnd.Show()
+		x, y = self.GetGlobalPosition()
+		self.chDetailsWnd.AdjustPosition(x, y)
+		self.ExpandBtn.Hide()
+		self.MinimizeBtn.Show()
+
+	def __ClickMinimizeButton(self):
+		if getattr(self, "chDetailsWnd", None):
+			self.chDetailsWnd.Hide()
+		self.MinimizeBtn.Hide()
+		self.ExpandBtn.Show()
+
+	def OnMoveWindow(self, x, y):
+		if getattr(app, "ENABLE_DETAILS_UI", 0) and getattr(self, "chDetailsWnd", None):
+			self.chDetailsWnd.AdjustPosition(x, y)
 
 	def SetSkillToolTip(self, toolTipSkill):
 		self.toolTipSkill = toolTipSkill
@@ -1110,6 +1164,8 @@ class CharacterWindow(ui.ScriptWindow):
 
 		if self.refreshToolTip:
 			self.refreshToolTip()
+		if getattr(app, "ENABLE_DETAILS_UI", 0) and getattr(self, "chDetailsWnd", None) and self.chDetailsWnd.IsShow():
+			self.chDetailsWnd.RefreshLabel()
 
 	def __RefreshStatusPlusButtonList(self):
 		if self.isLoaded==0:
