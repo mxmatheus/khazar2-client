@@ -805,7 +805,7 @@ class InventoryWindow(ui.ScriptWindow):
 			attachedItemCount = mouseModule.mouseController.GetAttachedItemCount()
 			attachedItemIndex = mouseModule.mouseController.GetAttachedItemIndex()
 
-			if player.SLOT_TYPE_INVENTORY == attachedSlotType:
+			if attachedSlotType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1)):
 				itemCount = player.GetItemCount(attachedSlotPos)
 				attachedCount = mouseModule.mouseController.GetAttachedItemCount()
 				if getattr(self, "multiSplitMode", False) and getattr(self, "multiSplitCount", 0) > 0:
@@ -864,7 +864,7 @@ class InventoryWindow(ui.ScriptWindow):
 			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
 			attachedItemVID = mouseModule.mouseController.GetAttachedItemIndex()
 
-			if player.SLOT_TYPE_INVENTORY == attachedSlotType:
+			if attachedSlotType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1)):
 				self.__DropSrcItemToDestItemInInventory(attachedItemVID, attachedSlotPos, itemSlotIndex)
 
 			mouseModule.mouseController.DeattachObject()
@@ -1103,7 +1103,7 @@ class InventoryWindow(ui.ScriptWindow):
 
 		if mouseModule.mouseController.isAttached():
 			attachedItemType = mouseModule.mouseController.GetAttachedType()
-			if player.SLOT_TYPE_INVENTORY == attachedItemType:
+			if attachedItemType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1)):
 
 				attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
 				attachedItemVNum = mouseModule.mouseController.GetAttachedItemIndex()
@@ -1170,7 +1170,7 @@ class InventoryWindow(ui.ScriptWindow):
 				if self.__CanAddItemAttr(dstSlotPos):
 					return True
 			elif "USE_ADD_ATTRIBUTE2" == useType:
-				if self.__CanAddItemAttr(dstSlotPos):
+				if self.__CanAddItemAttr(dstSlotPos, True):
 					return True
 			elif "USE_ADD_ACCESSORY_SOCKET" == useType:
 				# MR-10: Add belt support for accessory sockets
@@ -1204,21 +1204,19 @@ class InventoryWindow(ui.ScriptWindow):
 
 		return False
 
-	def __CanChangeItemAttrList(self, dstSlotPos):
+	def __GetNormalAttributeCount(self, dstSlotPos):
 		dstItemVNum = player.GetItemIndex(dstSlotPos)
-		if dstItemVNum == 0:
-			return False
+		if not dstItemVNum:
+			return -1
 
 		item.SelectItem(dstItemVNum)
-		
-		if not item.GetItemType() in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR):	 
-			return False
+		if item.GetItemType() not in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR):
+			return -1
 
-		for i in range(player.METIN_SOCKET_MAX_NUM):
-			if player.GetItemAttribute(dstSlotPos, i) != 0:
-				return True
+		return sum(1 for i in range(5) if player.GetItemAttribute(dstSlotPos, i)[0] != 0)
 
-		return False
+	def __CanChangeItemAttrList(self, dstSlotPos):
+		return self.__GetNormalAttributeCount(dstSlotPos) > 0
 
 	# MR-10: Add belt support for accessory sockets
 	def __CanPutBeltSocket(self, dstSlotPos, mtrlVnum):
@@ -1316,25 +1314,9 @@ class InventoryWindow(ui.ScriptWindow):
 		return True
 	# MR-10: -- END OF -- Add belt support for accessory sockets
 
-	def __CanAddItemAttr(self, dstSlotPos):
-		dstItemVNum = player.GetItemIndex(dstSlotPos)
-		if dstItemVNum == 0:
-			return False
-
-		item.SelectItem(dstItemVNum)
-		
-		if not item.GetItemType() in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR):	 
-			return False
-			
-		attrCount = 0
-		for i in range(player.METIN_SOCKET_MAX_NUM):
-			if player.GetItemAttribute(dstSlotPos, i) != 0:
-				attrCount += 1
-
-		if attrCount<4:
-			return True
-								
-		return False
+	def __CanAddItemAttr(self, dstSlotPos, fifth=False):
+		count = self.__GetNormalAttributeCount(dstSlotPos)
+		return count == 4 if fifth else 0 <= count < 4
 
 	def ShowToolTip(self, slotIndex):
 		if None != self.tooltipItem:
