@@ -1403,7 +1403,15 @@ class GameWindow(ui.ScriptWindow):
 			self.stream.popupWindow.Open(localeInfo.DROP_ITEM_FAILURE_EQUIP_ITEM, 0, localeInfo.UI_OK)
 
 		else:
-			if player.SLOT_TYPE_INVENTORY == attachedType:
+			if attachedType in (
+				player.SLOT_TYPE_INVENTORY,
+				getattr(player, "SLOT_TYPE_SKILL_BOOK_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_BOX_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -1),
+			):
 				dropItemIndex = player.GetItemIndex(attachedItemSlotPos)
 
 				item.SelectItem(dropItemIndex)
@@ -1455,7 +1463,15 @@ class GameWindow(ui.ScriptWindow):
 			dropCount = self.itemDropQuestionDialog.dropCount
 			dropNumber = self.itemDropQuestionDialog.dropNumber
 
-			if player.SLOT_TYPE_INVENTORY == dropType:
+			if dropType in (
+				player.SLOT_TYPE_INVENTORY,
+				getattr(player, "SLOT_TYPE_SKILL_BOOK_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_BOX_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -1),
+			):
 				if dropNumber == player.ITEM_MONEY:
 					net.SendGoldDropPacketNew(dropCount)
 					snd.PlaySound("sound/ui/money.wav")
