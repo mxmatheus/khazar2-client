@@ -1598,6 +1598,16 @@ class ItemToolTip(ToolTip):
 		if getattr(constInfo, "DISABLE_MODEL_PREVIEW", 0) == 1:
 			return
 
+		if previewType in (1, 2, 3, 4):
+			playerRace = player.GetRace()
+			playerJob = chr.RaceToJob(playerRace)
+			playerSex = chr.RaceToSex(playerRace)
+			if playerJob in self.ANTI_FLAG_DICT and item.IsAntiFlag(self.ANTI_FLAG_DICT[playerJob]):
+				return
+			if (item.IsAntiFlag(item.ITEM_ANTIFLAG_MALE) and playerSex == 1) or (item.IsAntiFlag(item.ITEM_ANTIFLAG_FEMALE) and playerSex == 0):
+				return
+			model = playerRace
+
 		RENDER_TARGET_INDEX = 3
 
 		self.ModelPreviewBoard = ui.ThinBoard()
@@ -1628,6 +1638,34 @@ class ItemToolTip(ToolTip):
 		renderTarget.SetBackground(RENDER_TARGET_INDEX, "d:/ymir work/ui/game/myshop_deco/model_view_bg.sub")
 		renderTarget.SetVisibility(RENDER_TARGET_INDEX, True)
 		renderTarget.SelectModel(RENDER_TARGET_INDEX, model)
+
+		if previewType in (1, 2, 3, 4):
+			curArmor = 0
+			if hasattr(item, "COSTUME_SLOT_BODY"):
+				curArmor = player.GetItemIndex(item.COSTUME_SLOT_BODY)
+			if not curArmor:
+				curArmor = player.GetItemIndex(item.EQUIPMENT_BODY)
+			if curArmor:
+				renderTarget.SetArmor(RENDER_TARGET_INDEX, curArmor)
+
+			curWeapon = 0
+			if hasattr(item, "COSTUME_SLOT_WEAPON"):
+				curWeapon = player.GetItemIndex(item.COSTUME_SLOT_WEAPON)
+			if not curWeapon:
+				curWeapon = player.GetItemIndex(item.EQUIPMENT_WEAPON)
+			if curWeapon:
+				renderTarget.SetWeapon(RENDER_TARGET_INDEX, curWeapon)
+
+			curHairVal = 0
+			if hasattr(item, "COSTUME_SLOT_HAIR"):
+				curHairVnum = player.GetItemIndex(item.COSTUME_SLOT_HAIR)
+				if curHairVnum:
+					item.SelectItem(curHairVnum)
+					curHairVal = item.GetValue(3)
+					item.SelectItem(Vnum)
+			if curHairVal:
+				renderTarget.SetHair(RENDER_TARGET_INDEX, curHairVal)
+
 		if previewType == 1:
 			renderTarget.SetHair(RENDER_TARGET_INDEX, Vnum)
 		elif previewType == 2:
