@@ -916,3 +916,19 @@ ENVANTER_ANAH_LAZIM	more inventory expansions needed.
 ENVANTER_UYARI	You cannot expand inventory while a private shop is open.
 ENVANTER_GENIS_1	Do you want to expand your inventory using %s Inventory Expansion(s)?
 ENVANTER_ZATEN_GENIS_3	All inventory slots are already expanded.
+WHEEL_REWARD_TITLE	Çark Ödülü
+WHEEL_REWARD_TEXT	Aldınız.
+WHEEL_REWARD_TEXT_1	Envantere aktarıldı
+WHEEL_GAME_TITLE	Çark Sistemi
+WHEEL_GAME_SKIP_ANIMATION	Animasyonu Atla
+SWITCHBOT_TITLE	Efsun Botu
+SWITCHBOT_START	Başlat
+SWITCHBOT_STOP	Durdur
+SWITCHBOT_EMPTY_ATTR	- Boş -
+SWITCHBOT_SELECT_ATTR	Efsun Seç
+SWITCHBOT_CLEAR_ATTR	Temizle
+SWITCHBOT_CONFIGURATION_TITLE	Kayıtlı Ayarlar
+SWITCHBOT_SAVE_BUTTON	Ayarları Aç / Kaydet
+SWITCHBOT_SAVE	Kaydet
+SWITCHBOT_LOAD_CONFIGURATION	Yükle
+SWITCHBOT_CLEAR_CONFIGURATION	Sil

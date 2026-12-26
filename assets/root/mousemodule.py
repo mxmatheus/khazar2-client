@@ -201,7 +201,8 @@ class CMouseController(object):
 				Type == getattr(player, "SLOT_TYPE_STONE_INVENTORY", -99) or\
 				Type == getattr(player, "SLOT_TYPE_BOX_INVENTORY", -99) or\
 				Type == getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -99) or\
-				Type == getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -99):
+				Type == getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -99) or\
+				Type == getattr(player, "SLOT_TYPE_SWITCHBOT", -99):
 
 				item.SelectItem(self.AttachedItemIndex)
 				self.AttachedIconHandle = item.GetIconInstance()
@@ -304,7 +305,8 @@ class CMouseController(object):
 				self.AttachedType == getattr(player, "SLOT_TYPE_STONE_INVENTORY", -99) or\
 				self.AttachedType == getattr(player, "SLOT_TYPE_BOX_INVENTORY", -99) or\
 				self.AttachedType == getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -99) or\
-				self.AttachedType == getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -99):
+				self.AttachedType == getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -99) or\
+				self.AttachedType == getattr(player, "SLOT_TYPE_SWITCHBOT", -99):
 
 				item.DeleteIconInstance(self.AttachedIconHandle)
 

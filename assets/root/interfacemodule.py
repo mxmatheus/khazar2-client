@@ -17,6 +17,7 @@ import guild
 
 import ui
 import uiHelp
+import uiwheeloffortune
 import uiWhisper
 import uiPointReset
 import uiShop
@@ -46,6 +47,8 @@ import uiScriptLocale
 
 import event
 import localeInfo
+if getattr(app, "ENABLE_SWITCHBOT", 0):
+	import uiswitchbot
 
 IsQBHide = 0
 class Interface(object):
@@ -79,6 +82,8 @@ class Interface(object):
 		self.wndChat = None
 		self.wndMessenger = None
 		self.wndMiniMap = None
+		self.wndWheelofFortune = None
+		self.wndSwitchbot = None
 		self.wndGuild = None
 		self.wndGuildBuilding = None
 
@@ -213,6 +218,8 @@ class Interface(object):
 			self.wndDragonSoul.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
 			self.wndDragonSoulRefine.SetInventoryWindows(self.wndInventory, self.wndDragonSoul)
 			self.wndInventory.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
+		if getattr(app, "ENABLE_SWITCHBOT", 0):
+			self.wndSwitchbot = uiswitchbot.SwitchbotWindow()
 
 	def __MakeDialogs(self):
 		self.dlgExchange = uiExchange.ExchangeDialog()
@@ -331,6 +338,8 @@ class Interface(object):
 		self.wndSafebox.SetItemToolTip(self.tooltipItem)
 		self.wndCube.SetItemToolTip(self.tooltipItem)
 		self.wndCubeResult.SetItemToolTip(self.tooltipItem)
+		if getattr(app, "ENABLE_SWITCHBOT", 0) and self.wndSwitchbot:
+			self.wndSwitchbot.SetItemToolTip(self.tooltipItem)
 
 		# ITEM_MALL
 		self.wndMall.SetItemToolTip(self.tooltipItem)
@@ -391,6 +400,11 @@ class Interface(object):
 
 		if self.wndChat:
 			self.wndChat.Destroy()
+
+		if self.wndWheelofFortune:
+			self.wndWheelofFortune.Hide()
+			self.wndWheelofFortune.Destroy()
+			self.wndWheelofFortune = None
 
 		if getattr(self, "wndExtendedInventory", None):
 			self.wndExtendedInventory.Destroy()
@@ -493,6 +507,8 @@ class Interface(object):
 			self.wndItemSelect.Destroy()
 		# END_OF_ACCESSORY_REFINE_ADD_METIN_STONE
 
+		if getattr(app, "ENABLE_SWITCHBOT", 0) and self.wndSwitchbot:
+			self.wndSwitchbot.Destroy()
 		self.wndChatLog.Destroy()
 		for btn in self.questButtonList:
 			btn.SetEvent(0)
@@ -548,6 +564,8 @@ class Interface(object):
 		del self.tipBoard
 		del self.bigBoard
 		del self.wndItemSelect
+		if getattr(app, "ENABLE_SWITCHBOT", 0) and hasattr(self, "wndSwitchbot"):
+			del self.wndSwitchbot
 
 		self.questButtonList = []
 		self.whisperButtonList = []
@@ -1145,6 +1163,22 @@ class Interface(object):
 		else:
 			self.wndChatLog.Show()
 
+	def ToggleSwitchbotWindow(self):
+		if not getattr(app, "ENABLE_SWITCHBOT", 0) or not self.wndSwitchbot:
+			return
+		if self.wndSwitchbot.IsShow():
+			self.wndSwitchbot.Close()
+		else:
+			self.wndSwitchbot.Open()
+
+	def RefreshSwitchbotWindow(self):
+		if getattr(app, "ENABLE_SWITCHBOT", 0) and self.wndSwitchbot and self.wndSwitchbot.IsShow():
+			self.wndSwitchbot.RefreshSwitchbotWindow()
+
+	def RefreshSwitchbotItem(self, slot):
+		if getattr(app, "ENABLE_SWITCHBOT", 0) and self.wndSwitchbot and self.wndSwitchbot.IsShow():
+			self.wndSwitchbot.RefreshSwitchbotItem(slot)
+
 	def CheckGameButton(self):
 		if self.wndGameButton:
 			self.wndGameButton.CheckGameButton()
@@ -1233,6 +1267,8 @@ class Interface(object):
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			hideWindows += self.wndDragonSoul,\
 						self.wndDragonSoulRefine,
+		if getattr(app, "ENABLE_SWITCHBOT", 0) and self.wndSwitchbot:
+			hideWindows += self.wndSwitchbot,
 
 		hideWindows = [x for x in hideWindows if x.IsShow()]
 
@@ -1602,6 +1638,30 @@ class Interface(object):
 
 	def MakeWhisperButton(self, name):
 		self.__MakeWhisperButton(name)
+
+	def OpenWheelofFortune(self, whellDesign = 0):
+		if self.wndWheelofFortune is None:
+			self.wndWheelofFortune = uiwheeloffortune.WheelofFortune()
+		if self.wndWheelofFortune.IsShow():
+			self.wndWheelofFortune.Close()
+		else:
+			self.wndWheelofFortune.Open(whellDesign)
+	def SetWhellData(self, rewardIdx, cmd):
+		if self.wndWheelofFortune:
+			self.wndWheelofFortune.SetWhellData(int(rewardIdx), cmd)
+	def ShowWhellReward(self, itemVnum, itemCount):
+		if self.wndWheelofFortune:
+			self.wndWheelofFortune.ShowWhellReward(int(itemVnum), int(itemCount))
+	def SetLoadWhellData(self, designIdx, itemData):
+		if self.wndWheelofFortune:
+			self.wndWheelofFortune.SetLoadWhellData(int(designIdx), itemData)
+	def SetWhellDragonCoin(self, coin):
+		if self.wndWheelofFortune:
+			self.wndWheelofFortune.SetWhellDragonCoin(int(coin))
+	def SetWhellStatus(self, status):
+		if self.wndWheelofFortune is None:
+			self.wndWheelofFortune = uiwheeloffortune.WheelofFortune()
+		self.wndWheelofFortune.SetStatus(int(status))
 
 	## Opens window when button is clicked
 	def ShowWhisperDialog(self, btn):

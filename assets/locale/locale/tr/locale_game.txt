@@ -1084,3 +1084,19 @@ ENVANTER_ANAH_LAZIM	envanter genişletmesine daha ihtiyacın var.
 ENVANTER_UYARI	Pazar açıkken envanter genişletemezsiniz.
 ENVANTER_GENIS_1	Envanterini %s envanter genişletmesiyle büyütmek mi istiyorsun?
 ENVANTER_ZATEN_GENIS_3	Zaten bütün envanterler genişletilmiş.
+WHEEL_REWARD_TITLE	Çark Ödülü
+WHEEL_REWARD_TEXT	Aldınız.
+WHEEL_REWARD_TEXT_1	Envantere aktarıldı
+WHEEL_GAME_TITLE	Çark Sistemi
+WHEEL_GAME_SKIP_ANIMATION	Animasyonu Atla
+SWITCHBOT_TITLE	Efsun Botu
+SWITCHBOT_START	Başlat
+SWITCHBOT_STOP	Durdur
+SWITCHBOT_EMPTY_ATTR	- Boş -
+SWITCHBOT_SELECT_ATTR	Efsun Seç
+SWITCHBOT_CLEAR_ATTR	Temizle
+SWITCHBOT_CONFIGURATION_TITLE	Kayıtlı Ayarlar
+SWITCHBOT_SAVE_BUTTON	Ayarları Aç / Kaydet
+SWITCHBOT_SAVE	Kaydet
+SWITCHBOT_LOAD_CONFIGURATION	Yükle
+SWITCHBOT_CLEAR_CONFIGURATION	Sil

@@ -6644,3 +6644,11 @@
 165200	ETC	icon/item/165200.tga
 165300	ETC	icon/item/165300.tga
 165400	ETC	icon/item/165400.tga
+900010	ETC	icon/item/zumrut_coin.png
+900011	ETC	icon/item/gumus_coin.png
+900012	ETC	icon/item/altin_coin.png
+900013	ETC	icon/item/bronz_coin.png
+900014	ETC	icon/item/zumrut_coin_parcacigi.png
+900015	ETC	icon/item/gumus_coin_parcacigi.png
+900016	ETC	icon/item/altin_coin_parcacigi.png
+900017	ETC	icon/item/bronz_coin_parcacigi.png

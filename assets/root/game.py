@@ -87,6 +87,7 @@ class GameWindow(ui.ScriptWindow):
 
 		self.stream = stream
 		self.interface = interfaceModule.Interface()
+		constInfo.SetInterfaceInstance(self.interface)
 		self.interface.MakeInterface()
 		self.interface.ShowDefaultWindows()
 
@@ -322,6 +323,7 @@ class GameWindow(ui.ScriptWindow):
 		player.ResetCameraRotation()
 
 		self.KillFocus()
+		constInfo.SetInterfaceInstance(None)
 		app.HideCursor()
 
 		print("---------------------------------------------------------------------------- CLOSE GAME WINDOW")
@@ -354,6 +356,8 @@ class GameWindow(ui.ScriptWindow):
 		onPressKeyDict[app.DIK_F2]	= lambda: self.__PressQuickSlot(5)
 		onPressKeyDict[app.DIK_F3]	= lambda: self.__PressQuickSlot(6)
 		onPressKeyDict[app.DIK_F4]	= lambda: self.__PressQuickSlot(7)
+		if getattr(app, "ENABLE_SWITCHBOT", 0):
+			onPressKeyDict[app.DIK_F5]	= lambda: self.interface.ToggleSwitchbotWindow()
 		if getattr(app, "AUTO_SHOUT", 0):
 			onPressKeyDict[app.DIK_F10]	= lambda: self.__ToggleAutoShoutWindow()
 
@@ -2048,6 +2052,13 @@ class GameWindow(ui.ScriptWindow):
 			# PRIVATE_SHOP_PRICE_LIST
 			"MyShopPriceList"		: self.__PrivateShop_PriceList,
 			# END_OF_PRIVATE_SHOP_PRICE_LIST
+
+			# ENABLE_WHEEL_OF_FORTUNE
+			"SetWhellData"			: self.interface.SetWhellData,
+			"ShowWhellReward"		: self.interface.ShowWhellReward,
+			"SetLoadWhellData"		: self.interface.SetLoadWhellData,
+			"SetWhellDragonCoin"	: self.interface.SetWhellDragonCoin,
+			"whellstatus"			: self.interface.SetWhellStatus,
 		}
 
 		if getattr(app, "ENABLE_SPIRIT_STONE_READING", 0):
@@ -2392,4 +2403,12 @@ class GameWindow(ui.ScriptWindow):
 		self.wndPopupDialog = uiCommon.PopupDialog()
 		self.wndPopupDialog.SetText(str(lazim) + " " + localeInfo.ENVANTER_ANAH_LAZIM)
 		self.wndPopupDialog.Open()
+
+	def RefreshSwitchbotWindow(self):
+		if self.interface:
+			self.interface.RefreshSwitchbotWindow()
+
+	def RefreshSwitchbotItem(self, slot):
+		if self.interface:
+			self.interface.RefreshSwitchbotItem(slot)
 

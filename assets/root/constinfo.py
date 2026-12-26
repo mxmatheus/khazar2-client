@@ -30,6 +30,14 @@ ENVIRONMENT_SKYBOX_LIST = {
 }
 Night = 0
 
+_interface_instance = None
+def GetInterfaceInstance():
+	global _interface_instance
+	return _interface_instance
+def SetInterfaceInstance(instance):
+	global _interface_instance
+	_interface_instance = instance
+
 # constant
 HIGH_PRICE = 500000
 MIDDLE_PRICE = 50000

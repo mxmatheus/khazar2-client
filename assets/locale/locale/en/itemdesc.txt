@@ -2406,3 +2406,11 @@
 90011	Trunk	Building Material for the Guild Building
 90012	Plywood	Building Material for the Guild Building
 90013		
+900010	Zümrüt Coin	Zümrüt Çarkı çevirmek için kullanılır.
+900011	Gümüş Coin	Gümüş Çarkı çevirmek için kullanılır.
+900012	Altın Coin	Altın Çarkı çevirmek için kullanılır.
+900013	Bronz Coin	Bronz Çarkı çevirmek için kullanılır.
+900014	Zümrüt Coin Parçacığı	20 adet biriktiğinde otomatik 1 Zümrüt Coin olur.
+900015	Gümüş Coin Parçacığı	20 adet biriktiğinde otomatik 1 Gümüş Coin olur.
+900016	Altın Coin Parçacığı	20 adet biriktiğinde otomatik 1 Altın Coin olur.
+900017	Bronz Coin Parçacığı	20 adet biriktiğinde otomatik 1 Bronz Coin olur.

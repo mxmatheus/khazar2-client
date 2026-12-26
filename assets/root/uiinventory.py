@@ -849,6 +849,10 @@ class InventoryWindow(ui.ScriptWindow):
 			elif player.SLOT_TYPE_MALL == attachedSlotType:
 				net.SendMallCheckoutPacket(attachedSlotPos, selectedSlotPos)
 
+			elif getattr(app, "ENABLE_SWITCHBOT", 0) and getattr(player, "SLOT_TYPE_SWITCHBOT", -99) == attachedSlotType:
+				attachedCount = mouseModule.mouseController.GetAttachedItemCount()
+				net.SendItemMovePacket(player.SWITCHBOT, attachedSlotPos, player.INVENTORY, selectedSlotPos, int(attachedCount))
+
 			mouseModule.mouseController.DeattachObject()
 
 	def SelectItemSlot(self, itemSlotIndex):
