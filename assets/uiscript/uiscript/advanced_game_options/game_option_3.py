@@ -59,7 +59,7 @@ window = {
 							"x" : TITLE_IMAGE_TEXT_X,
 							"y" : TITLE_IMAGE_TEXT_Y,
 							"text_horizontal_align":"left",
-							"text" : "Volume", #uiScriptLocale.OPTION_SOUND
+							"text" : "Ses Ayarları",
 						},
 					),
 				},

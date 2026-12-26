@@ -89,7 +89,7 @@ window = {
 							"x" : TOGGLE_BUTTON_TEXT_X,
 							"y" : 15,
 							"text_horizontal_align":"left",
-							"text" : "Disable / Enable damage display for both your and monsters damage.",
+							"text" : "Hasar ve efekt gösterimini aç veya kapat.",
 							"color" : SECONDARY_COLOR,
 						},			
 					),
@@ -137,7 +137,7 @@ window = {
 				{
 					"name" : "camera_long",
 					"type" : "radio_button",
-					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1,
+					"x" : OPTION_START_X+120,
 					"y" : 33,
 					"text" : uiScriptLocale.OPTION_CAMERA_DISTANCE_LONG,
 					"text_x" : RADIO_BUTTON_TEXT_X,
@@ -206,6 +206,41 @@ window = {
 					"default_image" : IMG_DIR + "radio_unselected.png",
 					"over_image" : IMG_DIR + "radio_unselected.png",
 					"down_image" : IMG_DIR + "radio_selected.png",
+				},
+			),
+		},
+		{
+			"name" : "fov_option_window",
+			"type" : "window",
+			"x" : 0,
+			"y" : NORMAL_OPTION_HEIGHT+SMALL_OPTION_HEIGHT*2,
+			"width":304,
+			"height":SLIDER_OPTION_HEIGHT,
+			"children":
+			(
+				{
+					"name" : "fov_title_img",
+					"type" : "expanded_image",
+					"x" : 5,
+					"y" : 0,
+					"image" : IMG_DIR+"option_title.png",
+					"children":
+					(
+						{
+							"name" : "title_fov",
+							"type" : "text",
+							"x" : TITLE_IMAGE_TEXT_X,
+							"y" : TITLE_IMAGE_TEXT_Y,
+							"text_horizontal_align":"left",
+							"text" : uiScriptLocale.FOV_OPTION,
+						},
+					),
+				},
+				{
+					"name" : "fov_controller",
+					"type" : "sliderbar_advancedgameoptions",
+					"x" : OPTION_START_X,
+					"y" : SLIDER_START_Y,
 				},
 			),
 		},

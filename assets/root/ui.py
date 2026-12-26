@@ -3430,7 +3430,9 @@ class PythonScriptLoader(object):
 			window.SetDisableVisual(value["disable_image"])
 
 		if True == ("text" in value):
-			if True == ("text_height" in value):
+			if "text_x" in value:
+				window.SetTextAlignLeft(value["text"], int(value["text_x"]), int(value.get("text_y", 0)))
+			elif True == ("text_height" in value):
 				window.SetText(value["text"], value["text_height"])
 			else:
 				window.SetText(value["text"])

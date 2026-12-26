@@ -33,6 +33,538 @@ FACE_IMAGE_DICT = {
 def unsigned32(n):
 	return n & 0xFFFFFFFF
 	
+from _weakref import proxy as _qr_proxy
+
+QUEST_TYPE_MAIN = getattr(quest, "QUEST_TYPE_MAIN", 0)
+QUEST_TYPE_SUB = getattr(quest, "QUEST_TYPE_SUB", 1)
+QUEST_TYPE_LEVELUP = getattr(quest, "QUEST_TYPE_LEVELUP", 2)
+QUEST_TYPE_EVENT = getattr(quest, "QUEST_TYPE_EVENT", 3)
+QUEST_TYPE_COLLECTION = getattr(quest, "QUEST_TYPE_COLLECTION", 4)
+QUEST_TYPE_SYSTEM = getattr(quest, "QUEST_TYPE_SYSTEM", 5)
+QUEST_TYPE_SCROLL = getattr(quest, "QUEST_TYPE_SCROLL", 6)
+QUEST_TYPE_DAILY = getattr(quest, "QUEST_TYPE_DAILY", 7)
+
+QUEST_STRING_TYPE_NORMAL = getattr(quest, "QUEST_STRING_TYPE_NORMAL", 0)
+QUEST_STRING_TYPE_CLOCK = getattr(quest, "QUEST_STRING_TYPE_CLOCK", 1)
+QUEST_STRING_TYPE_COUNT = getattr(quest, "QUEST_STRING_TYPE_COUNT", 2)
+
+QUEST_LABEL_TAB_COLOR_IMG_DICT = {
+	QUEST_TYPE_MAIN : "d:/ymir work/ui/quest_re/tabcolor_1_main.tga",
+	QUEST_TYPE_SUB : "d:/ymir work/ui/quest_re/tabcolor_2_sub.tga",
+	QUEST_TYPE_LEVELUP : "d:/ymir work/ui/quest_re/tabcolor_3_levelup.tga",
+	QUEST_TYPE_EVENT : "d:/ymir work/ui/quest_re/tabcolor_4_event.tga",
+	QUEST_TYPE_COLLECTION : "d:/ymir work/ui/quest_re/tabcolor_5_collection.tga",
+	QUEST_TYPE_SYSTEM : "d:/ymir work/ui/quest_re/tabcolor_6_system.tga",
+	QUEST_TYPE_SCROLL : "d:/ymir work/ui/quest_re/tabcolor_7_scroll.tga",
+	QUEST_TYPE_DAILY : "d:/ymir work/ui/quest_re/tabcolor_8_daily.tga",
+}
+
+def _GetQuestLabelNames():
+	return {
+		QUEST_TYPE_MAIN : getattr(uiScriptLocale, "QUEST_UI_TEXT_MAIN", "Ana Görevler"),
+		QUEST_TYPE_SUB : getattr(uiScriptLocale, "QUEST_UI_TEXT_SUB", "Yan Görevler"),
+		QUEST_TYPE_LEVELUP : getattr(uiScriptLocale, "QUEST_UI_TEXT_LEVELUP", "Av Görevleri"),
+		QUEST_TYPE_EVENT : getattr(uiScriptLocale, "QUEST_UI_TEXT_EVENT", "Etkinlik Görevleri"),
+		QUEST_TYPE_COLLECTION : getattr(uiScriptLocale, "QUEST_UI_TEXT_COLLECTION", "Biyolog Görevleri"),
+		QUEST_TYPE_SYSTEM : getattr(uiScriptLocale, "QUEST_UI_TEXT_SYSTEM", "Oyun Görevleri"),
+		QUEST_TYPE_SCROLL : getattr(uiScriptLocale, "QUEST_UI_TEXT_SCROLL", "Görev Kitapları"),
+		QUEST_TYPE_DAILY : getattr(uiScriptLocale, "QUEST_UI_TEXT_DAILY", "Günlük Görevler"),
+	}
+
+def _MeasureTextWidth(text):
+	try:
+		if hasattr(app, "GetTextWidth"):
+			return app.GetTextWidth(text)
+		tl = ui.TextLine()
+		tl.SetText(text)
+		return tl.GetTextSize()[0]
+	except Exception:
+		return len(text) * 6
+
+def _ClassifyQuestType(title):
+	t = (title or "").lower()
+	if any(k in t for k in ("biyolog", "biolog", "araştırmacı", "arastirmaci", "dişi", "disi", "lanet", "şeytan hatırası", "buz topu", "zelkova", "tugyi", "kırmızı hayalet", "lider notu", "bilgelik")):
+		return QUEST_TYPE_COLLECTION
+	if any(k in t for k in ("günlük", "gunluk", "daily")):
+		return QUEST_TYPE_DAILY
+	if any(k in t for k in ("etkinlik", "event", "ox", "ayışığı", "ayisigi", "turnuva", "yılbaşı", "ramazan")):
+		return QUEST_TYPE_EVENT
+	if any(k in t for k in ("av ", "avı", "avi", "avlama", "hunt", "seviye", "level", "öldür", "oldur")):
+		return QUEST_TYPE_LEVELUP
+	if any(k in t for k in ("görev kitab", "gorev kitab", "mission book", "kolay", "orta", "zor", "uzman", "prens")):
+		return QUEST_TYPE_SCROLL
+	if any(k in t for k in ("sistem", "system", "bilgi", "duyuru", "pazar", "depo", "yüzük", "yuzuk", "at ", "lonca")):
+		return QUEST_TYPE_SYSTEM
+	if any(k in t for k in ("yan ", "side", "rica", "teslim", "yardım", "yardim")):
+		return QUEST_TYPE_SUB
+	return QUEST_TYPE_MAIN
+
+def _FindQuestArrayIndex(quest_index):
+	try:
+		cnt = quest.GetQuestCount()
+		for i in range(cnt):
+			if quest.GetQuestIndex(i) == quest_index:
+				return i
+	except Exception:
+		pass
+	return -1
+
+class QuestDescObject(ui.Window):
+	WIDTH = 222
+	HEIGHT = 15
+	DESC_TEXT_MAX_WIDTH = 188
+
+	def __init__(self, parent, quest_index, desc_data = ""):
+		ui.Window.__init__(self)
+		self.parent = parent
+		self.quest_index = quest_index
+		self.desc_data = desc_data
+		self.quest_text = None
+		self.quest_string_type = QUEST_STRING_TYPE_NORMAL
+		self.SetParent(parent)
+
+		contents_window = ui.Window()
+		contents_window.SetParent(self)
+		contents_window.SetSize(self.WIDTH, self.HEIGHT)
+		contents_window.SetPosition(15, 0)
+		contents_window.Show()
+		self.contents_window = contents_window
+
+		contents_textline = ui.TextLine()
+		contents_textline.SetParent(self.contents_window)
+		contents_textline.SetText(desc_data)
+		contents_textline.SetPosition(0, 0)
+		contents_textline.Show()
+		self.contents_textline = contents_textline
+
+		ui.Window.Show(self)
+
+	def SetQuestText(self, text):
+		text = text or ""
+		if _MeasureTextWidth(text) > self.DESC_TEXT_MAX_WIDTH:
+			short = text
+			while len(short) > 3 and _MeasureTextWidth(short + "...") > self.DESC_TEXT_MAX_WIDTH:
+				short = short[:-1]
+			string = short + "..."
+		else:
+			string = text
+		self.quest_text = text
+		self.contents_textline.SetText(string)
+
+	def SetQuestStringType(self, qtype):
+		self.quest_string_type = qtype
+
+	def __UpdateQuestClock(self):
+		arrIdx = _FindQuestArrayIndex(self.quest_index)
+		if arrIdx < 0:
+			return
+		try:
+			(last_name, last_time) = quest.GetQuestLastTime(arrIdx)
+		except Exception:
+			return
+		clock_text = localeInfo.QUEST_UNLIMITED_TIME
+		if len(last_name) > 0:
+			if last_time <= 0:
+				clock_text = localeInfo.QUEST_TIMEOVER
+			else:
+				second = int(last_time % 60)
+				minute = int((last_time // 60) % 60)
+				hour = int((last_time // 60) // 60) % 24
+				clock_text = last_name + " : "
+				if hour > 0:
+					clock_text += str(hour) + localeInfo.QUEST_HOUR + " "
+				if minute > 0:
+					clock_text += str(minute) + localeInfo.QUEST_MIN
+				if second > 0 and minute < 1:
+					clock_text += str(second) + localeInfo.QUEST_SEC
+		self.contents_textline.SetText(clock_text)
+
+	def OnUpdate(self):
+		if self.quest_string_type == QUEST_STRING_TYPE_CLOCK:
+			self.__UpdateQuestClock()
+
+class QuestObject(ui.Window):
+	def __init__(self, parent, quest_index, is_confirmed):
+		ui.Window.__init__(self)
+		self.parent = parent
+		self.quest_index = quest_index
+		self.is_confirmed = is_confirmed
+		self.desc_list = []
+
+		self.SetParent(self.parent)
+		self.SetOnMouseLeftButtonUpEvent(ui.__mem_func__(self.__ClickQuest))
+
+		line = ui.ImageBox()
+		line.LoadImage("d:/ymir work/ui/quest_re/quest_list_line_01.tga")
+		line.SetParent(self)
+		line.Hide()
+		self.line = line
+
+		new_image = ui.ImageBox()
+		new_image.SetParent(self)
+		new_image.AddFlag("not_pick")
+		new_image.SetPosition(3, 4)
+		new_image.LoadImage("d:/ymir work/ui/quest_re/quest_new.tga")
+		if not self.is_confirmed:
+			new_image.Show()
+		else:
+			new_image.Hide()
+		self.new_image = new_image
+
+		ui.Window.Hide(self)
+
+	def AddLine(self):
+		if not self.desc_list:
+			return
+		_, y = self.desc_list[-1].GetLocalPosition()
+		if self.line:
+			self.line.SetPosition(4, y + 15)
+			self.line.Show()
+
+	def RemoveLine(self):
+		if self.line:
+			self.line.Hide()
+
+	def ReplaceDesc(self, desc_list):
+		for d in self.desc_list:
+			d.Hide()
+		self.desc_list = []
+
+		for i, desc_data in enumerate(desc_list):
+			if i == QUEST_STRING_TYPE_CLOCK:
+				(clock_last_name, clock_last_time) = desc_data
+				if len(clock_last_name) <= 0:
+					continue
+				desc_object = QuestDescObject(self, self.quest_index)
+				desc_object.SetQuestStringType(i)
+				if clock_last_time <= 0:
+					clock_text = localeInfo.QUEST_TIMEOVER
+				else:
+					quest_last_minute = int(clock_last_time // 60)
+					quest_last_sec = int(clock_last_time % 60)
+					clock_text = clock_last_name + " : "
+					if quest_last_minute > 0:
+						clock_text += str(quest_last_minute) + localeInfo.QUEST_MIN
+						if quest_last_sec > 0:
+							clock_text += " "
+					if quest_last_sec > 0:
+						clock_text += str(quest_last_sec) + localeInfo.QUEST_SEC
+				desc_object.SetQuestText(clock_text)
+				self.desc_list.append(desc_object)
+			elif i == QUEST_STRING_TYPE_COUNT:
+				(quest_counter_name, quest_counter_value) = desc_data
+				if len(quest_counter_name) <= 0:
+					continue
+				desc_object = QuestDescObject(self, self.quest_index)
+				desc_object.SetQuestStringType(i)
+				desc_object.SetQuestText("%s : %d" % (quest_counter_name, quest_counter_value))
+				self.desc_list.append(desc_object)
+			else:
+				desc_object = QuestDescObject(self, self.quest_index)
+				desc_object.SetQuestStringType(i)
+				desc_object.SetQuestText(desc_data)
+				self.desc_list.append(desc_object)
+
+	def SetConfirmed(self, is_confirmed):
+		self.is_confirmed = is_confirmed
+		if not self.is_confirmed:
+			self.new_image.Show()
+		else:
+			self.new_image.Hide()
+
+	def IsConfirmed(self):
+		return self.is_confirmed
+
+	def Arrange(self):
+		y = 0
+		for desc_obj in self.desc_list:
+			desc_obj.SetPosition(0, y)
+			y += 15
+
+	def __ClickQuest(self):
+		import event
+		event.QuestButtonClick(-2147483648 + self.quest_index)
+		self.is_confirmed = True
+		self.new_image.Hide()
+		if self.parent:
+			self.parent.CheckNewImage()
+
+	def GetDescCount(self):
+		return len(self.desc_list)
+
+class QuestCategory(ui.Window):
+	BOARD_WIDTH = 222
+	BOARD_HEIGHT = 334
+	TAB_WIDTH = 222
+	TAB_HEIGHT = 22
+
+	def __init__(self, clipping_mask_window, parent, quest_type):
+		self.clipping_mask_window = clipping_mask_window
+		self.parent = parent
+		self.quest_type = quest_type
+		self.x = 0
+		self.y = 0
+		self.height = 0
+		self.quest_dict = {}
+		self.is_on = False
+
+		ui.Window.__init__(self)
+		self.SetParent(self.clipping_mask_window)
+		self.SetSize(self.BOARD_WIDTH, self.TAB_HEIGHT)
+
+		name_window = ui.Window()
+		name_window.SetParent(self)
+		name_window.SetPosition(0, 0)
+		name_window.SetSize(self.TAB_WIDTH, self.TAB_HEIGHT)
+		name_window.SetOnMouseLeftButtonUpEvent(ui.__mem_func__(self.__ClickLabel))
+		name_window.Show()
+		self.name_window = name_window
+
+		label_image = ui.ImageBox()
+		label_image.SetParent(self.name_window)
+		label_image.AddFlag("not_pick")
+		label_image.SetPosition(0, 0)
+		label_image.LoadImage("d:/ymir work/ui/quest_re/quest_tab_01.tga")
+		label_image.Show()
+		self.label_image = label_image
+
+		opened_image = ui.ImageBox()
+		opened_image.SetParent(self.name_window)
+		opened_image.AddFlag("not_pick")
+		opened_image.SetPosition(4, 2)
+		opened_image.LoadImage("d:/ymir work/ui/quest_re/quest_up.tga")
+		opened_image.Hide()
+		self.opened_image = opened_image
+
+		closed_image = ui.ImageBox()
+		closed_image.SetParent(self.name_window)
+		closed_image.AddFlag("not_pick")
+		closed_image.SetPosition(4, 2)
+		closed_image.LoadImage("d:/ymir work/ui/quest_re/quest_down.tga")
+		closed_image.Show()
+		self.closed_image = closed_image
+
+		quest_exist_image = ui.ImageBox()
+		quest_exist_image.SetParent(self.name_window)
+		quest_exist_image.AddFlag("not_pick")
+		quest_exist_image.SetPosition(188, 12)
+		if quest_type in QUEST_LABEL_TAB_COLOR_IMG_DICT:
+			quest_exist_image.LoadImage(QUEST_LABEL_TAB_COLOR_IMG_DICT[quest_type])
+		quest_exist_image.Hide()
+		self.quest_exist_image = quest_exist_image
+
+		labelNames = _GetQuestLabelNames()
+		labelText = labelNames.get(quest_type, "")
+		name_textline = ui.TextLine()
+		name_textline.SetParent(self.name_window)
+		name_textline.SetPosition(24, 2)
+		name_textline.SetText(labelText)
+		name_textline.SetPackedFontColor(0xffCEC6B5)
+		name_textline.Show()
+		self.name_textline = name_textline
+
+		new_image = ui.ImageBox()
+		new_image.SetParent(self.name_window)
+		new_image.AddFlag("not_pick")
+		new_image.LoadImage("d:/ymir work/ui/quest_re/quest_new.tga")
+		new_image.SetPosition(_MeasureTextWidth(labelText) + 30, 5)
+		new_image.Hide()
+		self.new_image = new_image
+
+		ui.Window.Show(self)
+
+	def __ShowClosedImg(self):
+		self.opened_image.Hide()
+		self.closed_image.Show()
+
+	def __ShowOpenedImg(self):
+		self.closed_image.Hide()
+		self.opened_image.Show()
+
+	def OpenCategory(self):
+		if self.quest_dict and not self.is_on:
+			self.__ClickLabel()
+
+	def CloseCategory(self):
+		self.is_on = False
+		for item in self.quest_dict.values():
+			item.Hide()
+		self.__ShowClosedImg()
+		self.__Arrange()
+
+	def __ClickLabel(self):
+		if not self.quest_dict:
+			self.is_on = False
+			self.__ShowClosedImg()
+			return
+		self.is_on = not self.is_on
+		if self.is_on:
+			self.__ShowOpenedImg()
+		else:
+			self.__ShowClosedImg()
+		for item in self.quest_dict.values():
+			if self.is_on:
+				item.Show()
+			else:
+				item.Hide()
+		self.__Arrange()
+
+	def CheckNewImage(self):
+		for item in self.quest_dict.values():
+			if not item.IsConfirmed():
+				self.new_image.Show()
+				return
+		self.new_image.Hide()
+
+	def ReplaceQuest(self, quest_index, is_confirmed, desc_data_list):
+		if quest_index not in self.quest_dict:
+			quest_obj = QuestObject(self, quest_index, is_confirmed)
+		else:
+			quest_obj = self.quest_dict[quest_index]
+		quest_obj.ReplaceDesc(desc_data_list)
+		if getattr(app, "__BL_CLIP_MASK__", 0):
+			quest_obj.SetClippingMaskWindow(self.clipping_mask_window)
+		if self.is_on:
+			quest_obj.Show()
+		self.quest_dict[quest_index] = quest_obj
+		self.quest_exist_image.Show()
+		if not is_confirmed:
+			self.new_image.Show()
+		self.__Arrange()
+
+	def ClearQuests(self):
+		for item in self.quest_dict.values():
+			item.Hide()
+		self.quest_dict = {}
+		self.is_on = False
+		self.__ShowClosedImg()
+		self.new_image.Hide()
+		self.quest_exist_image.Hide()
+
+	def DeleteQuest(self, quest_index):
+		if quest_index in self.quest_dict:
+			self.quest_dict[quest_index].Hide()
+			del self.quest_dict[quest_index]
+		if not self.quest_dict:
+			self.is_on = False
+			self.__ShowClosedImg()
+			self.new_image.Hide()
+			self.quest_exist_image.Hide()
+		self.__Arrange()
+
+	def __Arrange(self):
+		y = self.TAB_HEIGHT
+		items = list(self.quest_dict.items())
+		for index, (key, item) in enumerate(items):
+			desc_h = max(1, item.GetDescCount()) * 15 + 5
+			item.SetSize(self.TAB_WIDTH, desc_h)
+			item.SetPosition(0, y)
+			item.Arrange()
+			if index < len(items) - 1:
+				item.AddLine()
+			else:
+				item.RemoveLine()
+			y += desc_h
+		self.SetSize(self.BOARD_WIDTH, y if self.is_on else self.TAB_HEIGHT)
+		if self.parent:
+			self.parent.ChildHeightChanged(self.quest_type)
+
+	def IsOn(self):
+		return self.is_on
+
+	def GetQuestObjectHeight(self):
+		h = 0
+		for item in self.quest_dict.values():
+			h += max(1, item.GetDescCount()) * 15 + 5
+		return h
+
+	def UpdateYPosition(self, pos):
+		self.SetPosition(self.x, int(self.y - pos))
+
+	def UpdatePosition(self, x, y):
+		self.x = x
+		self.y = y
+		self.SetPosition(self.x, self.y)
+
+class QuestCategoryGroup(ui.Window):
+	LABEL_HEIGHT = 22
+	SCROLL_STEP = 18
+	BOARD_HEIGHT = 328
+
+	def __init__(self, clipping_mask_window, scroll_object):
+		ui.Window.__init__(self)
+		self.clipping_mask_window = _qr_proxy(clipping_mask_window)
+		self.scroll = scroll_object
+		self.scroll.SetScrollEvent(ui.__mem_func__(self.__ScrollEvent))
+		self.diff_height = 0
+		self.quest_category_dict = {}
+		for quest_type in sorted(QUEST_LABEL_TAB_COLOR_IMG_DICT.keys()):
+			cat = QuestCategory(self.clipping_mask_window, self, quest_type)
+			if getattr(app, "__BL_CLIP_MASK__", 0):
+				cat.SetClippingMaskWindow(self.clipping_mask_window)
+			self.quest_category_dict[quest_type] = cat
+		self.__Arrange()
+		self.__RefreshScroll()
+
+	def ClearAll(self):
+		for cat in self.quest_category_dict.values():
+			cat.ClearQuests()
+		self.__Arrange()
+		self.__RefreshScroll()
+
+	def ReplaceQuest(self, quest_type, quest_index, is_confirmed, desc_data_list):
+		if quest_type in self.quest_category_dict:
+			self.quest_category_dict[quest_type].ReplaceQuest(quest_index, is_confirmed, desc_data_list)
+
+	def DeleteQuest(self, quest_type, quest_index):
+		if quest_type in self.quest_category_dict:
+			self.quest_category_dict[quest_type].DeleteQuest(quest_index)
+
+	def ChildHeightChanged(self, quest_type):
+		self.__Arrange()
+		self.__RefreshScroll()
+
+	def __ScrollEvent(self):
+		pos = self.scroll.GetPos() * self.diff_height
+		for item in self.quest_category_dict.values():
+			item.UpdateYPosition(pos)
+
+	def __RefreshScroll(self):
+		total_h = 0
+		for item in self.quest_category_dict.values():
+			total_h += self.LABEL_HEIGHT
+			if item.IsOn():
+				total_h += item.GetQuestObjectHeight()
+		if total_h > self.BOARD_HEIGHT:
+			self.diff_height = total_h - self.BOARD_HEIGHT
+			self.scroll.SetScrollStep(float(self.SCROLL_STEP) / float(self.diff_height))
+			self.scroll.Show()
+		else:
+			self.diff_height = 0
+			self.scroll.SetPos(0)
+			self.scroll.Hide()
+		self.__ScrollEvent()
+
+	def __Arrange(self):
+		y = 0
+		for key in sorted(self.quest_category_dict.keys()):
+			item = self.quest_category_dict[key]
+			item.UpdatePosition(0, y)
+			y += self.LABEL_HEIGHT
+			if item.IsOn():
+				y += item.GetQuestObjectHeight()
+
+	def OpenCategory(self, quest_type, close_all = False):
+		if close_all:
+			for item in self.quest_category_dict.values():
+				item.CloseCategory()
+		if quest_type in self.quest_category_dict:
+			self.quest_category_dict[quest_type].OpenCategory()
+
+	def CloseCategory(self, quest_type):
+		if quest_type in self.quest_category_dict:
+			self.quest_category_dict[quest_type].CloseCategory()
+
 class CharacterWindow(ui.ScriptWindow):
 
 	ACTIVE_PAGE_SLOT_COUNT = 8
@@ -137,10 +669,8 @@ class CharacterWindow(ui.ScriptWindow):
 		self.skillPageDict = None
 		self.questShowingStartIndex = 0
 		self.questScrollBar = None
-		self.questSlot = None
-		self.questNameList = None
-		self.questLastTimeList = None
-		self.questLastCountList = None
+		self.questPageBoardWnd = None
+		self.questCategoryGroup = None
 		self.skillGroupButton = ()
 
 		self.activeSlot = None
@@ -165,6 +695,9 @@ class CharacterWindow(ui.ScriptWindow):
 		self.__LoadWindow()
 
 		ui.ScriptWindow.Show(self)
+		if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):
+			self.SetTop()
+			wndMgr.SetWheelTopWindow(self.hWnd)
 
 	def __LoadScript(self, fileName):
 		pyScrLoader = ui.PythonScriptLoader()
@@ -288,27 +821,9 @@ class CharacterWindow(ui.ScriptWindow):
 		self.dualEmotionSlot = self.GetChild("DualEmotionSlot")
 		self.__SetEmotionSlot()
 
-		self.questShowingStartIndex = 0
 		self.questScrollBar = self.GetChild("Quest_ScrollBar")
-		self.questScrollBar.SetScrollEvent(ui.__mem_func__(self.OnQuestScroll))
-		self.questSlot = self.GetChild("Quest_Slot")
-
-		for i in range(quest.QUEST_MAX_NUM):
-			self.questSlot.HideSlotBaseImage(i)
-			self.questSlot.SetCoverButton(i,\
-											"d:/ymir work/ui/game/quest/slot_button_01.sub",\
-											"d:/ymir work/ui/game/quest/slot_button_02.sub",\
-											"d:/ymir work/ui/game/quest/slot_button_03.sub",\
-											"d:/ymir work/ui/game/quest/slot_button_03.sub", True)
-
-		self.questNameList = []
-		self.questLastTimeList = []
-		self.questLastCountList = []
-
-		for i in range(quest.QUEST_MAX_NUM):
-			self.questNameList.append(self.GetChild("Quest_Name_0" + str(i)))
-			self.questLastTimeList.append(self.GetChild("Quest_LastTime_0" + str(i)))
-			self.questLastCountList.append(self.GetChild("Quest_LastCount_0" + str(i)))
+		self.questPageBoardWnd = self.GetChild("quest_object_board_window")
+		self.questCategoryGroup = QuestCategoryGroup(self.questPageBoardWnd, self.questScrollBar)
 
 	def __SetSkillSlotEvent(self):
 		for skillPageValue in list(self.skillPageDict.values()):
@@ -428,7 +943,7 @@ class CharacterWindow(ui.ScriptWindow):
 		for titleBarValue in list(self.titleBarDict.values()):
 			titleBarValue.SetCloseEvent(ui.__mem_func__(self.Hide))
 
-		self.questSlot.SetSelectItemSlotEvent(ui.__mem_func__(self.__SelectQuest))
+		# Quest renewal uses QuestObject click handler
 
 	def __LoadWindow(self):
 		if self.isLoaded == 1:
@@ -461,6 +976,8 @@ class CharacterWindow(ui.ScriptWindow):
 			self.toolTipSkill.Hide()
 
 		self.Hide()
+		if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):
+			wndMgr.ClearWheelTopWindow()
 
 	def SetSkillToolTip(self, toolTipSkill):
 		self.toolTipSkill = toolTipSkill
@@ -694,80 +1211,43 @@ class CharacterWindow(ui.ScriptWindow):
 		if 0 != self.toolTipSkill:
 			self.toolTipSkill.HideToolTip()
 
-	## Quest
-	def __SelectQuest(self, slotIndex):
-		questIndex = quest.GetQuestIndex(self.questShowingStartIndex+slotIndex)
-
-		import event
-		event.QuestButtonClick(-2147483648 + questIndex)
-
-	def RefreshQuest(self):
-
-		if self.isLoaded==0:
+	## Quest Renewal
+	def RefreshQuest(self, quest_type=None, quest_index=None):
+		if self.isLoaded == 0 or not self.questCategoryGroup:
 			return
+		try:
+			if quest_index is not None:
+				data = quest.GetQuestData(quest_index)
+				if len(data) == 6:
+					(qt, is_confirmed, quest_name, quest_icon, quest_counter_name, quest_counter_value) = data
+					(last_clock_name, last_clock_time) = quest.GetQuestLastTime(quest_index)
+					self.questCategoryGroup.ReplaceQuest(qt, quest_index, is_confirmed, [quest_name, [last_clock_name, last_clock_time], [quest_counter_name, quest_counter_value]])
+					return
+		except Exception:
+			pass
 
-		questCount = quest.GetQuestCount()
-		questRange = list(range(quest.QUEST_MAX_NUM))
+		self.questCategoryGroup.ClearAll()
+		qcount = quest.GetQuestCount()
+		for i in range(qcount):
+			try:
+				qidx = quest.GetQuestIndex(i)
+				(quest_name, quest_icon, quest_counter_name, quest_counter_value) = quest.GetQuestData(i)
+				(last_clock_name, last_clock_time) = quest.GetQuestLastTime(i)
+				qt = _ClassifyQuestType(quest_name)
+				self.questCategoryGroup.ReplaceQuest(qt, qidx, False, [quest_name, [last_clock_name, last_clock_time], [quest_counter_name, quest_counter_value]])
+			except Exception:
+				continue
 
-		if questCount > quest.QUEST_MAX_NUM:
-			self.questScrollBar.Show()
-		else:
-			self.questScrollBar.Hide()
+	def DeleteQuest(self, quest_type, quest_index):
+		if self.questCategoryGroup:
+			self.questCategoryGroup.DeleteQuest(quest_type, quest_index)
 
-		for i in questRange[:questCount]:
-			(questName, questIcon, questCounterName, questCounterValue) = quest.GetQuestData(self.questShowingStartIndex+i)
-
-			self.questNameList[i].SetText(questName)
-			self.questNameList[i].Show()
-			self.questLastCountList[i].Show()
-			self.questLastTimeList[i].Show()
-
-			if len(questCounterName) > 0:
-				self.questLastCountList[i].SetText("%s : %d" % (questCounterName, questCounterValue))
-			else:
-				self.questLastCountList[i].SetText("")
-
-			## Icon
-			self.questSlot.SetSlot(i, i, 1, 1, questIcon)
-
-		for i in questRange[questCount:]:
-			self.questNameList[i].Hide()
-			self.questLastTimeList[i].Hide()
-			self.questLastCountList[i].Hide()
-			self.questSlot.ClearSlot(i)
-			self.questSlot.HideSlotBaseImage(i)
-
-		self.__UpdateQuestClock()
+	def OpenQuestCategory(self, quest_type, close_all = False):
+		if self.questCategoryGroup:
+			self.questCategoryGroup.OpenCategory(quest_type, close_all)
 
 	def __UpdateQuestClock(self):
-		if "QUEST" == self.state:
-			# QUEST_LIMIT_COUNT_BUG_FIX
-			for i in range(min(quest.GetQuestCount(), quest.QUEST_MAX_NUM)):
-			# END_OF_QUEST_LIMIT_COUNT_BUG_FIX
-				(lastName, lastTime) = quest.GetQuestLastTime(i)
-				clockText = localeInfo.QUEST_UNLIMITED_TIME
-
-				if len(lastName) > 0:
-
-					if lastTime <= 0:
-						clockText = localeInfo.QUEST_TIMEOVER
-
-					else:
-						questLastMinute = lastTime // 60
-						questLastSecond = lastTime % 60
-
-						clockText = lastName + " : "
-
-						if questLastMinute > 0:
-							clockText += str(questLastMinute) + localeInfo.QUEST_MIN
-
-							if questLastSecond > 0:
-								clockText += " "
-
-						if questLastSecond > 0:
-							clockText += str(questLastSecond) + localeInfo.QUEST_SEC
-
-				self.questLastTimeList[i].SetText(clockText)
+		pass
 
 	def __GetStatMinusPoint(self):
 		POINT_STAT_RESET_COUNT = 112
@@ -1405,6 +1885,18 @@ class CharacterWindow(ui.ScriptWindow):
 
 	def SelectSkillGroup(self, index):
 		self.__SelectSkillGroup(index)
+
+	def OnMouseWheelButtonUp(self):
+		if "QUEST" == self.state and self.questScrollBar and self.questScrollBar.IsShow():
+			self.questScrollBar.OnUp()
+			return True
+		return False
+
+	def OnMouseWheelButtonDown(self):
+		if "QUEST" == self.state and self.questScrollBar and self.questScrollBar.IsShow():
+			self.questScrollBar.OnDown()
+			return True
+		return False
 
 	def OnQuestScroll(self):
 		questCount = quest.GetQuestCount()

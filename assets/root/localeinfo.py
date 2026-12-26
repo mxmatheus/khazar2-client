@@ -350,6 +350,15 @@ def GetLetterOpenImageName():
 def GetLetterCloseImageName():
 	return "season1/icon/scroll_close.tga"
 
+def GetBlueLetterImageName():
+	return "icon/item/scroll_close_blue.tga"
+
+def GetBlueLetterOpenImageName():
+	return "icon/item/scroll_open_blue.tga"
+
+def GetBlueLetterCloseImageName():
+	return "icon/item/scroll_close_blue.tga"
+
 # Sell item question
 def DO_YOU_SELL_ITEM(sellItemName, sellItemCount, sellItemPrice):
 	return DO_YOU_SELL_ITEM2 % (sellItemName, sellItemCount, NumberToMoneyString(sellItemPrice)) if (sellItemCount > 1) else DO_YOU_SELL_ITEM1 % (sellItemName, NumberToMoneyString(sellItemPrice))

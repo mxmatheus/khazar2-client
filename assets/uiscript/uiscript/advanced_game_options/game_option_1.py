@@ -195,7 +195,7 @@ window = {
 				{
 					"name" : "block_party_request_button",
 					"type" : "toggle_button",
-					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1,
+					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1+20,
 					"y" : 33+20,
 					"text" : uiScriptLocale.OPTION_BLOCK_PARTY_REQUEST,
 					"text_x" : RADIO_BUTTON_TEXT_X,
@@ -248,7 +248,7 @@ window = {
 				{
 					"name" : "name_color_empire",
 					"type" : "radio_button",
-					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1,
+					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*1+15,
 					"y" : 33,
 					"text" : uiScriptLocale.OPTION_NAME_COLOR_EMPIRE,
 					"text_x" : RADIO_BUTTON_TEXT_X,

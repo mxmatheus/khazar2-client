@@ -12,8 +12,8 @@ ROOT_PATH = "d:/ymir work/ui/game/windows/"
 LOCALE_PATH = uiScriptLocale.WINDOWS_PATH
 PATTERN_PATH = "d:/ymir work/ui/pattern/"
 QUEST_BOARD_WINDOW_WIDTH	= 231
-QUEST_BOARD_WINDOW_HEIGHT	= 297
-QUEST_BOARD_PATTERN_Y_COUNT = 16
+QUEST_BOARD_WINDOW_HEIGHT	= 334
+QUEST_BOARD_PATTERN_Y_COUNT = 18
 
 QUEST_BOARD_PATTERN_X_COUNT = 12
 
@@ -762,77 +762,120 @@ window = {
 					"y" : 24,
 
 					"width" : 250,
-					"height" : 304,
-
-
-
+					"height" : QUEST_BOARD_WINDOW_HEIGHT,
 
 					"children" :
 					(
-					## LeftTop 1
 						{
-							"name" : "Quest_Slot",
-							"type" : "grid_table",
+							"name" : "quest_page_board_window",
+							"type" : "window",
+							"style" : ("attach", "ltr",),
 
-							"x" : 18,
-							"y" : 20,
-					## RightTop 2
+							"x" : 10,
+							"y" : 7,
 
-					## LeftBottom 3
+							"width" : QUEST_BOARD_WINDOW_WIDTH,
+							"height" : QUEST_BOARD_WINDOW_HEIGHT,
 
-							"start_index" : 0,
-					## RightBottom 4
-
-					## topcenterImg 5
-
-							"x_count" : 1,
-							"y_count" : 5,
-					## leftcenterImg 6
-
-							"x_step" : 32,
-							"y_step" : 32,
-					## rightcenterImg 7
-
-							"y_blank" : 28,
-					## bottomcenterImg 8
-
-							"image" : QUEST_ICON_BACKGROUND,
+							"children" :
+							(
+								{
+									"name" : "LeftTop",
+									"type" : "image",
+									"style" : ("ltr",),
+									"x" : 0,
+									"y" : 0,
+									"image" : PATTERN_PATH + "border_a_left_top.tga",
+								},
+								{
+									"name" : "RightTop",
+									"type" : "image",
+									"style" : ("ltr",),
+									"x" : QUEST_BOARD_WINDOW_WIDTH - 16,
+									"y" : 0,
+									"image" : PATTERN_PATH + "border_a_right_top.tga",
+								},
+								{
+									"name" : "LeftBottom",
+									"type" : "image",
+									"style" : ("ltr",),
+									"x" : 0,
+									"y" : QUEST_BOARD_WINDOW_HEIGHT - 16,
+									"image" : PATTERN_PATH + "border_a_left_bottom.tga",
+								},
+								{
+									"name" : "RightBottom",
+									"type" : "image",
+									"style" : ("ltr",),
+									"x" : QUEST_BOARD_WINDOW_WIDTH - 16,
+									"y" : QUEST_BOARD_WINDOW_HEIGHT - 16,
+									"image" : PATTERN_PATH + "border_a_right_bottom.tga",
+								},
+								{
+									"name" : "TopCenterImg",
+									"type" : "expanded_image",
+									"style" : ("ltr",),
+									"x" : 16,
+									"y" : 0,
+									"image" : PATTERN_PATH + "border_a_top.tga",
+									"rect" : (0.0, 0.0, QUEST_BOARD_PATTERN_X_COUNT, 0),
+								},
+								{
+									"name" : "LeftCenterImg",
+									"type" : "expanded_image",
+									"style" : ("ltr",),
+									"x" : 0,
+									"y" : 16,
+									"image" : PATTERN_PATH + "border_a_left.tga",
+									"rect" : (0.0, 0.0, 0, QUEST_BOARD_PATTERN_Y_COUNT),
+								},
+								{
+									"name" : "RightCenterImg",
+									"type" : "expanded_image",
+									"style" : ("ltr",),
+									"x" : QUEST_BOARD_WINDOW_WIDTH - 16,
+									"y" : 16,
+									"image" : PATTERN_PATH + "border_a_right.tga",
+									"rect" : (0.0, 0.0, 0, QUEST_BOARD_PATTERN_Y_COUNT),
+								},
+								{
+									"name" : "BottomCenterImg",
+									"type" : "expanded_image",
+									"style" : ("ltr",),
+									"x" : 16,
+									"y" : QUEST_BOARD_WINDOW_HEIGHT - 16,
+									"image" : PATTERN_PATH + "border_a_bottom.tga",
+									"rect" : (0.0, 0.0, QUEST_BOARD_PATTERN_X_COUNT, 0),
+								},
+								{
+									"name" : "CenterImg",
+									"type" : "expanded_image",
+									"style" : ("ltr",),
+									"x" : 16,
+									"y" : 16,
+									"image" : PATTERN_PATH + "border_a_center.tga",
+									"rect" : (0.0, 0.0, QUEST_BOARD_PATTERN_X_COUNT, QUEST_BOARD_PATTERN_Y_COUNT),
+								},
+								{
+									"name" : "quest_object_board_window",
+									"type" : "window",
+									"style" : ("attach", "ltr",),
+									"x" : 3,
+									"y" : 3,
+									"width" : QUEST_BOARD_WINDOW_WIDTH - 6,
+									"height" : QUEST_BOARD_WINDOW_HEIGHT - 6,
+								},
+							),
 						},
-					## centerImg
-
-
 						{
-
-
-
 							"name" : "Quest_ScrollBar",
 							"type" : "scrollbar",
 
 							"x" : 25,
 							"y" : 12,
-							"size" : 290,
+							"size" : QUEST_BOARD_WINDOW_HEIGHT - 10,
 							"horizontal_align" : "right",
 						},
-						{ "name" : "Quest_Name_00", "type" : "text", "text" : "?????", "x" : 60, "y" : 14 },
-						{ "name" : "Quest_LastTime_00", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 30 },
-						{ "name" : "Quest_LastCount_00", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 46 },
-
-						{ "name" : "Quest_Name_01", "type" : "text", "text" : "?????", "x" : 60, "y" : 74 },
-						{ "name" : "Quest_LastTime_01", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 90 },
-						{ "name" : "Quest_LastCount_01", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 106 },
-
-						{ "name" : "Quest_Name_02", "type" : "text", "text" : "?????", "x" : 60, "y" : 134 },
-						{ "name" : "Quest_LastTime_02", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 150 },
-						{ "name" : "Quest_LastCount_02", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 166 },
-
-						{ "name" : "Quest_Name_03", "type" : "text", "text" : "?????", "x" : 60, "y" : 194 },
-						{ "name" : "Quest_LastTime_03", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 210 },
-						{ "name" : "Quest_LastCount_03", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 226 },
-
-						{ "name" : "Quest_Name_04", "type" : "text", "text" : "?????", "x" : 60, "y" : 254 },
-						{ "name" : "Quest_LastTime_04", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 270 },
-						{ "name" : "Quest_LastCount_04", "type" : "text", "text" : "?? ?? ???", "x" : 60, "y" : 286 },
-
 					),
 				},
 			),

@@ -37,7 +37,10 @@ class SystemDialog(ui.ScriptWindow):
 		pyScrLoader = ui.PythonScriptLoader()
 		pyScrLoader.LoadScriptFile(self, "uiscript/systemdialog.py")
 
-		self.GetChild("system_option_button").SAFE_SetEvent(self.__ClickSystemOptionButton)
+		try:
+			self.GetChild("system_option_button").SAFE_SetEvent(self.__ClickSystemOptionButton)
+		except Exception:
+			pass
 		self.GetChild("game_option_button").SAFE_SetEvent(self.__ClickGameOptionButton)
 		self.GetChild("change_button").SAFE_SetEvent(self.__ClickChangeCharacterButton)
 		self.GetChild("logout_button").SAFE_SetEvent(self.__ClickLogOutButton)

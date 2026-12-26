@@ -80,7 +80,7 @@ window = {
 							"x" : TOGGLE_BUTTON_TEXT_X,
 							"y" : 0,
 							"text_horizontal_align":"left",
-							"text" : "Chat",
+							"text" : "Sohbet Satırı",
 							"color" : PRIMARY_COLOR,
 						},
 						{
@@ -89,7 +89,7 @@ window = {
 							"x" : TOGGLE_BUTTON_TEXT_X,
 							"y" : 15,
 							"text_horizontal_align":"left",
-							"text" : "Disable / Enable chat box at the bottom center of the game window.",
+							"text" : "Oyun içi sohbet satırını aç veya kapat.",
 							"color" : SECONDARY_COLOR,
 						},			
 					),
