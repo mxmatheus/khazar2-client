@@ -22,11 +22,11 @@ CHRNAME_COLOR_INDEX = 0
 
 ENVIRONMENT_NIGHT = "d:/ymir work/environment/moonlight04.msenv"
 ENVIRONMENT_SKYBOX_LIST = {
-	1: "d:/ymir work/environment/moonlight04.msenv",
-	2: "d:/ymir work/environment/dark.msenv",
-	3: "d:/ymir work/environment/map_n_desert_01.msenv",
-	4: "d:/ymir work/environment/map_n_flame_01.msenv",
-	5: "d:/ymir work/environment/defensewave_blue.msenv",
+	1: "d:/ymir work/environment/khazar_sky_night.msenv",
+	2: "d:/ymir work/environment/khazar_sky_dark.msenv",
+	3: "d:/ymir work/environment/khazar_sky_day.msenv",
+	4: "d:/ymir work/environment/khazar_sky_red.msenv",
+	5: "d:/ymir work/environment/khazar_sky_blue.msenv",
 }
 Night = 0
 

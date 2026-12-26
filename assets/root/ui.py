@@ -2143,6 +2143,12 @@ class ThinBoardCircle(Bar):
 		if getattr(self, "border", None):
 			self.border.SetSize(width, height)
 
+def calculateRect(curValue, maxValue):
+	try:
+		return -1.0 + float(curValue) / float(maxValue)
+	except Exception:
+		return 0.0
+
 class ThinBoard(Window):
 
 	CORNER_WIDTH = 16

@@ -309,7 +309,7 @@ window = {
 					"type" : "radio_button",
 					"x" : OPTION_START_X+RADIO_BUTTON_RANGE_X*0,
 					"y" : 56,
-					"text" : "Çöl",
+					"text" : "Mor",
 					"text_x" : RADIO_BUTTON_TEXT_X,
 					"default_image" : IMG_DIR + "radio_unselected.png",
 					"over_image" : IMG_DIR + "radio_unselected.png",
