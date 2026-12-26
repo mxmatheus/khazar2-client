@@ -1,7 +1,7 @@
 import uiScriptLocale
 
 UI_WIDTH	= 377
-UI_HEIGHT	= 112
+UI_HEIGHT	= 186
 
 window = {
 	"name" : "MainWindow",
@@ -15,7 +15,6 @@ window = {
 		{
 			"name" : "Board",
 			"type" : "board",
-			# "style" : ("attach",),
 			"x" : 0,
 			"y" : 0,
 			"width" : UI_WIDTH,
@@ -42,19 +41,17 @@ window = {
 					),
 				},
 				{
-					"name" : "ChooseText",
-					"type" : "text",
-					"x" : 0,
-					"y" : 38,
-					"horizontal_align" : "center",
-					"text_horizontal_align" : "center",
-					"text" : "Bir beceri sınıfı seçin:",
+					"name" : "BannerImage",
+					"type" : "image",
+					"x" : 7,
+					"y" : 31,
+					"image" : "d:/ymir work/ui/skill_choose_banner.png",
 				},
 				{
 					"name" : "SelectButton1",
 					"type" : "button",
 					"x" : 8,
-					"y" : 64,
+					"y" : 138,
 					"text" : "",
 					"default_image" : "d:/ymir work/ui/public/myshop_deco/newlarge2.png",
 					"over_image" : "d:/ymir work/ui/public/myshop_deco/newlarge33.png",
@@ -64,22 +61,12 @@ window = {
 					"name" : "SelectButton2",
 					"type" : "button",
 					"x" : 187,
-					"y" : 64,
+					"y" : 138,
 					"text" : "",
 					"default_image" : "d:/ymir work/ui/public/myshop_deco/newlarge2.png",
 					"over_image" : "d:/ymir work/ui/public/myshop_deco/newlarge33.png",
 					"down_image" : "d:/ymir work/ui/public/myshop_deco/newlarge2.png",
 				},
-				# {
-					# "name" : "CloseButton",
-					# "type" : "button",
-					# "x" : 204,
-					# "y" : 55,
-					# "text" : uiScriptLocale.skillchoose_cancel,
-					# "default_image" : "d:/ymir work/ui/public/large_button_01.sub",
-					# "over_image" : "d:/ymir work/ui/public/large_button_02.sub",
-					# "down_image" : "d:/ymir work/ui/public/large_button_03.sub",
-				# },
 			),
 		},
 	),

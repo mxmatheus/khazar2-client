@@ -330,8 +330,8 @@ class Interface(object):
 		# END_OF_ITEM_MALL
 
 		self.wndCharacter.SetSkillToolTip(self.tooltipSkill)
-		if hasattr(self.wndCharacter, "SetQuestLetterList"):
-			self.wndCharacter.SetQuestLetterList(self.questButtonList)
+		if hasattr(self.wndCharacter, "SetQuestLetterGetter"):
+			self.wndCharacter.SetQuestLetterGetter(lambda: self.questButtonList)
 		self.wndTaskBar.SetItemToolTip(self.tooltipItem)
 		self.wndTaskBar.SetSkillToolTip(self.tooltipSkill)
 		self.wndGuild.SetSkillToolTip(self.tooltipSkill)
@@ -1449,6 +1449,9 @@ class Interface(object):
 	def ShowAllQuestButton(self):
 		for btn in self.questButtonList:
 			btn.Show()
+		self.__ArrangeQuestButton()
+		if self.wndCharacter and self.wndCharacter.isLoaded:
+			self.wndCharacter.RefreshQuest()
 	#####################################################################################
 
 	#####################################################################################

@@ -990,6 +990,9 @@ class CharacterWindow(ui.ScriptWindow):
 	def SetQuestLetterList(self, questLetterList):
 		self.questLetterList = questLetterList
 
+	def SetQuestLetterGetter(self, getter):
+		self.questLetterGetter = getter
+
 	def __OnClickStatusPlusButton(self, statusKey):
 		try:
 			if getattr(app, "ENABLE_STATUS_UP_RENEWAL", 0) and app.IsPressed(app.DIK_LCONTROL):
@@ -1250,7 +1253,14 @@ class CharacterWindow(ui.ScriptWindow):
 			except Exception:
 				continue
 
-		letterList = getattr(self, "questLetterList", None)
+		letterGetter = getattr(self, "questLetterGetter", None)
+		if letterGetter:
+			try:
+				letterList = letterGetter()
+			except Exception:
+				letterList = getattr(self, "questLetterList", None)
+		else:
+			letterList = getattr(self, "questLetterList", None)
 		if letterList:
 			for btn in list(letterList):
 				try:
@@ -1264,7 +1274,9 @@ class CharacterWindow(ui.ScriptWindow):
 					seenNames.add(keyName)
 					qt = _ClassifyQuestType(bname)
 					self.questCategoryGroup.ReplaceQuest(qt, bidx, False, [bname], True)
-				except Exception:
+				except Exception as e:
+					import dbg
+					dbg.TraceError("RefreshQuest letter error: %s" % str(e))
 					continue
 
 	def DeleteQuest(self, quest_type, quest_index):
