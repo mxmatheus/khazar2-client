@@ -838,6 +838,13 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 					except Exception:
 						self.ctrlFOV = None
 
+					self.skyboxButtonList = []
+					for i in range(6):
+						btn = GetObject("skybox_%d" % i)
+						btn.SAFE_SetEvent(self.__OnClickSkybox, i)
+						self.skyboxButtonList.append(btn)
+					self.RefreshSkybox()
+
 			if optionIndex == 3 or self.children["filteringEnabled"]:#Sound-Options
 
 					self.ctrlSoundVolume = None
@@ -1248,6 +1255,26 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 		systemSetting.SetFogLevel(index)
 		self.RefreshFog()
 	# Fog - Mode
+
+	# Skybox - Mode
+	def RefreshSkybox(self):
+		btns = getattr(self, "skyboxButtonList", [])
+		if btns:
+			self.__ClickRadioButton(btns, int(getattr(constInfo, "Night", 0)))
+	def __OnClickSkybox(self, index):
+		import background
+		if index == 0:
+			background.SetEnvironmentData(0)
+			constInfo.Night = 0
+		else:
+			envDict = getattr(constInfo, "ENVIRONMENT_SKYBOX_LIST", {})
+			path = envDict.get(index)
+			if path:
+				background.RegisterEnvironmentData(index, path)
+				background.SetEnvironmentData(index)
+				constInfo.Night = index
+		self.RefreshSkybox()
+	# Skybox - Mode
 
 class ScrollBarNew(ui.Window):
 	SCROLLBAR_WIDTH = 7

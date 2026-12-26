@@ -21,6 +21,14 @@ CAMERA_MAX_DISTANCE = CAMERA_MAX_DISTANCE_SHORT
 CHRNAME_COLOR_INDEX = 0
 
 ENVIRONMENT_NIGHT = "d:/ymir work/environment/moonlight04.msenv"
+ENVIRONMENT_SKYBOX_LIST = {
+	1: "d:/ymir work/environment/moonlight04.msenv",
+	2: "d:/ymir work/environment/dark.msenv",
+	3: "d:/ymir work/environment/map_n_desert_01.msenv",
+	4: "d:/ymir work/environment/map_n_flame_01.msenv",
+	5: "d:/ymir work/environment/defensewave_blue.msenv",
+}
+Night = 0
 
 # constant
 HIGH_PRICE = 500000
