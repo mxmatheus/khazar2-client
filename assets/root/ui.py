@@ -2162,6 +2162,8 @@ class ThinBoard(Window):
 
 	def __init__(self, layer = "UI"):
 		Window.__init__(self, layer)
+		if getattr(app, "ENABLE_UI_BACKGROUND_BLUR", 0):
+			wndMgr.SetBackgroundBlur(self.hWnd, 1)
 
 		CornerFileNames = [ "d:/ymir work/ui/pattern/ThinBoard_Corner_"+dir+".tga" for dir in ["LeftTop","LeftBottom","RightTop","RightBottom"] ]
 		LineFileNames = [ "d:/ymir work/ui/pattern/ThinBoard_Line_"+dir+".tga" for dir in ["Left","Right","Top","Bottom"] ]

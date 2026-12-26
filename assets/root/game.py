@@ -28,6 +28,10 @@ import ime
 import ui
 import uiCommon
 import uiPhaseCurtain
+if getattr(app, "ENABLE_SKILL_BOOK_READING", 0):
+	import uibkoku
+if getattr(app, "ENABLE_SPIRIT_STONE_READING", 0):
+	import uiruhtasi
 import uiMapNameShower
 import uiAffectShower
 import uiPlayerGauge
@@ -101,6 +105,14 @@ class GameWindow(ui.ScriptWindow):
 
 		self.mapNameShower = uiMapNameShower.MapNameShower()
 		self.affectShower = uiAffectShower.AffectShower()
+
+		if getattr(app, "ENABLE_SPIRIT_STONE_READING", 0):
+			self.ruhtasi = uiruhtasi.RuhTasi()
+			self.ruhtasi.Hide()
+
+		if getattr(app, "ENABLE_SKILL_BOOK_READING", 0):
+			self.bkoku = uibkoku.BKOku()
+			self.bkoku.Hide()
 
 		self.playerGauge = uiPlayerGauge.PlayerGauge(self)
 		self.playerGauge.Hide()
@@ -290,6 +302,14 @@ class GameWindow(ui.ScriptWindow):
 			self.targetBoard.Destroy()
 			self.targetBoard = None
 	
+		if getattr(app, "ENABLE_SPIRIT_STONE_READING", 0) and getattr(self, "ruhtasi", None):
+			self.ruhtasi.Destroy()
+			self.ruhtasi = None
+
+		if getattr(app, "ENABLE_SKILL_BOOK_READING", 0) and getattr(self, "bkoku", None):
+			self.bkoku.Destroy()
+			self.bkoku = None
+
 		if self.interface:
 			self.interface.HideAllWindows()
 			self.interface.Close()
@@ -302,6 +322,14 @@ class GameWindow(ui.ScriptWindow):
 		app.HideCursor()
 
 		print("---------------------------------------------------------------------------- CLOSE GAME WINDOW")
+
+	if getattr(app, "ENABLE_SPIRIT_STONE_READING", 0):
+		def ruhcac(self):
+			self.ruhtasi.Show()
+
+	if getattr(app, "ENABLE_SKILL_BOOK_READING", 0):
+		def bkac(self):
+			self.bkoku.Show()
 
 	def __BuildKeyDict(self):
 		onPressKeyDict = {}
@@ -1985,6 +2013,12 @@ class GameWindow(ui.ScriptWindow):
 			"MyShopPriceList"		: self.__PrivateShop_PriceList,
 			# END_OF_PRIVATE_SHOP_PRICE_LIST
 		}
+
+		if getattr(app, "ENABLE_SPIRIT_STONE_READING", 0):
+			serverCommandList["ruhtasiekranac"] = self.ruhcac
+
+		if getattr(app, "ENABLE_SKILL_BOOK_READING", 0):
+			serverCommandList["bkekranac"] = self.bkac
 
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in list(serverCommandList.items()):
