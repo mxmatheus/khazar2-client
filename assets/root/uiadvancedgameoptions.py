@@ -307,7 +307,7 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 			scriptChildrens = scriptWindow.Children
 			for child in scriptChildrens:
 				(_x,_y) = child.GetLocalPosition()
-				child.SetPosition(_x,_y, True)
+				child.SetPosition(_x, _y)
 
 			scriptWindow.Show()
 		else:
@@ -744,7 +744,7 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 			scriptChildrens = scriptWindow.Children
 			for child in scriptChildrens:
 				(_x,_y) = child.GetLocalPosition()
-				child.SetPosition(_x,_y, True)
+				child.SetPosition(_x, _y)
 
 			scriptWindow.Show()
 		else:

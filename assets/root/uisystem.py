@@ -198,9 +198,11 @@ class MoveChannelDialog(ui.ScriptWindow):
 		self.BlackBoardHeight = 23 * cnt + 5 * (cnt - 1) + 13
 		self.DlgHeight = self.BlackBoardHeight + 75
 
-		self.AcceptBtn = ui.MakeButton(self.ParentBoard, 13, self.DlgHeight - 33, "", "d:/ymir work/ui/public/", "acceptbutton00.sub", "acceptbutton01.sub", "acceptbutton02.sub")
+		self.AcceptBtn = ui.MakeButton(self.ParentBoard, 18, self.DlgHeight - 33, "", "d:/ymir work/ui/public/", "middle_button_01.sub", "middle_button_02.sub", "middle_button_03.sub")
+		self.AcceptBtn.SetText("Onayla")
 		self.AcceptBtn.SetEvent(ui.__mem_func__(self.AcceptButton))
-		self.CloseBtn = ui.MakeButton(self.ParentBoard, self.DlgWidth - 73, self.DlgHeight - 33, "", "d:/ymir work/ui/public/", "canclebutton00.sub", "canclebutton01.sub", "canclebutton02.sub")
+		self.CloseBtn = ui.MakeButton(self.ParentBoard, self.DlgWidth - 79, self.DlgHeight - 33, "", "d:/ymir work/ui/public/", "middle_button_01.sub", "middle_button_02.sub", "middle_button_03.sub")
+		self.CloseBtn.SetText("İptal")
 		self.CloseBtn.SetEvent(ui.__mem_func__(self.Close))
 
 		for i in range(cnt):
@@ -232,7 +234,17 @@ class MoveChannelDialog(ui.ScriptWindow):
 
 	def Show(self):
 		ui.ScriptWindow.Show(self)
-		self.StartChannelNumber = getattr(constInfo, "channel_idx", 1)
+		curCh = getattr(constInfo, "channel_idx", 1)
+		try:
+			info = net.GetServerInfo()
+			import re
+			m = re.search(r"CH\s*(\d+)", info, re.IGNORECASE)
+			if m:
+				curCh = int(m.group(1))
+				constInfo.channel_idx = curCh
+		except Exception:
+			pass
+		self.StartChannelNumber = curCh
 		self.__SelectChannel(self.StartChannelNumber)
 		self.SetCenterPosition()
 		self.SetTop()
