@@ -135,6 +135,9 @@ class GameWindow(ui.ScriptWindow):
 
 		self.SetSize(wndMgr.GetScreenWidth(), wndMgr.GetScreenHeight())
 
+		if getattr(app, "ENABLE_DS_GRADE_MYTH", 0) and self.interface:
+			self.interface.DragonSoulGiveQuilification()
+
 		self.quickSlotPageIndex = 0
 		self.PickingCharacterIndex = -1
 		self.PickingItemIndex = -1
@@ -1308,8 +1311,16 @@ class GameWindow(ui.ScriptWindow):
 				else:
 					self.__PutItem(attachedType, attachedItemIndex, attachedItemSlotPos, attachedItemCount, self.PickingCharacterIndex)
 
-			## DragonSoul
-			elif player.SLOT_TYPE_DRAGON_SOUL_INVENTORY == attachedType:
+			## DragonSoul / K Inventory
+			elif attachedType in (
+				player.SLOT_TYPE_DRAGON_SOUL_INVENTORY,
+				getattr(player, "SLOT_TYPE_SKILL_BOOK_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_BOX_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1),
+				getattr(player, "SLOT_TYPE_CICEK_INVENTORY", -1),
+			):
 				self.__PutItem(attachedType, attachedItemIndex, attachedItemSlotPos, attachedItemCount, self.PickingCharacterIndex)
 			
 			mouseModule.mouseController.DeattachObject()
