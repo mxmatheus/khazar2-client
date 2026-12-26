@@ -1581,6 +1581,12 @@ class ExtendedInventoryWindow(ui.ScriptWindow):
 			return
 		slotPos = self.dlgPickMoney.slotIndex
 		itemVnum = player.GetItemIndex(slotPos)
+		if getattr(self.dlgPickMoney, "isMultiSplit", False):
+			self.multiSplitMode = True
+			self.multiSplitCount = count
+		else:
+			self.multiSplitMode = False
+			self.multiSplitCount = 0
 		if itemVnum:
 			mouseModule.mouseController.AttachObject(self, self._GetSlotType(), slotPos, itemVnum, count)
 
@@ -1638,6 +1644,25 @@ class ExtendedInventoryWindow(ui.ScriptWindow):
 			):
 				if uiPrivateShopBuilder.IsBuildingPrivateShop():
 					chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.MOVE_ITEM_FAILURE_PRIVATE_SHOP)
+				elif getattr(self, "multiSplitMode", False) and getattr(self, "multiSplitCount", 0) > 0:
+					splitCount = self.multiSplitCount
+					self.multiSplitMode = False
+					self.multiSplitCount = 0
+					itemCount = player.GetItemCount(attachedSlotPos)
+					if itemCount > splitCount:
+						remaining = itemCount
+						catStart = self._GetCategoryStart()
+						catEnd = catStart + player.INVENTORY_PAGE_SIZE * 3
+						for curPos in range(dstPos, catEnd):
+							if remaining <= splitCount:
+								break
+							if curPos == attachedSlotPos:
+								continue
+							if player.GetItemIndex(curPos) == 0:
+								net.SendItemMovePacket(attachedSlotPos, curPos, splitCount)
+								remaining -= splitCount
+					else:
+						net.SendItemMovePacket(attachedSlotPos, dstPos, attachedItemCount)
 				else:
 					net.SendItemMovePacket(attachedSlotPos, dstPos, attachedItemCount)
 			elif player.SLOT_TYPE_SAFEBOX == attachedSlotType:
@@ -1651,6 +1676,8 @@ class ExtendedInventoryWindow(ui.ScriptWindow):
 			return
 		slotPos = self._LocalToGlobal(itemSlotIndex)
 		if mouseModule.mouseController.isAttached():
+			self.multiSplitMode = False
+			self.multiSplitCount = 0
 			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
 			attachedItemCount = mouseModule.mouseController.GetAttachedItemCount()
 			if attachedSlotPos != slotPos:
@@ -1664,7 +1691,7 @@ class ExtendedInventoryWindow(ui.ScriptWindow):
 			if (app.IsPressed(app.DIK_LSHIFT) or app.IsPressed(app.DIK_RSHIFT)) and itemCount > 1 and self.dlgPickMoney:
 				self.dlgPickMoney.SetTitleName(localeInfo.PICK_ITEM_TITLE)
 				self.dlgPickMoney.SetAcceptEvent(ui.__mem_func__(self.__OnSplitItem))
-				self.dlgPickMoney.Open(itemCount)
+				self.dlgPickMoney.Open(itemCount, 1, True)
 				self.dlgPickMoney.slotIndex = slotPos
 				return
 			mouseModule.mouseController.AttachObject(self, self._GetSlotType(), slotPos, itemVnum, itemCount)
