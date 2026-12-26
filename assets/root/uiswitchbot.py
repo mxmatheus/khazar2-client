@@ -210,6 +210,8 @@ class SwitchbotItemTab(ui.ThinBoardCircle):
 		if self.IsEmpty():
 			switchbot.ClearSlot(self.slot_num)
 			self.itemSlot.ClearSlot(0)
+			for s in range(3):
+				self.itemSlot.DeactivateSlot(s)
 			self.statusBar.Hide()
 		else:
 			itemCount = player.GetItemCount(player.SWITCHBOT, self.slot_num)
@@ -219,12 +221,24 @@ class SwitchbotItemTab(ui.ThinBoardCircle):
 
 			self.itemSlot.SetItemSlot(0, itemVnum, itemCount)
 
+			itemHeight = 1
+			try:
+				item.SelectItem(itemVnum)
+				_, itemHeight = item.GetItemSize()
+			except Exception:
+				itemHeight = 1
+
 			self.statusBar.Show()
 			if self.IsActive():
-				self.itemSlot.ActivateSlot(0)
+				for s in range(3):
+					if s < itemHeight:
+						self.itemSlot.ActivateSlot(s)
+					else:
+						self.itemSlot.DeactivateSlot(s)
 				self.statusBar.SetColor(COLOR_ACTIVE)
 			else:
-				self.itemSlot.DeactivateSlot(0)
+				for s in range(3):
+					self.itemSlot.DeactivateSlot(s)
 				if self.IsFinished():
 					self.statusBar.SetColor(COLOR_FINISHED)
 				else:
@@ -1305,14 +1319,20 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 		self.__AdjustScrollbar()
 
 	def LoadConfigurations(self):
+		self.dict = {}
 		if os.path.exists("switchbot.pkl"):
+			f = None
 			try:
-				with open("switchbot.pkl", "rb") as f:
-					self.dict = pickle.load(f)
-			except (IOError, OSError, EOFError, pickle.UnpicklingError):
+				f = open("switchbot.pkl", "rb")
+				self.dict = pickle.load(f)
+			except (IOError, OSError, EOFError, pickle.UnpicklingError, TypeError):
 				self.dict = {}
-		else:
-			self.dict = {}
+			finally:
+				if f is not None:
+					try:
+						f.close()
+					except Exception:
+						pass
 
 		self.listBox.RemoveAllItems()
 		self.listItems = {}
@@ -1336,8 +1356,11 @@ class ConfigurationWindow(ui.BoardWithTitleBar):
 			self.listItems[key] = line
 
 	def SaveConfigurations(self):
-		with open("switchbot.pkl", "wb") as f:
+		f = open("switchbot.pkl", "wb")
+		try:
 			pickle.dump(self.dict, f)
+		finally:
+			f.close()
 
 	def __OnApplyConfiguration(self, key):
 		config = self.dict.get(key, None)
