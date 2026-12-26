@@ -1394,10 +1394,10 @@ class Interface(object):
 		#chat.AppendChat(chat.CHAT_TYPE_NOTICE, localeInfo.QUEST_APPEND)
 
 	def __ArrangeQuestButton(self):
+		global IsQBHide
 		screenWidth = wndMgr.GetScreenWidth()
 		screenHeight = wndMgr.GetScreenHeight()
 
-		## Quest position adjustment
 		if self.wndParty.IsShow():
 			xPos = 100 + 30
 		else:
@@ -1407,22 +1407,51 @@ class Interface(object):
 			xPos = xPos + 15
 
 		yPos = 170 * screenHeight // 600
+
+		if getattr(app, "ENABLE_QUEST_RENEWAL", 0):
+			for btn in self.questButtonList:
+				btn.Hide()
+			if not getattr(self, "questSummaryBtn", None):
+				sbtn = uiWhisper.WhisperButton()
+				sbtn.SetUpVisual(localeInfo.GetLetterCloseImageName())
+				sbtn.SetOverVisual(localeInfo.GetLetterOpenImageName())
+				sbtn.SetDownVisual(localeInfo.GetLetterOpenImageName())
+				sbtn.SetEvent(ui.__mem_func__(self.__OnClickQuestSummaryButton))
+				self.questSummaryBtn = sbtn
+			totalCount = len(self.questButtonList)
+			try:
+				import quest
+				qc = quest.GetQuestCount()
+				if qc > totalCount:
+					totalCount = qc
+			except Exception:
+				pass
+			self.questSummaryBtn.SetPosition(xPos, yPos)
+			self.questSummaryBtn.SetToolTipText(str(totalCount), 0, 35)
+			if self.questSummaryBtn.ToolTipText:
+				self.questSummaryBtn.ToolTipText.SetHorizontalAlignCenter()
+			if IsQBHide or self.questButtonSuppressed or totalCount <= 0:
+				self.questSummaryBtn.Hide()
+			else:
+				self.questSummaryBtn.Show()
+			return
+
 		yCount = (screenHeight - 330) // 63
 		count = 0
 
 		for btn in self.questButtonList:
 			btn.SetPosition(xPos + (int(count // yCount) * 100), yPos + (count % yCount * 63))
-	
 			count += 1
-
-			global IsQBHide
-
-			# MR-1: Hide quest button when quest dialog is open to prevent quest button flashing
 			if IsQBHide or self.questButtonSuppressed:
 				btn.Hide()
 			else:
 				btn.Show()
-			# MR-1: -- END OF -- Hide quest button when quest dialog is open to prevent quest button flashing
+
+	def __OnClickQuestSummaryButton(self):
+		if self.wndCharacter:
+			self.wndCharacter.Show()
+			self.wndCharacter.SetState("QUEST")
+			self.wndCharacter.SetTop()
 
 	def __StartQuest(self, btn):
 		event.QuestButtonClick(btn.index)
@@ -1445,11 +1474,16 @@ class Interface(object):
 	def HideAllQuestButton(self):
 		for btn in self.questButtonList:
 			btn.Hide()
+		if getattr(self, "questSummaryBtn", None):
+			self.questSummaryBtn.Hide()
 
 	def ShowAllQuestButton(self):
-		for btn in self.questButtonList:
-			btn.Show()
-		self.__ArrangeQuestButton()
+		if getattr(app, "ENABLE_QUEST_RENEWAL", 0):
+			self.__ArrangeQuestButton()
+		else:
+			for btn in self.questButtonList:
+				btn.Show()
+			self.__ArrangeQuestButton()
 		if self.wndCharacter and self.wndCharacter.isLoaded:
 			self.wndCharacter.RefreshQuest()
 	#####################################################################################

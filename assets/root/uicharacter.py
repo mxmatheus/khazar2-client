@@ -234,12 +234,14 @@ class QuestObject(ui.Window):
 		for i, desc_data in enumerate(desc_list):
 			if i == QUEST_STRING_TYPE_CLOCK:
 				(clock_last_name, clock_last_time) = desc_data
-				if len(clock_last_name) <= 0:
-					continue
 				desc_object = QuestDescObject(self, self.quest_index)
 				desc_object.SetQuestStringType(i)
-				if clock_last_time <= 0:
+				if len(clock_last_name) <= 0:
+					clock_text = getattr(localeInfo, "QUEST_UNLIMITED_TIME", "Süre sınırı yok")
+					desc_object.contents_textline.SetPackedFontColor(0xff9f9892)
+				elif clock_last_time <= 0:
 					clock_text = localeInfo.QUEST_TIMEOVER
+					desc_object.contents_textline.SetPackedFontColor(0xffd06060)
 				else:
 					quest_last_minute = int(clock_last_time // 60)
 					quest_last_sec = int(clock_last_time % 60)
@@ -250,6 +252,7 @@ class QuestObject(ui.Window):
 							clock_text += " "
 					if quest_last_sec > 0:
 						clock_text += str(quest_last_sec) + localeInfo.QUEST_SEC
+					desc_object.contents_textline.SetPackedFontColor(0xffcab5a4)
 				desc_object.SetQuestText(clock_text)
 				self.desc_list.append(desc_object)
 			elif i == QUEST_STRING_TYPE_COUNT:
@@ -1273,7 +1276,7 @@ class CharacterWindow(ui.ScriptWindow):
 						continue
 					seenNames.add(keyName)
 					qt = _ClassifyQuestType(bname)
-					self.questCategoryGroup.ReplaceQuest(qt, bidx, False, [bname], True)
+					self.questCategoryGroup.ReplaceQuest(qt, bidx, False, [bname, ["", 0]], True)
 				except Exception as e:
 					import dbg
 					dbg.TraceError("RefreshQuest letter error: %s" % str(e))

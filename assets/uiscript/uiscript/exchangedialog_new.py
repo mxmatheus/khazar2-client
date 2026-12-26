@@ -46,10 +46,10 @@ window = {
 						{
 							"name" : "TitleName",
 							"type" : "text",
-							"x" : 192,
+							"x" : 0,
 							"y" : 3,
 							"text" : uiScriptLocale.EXCHANGE_TITLE,
-							"text_horizontal_align" : "center"
+							"all_align" : "center"
 						},
 					),
 				},
@@ -70,13 +70,13 @@ window = {
 				{
 					"name" : "own_Text",
 					"type" : "text",
-					"x" : 200 + 38 + 7 - 6 + 32 + 32,
-					"y" : 32 + 5,
+					"x" : 200 + 38 + 7 - 6 + 56,
+					"y" : 45,
 					"r" : 0.8500,
 					"g" : 0.2500,
 					"b" : 0.2500,
 					"text" : uiScriptLocale.NEW_EXCHANGE_YOU,
-					"text_horizontal_align" : "center"
+					"text_horizontal_align" : "left"
 				},
 				{
 					"name" : "FaceTarget_Image",
@@ -95,21 +95,21 @@ window = {
 				{
 					"name" : "target_LvText",
 					"type" : "text",
-					"x" : 7 + 4 + 32 + 32 + 7,
-					"y" : 32 + 5,
+					"x" : 66,
+					"y" : 37,
 					"r" : 0.0,
 					"g" : 0.8500,
 					"b" : 0.0,
 					"text" : "Lv. 1",
-					"text_horizontal_align" : "center"
+					"text_horizontal_align" : "left"
 				},
 				{
 					"name" : "target_NameText",
 					"type" : "text",
-					"x" : 7 + 4 + 32 + 32 + 15 + 45,
-					"y" : 32 + 5,
+					"x" : 66,
+					"y" : 53,
 					"text" : "Character Name",
-					"text_horizontal_align" : "center"
+					"text_horizontal_align" : "left"
 				},
 				{
 					"name" : "Owner",
