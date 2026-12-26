@@ -365,9 +365,6 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 		def __init__(self, parent):
 			ui.ThinBoard.__init__(self)
 			self.SetSize(self.BOARD_WIDTH, 0)
-			self.HideCorners(self.LT)
-			self.HideCorners(self.RT)
-			self.HideLine(self.T)
 
 			self.parent = parent
 			self.race_vnum = 0
@@ -381,7 +378,7 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.item_drop_window = MobItemDropWindow()
 
 			self.SetWindowName("TargetDetailsThinBoard")
-			self.SetPosition(0, 34)
+			self.SetPosition(0, 52)
 			self.SetWindowHorizontalAlignCenter()
 
 		def __del__(self):
