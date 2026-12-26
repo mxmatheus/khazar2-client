@@ -313,6 +313,26 @@ class InventoryWindow(ui.ScriptWindow):
 			self.inventoryTab = []
 			self.inventoryTab.append(self.GetChild("Inventory_Tab_01"))
 			self.inventoryTab.append(self.GetChild("Inventory_Tab_02"))
+			tab3 = self.GetChild2("Inventory_Tab_03")
+			tab4 = self.GetChild2("Inventory_Tab_04")
+			if tab3:
+				self.inventoryTab.append(tab3)
+			if tab4:
+				self.inventoryTab.append(tab4)
+
+			self.engelOpenBtns = []
+			self.engelCloseImgs = []
+			if getattr(app, "ADD_INVENTORY", 0):
+				for idx in range(1, 10):
+					btnOpen = self.GetChild2("engel_%02d_open" % idx)
+					imgClose = self.GetChild2("engel_%02d_close" % idx)
+					self.engelOpenBtns.append(btnOpen)
+					self.engelCloseImgs.append(imgClose)
+					if btnOpen:
+						btnOpen.Hide()
+						btnOpen.SetEvent(ui.__mem_func__(self.en_ac))
+					if imgClose:
+						imgClose.Hide()
 
 			self.equipmentTab = []
 			self.equipmentTab.append(self.GetChild("Equipment_Tab_01"))
@@ -365,8 +385,8 @@ class InventoryWindow(ui.ScriptWindow):
 		## MoneySlot
 		self.wndMoneySlot.SetEvent(ui.__mem_func__(self.OpenPickMoneyDialog))
 
-		self.inventoryTab[0].SetEvent(lambda arg=0: self.SetInventoryPage(arg))
-		self.inventoryTab[1].SetEvent(lambda arg=1: self.SetInventoryPage(arg))
+		for idx, tab in enumerate(self.inventoryTab):
+			tab.SetEvent(lambda arg=idx: self.SetInventoryPage(arg))
 		self.inventoryTab[0].Down()
 
 		self.equipmentTab[0].SetEvent(lambda arg=0: self.SetEquipmentPage(arg))
@@ -437,6 +457,8 @@ class InventoryWindow(ui.ScriptWindow):
 			
 		self.inventoryTab = []
 		self.equipmentTab = []
+		self.engelOpenBtns = []
+		self.engelCloseImgs = []
 
 	def Hide(self):
 		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS():
@@ -463,9 +485,68 @@ class InventoryWindow(ui.ScriptWindow):
 	def Close(self):
 		self.Hide()
 
+	def RefreshInventoryLock(self):
+		if not getattr(app, "ADD_INVENTORY", 0) or not getattr(self, "engelOpenBtns", None):
+			return
+		page = self.inventoryPageIndex
+		unlocked = player.GetEnvanter()
+		for i in range(9):
+			btnOpen = self.engelOpenBtns[i]
+			imgClose = self.engelCloseImgs[i]
+			if page == 2:
+				rowUnlocked = unlocked > i
+				isNext = unlocked == i
+			elif page == 3:
+				rowUnlocked = unlocked > (9 + i)
+				isNext = unlocked == (9 + i)
+			else:
+				rowUnlocked = True
+				isNext = False
+			if btnOpen:
+				btnOpen.Show() if isNext else btnOpen.Hide()
+			if imgClose:
+				imgClose.Show() if (not rowUnlocked and not isNext) else imgClose.Hide()
+
+	def _GetRequiredExpansionKeys(self):
+		cur = player.GetEnvanter()
+		if cur < 4: return 2
+		if cur < 6: return 3
+		if cur < 9: return 4
+		if cur < 12: return 5
+		if cur < 15: return 6
+		if cur < 18: return 7
+		return 0
+
+	def en_ac(self):
+		if not getattr(app, "ADD_INVENTORY", 0):
+			return
+		lazim = self._GetRequiredExpansionKeys()
+		if lazim > 0:
+			self.questionDialog = uiCommon.QuestionDialog2()
+			self.questionDialog.SetText1("Envanterini %s adet Envanter Genişletme" % lazim)
+			self.questionDialog.SetText2("ile büyütmek istiyor musun?")
+			self.questionDialog.SetAcceptEvent(ui.__mem_func__(self.genislet))
+			self.questionDialog.SetCancelEvent(ui.__mem_func__(self.OnCloseQuestionDialog))
+			self.questionDialog.Open()
+		else:
+			self.wndPopupDialog = uiCommon.PopupDialog()
+			self.wndPopupDialog.SetText(localeInfo.ENVANTER_ZATEN_GENIS_3)
+			self.wndPopupDialog.Open()
+
+	def genislet(self):
+		if uiPrivateShopBuilder.IsBuildingPrivateShop():
+			chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.ENVANTER_UYARI)
+			return
+		net.Envanter_genislet()
+		self.OnCloseQuestionDialog()
+
 	def SetInventoryPage(self, page):
 		self.inventoryPageIndex = page
-		self.inventoryTab[1-page].SetUp()
+		if getattr(app, "ADD_INVENTORY", 0):
+			constInfo.envanter = page
+		for idx, tab in enumerate(self.inventoryTab):
+			tab.Down() if idx == page else tab.SetUp()
+		self.RefreshInventoryLock()
 		self.RefreshBagSlotWindow()
 
 	def SetEquipmentPage(self, page):
@@ -1292,6 +1373,9 @@ class InventoryWindow(ui.ScriptWindow):
 	def __UseItem(self, slotIndex):
 		ItemVNum = player.GetItemIndex(slotIndex)
 		item.SelectItem(ItemVNum)
+		if getattr(app, "ADD_INVENTORY", 0) and ItemVNum == 72320:
+			self.en_ac()
+			return
 		if item.IsFlag(item.ITEM_FLAG_CONFIRM_WHEN_USE):
 			self.questionDialog = uiCommon.QuestionDialog()
 			self.questionDialog.SetText(localeInfo.INVENTORY_REALLY_USE_ITEM)

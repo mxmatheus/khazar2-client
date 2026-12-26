@@ -2632,3 +2632,5 @@
 89001	Gümüş Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89002	Altın Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89004	Efsanevi Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
+
+72320	Envanter Genişletme	Envanterini genişletmek için bu nesneyi kullan.

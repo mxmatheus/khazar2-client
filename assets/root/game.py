@@ -1940,6 +1940,8 @@ class GameWindow(ui.ScriptWindow):
 			"SkillBookProgress"		: self.__SkillBookProgress,
 			"ConsoleEnable"			: self.__Console_Enable,
 			"DayMode"				: self.__DayMode_Update, 
+			"refreshinven"			: self.Update_inventory_ref,
+			"update_envanter_lazim"	: self.Update_inventory_lazim,
 			"PRESERVE_DayMode"		: self.__PRESERVE_DayMode_Update, 
 			"CloseRestartWindow"	: self.__RestartDialog_Close,
 			"OpenPrivateShop"		: self.__PrivateShop_Open,
@@ -2309,4 +2311,13 @@ class GameWindow(ui.ScriptWindow):
 
 	def	SkillClearCoolTime(self, slotIndex):
 		self.interface.SkillClearCoolTime(slotIndex)
+
+	def Update_inventory_ref(self):
+		if self.interface:
+			self.interface.SetInventoryPageKilit()
+
+	def Update_inventory_lazim(self, lazim):
+		self.wndPopupDialog = uiCommon.PopupDialog()
+		self.wndPopupDialog.SetText(str(lazim) + " " + localeInfo.ENVANTER_ANAH_LAZIM)
+		self.wndPopupDialog.Open()
 

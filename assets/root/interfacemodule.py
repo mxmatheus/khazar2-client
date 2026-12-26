@@ -597,6 +597,10 @@ class Interface(object):
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.RefreshItemSlot()
 
+	def SetInventoryPageKilit(self):
+		if getattr(self, "wndInventory", None) and hasattr(self.wndInventory, "RefreshInventoryLock"):
+			self.wndInventory.RefreshInventoryLock()
+
 	def RefreshCharacter(self): ## Refresh character face in Character page, full body in Inventory page, etc.
 		self.wndCharacter.RefreshCharacter()
 		self.wndTaskBar.RefreshQuickSlot()
