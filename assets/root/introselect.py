@@ -237,9 +237,10 @@ class SelectCharacterWindow(ui.Window):
 			form=net.GetAccountCharacterSlotDataInteger(index, net.ACCOUNT_CHARACTER_SLOT_FORM)
 			name=net.GetAccountCharacterSlotDataString(index, net.ACCOUNT_CHARACTER_SLOT_NAME)
 			hair=net.GetAccountCharacterSlotDataInteger(index, net.ACCOUNT_CHARACTER_SLOT_HAIR)
+			weapon=net.GetAccountCharacterSlotDataInteger(index, getattr(net, "ACCOUNT_CHARACTER_SLOT_WEAPON", -1)) if hasattr(net, "ACCOUNT_CHARACTER_SLOT_WEAPON") else 0
 
 			if id:
-				self.MakeCharacter(index, id, name, race, form, hair)
+				self.MakeCharacter(index, id, name, race, form, hair, weapon)
 				self.SelectSlot(index)
 
 		self.SelectSlot(self.slot)
@@ -352,7 +353,7 @@ class SelectCharacterWindow(ui.Window):
 		self.stream.popupWindow.Open(localeInfo.LOGIN_FAILURE_SAMELOGIN, self.ExitSelect, localeInfo.UI_OK)
         #self.stream.popupWindow.Open(localeInfo.LOGIN_FAILURE_ALREAY, app.Exit, localeInfo.UI_OK)
         
-	def MakeCharacter(self, index, id, name, race, form, hair):
+	def MakeCharacter(self, index, id, name, race, form, hair, weapon = 0):
 		if 0 == id:
 			return
 
@@ -364,6 +365,8 @@ class SelectCharacterWindow(ui.Window):
 		chr.SetRace(race)
 		chr.SetArmor(form)
 		chr.SetHair(hair)
+		if weapon:
+			chr.SetWeapon(weapon)
 
 		chr.Refresh()
 		chr.SetMotionMode(chr.MOTION_MODE_GENERAL)
