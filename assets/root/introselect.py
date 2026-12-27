@@ -83,7 +83,6 @@ class SelectCharacterWindow(ui.Window):
 
 			chr.Deform()
 			chr.Render()
-			effect.Update()
 			effect.Render()
 
 			grp.RestoreViewport()
@@ -748,6 +747,8 @@ class SelectCharacterWindow(ui.Window):
 				self.curRotation[i] -= rot / 10.0
 
 			self.curRotation[i] = (self.curRotation[i] + 360.0) % 360.0
+
+		effect.Update()
 
 		#######################################################
 		if -1 != self.startIndex:
