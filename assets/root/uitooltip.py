@@ -1507,9 +1507,10 @@ class ItemToolTip(ToolTip):
 				
 		self.ShowToolTip()
 
-	def __GetActiveDragonSoulSetGrade(self):
+	def __GetActiveDragonSoulSetGrade(self, targetDeck = None):
 		# Returns 2 = all 6 Mitsi, 1 = all 6 Efsanevi, 0 = none (no mixing allowed!)
-		for deck in (0, 1):
+		decks = (targetDeck,) if targetDeck is not None else (0, 1)
+		for deck in decks:
 			firstGrade = -1
 			ok = True
 			for i in range(6):
@@ -1594,7 +1595,16 @@ class ItemToolTip(ToolTip):
 	def __AppendDragonSoulAttributeInformation(self, itemVnum, attrSlot):
 		if 0 == attrSlot:
 			return
-		setGrade = self.__GetActiveDragonSoulSetGrade()
+		setGrade = 0
+		if (self.itemWindowType == player.INVENTORY and
+			self.itemSlotIndex >= player.DRAGON_SOUL_EQUIPMENT_SLOT_START and
+			self.itemSlotIndex < player.DRAGON_SOUL_EQUIPMENT_SLOT_END):
+			deck = (self.itemSlotIndex - player.DRAGON_SOUL_EQUIPMENT_SLOT_START) // player.DRAGON_SOUL_EQUIPMENT_FIRST_SIZE
+			if deck in (0, 1):
+				stoneGrade = (itemVnum // 1000) % 10
+				deckSetGrade = self.__GetActiveDragonSoulSetGrade(deck)
+				if (deckSetGrade == 2 and stoneGrade == 5) or (deckSetGrade == 1 and stoneGrade == 4):
+					setGrade = deckSetGrade
 		# vnum = 100000 + dsType * 10000 + ...
 		dsType = (itemVnum // 10000) % 10 - 1
 		for i in range(player.ATTRIBUTE_SLOT_MAX_NUM):
