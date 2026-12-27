@@ -1596,10 +1596,13 @@ class ItemToolTip(ToolTip):
 		if 0 == attrSlot:
 			return
 		setGrade = 0
+		dsStart = player.DRAGON_SOUL_EQUIPMENT_SLOT_START
+		dsSize = player.DRAGON_SOUL_EQUIPMENT_FIRST_SIZE
+		dsEnd = dsStart + dsSize * player.DRAGON_SOUL_EQUIPMENT_PAGE_COUNT
 		if (self.itemWindowType == player.INVENTORY and
-			self.itemSlotIndex >= player.DRAGON_SOUL_EQUIPMENT_SLOT_START and
-			self.itemSlotIndex < player.DRAGON_SOUL_EQUIPMENT_SLOT_END):
-			deck = (self.itemSlotIndex - player.DRAGON_SOUL_EQUIPMENT_SLOT_START) // player.DRAGON_SOUL_EQUIPMENT_FIRST_SIZE
+			self.itemSlotIndex >= dsStart and
+			self.itemSlotIndex < dsEnd):
+			deck = (self.itemSlotIndex - dsStart) // dsSize
 			if deck in (0, 1):
 				stoneGrade = (itemVnum // 1000) % 10
 				deckSetGrade = self.__GetActiveDragonSoulSetGrade(deck)
