@@ -239,10 +239,9 @@ class SelectCharacterWindow(ui.Window):
 			form=net.GetAccountCharacterSlotDataInteger(index, net.ACCOUNT_CHARACTER_SLOT_FORM)
 			name=net.GetAccountCharacterSlotDataString(index, net.ACCOUNT_CHARACTER_SLOT_NAME)
 			hair=net.GetAccountCharacterSlotDataInteger(index, net.ACCOUNT_CHARACTER_SLOT_HAIR)
-			weapon=net.GetAccountCharacterSlotDataInteger(index, getattr(net, "ACCOUNT_CHARACTER_SLOT_WEAPON", -1)) if hasattr(net, "ACCOUNT_CHARACTER_SLOT_WEAPON") else 0
 
 			if id:
-				self.MakeCharacter(index, id, name, race, form, hair, weapon)
+				self.MakeCharacter(index, id, name, race, form, hair)
 				self.SelectSlot(index)
 
 		self.SelectSlot(self.slot)
@@ -355,7 +354,7 @@ class SelectCharacterWindow(ui.Window):
 		self.stream.popupWindow.Open(localeInfo.LOGIN_FAILURE_SAMELOGIN, self.ExitSelect, localeInfo.UI_OK)
         #self.stream.popupWindow.Open(localeInfo.LOGIN_FAILURE_ALREAY, app.Exit, localeInfo.UI_OK)
         
-	def MakeCharacter(self, index, id, name, race, form, hair, weapon = 0):
+	def MakeCharacter(self, index, id, name, race, form, hair):
 		if 0 == id:
 			return
 
@@ -367,31 +366,10 @@ class SelectCharacterWindow(ui.Window):
 		chr.SetRace(race)
 		chr.SetArmor(form)
 		chr.SetHair(hair)
-		if weapon:
-			chr.SetWeapon(weapon)
 
 		chr.Refresh()
-		if weapon:
-			import item
-			item.SelectItem(weapon)
-			wType = item.GetItemSubType()
-			if (item.GetItemType() == item.ITEM_TYPE_COSTUME and
-				hasattr(item, "COSTUME_TYPE_WEAPON") and
-				wType == item.COSTUME_TYPE_WEAPON):
-				wType = item.GetValue(3)
-			motionMap = {
-				item.WEAPON_SWORD: chr.MOTION_MODE_ONEHAND_SWORD,
-				item.WEAPON_DAGGER: chr.MOTION_MODE_DUALHAND_SWORD,
-				item.WEAPON_BOW: chr.MOTION_MODE_BOW,
-				item.WEAPON_TWO_HANDED: chr.MOTION_MODE_TWOHAND_SWORD,
-				item.WEAPON_BELL: chr.MOTION_MODE_BELL,
-				item.WEAPON_FAN: chr.MOTION_MODE_FAN,
-			}
-			chr.SetMotionMode(motionMap.get(wType, chr.MOTION_MODE_GENERAL))
-			chr.SetLoopMotion(chr.MOTION_WAIT)
-		else:
-			chr.SetMotionMode(chr.MOTION_MODE_GENERAL)
-			chr.SetLoopMotion(chr.MOTION_INTRO_WAIT)
+		chr.SetMotionMode(chr.MOTION_MODE_GENERAL)
+		chr.SetLoopMotion(chr.MOTION_INTRO_WAIT)
 
 		chr.SetRotation(0.0)
 
