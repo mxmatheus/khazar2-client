@@ -2418,6 +2418,27 @@ class GameWindow(ui.ScriptWindow):
 		if self.interface:
 			self.interface.RefreshSwitchbotItem(slot)
 
+	def PermissionViewEquip(self, vid):
+		permissionQuestionDialog = uiCommon.QuestionDialog()
+		permissionQuestionDialog.SetText(chr.GetNameByVID(vid) + getattr(localeInfo, "PERMISSION_VIEW_EQUIP_PERMISSION", " ekipmanına bakmak istiyor. İzin veriyor musun?"))
+		permissionQuestionDialog.SetAcceptEvent(lambda arg = True: self.ViewEquipRequest(arg, vid))
+		permissionQuestionDialog.SetCancelEvent(lambda arg = False: self.ViewEquipRequest(arg, vid))
+		permissionQuestionDialog.Open()
+		self.permissionQuestionDialog = permissionQuestionDialog
+
+	def ViewEquipRequest(self, arg, vid):
+		if not getattr(self, "permissionQuestionDialog", None):
+			return
+		if arg:
+			net.SendPermissionViewEquip(vid, player.ACCEPT)
+		else:
+			net.SendPermissionViewEquip(vid, player.DECLINE)
+		self.permissionQuestionDialog.Close()
+		self.permissionQuestionDialog = None
+
+	def ShowPopUpDialogViewEquip(self, vid):
+		self.PopupMessage(chr.GetNameByVID(vid) + getattr(localeInfo, "PERMISSION_VIEW_EQUIP_DECLINE", " ekipmanına bakma isteğini reddetti."))
+
 	if getattr(app, "ENABLE_HIDE_COSTUME_SYSTEM", 0):
 		def SetBodyCostumeHidden(self, hidden):
 			constInfo.HIDDEN_BODY_COSTUME = int(hidden)

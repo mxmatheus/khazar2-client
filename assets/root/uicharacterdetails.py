@@ -120,6 +120,34 @@ class Label:
 	def Refresh(self):
 		self.label_value.SetText(str(player.GetStatus(self.type)))
 
+class PassiveSkillBonusLabel(Label):
+	def __init__(self, parent, mask, text, tooltip_text, skill_vnum):
+		self.skill_vnum = skill_vnum
+		Label.__init__(self, parent, mask, text, tooltip_text, 0)
+		self.Refresh()
+
+	def _GetPassiveBonus(self):
+		try:
+			for slot in range(101, 140):
+				if player.GetSkillIndex(slot) == self.skill_vnum:
+					lvl = player.GetSkillLevel(slot)
+					grade = player.GetSkillGrade(slot)
+					if grade == 3:
+						pct = 12
+					elif grade == 2:
+						pct = 8 + lvl * 0.4
+					elif grade == 1:
+						pct = 5 + lvl * 0.3
+					else:
+						pct = lvl * 0.25
+					return int(pct)
+		except Exception:
+			pass
+		return 0
+
+	def Refresh(self):
+		self.label_value.SetText(str(self._GetPassiveBonus()))
+
 class CharacterDetailsUI(ui.ScriptWindow):
 	def __init__(self, parent):
 		self.uiCharacterStatus = parent
@@ -162,6 +190,9 @@ class CharacterDetailsUI(ui.ScriptWindow):
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_3, localeInfo.DETAILS_TOOLTIP_3, item.GetApplyPoint( item.APPLY_ATTBONUS_ORC )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_4, localeInfo.DETAILS_TOOLTIP_4, item.GetApplyPoint( item.APPLY_ATTBONUS_UNDEAD )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_5, localeInfo.DETAILS_TOOLTIP_5, item.GetApplyPoint( item.APPLY_ATTBONUS_MONSTER )))
+		if getattr(app, "ENABLE_NEW_PASSIVE_SKILL", 0):
+			self.object_list.append(PassiveSkillBonusLabel(self, self.GetChild("object_area_window"), "Metinlere Karşı Güçlü", "Metin taşlarına verilen hasarı artırır.", 165))
+			self.object_list.append(PassiveSkillBonusLabel(self, self.GetChild("object_area_window"), "Patronlara Karşı Güçlü", "Patron canavarlara verilen hasarı artırır.", 166))
 		# self.item_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_6, localeInfo.DETAILS_TOOLTIP_6, item.GetApplyPoint( item.APPLY_ATTBONUS_CZ )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_7, localeInfo.DETAILS_TOOLTIP_7, item.GetApplyPoint( item.APPLY_ATTBONUS_ANIMAL )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_8, localeInfo.DETAILS_TOOLTIP_8, item.GetApplyPoint( item.APPLY_ATTBONUS_MILGYO )))
