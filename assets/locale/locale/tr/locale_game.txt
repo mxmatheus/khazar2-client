@@ -453,8 +453,6 @@ PVP_LEVEL9	Yüce
 PVP_LEVEL10	İhtişamlı
 PVP_LEVEL11	Destansı
 PVP_LEVEL12	Efsanevi
-PERMISSION_VIEW_EQUIP_PERMISSION	 ekipmanına bakmak istiyor. İzin veriyor musun?
-PERMISSION_VIEW_EQUIP_DECLINE	 ekipmanına bakma isteğini reddetti.
 PVP_MODE_GUILD	PvP - Lonca etkinleştirildi
 PVP_MODE_KILL	PvP - Serbest etkinleştirildi
 PVP_MODE_NORMAL	PvP - Barış etkinleştirildi.

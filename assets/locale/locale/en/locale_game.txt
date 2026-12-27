@@ -451,8 +451,6 @@ PVP_LEVEL9	Supreme
 PVP_LEVEL10	Glorious	
 PVP_LEVEL11	Mythic	
 PVP_LEVEL12	Legendary	
-PERMISSION_VIEW_EQUIP_PERMISSION	 wants to view your equipment. Allow?
-PERMISSION_VIEW_EQUIP_DECLINE	 declined your equipment view request.
 PVP_MODE_GUILD	PvP - Guild activated
 PVP_MODE_KILL	PvP - Free activated
 PVP_MODE_NORMAL	PvP - Peace activated

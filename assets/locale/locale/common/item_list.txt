@@ -6663,9 +6663,3 @@
 40905	WEAPON	icon/item/ch2026_05_bell.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_bell.gr2
 40906	WEAPON	icon/item/ch2026_05_fan.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_fan.gr2
 40907	WEAPON	icon/item/ch2026_05_sura_sword.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_sura_sword.gr2
-50335	ETC	icon/item/50335.tga
-50336	ETC	icon/item/50336.tga
-50337	ETC	icon/item/50337.tga
-50338	ETC	icon/item/50338.tga
-50339	ETC	icon/item/50339.tga
-50340	ETC	icon/item/50340.tga
