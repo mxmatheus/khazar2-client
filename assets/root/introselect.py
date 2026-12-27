@@ -371,8 +371,27 @@ class SelectCharacterWindow(ui.Window):
 			chr.SetWeapon(weapon)
 
 		chr.Refresh()
-		chr.SetMotionMode(chr.MOTION_MODE_GENERAL)
-		chr.SetLoopMotion(chr.MOTION_INTRO_WAIT)
+		if weapon:
+			import item
+			item.SelectItem(weapon)
+			wType = item.GetItemSubType()
+			if (item.GetItemType() == item.ITEM_TYPE_COSTUME and
+				hasattr(item, "COSTUME_TYPE_WEAPON") and
+				wType == item.COSTUME_TYPE_WEAPON):
+				wType = item.GetValue(3)
+			motionMap = {
+				item.WEAPON_SWORD: chr.MOTION_MODE_ONEHAND_SWORD,
+				item.WEAPON_DAGGER: chr.MOTION_MODE_DUALHAND_SWORD,
+				item.WEAPON_BOW: chr.MOTION_MODE_BOW,
+				item.WEAPON_TWO_HANDED: chr.MOTION_MODE_TWOHAND_SWORD,
+				item.WEAPON_BELL: chr.MOTION_MODE_BELL,
+				item.WEAPON_FAN: chr.MOTION_MODE_FAN,
+			}
+			chr.SetMotionMode(motionMap.get(wType, chr.MOTION_MODE_GENERAL))
+			chr.SetLoopMotion(chr.MOTION_WAIT)
+		else:
+			chr.SetMotionMode(chr.MOTION_MODE_GENERAL)
+			chr.SetLoopMotion(chr.MOTION_INTRO_WAIT)
 
 		chr.SetRotation(0.0)
 
