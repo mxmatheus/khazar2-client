@@ -1,4 +1,5 @@
 import chr
+import effect
 import grp
 import app
 import math
@@ -82,6 +83,8 @@ class SelectCharacterWindow(ui.Window):
 
 			chr.Deform()
 			chr.Render()
+			effect.Update()
+			effect.Render()
 
 			grp.RestoreViewport()
 			grp.PopState()

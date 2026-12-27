@@ -397,6 +397,10 @@ class Interface(object):
 				eachQuestWindow.CloseSelf()
 				eachQuestWindow = None
 		self.wndQuestWindow = {}
+		self.HideAllQuestButton()
+		if getattr(self, "questSummaryBtn", None):
+			self.questSummaryBtn.Hide()
+			self.questSummaryBtn = None
 
 		if self.wndChat:
 			self.wndChat.Destroy()
