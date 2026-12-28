@@ -1572,7 +1572,42 @@ class DragonSoulRefineWindow(ui.ScriptWindow):
 		self.wndResultSlot.ClearSlot(0)
 		self.resultItemInfo = {}
 	
+	def __KeepStrengthRefineSlots(self, inven_type, inven_pos):
+		oldStone = self.refineItemInfo.get(self.REFINE_STONE_SLOT)
+		oldRecipe = self.currentRecipe
+		oldMoney = self.wndMoney.GetText()
+
+		self.refineItemInfo = {}
+		self.currentRecipe = {}
+
+		# Restore the bean slot if more beans remain in inventory.
+		if oldStone:
+			stoneType, stonePos, _ = oldStone
+			stoneVnum = player.GetItemIndex(stoneType, stonePos)
+			stoneCount = player.GetItemCount(stoneType, stonePos)
+			if stoneVnum and stoneCount > 0 and self.__GetRefineStrengthInfo(stoneVnum):
+				self.refineItemInfo[self.REFINE_STONE_SLOT] = (stoneType, stonePos, 1)
+				player.SetItemCount(stoneType, stonePos, stoneCount - 1)
+				self.currentRecipe = oldRecipe if oldRecipe else self.__GetRefineStrengthInfo(stoneVnum)
+				self.wndMoney.SetText(oldMoney if oldMoney else localeInfo.NumberToMoneyString(self.currentRecipe["fee"]))
+
+		# Keep the upgraded/downgraded dragon soul in the refine slot if it wasn't destroyed.
+		itemCount = player.GetItemCount(inven_type, inven_pos)
+		if itemCount > 0 and self.__IsDragonSoul(player.GetItemIndex(inven_type, inven_pos)):
+			self.refineItemInfo[self.DRAGON_SOUL_SLOT] = (inven_type, inven_pos, 1)
+			player.SetItemCount(inven_type, inven_pos, itemCount - 1)
+
+		self.Refresh()
+
+		if itemCount > 0:
+			self.resultItemInfo[0] = (inven_type, inven_pos, itemCount)
+			self.wndResultSlot.SetItemSlot(0, player.GetItemIndex(inven_type, inven_pos), itemCount)
+
 	def RefineSucceed(self, inven_type, inven_pos):
+		if self.REFINE_TYPE_STRENGTH == self.currentRefineType:
+			self.__KeepStrengthRefineSlots(inven_type, inven_pos)
+			return
+
 		self.__Initialize()
 		self.Refresh()
 		
@@ -1583,6 +1618,10 @@ class DragonSoulRefineWindow(ui.ScriptWindow):
 	
 	def	RefineFail(self, reason, inven_type, inven_pos):
 		if net.DS_SUB_HEADER_REFINE_FAIL == reason:
+			if self.REFINE_TYPE_STRENGTH == self.currentRefineType:
+				self.__KeepStrengthRefineSlots(inven_type, inven_pos)
+				return
+
 			self.__Initialize()
 			self.Refresh()
 			itemCount = player.GetItemCount(inven_type, inven_pos)
