@@ -387,10 +387,13 @@ class MiniMap(ui.ScriptWindow):
 		(x, y, z) = player.GetMainCharacterPosition()
 		miniMap.Update(x, y)
 
-		self.positionInfo.SetText("(%.0f, %.0f)" % (x // 100, y // 100))
+		if self.positionInfo:
+			self.positionInfo.SetText("(%.0f, %.0f)" % (x // 100, y // 100))
 		import time
-		self.miniMapTime.SetText(time.strftime("|cffffe082%H:%M:%S"))
-		self.miniMapDate.SetText(time.strftime("|cffffe082%d.%m.%Y"))
+		if hasattr(self, "miniMapTime") and self.miniMapTime:
+			self.miniMapTime.SetText(time.strftime("|cffffe082%H:%M:%S"))
+		if hasattr(self, "miniMapDate") and self.miniMapDate:
+			self.miniMapDate.SetText(time.strftime("|cffffe082%d.%m.%Y"))
 
 		if self.tooltipInfo:
 			if True == self.MiniMapWindow.IsIn():
