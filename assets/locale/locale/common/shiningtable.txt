@@ -8,3 +8,13 @@
 40905	"d:/ymir work/effect/plechito/weapons/christmas2026_05/bell_glow.mse"
 40906	"d:/ymir work/effect/plechito/weapons/christmas2026_05/fan_glow.mse"
 40907	"d:/ymir work/effect/plechito/weapons/christmas2026_05/sura_sword_glow.mse"
+
+41903	"d:/ymir work/effect/plechito/weapons/christmas2026_01/costume_glow.mse"
+41904	"d:/ymir work/effect/plechito/weapons/christmas2026_01/costume_glow.mse"
+40908	"d:/ymir work/effect/plechito/weapons/christmas2026_01/sword_glow.mse"
+40909	"d:/ymir work/effect/plechito/weapons/christmas2026_01/dagger_glow.mse"
+40910	"d:/ymir work/effect/plechito/weapons/christmas2026_01/bow_glow.mse"
+40911	"d:/ymir work/effect/plechito/weapons/christmas2026_01/twohand_glow.mse"
+40912	"d:/ymir work/effect/plechito/weapons/christmas2026_01/bell_glow.mse"
+40913	"d:/ymir work/effect/plechito/weapons/christmas2026_01/fan_glow.mse"
+40914	"d:/ymir work/effect/plechito/weapons/christmas2026_01/sura_sword_glow.mse"

@@ -6676,3 +6676,15 @@
 50350	ETC	icon/item/50350.tga
 50351	ETC	icon/item/50351.tga
 50352	ETC	icon/item/50352.tga
+
+41903	ARMOR	icon/item/ch2026_01_costume_m.tga
+41904	ARMOR	icon/item/ch2026_01_costume_w.tga
+45903	ARMOR	icon/item/ch2026_01_costume_m_h.tga
+45904	ARMOR	icon/item/ch2026_01_costume_w_h.tga
+40908	WEAPON	icon/item/ch2026_01_sword.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_sword.gr2
+40909	WEAPON	icon/item/ch2026_01_dagger.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_dagger.gr2
+40910	WEAPON	icon/item/ch2026_01_bow.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_bow.gr2
+40911	WEAPON	icon/item/ch2026_01_twohand.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_twohand.gr2
+40912	WEAPON	icon/item/ch2026_01_bell.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_bell.gr2
+40913	WEAPON	icon/item/ch2026_01_fan.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_fan.gr2
+40914	WEAPON	icon/item/ch2026_01_sura_sword.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_sura_sword.gr2
