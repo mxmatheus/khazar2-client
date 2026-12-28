@@ -98,6 +98,8 @@ metin2_map_skipia_dungeon_boss	819200	1100800	2	2
 metin2_map_skipia_dungeon_boss2	819200	1152000	2	2
 metin2_map_skipia_dungeon_boss	819200	1203200	2	2
 metin2_map_devilsCatacomb	307200	1203200	8	8
+metin2_map_Mt_Th_dungeon_01	844800	1408000	3	3
+metin2_map_dawnmist_dungeon_01	768000	1408000	3	4
 metin2_map_spiderdungeon_03	51200	563200	3	3
 Metin2_map_CapeDragonHead	1024000	1664000	6	6
 metin2_map_Mt_Thunder	1126400	1510400	4	6
