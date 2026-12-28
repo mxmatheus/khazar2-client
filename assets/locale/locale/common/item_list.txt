@@ -6673,3 +6673,6 @@
 40906	WEAPON	icon/item/ch2026_05_fan.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_fan.gr2
 40907	WEAPON	icon/item/ch2026_05_sura_sword.tga	d:/ymir work/item/weapon/plechito/christmas2026_05/ch2026_05_sura_sword.gr2
 71224	ETC	icon/item/71224.tga
+50350	ETC	icon/item/50350.tga
+50351	ETC	icon/item/50351.tga
+50352	ETC	icon/item/50352.tga

@@ -576,7 +576,7 @@ class QuestCategoryGroup(ui.Window):
 class CharacterWindow(ui.ScriptWindow):
 
 	ACTIVE_PAGE_SLOT_COUNT = 8
-	SUPPORT_PAGE_SLOT_COUNT = 12
+	SUPPORT_PAGE_SLOT_COUNT = 18
 
 	PAGE_SLOT_COUNT = 12
 

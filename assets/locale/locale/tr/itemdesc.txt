@@ -2652,3 +2652,6 @@
 900016	Altın Coin Parçacığı	20 adet biriktiğinde otomatik 1 Altın Coin olur.
 900017	Bronz Coin Parçacığı	20 adet biriktiğinde otomatik 1 Bronz Coin olur.
 71224	Manu (Kırmızı)	7 günlük binek mührü.
+50350	Canavar Avcısı Kitabı	Canavar Avcısı pasif becerisini +1 yükseltir (Maks. 40).
+50351	Metin Avcısı Kitabı	Metin Avcısı pasif becerisini +1 yükseltir (Maks. 40).
+50352	Patron Avcısı Kitabı	Patron Avcısı pasif becerisini +1 yükseltir (Maks. 40).

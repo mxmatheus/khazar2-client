@@ -1279,8 +1279,7 @@
 20112	fire_tiger	
 20113	lion	
 20114	lion_white	
-0	christmas_2016_mammoth_kankirmizi	christmas_2016_mammoth
-20246	christmas_2016_mammoth_kankirmizi	
+20246	christmas_2016_mammoth	
 20115	boar_2	
 20116	dog_god_2	
 20117	fire_tiger_2	
@@ -1473,3 +1472,31 @@
 33011	alchemist	
 33012	alchemist	
 33013	alchemist	
+
+6311	lemures_boss2_2
+6390	lemures_boss_2
+6400	trent_officer
+6401	trent_soldier
+6402	trent_soldier2
+6403	trent_magic
+6404	trent_magic2
+6405	trent_officer
+6406	trent_general
+6407	trent_boss
+6408	trent_boss2
+6409	trent_soldier
+6410	trent_soldier2
+6411	trent_magic
+6412	trent_magic2
+6413	trent_officer
+6414	trent_general
+6417	lemures_magic_2
+6418	thunder_boss
+8061	metinstone_16
+20408	redguild_guard_M_4
+20409	redguild_guard_M
+20410	redguild_guard_M_2
+20411	redguild_guard_M_3
+20412	jinno_patrol_spear
+20413	japanese_pirate_2
+20415	warp_blue
