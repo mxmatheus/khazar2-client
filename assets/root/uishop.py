@@ -356,6 +356,16 @@ class ShopDialog(ui.ScriptWindow):
 	def UnselectItemSlot(self, selectedSlotPos):
 		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS() == 1:
 			return
+		if app.IsPressed(app.DIK_LALT):
+			realSlotPos = self.__GetRealIndex(selectedSlotPos)
+			itemIndex = shop.GetItemID(realSlotPos)
+			if itemIndex:
+				item.SelectItem(itemIndex)
+				if item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
+					if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0) and self.interface and self.interface.dlgChestDrop:
+						self.interface.dlgChestDrop.Open(realSlotPos)
+						net.SendChestDropInfo(itemIndex, 0, 0)
+						return
 		if shop.IsPrivateShop():
 			self.AskBuyItem(selectedSlotPos)
 		else:
@@ -376,14 +386,6 @@ class ShopDialog(ui.ScriptWindow):
 				return
 
 			curCursorNum = app.GetCursor()
-			if app.IsPressed(app.DIK_LALT):
-				itemIndex = shop.GetItemID(selectedSlotPos)
-				item.SelectItem(itemIndex)
-				if item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
-					if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0) and self.interface and self.interface.dlgChestDrop:
-						self.interface.dlgChestDrop.Open(selectedSlotPos)
-						net.SendChestDropInfo(itemIndex, 0, 0)
-						return
 			if app.BUY == curCursorNum:
 				self.AskBuyItem(selectedSlotPos)
 

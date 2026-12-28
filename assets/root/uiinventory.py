@@ -402,7 +402,7 @@ class InventoryWindow(ui.ScriptWindow):
 		## Item
 		wndItem.SetSelectEmptySlotEvent(ui.__mem_func__(self.SelectEmptySlot))
 		wndItem.SetSelectItemSlotEvent(ui.__mem_func__(self.SelectItemSlot))
-		wndItem.SetUnselectItemSlotEvent(ui.__mem_func__(self.UseItemSlot))
+		wndItem.SetUnselectItemSlotEvent(ui.__mem_func__(self.UnselectItemSlot))
 		wndItem.SetUseSlotEvent(ui.__mem_func__(self.UseItemSlot))
 		wndItem.SetOverInItemEvent(ui.__mem_func__(self.OverInItem))
 		wndItem.SetOverOutItemEvent(ui.__mem_func__(self.OverOutItem))
@@ -1419,7 +1419,10 @@ class InventoryWindow(ui.ScriptWindow):
 		self.Close()
 		return True
 
-	def UseItemSlot(self, slotIndex):
+	def UnselectItemSlot(self, slotIndex):
+		self.UseItemSlot(slotIndex, True)
+
+	def UseItemSlot(self, slotIndex, allowChestPreview=False):
 		curCursorNum = app.GetCursor()
 		if app.SELL == curCursorNum:
 			return
@@ -1434,11 +1437,11 @@ class InventoryWindow(ui.ScriptWindow):
 				self.wndDragonSoulRefine.AutoSetItem((player.INVENTORY, slotIndex), 1)
 				return
 
-		self.__UseItem(slotIndex)
+		self.__UseItem(slotIndex, allowChestPreview)
 		mouseModule.mouseController.DeattachObject()
 		self.OverOutItem()
 
-	def __UseItem(self, slotIndex):
+	def __UseItem(self, slotIndex, allowChestPreview=False):
 		ItemVNum = player.GetItemIndex(slotIndex)
 		item.SelectItem(ItemVNum)
 		if getattr(app, "ADD_INVENTORY", 0) and ItemVNum == 72320:
@@ -1454,7 +1457,7 @@ class InventoryWindow(ui.ScriptWindow):
 		
 			constInfo.SET_ITEM_QUESTION_DIALOG_STATUS(1)
 
-		elif app.IsPressed(app.DIK_LALT) and item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
+		elif allowChestPreview and app.IsPressed(app.DIK_LALT) and item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
 			if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0) and self.interface and self.interface.dlgChestDrop:
 				self.interface.dlgChestDrop.Open(slotIndex)
 				net.SendChestDropInfo(ItemVNum, player.INVENTORY, slotIndex)
@@ -1590,7 +1593,7 @@ class ExtendedInventoryWindow(ui.ScriptWindow):
 
 		self.wndItem.SetSelectEmptySlotEvent(ui.__mem_func__(self.SelectEmptySlot))
 		self.wndItem.SetSelectItemSlotEvent(ui.__mem_func__(self.SelectItemSlot))
-		self.wndItem.SetUnselectItemSlotEvent(ui.__mem_func__(self.UseItemSlot))
+		self.wndItem.SetUnselectItemSlotEvent(ui.__mem_func__(self.UnselectItemSlot))
 		self.wndItem.SetUseSlotEvent(ui.__mem_func__(self.UseItemSlot))
 		self.wndItem.SetOverInItemEvent(ui.__mem_func__(self.OverInItem))
 		self.wndItem.SetOverOutItemEvent(ui.__mem_func__(self.OverOutItem))
@@ -1764,7 +1767,10 @@ class ExtendedInventoryWindow(ui.ScriptWindow):
 				return
 			mouseModule.mouseController.AttachObject(self, self._GetSlotType(), slotPos, itemVnum, itemCount)
 
-	def UseItemSlot(self, slotIndex):
+	def UnselectItemSlot(self, slotIndex):
+		self.UseItemSlot(slotIndex, True)
+
+	def UseItemSlot(self, slotIndex, allowChestPreview=False):
 		if constInfo.GET_ITEM_QUESTION_DIALOG_STATUS() == 1:
 			return
 		slotPos = self._LocalToGlobal(slotIndex)
@@ -1772,7 +1778,7 @@ class ExtendedInventoryWindow(ui.ScriptWindow):
 		if not itemVnum:
 			return
 		item.SelectItem(itemVnum)
-		if app.IsPressed(app.DIK_LALT) and item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
+		if allowChestPreview and app.IsPressed(app.DIK_LALT) and item.GetItemType() == getattr(item, "ITEM_TYPE_GIFTBOX", -1):
 			if getattr(app, "ENABLE_CHEST_INFO_SYSTEM", 0) and self.interface and self.interface.dlgChestDrop:
 				self.interface.dlgChestDrop.Open(slotPos)
 				net.SendChestDropInfo(itemVnum, player.INVENTORY, slotPos)
