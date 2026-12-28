@@ -2655,3 +2655,14 @@
 50350	Canavar Avcısı Kitabı	Canavar Avcısı pasif becerisini +1 yükseltir (Maks. 40).
 50351	Metin Avcısı Kitabı	Metin Avcısı pasif becerisini +1 yükseltir (Maks. 40).
 50352	Patron Avcısı Kitabı	Patron Avcısı pasif becerisini +1 yükseltir (Maks. 40).
+41903	Noel 2026 Zırhı (E)	Özel Noel 2026 kostümü.
+41904	Noel 2026 Zırhı (K)	Özel Noel 2026 kostümü.
+45903	Noel 2026 Saçı (E)	Özel Noel 2026 saç stili.
+45904	Noel 2026 Saçı (K)	Özel Noel 2026 saç stili.
+40908	Noel 2026 Kılıcı	Özel Noel 2026 silah kostümü.
+40909	Noel 2026 Hançeri	Özel Noel 2026 silah kostümü.
+40910	Noel 2026 Yayı	Özel Noel 2026 silah kostümü.
+40911	Noel 2026 Palası	Özel Noel 2026 silah kostümü.
+40912	Noel 2026 Çanı	Özel Noel 2026 silah kostümü.
+40913	Noel 2026 Yelpazesi	Özel Noel 2026 silah kostümü.
+40914	Noel 2026 Sura Kılıcı	Özel Noel 2026 silah kostümü.

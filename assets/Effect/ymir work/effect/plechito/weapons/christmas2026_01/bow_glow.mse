@@ -518,7 +518,7 @@ Group Particle
         }
         List TextureFiles
         {
-            "D:\ymir work\effect\plechito\weapons\point13.dds"
+            "D:\ymir work\effect\plechito\weapons\little_point.dds"
         }
     }
 }
@@ -650,7 +650,7 @@ Group Particle
         }
         List TextureFiles
         {
-            "D:\ymir work\effect\plechito\weapons\christmas2023_3\snowflake_1.dds"
+            "D:\ymir work\effect\plechito\weapons\star_point.dds"
         }
     }
 }
@@ -782,7 +782,7 @@ Group Particle
         }
         List TextureFiles
         {
-            "D:\ymir work\effect\plechito\weapons\ramadan2026_1\star_point.dds"
+            "D:\ymir work\effect\plechito\weapons\star_point.dds"
         }
     }
 }
@@ -1303,7 +1303,7 @@ Group Particle
         }
         List TextureFiles
         {
-            "D:\ymir work\effect\plechito\weapons\point13.dds"
+            "D:\ymir work\effect\plechito\weapons\little_point.dds"
         }
     }
 }
@@ -1435,7 +1435,7 @@ Group Particle
         }
         List TextureFiles
         {
-            "D:\ymir work\effect\plechito\weapons\christmas2023_3\snowflake_1.dds"
+            "D:\ymir work\effect\plechito\weapons\star_point.dds"
         }
     }
 }
@@ -1567,7 +1567,7 @@ Group Particle
         }
         List TextureFiles
         {
-            "D:\ymir work\effect\plechito\weapons\ramadan2026_1\star_point.dds"
+            "D:\ymir work\effect\plechito\weapons\star_point.dds"
         }
     }
 }

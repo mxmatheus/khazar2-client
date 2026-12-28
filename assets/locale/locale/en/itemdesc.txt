@@ -2414,3 +2414,14 @@
 900015	Gümüş Coin Parçacığı	20 adet biriktiğinde otomatik 1 Gümüş Coin olur.
 900016	Altın Coin Parçacığı	20 adet biriktiğinde otomatik 1 Altın Coin olur.
 900017	Bronz Coin Parçacığı	20 adet biriktiğinde otomatik 1 Bronz Coin olur.
+41903	Christmas 2026 Costume (M)	Special Christmas 2026 costume.
+41904	Christmas 2026 Costume (F)	Special Christmas 2026 costume.
+45903	Christmas 2026 Hair (M)	Special Christmas 2026 hairstyle.
+45904	Christmas 2026 Hair (F)	Special Christmas 2026 hairstyle.
+40908	Christmas 2026 Sword	Special Christmas 2026 weapon skin.
+40909	Christmas 2026 Dagger	Special Christmas 2026 weapon skin.
+40910	Christmas 2026 Bow	Special Christmas 2026 weapon skin.
+40911	Christmas 2026 Twohand	Special Christmas 2026 weapon skin.
+40912	Christmas 2026 Bell	Special Christmas 2026 weapon skin.
+40913	Christmas 2026 Fan	Special Christmas 2026 weapon skin.
+40914	Christmas 2026 Sura Sword	Special Christmas 2026 weapon skin.
