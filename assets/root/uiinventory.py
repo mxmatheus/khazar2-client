@@ -748,7 +748,12 @@ class InventoryWindow(ui.ScriptWindow):
 			setItemVNum(i, itemVnum, itemCount)
 			
 			## Auto-potion special handling (HP: #72723~#72726, SP: #72727~#72730) - Display activation/deactivation in slot even though it's an item - [hyo]
-			if constInfo.IS_AUTO_POTION(itemVnum):
+			if 89006 <= itemVnum <= 89013:
+				if player.GetItemMetinSocket(slotNumber, 0):
+					self.wndItem.ActivateSlot(i)
+				else:
+					self.wndItem.DeactivateSlot(i)
+			elif constInfo.IS_AUTO_POTION(itemVnum):
 				# metinSocket - [0]: Activation status, [1]: Amount used, [2]: Maximum capacity
 				metinSocket = [player.GetItemMetinSocket(slotNumber, j) for j in range(player.METIN_SOCKET_MAX_NUM)]	
 				

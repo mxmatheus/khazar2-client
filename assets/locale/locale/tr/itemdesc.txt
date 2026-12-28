@@ -2632,13 +2632,15 @@
 89001	Gümüş Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89002	Altın Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89004	Efsanevi Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
-89005	Başlangıç Paketi	Sınıfına uygun +9 ekipmanlar ve altı sınırsız iksir içerir. Tek kullanımlıktır.
+89005	Başlangıç Paketi	Sınıfına uygun +9 ekipmanlar ve sekiz sınırsız iksir içerir. Tek kullanımlıktır.
 89006	Ejderha Tanrısı Saldırısı (Sınırsız)	Saldırı gücünü %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
 89007	Ejderha Tanrısı Savunması (Sınırsız)	Savunmanı %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
 89008	Ejderha Tanrısı Yaşamı (Sınırsız)	Maksimum HP değerini %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
 89009	Ejderha Tanrısı Zekası (Sınırsız)	Maksimum SP değerini %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
 89010	Yeşil İksir (Sınırsız)	Saldırı hızını 30 artırır. Sağ tıklayarak açıp kapatabilirsin.
 89011	Hız İksiri (Sınırsız)	Hareket hızını 60 artırır. Sağ tıklayarak açıp kapatabilirsin.
+89012	Kritik İsabet (Sınırsız)	Kritik İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
+89013	Delici İsabet (Sınırsız)	Delici İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
 
 72320	Envanter Genişletme	Envanterini genişletmek için bu nesneyi kullan.
 900010	Zümrüt Coin	Zümrüt Çarkı çevirmek için kullanılır.

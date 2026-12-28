@@ -1331,7 +1331,9 @@ class ItemToolTip(ToolTip):
 					if item.LIMIT_REAL_TIME == limitType:
 						bHasRealtimeFlag = 1
 
-				if 1 == bHasRealtimeFlag:
+				if itemVnum == 71124 and metinSlot[0] > 0:
+					self.AppendMallItemLastTime(metinSlot[0], 7 * 24 * 60 * 60)
+				elif 1 == bHasRealtimeFlag:
 					if item.LIMIT_REAL_TIME == item.GetLimitType(0) or item.LIMIT_REAL_TIME_START_FIRST_USE == item.GetLimitType(0):
 						self.AppendMallItemLastTime(metinSlot[0], item.GetLimitValue(0))
 					else:
