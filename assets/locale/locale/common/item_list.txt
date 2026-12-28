@@ -6614,6 +6614,13 @@
 89001	ETC	icon/item/89001.tga
 89002	ETC	icon/item/89002.tga
 89004	ETC	icon/item/89004.tga
+89005	ETC	icon/item/89005.tga
+89006	ETC	icon/item/71028.tga
+89007	ETC	icon/item/71030.tga
+89008	ETC	icon/item/71027.tga
+89009	ETC	icon/item/71029.tga
+89010	ETC	icon/item/27102.tga
+89011	ETC	icon/item/27103.tga
 115000	ETC	icon/item/115000.tga
 115100	ETC	icon/item/115100.tga
 115200	ETC	icon/item/115200.tga

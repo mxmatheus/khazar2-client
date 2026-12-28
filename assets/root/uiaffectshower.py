@@ -617,6 +617,12 @@ class AffectShower(ui.Window):
 	# Maps affect key -> (localeInfo attribute name, image path).
 	# AFFECT_DATA_DICT is built from this by _RebuildLocaleStrings().
 	_AFFECT_TEMPLATE = {
+		544 : ("TOOLTIP_MALL_ATTBONUS", "icon/item/71028.tga"),
+		545 : ("TOOLTIP_MALL_DEFBONUS", "icon/item/71030.tga"),
+		546 : ("TOOLTIP_MAX_HP_PCT", "icon/item/71027.tga"),
+		547 : ("TOOLTIP_MAX_SP_PCT", "icon/item/71029.tga"),
+		548 : ("TOOLTIP_ATT_SPEED", "icon/item/27102.tga"),
+		549 : ("TOOLTIP_MOV_SPEED", "icon/item/27103.tga"),
 		chr.AFFECT_POISON : ("SKILL_TOXICDIE", "d:/ymir work/ui/skill/common/affect/poison.sub"),
 		chr.AFFECT_SLOW : ("SKILL_SLOW", "d:/ymir work/ui/skill/common/affect/slow.sub"),
 		chr.AFFECT_STUN : ("SKILL_STUN", "d:/ymir work/ui/skill/common/affect/stun.sub"),
