@@ -1,3 +1,18 @@
+0	redguild_guard_M_2	redguild_guard_M
+0	redguild_guard_M_3	redguild_guard_M
+0	redguild_guard_M_4	redguild_guard_M
+0	japanese_pirate_2	japanese_pirate
+0	lemures_soldier_2	lemures_soldier
+0	lemures_soldier2_2	lemures_soldier2
+0	lemures_magic_2	lemures_magic
+0	lemures_officer_2	lemures_officer
+0	lemures_general_2	lemures_general
+0	lemures_boss_2	lemures_boss
+0	lemures_boss2_2	lemures_boss2
+0	trent_soldier2	trent_soldier
+0	trent_magic2	trent_magic
+0	metinstone_16	metinstone
+0	warp_blue	warp
 0	pony_normal 	pony
 0	pony_member 	pony
 0	pony_master 	pony
@@ -899,7 +914,7 @@
 8056	metinstone_15	
 8057	metinstone_12	
 8058	metinstone_13	
-8059	metinstone_14	
+8059	metinstone_16	
 8060	metinstone_15	
 8101	metinstone_01	
 8102	metinstone_02	

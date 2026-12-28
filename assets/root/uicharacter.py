@@ -994,7 +994,7 @@ class CharacterWindow(ui.ScriptWindow):
 		self.__Initialize()
 
 	def Close(self):
-		if 0 != self.toolTipSkill:
+		if self.toolTipSkill:
 			self.toolTipSkill.Hide()
 
 		if getattr(app, "ENABLE_DETAILS_UI", 0):
