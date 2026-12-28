@@ -11,7 +11,7 @@ Group ShapeData
 		ShapeIndex			0
 
 		Model				"D:\Ymir Work\npc\christmas_2016_mammoth\christmas_2016_mammoth.GR2"
-		SourceSkin			"D:\Ymir Work\npc\christmas_2016_mammoth\christmas_2016_mammoth_01.dds"
+		SourceSkin			"D:\Ymir Work\npc_mount\christmas_2016_mammoth\christmas_2016_mammoth_01.dds"
 		TargetSkin			"D:\Ymir Work\npc\christmas_2016_mammoth\christmas_2016_mammoth_gumus.dds"
 	}
 }
