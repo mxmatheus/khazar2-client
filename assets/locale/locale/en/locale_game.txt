@@ -618,6 +618,8 @@ TOOLTIP_APPLY_ATTBONUS_DEVIL	Strong against Devils +%d%%	SA
 TOOLTIP_APPLY_ATTBONUS_HUMAN	Strong against Half Humans +%d%%	SA
 TOOLTIP_APPLY_ATTBONUS_MILGYO	Strong against Mystics +%d%%	SA
 TOOLTIP_APPLY_ATTBONUS_MONSTER	Strength against monsters +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_METIN	Strong against Metin Stones +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_BOSS	Strong against Bosses +%d%%	SA
 TOOLTIP_APPLY_ATTBONUS_ORC	Strong against Orcs +%d%%	SA
 TOOLTIP_APPLY_ATTBONUS_SHAMAN	Strong against Shamans +%d%%	SA
 TOOLTIP_APPLY_ATTBONUS_SURA	Strong against Sura +%d%%	SA

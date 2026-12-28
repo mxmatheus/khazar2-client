@@ -2651,3 +2651,4 @@
 900015	Gümüş Coin Parçacığı	20 adet biriktiğinde otomatik 1 Gümüş Coin olur.
 900016	Altın Coin Parçacığı	20 adet biriktiğinde otomatik 1 Altın Coin olur.
 900017	Bronz Coin Parçacığı	20 adet biriktiğinde otomatik 1 Bronz Coin olur.
+71224	Manu (Kırmızı)	7 günlük binek mührü.

@@ -620,6 +620,8 @@ TOOLTIP_APPLY_ATTBONUS_DEVIL	Şeytanlara karşı güçlü +%%%d	SA
 TOOLTIP_APPLY_ATTBONUS_HUMAN	Yarı insanlara karşı güçlü +%%%d	SA
 TOOLTIP_APPLY_ATTBONUS_MILGYO	Mistiklere karşı güçlü +%%%d	SA
 TOOLTIP_APPLY_ATTBONUS_MONSTER	Canavarlara karşı güçlü +%%%d	SA
+TOOLTIP_APPLY_ATTBONUS_METIN	Metinlere karşı güçlü +%%%d	SA
+TOOLTIP_APPLY_ATTBONUS_BOSS	Patronlara karşı güçlü +%%%d	SA
 TOOLTIP_APPLY_ATTBONUS_ORC	Orklara karşı güçlü +%%%d	SA
 TOOLTIP_APPLY_ATTBONUS_SHAMAN	Şamanlara karşı güçlü +%%%d	SA
 TOOLTIP_APPLY_ATTBONUS_SURA	Suralara karşı güçlü +%%%d	SA

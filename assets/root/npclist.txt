@@ -1279,6 +1279,8 @@
 20112	fire_tiger	
 20113	lion	
 20114	lion_white	
+0	christmas_2016_mammoth_kankirmizi	christmas_2016_mammoth
+20246	christmas_2016_mammoth_kankirmizi	
 20115	boar_2	
 20116	dog_god_2	
 20117	fire_tiger_2	

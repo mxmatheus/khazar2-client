@@ -401,7 +401,7 @@ class ItemToolTip(ToolTip):
 		71171:20227, 71172:20226, 71176:20231, 71177:20232,
 		71182:20233, 71183:20234, 71184:20235, 71185:20236,
 		71186:20237, 71187:20238, 71192:20240, 71193:20239,
-		71197:20241, 71198:20242, 71220:20243,
+		71197:20241, 71198:20242, 71220:20243, 71224:20246,
 	}
 
 	PetVnum = {
@@ -468,6 +468,8 @@ class ItemToolTip(ToolTip):
 		item.APPLY_ATTBONUS_SURA : localeInfo.TOOLTIP_APPLY_ATTBONUS_SURA,
 		item.APPLY_ATTBONUS_SHAMAN : localeInfo.TOOLTIP_APPLY_ATTBONUS_SHAMAN,
 		item.APPLY_ATTBONUS_MONSTER : localeInfo.TOOLTIP_APPLY_ATTBONUS_MONSTER,
+		getattr(item, "APPLY_ATTBONUS_METIN", -1) : getattr(localeInfo, "TOOLTIP_APPLY_ATTBONUS_METIN", "Metinlere karsi guclu +%d%%"),
+		getattr(item, "APPLY_ATTBONUS_BOSS", -2) : getattr(localeInfo, "TOOLTIP_APPLY_ATTBONUS_BOSS", "Patronlara karsi guclu +%d%%"),
 
 		item.APPLY_ATTBONUS_HUMAN : localeInfo.TOOLTIP_APPLY_ATTBONUS_HUMAN,
 		item.APPLY_ATTBONUS_ANIMAL : localeInfo.TOOLTIP_APPLY_ATTBONUS_ANIMAL,
@@ -1331,7 +1333,7 @@ class ItemToolTip(ToolTip):
 					if item.LIMIT_REAL_TIME == limitType:
 						bHasRealtimeFlag = 1
 
-				if itemVnum == 71124 and metinSlot[0] > 0:
+				if itemVnum in (71124, 71224) and metinSlot[0] > 0:
 					self.AppendMallItemLastTime(metinSlot[0], 7 * 24 * 60 * 60)
 				elif 1 == bHasRealtimeFlag:
 					if item.LIMIT_REAL_TIME == item.GetLimitType(0) or item.LIMIT_REAL_TIME_START_FIRST_USE == item.GetLimitType(0):
