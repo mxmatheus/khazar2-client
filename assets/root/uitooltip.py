@@ -1325,6 +1325,8 @@ class ItemToolTip(ToolTip):
 				self.AppendTextLine("BLEND_POTION_NO_INFO")
 
 		elif item.ITEM_TYPE_UNIQUE == itemType:
+			if itemVnum == 71224:
+				self.__AppendAffectInformation()
 			if 0 != metinSlot:
 				bHasRealtimeFlag = 0
 				for i in range(item.LIMIT_MAX_NUM):
