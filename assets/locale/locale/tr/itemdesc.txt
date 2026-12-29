@@ -2633,14 +2633,30 @@
 89002	Altın Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89004	Efsanevi Yükseltme Sandığı	Yükseltme malzemeleri içeren bir sandık.
 89005	Başlangıç Paketi	Sınıfına uygun +9 ekipmanlar ve sekiz sınırsız iksir içerir. Tek kullanımlıktır.
-89006	Ejderha Tanrısı Saldırısı (Sınırsız)	Saldırı gücünü %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
-89007	Ejderha Tanrısı Savunması (Sınırsız)	Savunmanı %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
-89008	Ejderha Tanrısı Yaşamı (Sınırsız)	Maksimum HP değerini %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
-89009	Ejderha Tanrısı Zekası (Sınırsız)	Maksimum SP değerini %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
-89010	Yeşil İksir (Sınırsız)	Saldırı hızını 30 artırır. Sağ tıklayarak açıp kapatabilirsin.
-89011	Hız İksiri (Sınırsız)	Hareket hızını 60 artırır. Sağ tıklayarak açıp kapatabilirsin.
-89012	Kritik İsabet (Sınırsız)	Kritik İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
-89013	Delici İsabet (Sınırsız)	Delici İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin.
+89006	Ejderha Tanrısı Saldırısı (7 Gün)	Saldırı gücünü %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89007	Ejderha Tanrısı Savunması (7 Gün)	Savunmanı %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89008	Ejderha Tanrısı Yaşamı (7 Gün)	Maksimum HP değerini %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89009	Ejderha Tanrısı Zekası (7 Gün)	Maksimum SP değerini %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89010	Yeşil İksir (7 Gün)	Saldırı hızını 30 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89011	Hız İksiri (7 Gün)	Hareket hızını 60 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89012	Kritik İsabet (7 Gün)	Kritik İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89013	Delici İsabet (7 Gün)	Delici İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89100	Kesim Örneği	Yükseltme malzemesi.
+89101	Zırh Planı	Yükseltme malzemesi.
+89102	Mavi Boya	Yükseltme malzemesi.
+89103	Kırmızı Boya	Yükseltme malzemesi.
+89104	Gri Boya	Yükseltme malzemesi.
+89105	Siyah Boya	Yükseltme malzemesi.
+89106	Beyaz Boya	Yükseltme malzemesi.
+89107	Altın Metalik Boya	Yükseltme malzemesi.
+89108	Altın Plakalar	Yükseltme malzemesi.
+89109	Gümüş Plakalar	Yükseltme malzemesi.
+89110	Bakır Plakalar	Yükseltme malzemesi.
+89111	Çelik Plakalar	Yükseltme malzemesi.
+89112	Tunç Plakalar	Yükseltme malzemesi.
+89113	Ağır Kemerler	Yükseltme malzemesi.
+89114	Ay Taşı	Yükseltme malzemesi.
+89115	Mitril	Yükseltme malzemesi.
 
 72320	Envanter Genişletme	Envanterini genişletmek için bu nesneyi kullan.
 900010	Zümrüt Coin	Zümrüt Çarkı çevirmek için kullanılır.

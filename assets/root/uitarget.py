@@ -165,7 +165,8 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 				# Only official 14 stones (30..43); skip Lycan/non-official (0,4,8,12)
 				if stone_id < 30 or stone_id > 43:
 					return None
-				return ("metin", stone_id)
+				# Keep +4 visible in its own slot while lower grades rotate.
+				return ("metin", stone_id, vnum >= 28430)
 			if itype == item.ITEM_TYPE_SKILLBOOK:
 				return ("book", 0)
 			if itype in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR):

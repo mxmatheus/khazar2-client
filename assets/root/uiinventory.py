@@ -749,7 +749,7 @@ class InventoryWindow(ui.ScriptWindow):
 			
 			## Auto-potion special handling (HP: #72723~#72726, SP: #72727~#72730) - Display activation/deactivation in slot even though it's an item - [hyo]
 			if 89006 <= itemVnum <= 89013:
-				if player.GetItemMetinSocket(slotNumber, 0):
+				if player.GetItemMetinSocket(slotNumber, 1):
 					self.wndItem.ActivateSlot(i)
 				else:
 					self.wndItem.DeactivateSlot(i)
