@@ -87,6 +87,19 @@ class CostumeWindow(ui.ScriptWindow):
 
 		self.wndEquip = wndEquip
 
+		self.wndExtraUnique = None
+		try:
+			wndExtraUnique = self.GetChild("ExtraUniqueSlot")
+			wndExtraUnique.SetOverInItemEvent(ui.__mem_func__(self.wndInventory.OverInItem))
+			wndExtraUnique.SetOverOutItemEvent(ui.__mem_func__(self.wndInventory.OverOutItem))
+			wndExtraUnique.SetUnselectItemSlotEvent(ui.__mem_func__(self.wndInventory.UseItemSlot))
+			wndExtraUnique.SetUseSlotEvent(ui.__mem_func__(self.wndInventory.UseItemSlot))
+			wndExtraUnique.SetSelectEmptySlotEvent(ui.__mem_func__(self.wndInventory.SelectEmptySlot))
+			wndExtraUnique.SetSelectItemSlotEvent(ui.__mem_func__(self.wndInventory.SelectItemSlot))
+			self.wndExtraUnique = wndExtraUnique
+		except Exception:
+			pass
+
 		if getattr(app, "ENABLE_HIDE_COSTUME_SYSTEM", 0):
 			self.listHideCostumeButtons = {}
 			btnMap = [
@@ -137,6 +150,14 @@ class CostumeWindow(ui.ScriptWindow):
 			self.wndEquip.SetItemSlot(item.COSTUME_SLOT_WEAPON, getItemVNum(item.COSTUME_SLOT_WEAPON), 0)
 
 		self.wndEquip.RefreshSlot()
+
+		if getattr(self, "wndExtraUnique", None):
+			for attrName in ("EQUIPMENT_UNIQUE3", "EQUIPMENT_UNIQUE4", "EQUIPMENT_UNIQUE5"):
+				if hasattr(item, attrName):
+					slotNumber = getattr(item, attrName)
+					self.wndExtraUnique.SetItemSlot(slotNumber, getItemVNum(slotNumber), 0)
+			self.wndExtraUnique.RefreshSlot()
+
 		self.RefreshVisibleCostume()
 		
 class BeltInventoryWindow(ui.ScriptWindow):

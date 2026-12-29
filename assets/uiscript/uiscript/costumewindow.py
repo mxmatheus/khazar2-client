@@ -61,6 +61,14 @@ if getattr(app, "ENABLE_HIDE_COSTUME_SYSTEM", 0):
 			"down_image" : "d:/ymir work/ui/pattern/visible_mark_03.tga",
 		})
 
+_extra_unique_slots = []
+if hasattr(item, "EQUIPMENT_UNIQUE3"):
+	_extra_unique_slots.append({"index":item.EQUIPMENT_UNIQUE3, "x":0, "y":0, "width":32, "height":32})
+if hasattr(item, "EQUIPMENT_UNIQUE4"):
+	_extra_unique_slots.append({"index":item.EQUIPMENT_UNIQUE4, "x":42, "y":0, "width":32, "height":32})
+if hasattr(item, "EQUIPMENT_UNIQUE5"):
+	_extra_unique_slots.append({"index":item.EQUIPMENT_UNIQUE5, "x":84, "y":0, "width":32, "height":32})
+
 window = {
 	"name" : "CostumeWindow",
 
@@ -70,7 +78,7 @@ window = {
 	"style" : ("movable", "float",),
 
 	"width" : 140,
-	"height" : 180,
+	"height" : 228,
 
 	"children" :
 	(
@@ -83,7 +91,7 @@ window = {
 			"y" : 0,
 
 			"width" : 140,
-			"height" : 180,
+			"height" : 228,
 			
 			"children" :
 			(
@@ -116,6 +124,22 @@ window = {
 					"image" : "d:/ymir work/ui/costume/costume_bg.jpg",
 
 					"children" : tuple(_costume_base_children),
+				},
+
+				## Extra Unique / Ring / Glove / Mount Slots
+				{
+					"name" : "ExtraUniqueSlot",
+					"type" : "slot",
+
+					"x" : 12,
+					"y" : 186,
+
+					"width" : 116,
+					"height" : 32,
+
+					"image" : "d:/ymir work/ui/public/slot_base.sub",
+
+					"slot" : tuple(_extra_unique_slots),
 				},
 
 			),
