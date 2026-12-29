@@ -165,8 +165,8 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 				# Only official 14 stones (30..43); skip Lycan/non-official (0,4,8,12)
 				if stone_id < 30 or stone_id > 43:
 					return None
-				# Keep +4 visible in its own slot while lower grades rotate.
-				return ("metin", stone_id, vnum >= 28430)
+				# Share one rotating slot across all available stones and grades.
+				return ("metin", 0)
 			if itype == item.ITEM_TYPE_SKILLBOOK:
 				return ("book", 0)
 			if itype in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR):
@@ -191,7 +191,9 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 
 			# Sort equip variants by vnum (+0 -> +9)
 			for key in order:
-				if key[0] in ("equip", "metin"):
+				if key[0] == "metin":
+					groups[key].sort(key=lambda x: (x[0] % 100, -x[0]))
+				elif key[0] == "equip":
 					groups[key].sort(key=lambda x: x[0])
 
 			# Pack grouped entries cleanly into 5x8 grid pages
