@@ -1510,6 +1510,9 @@ class ItemToolTip(ToolTip):
 
 			elif item.LIMIT_TIMER_BASED_ON_WEAR == limitType:
 				self.AppendTimerBasedOnWearLastTime(metinSlot, limitValue2)
+
+			elif item.LIMIT_REAL_TIME == limitType and 89006 <= itemVnum <= 89013:
+				self.AppendMallItemLastTime(metinSlot[0], limitValue2)
 				
 		self.ShowToolTip()
 
