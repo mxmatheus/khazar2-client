@@ -2029,12 +2029,12 @@ class IkarusShopBusinessBoard(IkashopBoardWithTitleBar):
 			player.RefreshInventory()
 
 	def ShopOwnerRemoveItem(self, itemid):
-		if 'items' in self.shopInfo:
+		if hasattr(self, "shopInfo") and 'items' in self.shopInfo:
 			self.shopInfo['items'] = {cell:item for cell,item in self.shopInfo['items'].items() if item['id'] != itemid}
 			self._RefreshItems()
 
 	def ShopOwnerEditItem(self, itemid, prices):
-		if 'items' in self.shopInfo:
+		if hasattr(self, "shopInfo") and 'items' in self.shopInfo:
 			for data in self.shopInfo['items'].values():
 				if data['id'] == itemid:
 					data['price'] = prices['price']
@@ -2384,7 +2384,7 @@ class IkarusShopGuestBoard(IkashopBoardWithTitleBar):
 				if cell not in shownCells:
 					continue
 			if (data['vnum'], data['count'], data['price']) == (vnum, count, price):
-				self.slotWindow.ActivateSlot(cell, 0.4, 0.4, 0.1)
+				self.slotWindow.ActivateSlot(cell)
 		self.slotWindow.RefreshSlot()
 
 	def Open(self, data):
@@ -3954,7 +3954,7 @@ class IkarusSearchShopBoard(IkashopBoardWithTitleBar):
 		def DeactiveSortByPriceFeature(self):
 			self.isPremiumSearch = False
 			self.sortByPriceCheckbox.Disable()
-			self.sortByPriceCheckbox.Uncheck(callback=1)
+			self.sortByPriceCheckbox.Uncheck(callback=0)
 			self._RefreshResultItem()
 
 	# BINARY CALLS
@@ -4152,7 +4152,7 @@ class IkaShopTitleBoard(ui.ThinBoard):
 
 	def OnMouseLeftButtonUp(self):
 		if self.ownerID > 0:
-			ikashop.SendShopOpen(self.ownerID)
+			ikashop.SendOpenShop(self.ownerID)
 		return True
 
 	def OnUpdate(self):
