@@ -4617,8 +4617,8 @@
 71132	ETC	icon/item/71131.tga	
 71133	ETC	icon/item/71131.tga	
 71134	ETC	icon/item/71131.tga	
-71135	ETC	icon/item/71130.tga
-71136	ETC	icon/item/71136.tga	
+71135	ETC	icon/item/71135.tga
+71136	ETC	icon/item/71136.tga
 72001	ETC	icon/item/70005.tga
 72002	ETC	icon/item/70005.tga
 72003	ETC	icon/item/70005.tga
@@ -5264,6 +5264,7 @@
 71158	ETC	icon/item/71158.tga
 71159	ETC	icon/item/50217.tga
 71160	ETC	icon/item/50217.tga
+71188	ETC	icon/item/71188.tga
 80014	ETC	icon/item/80015.tga
 80015	ETC	icon/item/80014.tga
 80016	ETC	icon/item/80016.tga
@@ -6629,6 +6630,10 @@
 89012	ETC	icon/item/71044.tga
 89013	ETC	icon/item/71045.tga
 89014	ETC	icon/item/89014.tga
+89015	ETC	icon/item/89015.tga
+89016	ETC	icon/item/89016.tga
+89017	ETC	icon/item/89017.tga
+89018	ETC	icon/item/89018.tga
 89100	ETC	icon/item/89100.tga
 89101	ETC	icon/item/89101.tga
 89102	ETC	icon/item/89102.tga

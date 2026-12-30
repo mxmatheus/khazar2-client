@@ -2207,21 +2207,21 @@
 71132	Kara Yağız Atı Mührü	Asil bir kara yağız atı mührü.
 71133	Kara Yağız Atı Mührü	Asil bir kara yağız atı mührü.
 71134	Kara Yağız Atı Mührü	Asil bir kara yağız atı mührü. (seviye 20 itibariyle)
-71135	Hilal Yüzüğü	Üzerine ustaca hilal gravürü işlenmiş bir yüzük.
-71136	Güçlü Lolipop	İçinde gizli malzemeler olan ve dövüş için hem tecrübe hem güç veren bir lolipop.
+71135	Hilal Yüzüğü	Yakın dövüş saldırısı +%30. Tecrübe +%50, saldırı ve büyü hızı +20, azami HP ve SP +%10. Kostüm bonusları +%5.
+71136	Güçlü Lolipop	Yakın dövüş saldırısı +%30. Tecrübe +%50, saldırı ve büyü hızı +20, azami HP ve SP +%10. Kostüm bonusları +%5.
 71137	Kral Kaplanı Mührü(mavi)	Mührün büyüsü, yanına heybetli Kral Kaplanı bineğinin (mavi) gelmesini sağlar.
 71138	KralKaplanıMührü(kırmzı)	Mührün büyüsü, yanına heybetli Kral Kaplanı bineğinin (kırmızı) gelmesini sağlar.
 71139	KralKaplanıMührü(altın)	Mührün büyüsü, yanına heybetli Kral Kaplanı bineğinin (altın) gelmesini sağlar.
 71140	KralKaplanıMührü(yeşil)	Mührün büyüsü, yanına heybetli Kral Kaplanı bineğinin (yeşil) gelmesini sağlar.
 71141	Kral Kaplanı Mührü(gri)	Mührün büyüsü, yanına heybetli Kral Kaplanı bineğinin (mavi) gelmesini sağlar.
 71142	KralKaplanıMührü(Beyaz)	Mührün büyüsü, yanına heybetli Kral Kaplanı bineğinin (beyaz) gelmesini sağlar.
-71143	Mutluluk Yüzüğü	Yeşim ve turkuvazla süslü bu değerli yüzük aşağıdaki bonusları verir: +%50 tecrübe puanı +%20 saldırı hızı +%20 büyü hızı +%30 canavarlara karşı güç +%10 maksimum HP +%10 maksimum SP
+71143	Mutluluk Yüzüğü	Canavarlara karşı güçlü +%30. Tecrübe +%50, saldırı ve büyü hızı +20, azami HP ve SP +%10. Kostüm bonusları +%5.
 71144	Noel Sandığı	Bayrama özel bir sürpriz içeren sevgiyle paket edilmiş bir noel hediyesi.
-71145	Ebedi Aşk Tılsımı	Büyülü mücevherlerle işlenmiş kalp şeklinde gümüş bir kolye ucu.
+71145	Ebedi Aşk Tılsımı	Canavarlara karşı güçlü +%10, tecrübe +%30, saldırı ve büyü hızı +10, azami HP ve SP +%5.
 71146	Amorun Sandığı (pembe)	5 sürpriz içeren kalp şeklinde bir sandık. Her 30 dakikada bir açılabilir.
 71147	Amorun Sandığı (mavi)	5 sürpriz içeren kalp şeklinde bir sandık. Her 30 dakikada bir açılabilir.
-71148	İrade Gücü Yüzüğü	Sana 7 gün boyunca +%30 EXP, +%20 savaşçılara karşı savunma şansı, +%20 ninjalara karşı savunma şansı, +%20 lycanlara karşı savunma şansı +%30 canavarlara karşı güç, +%10 maksimum HP ile +%10 maksimum SP sağlar.
-71149	Ölümcül Gücün Yüzüğü	Sana 7 gün boyunca +%30 EXP, +%20 suralara karşı savunma şansı, +%20 şamanlara karşı savunma şansı, +%20 lycanlara karşı savunma şansı, +%30 canavarlara karşı güç, +%10 maksimum HP ile +%10 maksimum SP sağlar.
+71148	İrade Gücü Yüzüğü	Canavarlara karşı güçlü +%30, tecrübe +%30, Savaşçı ve Ninja saldırılarına karşı direnç +%20, azami HP ve SP +%10.
+71149	Ölümcül Gücün Yüzüğü	Canavarlara karşı güçlü +%30, tecrübe +%30, Sura ve Şaman saldırılarına karşı direnç +%20, azami HP ve SP +%10.
 71150	Büyülü Yumurta	Birden fazla paskalya sürprizi içeren ve onları teker teker açığa çıkaran ustaca işlenmiş oval bir sandık.
 71151	Yeşil Efsun	Nesnelerinden birinin bonuslarını siler ve yenilerini ekler. Yalnızca 40. seviye ve altındaki silahlara ve zırhlara uygulanabilir. Satılamaz.
 71152	Yeşil Güç	Biraz şansın yardımıyla nesnelerinden birine yeni bir bonus ekler (maks. 4 bonus). Yalnızca 40. seviye ve altındaki silahlara ve zırhlara uygulanabilir. Satılamaz.
@@ -2230,7 +2230,7 @@
 71155	Bilgelik İksiri (3 sa.)	Bu iksirle üç saatlik bir oyun süresinde %100 daha fazla tecrübe toplarsın. Satılamaz.
 71156	Ruh İksiri (3 sa.)	Bu iksirle üç saatlik bir oyun süresi içerisinde %150 daha fazla tecrübe kazanırsın. Satılamaz.
 71157		
-71158	Kahramanlık Madalyası	+%50 EXP, +%30 hasar, +%20 saldırı hızı, +%20 büyü hızı, +%10 HP ve +%10 SP kazandırır.
+71158	Kahramanlık Madalyası	Yakın dövüş saldırısı +%30. Tecrübe +%50, saldırı ve büyü hızı +20, azami HP ve SP +%10. Kostüm bonusları +%5.
 71159	Milonun Sandığı	Hakiki kahramanlara özel sandık. Başarının karşılığında bir rastgele eşya içerir.
 71160	Athenanın Sandığı	Hakiki bayan kahramanlara özel sandık. Başarının karşılığında bir rastgele eşya içerir.
 71161	Equus Purpur	Güzel mi güzel ve ender bulunan mor at mührü.
@@ -2253,7 +2253,7 @@
 71185	Nugget Mührü (mavi)	Bu mühürle korkunç savaş tavuğu Nugget'i yanına çağırırsın.
 71186	Muffin Mührü (yeşil)	Bu mühürle korku salan savaş tavuğu Muffin'i yanına çağırırsın.
 71187	Nugget Mührü (yeşil)	Bu mühürle korkunç savaş tavuğu Nugget'i yanına çağırırsın.
-71188	Sihir Lolipopu	İçindeki gizli malzemelerle sana dövüş için hem sihirli enerji hem de tecrübe veren bir lolipop.
+71188	Sihir Lolipopu	Büyü saldırısı +%30. Tecrübe +%50, saldırı ve büyü hızı +20, azami HP ve SP +%10. Kostüm bonusları +%5.
 72001	Tecrübe Yüzüğü	Exp kazanımını bir saat boyunca %50 arttırır.
 72002	Tecrübe Yüzüğü	15 gün için Exp kazanımını %50 arttırır.
 72003	Tecrübe Yüzüğü	30 gün için Exp kazanımını %50 arttırır.
@@ -2642,6 +2642,10 @@
 89012	Kritik İsabet (7 Gün)	Kritik İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
 89013	Delici İsabet (7 Gün)	Delici İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
 89014	Ot Sandığı	Kırmızı, Mavi, Yeşil veya Mor Ot çeşitlerinden birini içerir.
+89015	Güç Lolipopu	Canavarlara karşı güçlü +%10. Tecrübe +%50, saldırı ve büyü hızı +20, azami HP ve SP +%10. Kostüm bonusları +%5.
+89016	Çikolata Tılsımı	Canavarlara karşı güçlü +%10. Tecrübe +%50, saldırı ve büyü hızı +20, azami HP ve SP +%10.
+89017	Nazar Tılsımı	Yakın dövüş ve büyü saldırısı +%30, tecrübe +%50, saldırı ve büyü hızı +20, canavarlara karşı güçlü +%10.
+89018	Bekçiler Tılsımı	Yakın dövüş ve büyü saldırısı +%30, saldırı ve büyü hızı +20, yarı insanlara karşı direnç +%10, beceri hasarına karşı koyma +%10.
 89100	Kesim Örneği	Yükseltme malzemesi.
 89101	Zırh Planı	Yükseltme malzemesi.
 89102	Mavi Boya	Yükseltme malzemesi.
