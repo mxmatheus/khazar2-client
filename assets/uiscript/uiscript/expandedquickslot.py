@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # Loaded only when ENABLE_QUICKSLOT_IMPROVE is enabled.
 import uiScriptLocale
 import localeInfo
