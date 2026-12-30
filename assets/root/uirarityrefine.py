@@ -85,21 +85,27 @@ class RefineRarityWindow(ui.ScriptWindow):
 		self.Hide()
 
 	def AutoFillHerbs(self):
+		win_types = [player.INVENTORY]
+		for name in ("UPGRADE_ITEMS_INVENTORY", "CICEK_INVENTORY"):
+			wt = getattr(player, name, None)
+			if wt is not None:
+				win_types.append(wt)
 		for slotIdx, vnum in enumerate(HERB_VNUMS, start=1):
 			cnt = player.GetItemCountByVnum(vnum)
 			self.refineRaritySlot.SetItemSlot(slotIdx, vnum, cnt if cnt > 0 else 0)
 			if cnt > 0:
 				found = False
-				for invPos in range(player.INVENTORY_PAGE_SIZE * 4):
-					if player.GetItemIndex(player.INVENTORY, invPos) == vnum:
-						self.slotPositionsDict[slotIdx] = (player.INVENTORY, invPos)
-						found = True
-						break
-				if not found and hasattr(player, "UPGRADE_ITEMS_INVENTORY"):
-					for invPos in range(45 * 4):
-						if player.GetItemIndex(player.UPGRADE_ITEMS_INVENTORY, invPos) == vnum:
-							self.slotPositionsDict[slotIdx] = (player.UPGRADE_ITEMS_INVENTORY, invPos)
+				for wt in win_types:
+					max_slots = player.INVENTORY_PAGE_SIZE * 4 if wt == player.INVENTORY else 45 * 4
+					for invPos in range(max_slots):
+						if player.GetItemIndex(wt, invPos) == vnum:
+							self.slotPositionsDict[slotIdx] = (wt, invPos)
+							found = True
 							break
+					if found:
+						break
+				if not found:
+					self.slotPositionsDict[slotIdx] = (player.INVENTORY, -vnum)
 			else:
 				self.slotPositionsDict[slotIdx] = (player.INVENTORY, -vnum)
 
@@ -124,9 +130,9 @@ class RefineRarityWindow(ui.ScriptWindow):
 		if 0 not in self.slotPositionsDict:
 			chat.AppendChat(chat.CHAT_TYPE_INFO, "Once bir silah yerlestirmelisin.")
 			return
-		for i in range(1, 5):
-			if i not in self.slotPositionsDict:
-				chat.AppendChat(chat.CHAT_TYPE_INFO, "Tum evrim otlarini yerlestirmelisin.")
+		for vnum in HERB_VNUMS:
+			if player.GetItemCountByVnum(vnum) < self.needitemcount:
+				chat.AppendChat(chat.CHAT_TYPE_INFO, "Yeterli evrim otu bulunamadi.")
 				return
 		bonus = 0
 		if 5 in self.slotPositionsDict:
@@ -209,6 +215,7 @@ class RefineRarityWindow(ui.ScriptWindow):
 			self.percentage = EVO_PERCENTS[evo]
 			self.evrimtext.SetText(EVO_TITLES[evo])
 			self.otbilgitext.SetText("%d'er adet / %s" % (self.needitemcount, localeInfo.NumberToMoneyString(self.needmoney)))
+			self.alertmessage.SetText("|cfffb6500Evrim Isle butonuna tiklayarak evrim yukselt!")
 			self.__UpdateChanceText()
 		mouseModule.mouseController.DeattachObject()
 
@@ -221,6 +228,7 @@ class RefineRarityWindow(ui.ScriptWindow):
 		if selectedSlotPos == 0:
 			self.evrimtext.SetText("")
 			self.otbilgitext.SetText("")
+			self.alertmessage.SetText("Evrimlestirmek istedigin silahi ust slota koy.")
 			self.percentage = 0
 		self.__UpdateChanceText()
 
