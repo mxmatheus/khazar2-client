@@ -15,7 +15,7 @@ def Activate(characterID):
 	if not _characterID:
 		return
 	try:
-		with open(FILE_NAME % _characterID, 'r', encoding='utf-8') as f:
+		with open(FILE_NAME % _characterID, 'r') as f:
 			parts = f.read(32).split()
 		if len(parts) in (1, 2):
 			page = int(parts[-1])
@@ -40,7 +40,7 @@ def _Save():
 		path = FILE_NAME % _characterID
 		tmp_path = path + '.tmp'
 		os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
-		with open(tmp_path, 'w', encoding='utf-8') as f:
+		with open(tmp_path, 'w') as f:
 			f.write('%d\n' % _page)
 		os.replace(tmp_path, path)
 		return True
