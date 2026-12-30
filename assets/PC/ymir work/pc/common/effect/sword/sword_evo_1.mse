@@ -12,7 +12,7 @@ Group Particle
     
     Group EmitterProperty
     {
-        MaxEmissionCount        15
+        MaxEmissionCount        24
     
         CycleLength             1.000000
         CycleLoopEnable         1
@@ -49,7 +49,7 @@ Group Particle
         }
         List TimeEventEmissionCountPerSecond
         {
-            0.000000 50.000000
+            0.000000 82.500000
         }
         List TimeEventLifeTime
         {
@@ -57,14 +57,14 @@ Group Particle
         }
         List TimeEventSizeX
         {
-            0.000000 50.000000
-            0.282857 31.958761
+            0.000000 68.500000
+            0.282857 43.783503
             0.500000 0.000000
         }
         List TimeEventSizeY
         {
-            0.000000 86.597939
-            0.331429 67.010307
+            0.000000 118.639176
+            0.331429 91.804121
             0.500000 0.000000
         }
     }
@@ -106,8 +106,8 @@ Group Particle
         }
         List TimeEventColorRed
         {
-            0.100000 0.200000
-            0.587179 0.200000
+            0.100000 1.000000
+            0.587179 1.000000
         }
         List TimeEventColorGreen
         {
@@ -116,8 +116,8 @@ Group Particle
         }
         List TimeEventColorBlue
         {
-            0.100000 0.350000
-            0.587179 0.350000
+            0.100000 1.000000
+            0.587179 1.000000
         }
         List TimeEventAlpha
         {
@@ -145,7 +145,7 @@ Group Particle
     
     Group EmitterProperty
     {
-        MaxEmissionCount        3
+        MaxEmissionCount        4
     
         CycleLength             1.000000
         CycleLoopEnable         1
@@ -183,7 +183,7 @@ Group Particle
         }
         List TimeEventEmissionCountPerSecond
         {
-            0.000000 10.000000
+            0.000000 16.500000
         }
         List TimeEventLifeTime
         {
@@ -191,11 +191,11 @@ Group Particle
         }
         List TimeEventSizeX
         {
-            0.002857 42.268040
+            0.002857 57.907215
         }
         List TimeEventSizeY
         {
-            0.005714 43.298969
+            0.005714 59.319588
         }
     }
     
@@ -237,8 +237,8 @@ Group Particle
         }
         List TimeEventColorRed
         {
-            0.064103 0.200000
-            0.512821 0.200000
+            0.064103 1.000000
+            0.512821 1.000000
         }
         List TimeEventColorGreen
         {
@@ -247,8 +247,8 @@ Group Particle
         }
         List TimeEventColorBlue
         {
-            0.064103 0.350000
-            0.512821 0.350000
+            0.064103 1.000000
+            0.512821 1.000000
         }
         List TimeEventAlpha
         {

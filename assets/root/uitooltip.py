@@ -928,10 +928,14 @@ class ItemToolTip(ToolTip):
 		minPower = item.GetValue(3)
 		maxPower = item.GetValue(4)
 		addPower = item.GetValue(5)
+		evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(self.itemVnum)
+		evo_suffix = ""
+		if evo > 0:
+			evo_suffix = " |cff%06x(+%d)|r" % (evo_color & 0xFFFFFF, evo_bonus)
 		if maxPower > minPower:
-			self.AppendTextLine(localeInfo.TOOLTIP_ITEM_ATT_POWER % (minPower+addPower, maxPower+addPower), self.POSITIVE_COLOR)
+			self.AppendTextLine((localeInfo.TOOLTIP_ITEM_ATT_POWER % (minPower+addPower, maxPower+addPower)) + evo_suffix, self.POSITIVE_COLOR)
 		else:
-			self.AppendTextLine(localeInfo.TOOLTIP_ITEM_ATT_POWER_ONE_ARG % (minPower+addPower), self.POSITIVE_COLOR)
+			self.AppendTextLine((localeInfo.TOOLTIP_ITEM_ATT_POWER_ONE_ARG % (minPower+addPower)) + evo_suffix, self.POSITIVE_COLOR)
 
 	def __AppendMagicAttackInfo(self):
 		minMagicAttackPower = item.GetValue(1)
@@ -1015,11 +1019,11 @@ class ItemToolTip(ToolTip):
 			return (0, "", 0, 0)
 		table = (
 			("", 0, 0),
-			("Yaygin", 10, 0xFF33FF59),
-			("Seyrek", 30, 0xFF0DB8FF),
-			("Nadir", 50, 0xFFC240FF),
-			("Efsane", 70, 0xFFFF730D),
-			("Essiz", 100, 0xFFFFD914),
+			("Yaygin", 10, 0xFFFFFFFF),
+			("Seyrek", 30, 0xFF33FF33),
+			("Nadir", 50, 0xFF1E90FF),
+			("Efsane", 70, 0xFFC832FF),
+			("Essiz", 100, 0xFFFF2A2A),
 		)
 		name, bonus, color = table[evo]
 		return (evo, name, bonus, color)
@@ -1209,9 +1213,6 @@ class ItemToolTip(ToolTip):
 				self.__AppendMagicAttackInfo()
 
 			self.__AppendAffectInformation()
-			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
-			if evo > 0:
-				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			self.AppendWearableInformation()
@@ -1234,9 +1235,6 @@ class ItemToolTip(ToolTip):
 
 			self.__AppendMagicDefenceInfo()
 			self.__AppendAffectInformation()
-			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
-			if evo > 0:
-				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			self.AppendWearableInformation()
@@ -1254,9 +1252,6 @@ class ItemToolTip(ToolTip):
 		elif item.ITEM_TYPE_RING == itemType:
 			self.__AppendLimitInformation()
 			self.__AppendAffectInformation()
-			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
-			if evo > 0:
-				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			#Planning for the ring socket system has not yet been decided
@@ -1281,9 +1276,6 @@ class ItemToolTip(ToolTip):
 		elif item.ITEM_TYPE_BELT == itemType:
 			self.__AppendLimitInformation()
 			self.__AppendAffectInformation()
-			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
-			if evo > 0:
-				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			self.__AppendAccessoryMetinSlotInfo(metinSlot, constInfo.GET_BELT_MATERIAL_VNUM(itemVnum))
@@ -1292,9 +1284,6 @@ class ItemToolTip(ToolTip):
 		elif 0 != isCostumeItem:
 			self.__AppendLimitInformation()
 			self.__AppendAffectInformation()
-			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
-			if evo > 0:
-				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			self.AppendWearableInformation()
