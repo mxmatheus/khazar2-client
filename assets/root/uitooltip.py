@@ -740,8 +740,18 @@ class ItemToolTip(ToolTip):
 		self.AddItemData(itemVnum, metinSlot, attrSlot, preview = 1)
 
 		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0) and getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
-			if itemVnum == 51998:
+			if itemVnum == 51997:
+				self.AppendSpace(3)
+				self.AppendTextLine("Pazarlarda eşya aramanı sağlar.", self.NORMAL_COLOR)
+				self.AppendTextLine("Sadece pazara ışınlanabilirsin.", self.NEGATIVE_COLOR)
+				self.AppendTextLine("Uzaktan satın alma kapalıdır.", self.NEGATIVE_COLOR)
+			elif itemVnum == 51998:
 				self.AppendTextLine(localeInfo.IKASHOP_ULTIMATE_SHOP_PRIVATE_KEY_MULTIUSE_TOOLTIP)
+			elif itemVnum == 51999:
+				self.AppendSpace(3)
+				self.AppendTextLine("Her haritadan uzaktan satın alma açık.", self.POSITIVE_COLOR)
+				self.AppendTextLine("Fiyata göre sıralama ve teklif aktif.", self.POSITIVE_COLOR)
+				self.AppendTextLine("Ticarete ve pazara açıktır.", self.POSITIVE_COLOR)
 
 		if player.GetItemCount(window_type, slotIndex) > 1:
 			self.AppendSpace(3)

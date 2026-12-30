@@ -1483,7 +1483,11 @@ class InventoryWindow(ui.ScriptWindow):
 
 			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
 				itemVnum = player.GetItemIndex(player.INVENTORY, slotIndex)
-				if itemVnum == 52000:
+				if itemVnum == 51997:
+					if self.interface:
+						self.interface.ToggleIkashopSearchShopBoard()
+					return
+				elif itemVnum == 52000:
 					shopSkinBoard = ikashop.GetShopSkinBoard()
 					if shopSkinBoard:
 						shopSkinBoard.Open()

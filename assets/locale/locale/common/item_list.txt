@@ -6716,6 +6716,7 @@
 40912	WEAPON	icon/item/ch2026_01_bell.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_bell.gr2
 40913	WEAPON	icon/item/ch2026_01_fan.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_fan.gr2
 40914	WEAPON	icon/item/ch2026_01_sura_sword.tga	d:/ymir work/item/weapon/plechito/christmas2026_01/ch2026_01_sura_sword.gr2
+51997	ETC	icon/item/51997.tga
 51998	ETC	icon/item/51998.tga
 51999	ETC	icon/item/51999.tga
 52000	ETC	icon/item/52000.tga

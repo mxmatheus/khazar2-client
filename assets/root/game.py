@@ -421,7 +421,6 @@ class GameWindow(ui.ScriptWindow):
 		onPressKeyDict[app.DIK_F]			= lambda: self.__PressFKey()
 		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
 			onPressKeyDict[app.DIK_Y]		= lambda: self.__PressYKey()
-			onPressKeyDict[app.DIK_F8]		= lambda: self.__PressF8Key()
 
 		# CUBE_TEST
 		#onPressKeyDict[app.DIK_K]			= lambda : self.interface.OpenCubeWindow()
@@ -2444,8 +2443,4 @@ class GameWindow(ui.ScriptWindow):
 		def __PressYKey(self):
 			if self.interface:
 				self.interface.ToggleIkashopBusinessBoard()
-
-		def __PressF8Key(self):
-			if self.interface:
-				self.interface.ToggleIkashopSearchShopBoard()
 

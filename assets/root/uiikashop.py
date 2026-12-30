@@ -3158,10 +3158,13 @@ class IkarusSearchShopItem(IkarusShopWindow):
 	def _OnClickOpenSellingBoardButton(self):
 		if self.data['is_auction']:
 			ikashop.SendAuctionOpenAuction(self.data['owner'])
+			return
 		if app.EXTEND_IKASHOP_ULTIMATE:
-			if not self.data['is_auction']:
-				self.searchShopBoard.RequestOpenSellerShop(
-					self.data['owner'], self.data['vnum'], self.data['count'], self.data['price'])
+			if not self.searchShopBoard.IsPremiumSearch():
+				net.SendChatPacket("/ikashop_warp {}".format(self.data['owner']))
+				return
+			self.searchShopBoard.RequestOpenSellerShop(
+				self.data['owner'], self.data['vnum'], self.data['count'], self.data['price'])
 
 	def _OverInItem(self, slot):
 		tooltip = self.GetToolTip()
@@ -3194,8 +3197,9 @@ class IkarusSearchShopItem(IkarusShopWindow):
 		if not self.data['is_auction']:
 			self.slot.EnableSlot(0)
 			self.itemName.SetPackedFontColor(0xFFFFFFFF)
-			self.buyButton.Show()
-			self.offerButton.Show()
+			if not app.EXTEND_IKASHOP_ULTIMATE or self.searchShopBoard.IsPremiumSearch():
+				self.buyButton.Show()
+				self.offerButton.Show()
 
 	def Setup(self, data):
 		if data['is_auction']:
@@ -3205,14 +3209,20 @@ class IkarusSearchShopItem(IkarusShopWindow):
 			self.openSellingBoard.SetText(locale.IKASHOP_SEARCH_SHOP_OPEN_AUCTION_BUTTON_TEXT)
 			self.openSellingBoard.Show()
 		else:
-			self.buyButton.Show()
-			self.offerButton.Show()
 			self.background.LoadImage("ikashop/lite/search_shop/result_item_box.png")
-			if app.EXTEND_IKASHOP_ULTIMATE:
-				self.openSellingBoard.SetText(locale.IKASHOP_SEARCH_SHOP_OPEN_SHOP_BUTTON_TEXT)
+			if app.EXTEND_IKASHOP_ULTIMATE and not self.searchShopBoard.IsPremiumSearch():
+				self.buyButton.Hide()
+				self.offerButton.Hide()
+				self.openSellingBoard.SetText(locale.IKASHOP_SEARCH_SHOP_WARP_BUTTON_TEXT)
 				self.openSellingBoard.Show()
 			else:
-				self.openSellingBoard.Hide()
+				self.buyButton.Show()
+				self.offerButton.Show()
+				if app.EXTEND_IKASHOP_ULTIMATE:
+					self.openSellingBoard.SetText(locale.IKASHOP_SEARCH_SHOP_OPEN_SHOP_BUTTON_TEXT)
+					self.openSellingBoard.Show()
+				else:
+					self.openSellingBoard.Hide()
 
 		# setting itemname
 		item.SelectItem(data['vnum'])
@@ -3369,6 +3379,7 @@ class IkarusSearchShopBoard(IkashopBoardWithTitleBar):
 		self.markItemInfo = None
 		if app.EXTEND_IKASHOP_ULTIMATE:
 			self.shuffleItem = None
+			self.isPremiumSearch = False
 		self._MakeItemNameContainers()
 		self._SettingUpBoard()
 		self._LoadSearchShopWindow()
@@ -3937,13 +3948,20 @@ class IkarusSearchShopBoard(IkashopBoardWithTitleBar):
 				return
 			self._OnSortByPrice()
 
+		def IsPremiumSearch(self):
+			return self.isPremiumSearch
+
 		def ActiveSortByPriceFeature(self):
+			self.isPremiumSearch = True
 			self.sortByPriceCheckbox.Enable()
 			self.sortByPriceCheckbox.Check(callback=0)
+			self._RefreshResultItem()
 
 		def DeactiveSortByPriceFeature(self):
+			self.isPremiumSearch = False
 			self.sortByPriceCheckbox.Disable()
 			self.sortByPriceCheckbox.Uncheck(callback=1)
+			self._RefreshResultItem()
 
 	# BINARY CALLS
 	def SetSearchResultItems(self, items):
