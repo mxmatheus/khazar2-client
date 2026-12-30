@@ -1185,7 +1185,7 @@ class ItemToolTip(ToolTip):
 			self.AppendWearableInformation()
 
 			if itemSubType in (item.ARMOR_WRIST, item.ARMOR_NECK, item.ARMOR_EAR):				
-				self.__AppendAccessoryMetinSlotInfo(metinSlot, constInfo.GET_ACCESSORY_MATERIAL_VNUM(itemVnum, itemSubType))
+				self.__AppendAccessoryMetinSlotInfo(metinSlot, constInfo.GET_ACCESSORY_MATERIAL_VNUM(itemVnum, itemSubType), itemVnum)
 			else:
 				self.__AppendMetinSlotInfo(metinSlot)
 
@@ -2219,7 +2219,7 @@ class ItemToolTip(ToolTip):
 
 		return number
 
-	def __AppendAccessoryMetinSlotInfo(self, metinSlot, mtrlVnum):		
+	def __AppendAccessoryMetinSlotInfo(self, metinSlot, mtrlVnum, itemVnum=0):
 		ACCESSORY_SOCKET_MAX_SIZE = 3		
 
 		cur = min(metinSlot[0], ACCESSORY_SOCKET_MAX_SIZE)
@@ -2229,7 +2229,10 @@ class ItemToolTip(ToolTip):
 		affectList1=[0, max(1, affectValue1 * 10 // 100), max(2, affectValue1 * 20 // 100), max(3, affectValue1 * 40 // 100)]
 
 		affectType2, affectValue2 = item.GetAffect(1)
-		affectList2 = [0, max(1, affectValue2 * 10 // 100), max(2, affectValue2 * 20 // 100), max(3, affectValue2 * 40 // 100)]
+		if itemVnum // 10 in (1422, 1622) and affectType2 == item.APPLY_ATTBONUS_MONSTER:
+			affectList2 = [0, 1, 2, 5]
+		else:
+			affectList2 = [0, max(1, affectValue2 * 10 // 100), max(2, affectValue2 * 20 // 100), max(3, affectValue2 * 40 // 100)]
 
 		mtrlPos = 0
 		mtrlList = [mtrlVnum] * cur + [player.METIN_SOCKET_TYPE_SILVER] * (end-cur)

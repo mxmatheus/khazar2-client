@@ -4322,6 +4322,7 @@
 50631	ETC	icon/item/50631.tga
 50632	ETC	icon/item/50632.tga
 50633	ETC	icon/item/50633.tga
+50634	ETC	icon/item/50634.tga
 50701	ETC	season1/icon/item/50701.tga
 50702	ETC	season1/icon/item/50702.tga
 50703	ETC	season1/icon/item/50703.tga
@@ -4468,6 +4469,10 @@
 70204	ETC	icon/item/70204.tga
 70205	ETC	icon/item/70205.tga
 70206	ETC	icon/item/70206.tga
+70251	ETC	icon/item/70251.tga
+70252	ETC	icon/item/70252.tga
+70253	ETC	icon/item/70253.tga
+70254	ETC	icon/item/70254.tga
 70301	ETC	icon/item/70301.tga
 70302	ETC	icon/item/70302.tga
 71002	ETC	icon/item/70003.tga
@@ -6623,6 +6628,7 @@
 89011	ETC	icon/item/27103.tga
 89012	ETC	icon/item/71044.tga
 89013	ETC	icon/item/71045.tga
+89014	ETC	icon/item/89014.tga
 89100	ETC	icon/item/89100.tga
 89101	ETC	icon/item/89101.tga
 89102	ETC	icon/item/89102.tga

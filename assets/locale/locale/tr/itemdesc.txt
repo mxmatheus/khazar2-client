@@ -2641,6 +2641,7 @@
 89011	Hız İksiri (7 Gün)	Hareket hızını 60 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
 89012	Kritik İsabet (7 Gün)	Kritik İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
 89013	Delici İsabet (7 Gün)	Delici İsabet şansını %20 artırır. Sağ tıklayarak açıp kapatabilirsin. Süre, paketi açtığında başlar.
+89014	Ot Sandığı	Kırmızı, Mavi, Yeşil veya Mor Ot çeşitlerinden birini içerir.
 89100	Kesim Örneği	Yükseltme malzemesi.
 89101	Zırh Planı	Yükseltme malzemesi.
 89102	Mavi Boya	Yükseltme malzemesi.
