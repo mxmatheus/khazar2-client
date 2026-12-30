@@ -208,7 +208,7 @@ class RefineRarityWindow(ui.ScriptWindow):
 			self.needmoney = EVO_COSTS[evo]
 			self.percentage = EVO_PERCENTS[evo]
 			self.evrimtext.SetText(EVO_TITLES[evo])
-			self.otbilgitext.SetText("%d adet / %s" % (self.needitemcount, localeInfo.NumberToMoneyString(self.needmoney)))
+			self.otbilgitext.SetText("%d'er adet / %s" % (self.needitemcount, localeInfo.NumberToMoneyString(self.needmoney)))
 			self.__UpdateChanceText()
 		mouseModule.mouseController.DeattachObject()
 
