@@ -2646,6 +2646,17 @@
 89016	Çikolata Tılsımı	Canavarlara karşı güçlü +%10. Tecrübe +%50, saldırı ve büyü hızı +20, azami HP ve SP +%10.
 89017	Nazar Tılsımı	Yakın dövüş ve büyü saldırısı +%30, tecrübe +%50, saldırı ve büyü hızı +20, canavarlara karşı güçlü +%10.
 89018	Bekçiler Tılsımı	Yakın dövüş ve büyü saldırısı +%30, saldırı ve büyü hızı +20, yarı insanlara karşı direnç +%10, beceri hasarına karşı koyma +%10.
+41901	Azrail Zırhı (E)	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+41902	Azrail Zırhı (K)	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+45901	Azrail Saçı (E)	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+45902	Azrail Saçı (K)	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+40901	Azrail Kılıcı	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+40902	Azrail Hançeri	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+40903	Azrail Yayı	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+40904	Azrail Palası	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+40905	Azrail Çanı	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+40906	Azrail Yelpazesi	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
+40907	Azrail Bıçağı	Azrail seti. Zırh, saç, silah görünümü ve Kahramanlık Madalyası birlikte kuşanıldığında set bonusu etkinleşir.
 89100	Kesim Örneği	Yükseltme malzemesi.
 89101	Zırh Planı	Yükseltme malzemesi.
 89102	Mavi Boya	Yükseltme malzemesi.
@@ -2673,6 +2684,7 @@
 900016	Altın Coin Parçacığı	20 adet biriktiğinde otomatik 1 Altın Coin olur.
 900017	Bronz Coin Parçacığı	20 adet biriktiğinde otomatik 1 Bronz Coin olur.
 71224	Manu (Kırmızı)	7 günlük binek mührü.
+71225	Siyah Manu	Siyah ve altın işlemeli binek mührü. Süresi 7 gündür.
 50350	Canavar Avcısı Kitabı	Canavar Avcısı pasif becerisini +1 yükseltir (Maks. 40).
 50351	Metin Avcısı Kitabı	Metin Avcısı pasif becerisini +1 yükseltir (Maks. 40).
 50352	Patron Avcısı Kitabı	Patron Avcısı pasif becerisini +1 yükseltir (Maks. 40).

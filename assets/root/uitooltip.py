@@ -401,7 +401,7 @@ class ItemToolTip(ToolTip):
 		71171:20227, 71172:20226, 71176:20231, 71177:20232,
 		71182:20233, 71183:20234, 71184:20235, 71185:20236,
 		71186:20237, 71187:20238, 71192:20240, 71193:20239,
-		71197:20241, 71198:20242, 71220:20243, 71224:20246,
+		71197:20241, 71198:20242, 71220:20243, 71224:20246, 71225:20247,
 	}
 
 	PetVnum = {
@@ -1325,7 +1325,7 @@ class ItemToolTip(ToolTip):
 				self.AppendTextLine("BLEND_POTION_NO_INFO")
 
 		elif item.ITEM_TYPE_UNIQUE == itemType:
-			if itemVnum == 71224:
+			if itemVnum in (71224, 71225):
 				self.__AppendAffectInformation()
 			if 0 != metinSlot:
 				bHasRealtimeFlag = 0

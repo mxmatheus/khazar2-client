@@ -643,6 +643,7 @@ TOOLTIP_APPLY_MANA_BURN_PCT	SP çalma şansı %%%d	SA
 TOOLTIP_APPLY_MAX_HP_PCT	Maks. HP %%%d	SA
 TOOLTIP_APPLY_MAX_SP_PCT	Maks. SP +%%%d	SA
 TOOLTIP_APPLY_NOAFFECT	Efekt yok.
+TOOLTIP_AZRAEL_SET	Azrail Seti - Büyü/Yakın Dövüş Saldırı +%10, Canavarlara Karşı Güçlü +%5, EXP +%75	SNA
 TOOLTIP_APPLY_NO_DEATH_PENALTY	Karakter ölüp burada başla dediğinde deneyim kaybetmeyecek.	SNA
 TOOLTIP_APPLY_PENETRATE_PCT	Delici Vuruş için şansı %%%d	SA
 TOOLTIP_APPLY_POISON_PCT	Zehirleme şansı %%%d	SA
