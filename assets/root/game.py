@@ -2444,3 +2444,12 @@ class GameWindow(ui.ScriptWindow):
 			if self.interface:
 				self.interface.ToggleIkashopBusinessBoard()
 
+	if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
+		def OnPortableBioInfoLoad(self, index, itemVnum, deliveredCount, itemCount, itemTime, isChoose, rewards):
+			if self.interface:
+				self.interface.PortableBioLoadRequest(index, itemVnum, deliveredCount, itemCount, itemTime, isChoose, rewards)
+
+		def OnPortableBioForceClose(self):
+			if self.interface:
+				self.interface.PortableBioForceClose()
+

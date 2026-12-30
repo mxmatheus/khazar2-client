@@ -19,6 +19,8 @@ import ui
 import uiHelp
 if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
 	import uiikashop
+if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
+	import uiportablebiologist
 import uiwheeloffortune
 import uiWhisper
 import uiPointReset
@@ -100,6 +102,8 @@ class Interface(object):
 			self.wndIkashopSearchShop = None
 			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
 				self.wndIkashopShopSkin = None
+		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
+			self.wndPortableBio = None
 		event.SetInterfaceWindow(self)
 
 	def __del__(self):
@@ -228,6 +232,8 @@ class Interface(object):
 				self.wndIkashopSearchShop.SetOpenWhisper(lambda name, _s=proxy(self): _s.OpenWhisperDialog(name))
 			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
 				self.wndIkashopShopSkin = uiikashop.IkarusShopSkinBoard()
+		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
+			self.wndPortableBio = uiportablebiologist.PortableBiologistWindow()
 		
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
@@ -505,6 +511,9 @@ class Interface(object):
 				if self.wndIkashopShopSkin:
 					self.wndIkashopShopSkin.Destroy()
 					self.wndIkashopShopSkin = None
+		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0) and self.wndPortableBio:
+			self.wndPortableBio.Destroy()
+			self.wndPortableBio = None
 			
 		if self.wndCubeResult:
 			self.wndCubeResult.Destroy()
@@ -1310,6 +1319,8 @@ class Interface(object):
 				hideWindows += self.wndIkashopSearchShop,
 			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0) and self.wndIkashopShopSkin:
 				hideWindows += self.wndIkashopShopSkin,
+		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0) and self.wndPortableBio:
+			hideWindows += self.wndPortableBio,
 
 		hideWindows = [x for x in hideWindows if x.IsShow()]
 
@@ -1337,6 +1348,25 @@ class Interface(object):
 		def ToggleIkashopSearchShopBoard(self):
 			if self.wndIkashopSearchShop:
 				self.wndIkashopSearchShop.Toggle()
+
+	if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
+		def TogglePortableBioWindow(self):
+			if False == player.IsObserverMode() and self.wndPortableBio:
+				if False == self.wndPortableBio.IsShow():
+					if self.wndPortableBio.GetIndex() == -1:
+						net.SendBiologistInitPacket()
+					else:
+						self.wndPortableBio.Open()
+				else:
+					self.wndPortableBio.Close()
+
+		def PortableBioLoadRequest(self, index, itemVnum, deliveredCount, itemCount, itemTime, isChoose, rewards):
+			if self.wndPortableBio:
+				self.wndPortableBio.OnLoadRequest(index, itemVnum, deliveredCount, itemCount, itemTime, isChoose, rewards)
+
+		def PortableBioForceClose(self):
+			if self.wndPortableBio:
+				self.wndPortableBio.ForceClose()
 
 	def __ShowWindows(self, wnds):
 		import sys
