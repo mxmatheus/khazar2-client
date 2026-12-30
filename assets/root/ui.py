@@ -543,6 +543,10 @@ class TextLine(Window):
 
 		wndMgr.SetVerticalAlign(self.hWnd, wndMgr.TEXT_VERTICAL_ALIGN_CENTER)
 
+	if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+		def FitText(self):
+			self.SetSize(*self.GetTextSize())
+
 	def SetSecret(self, Value=True):
 		wndMgr.SetSecret(self.hWnd, Value)
 
@@ -706,6 +710,10 @@ class EditLine(TextLine):
 
 	def SetTabEvent(self, event):
 		self.eventTab = event
+
+	if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+		def SetUpdateEvent(self, event):
+			self.updateEvent = event
 
 	def SetMax(self, max):
 		self.max = max
@@ -2535,6 +2543,16 @@ class ScrollBar(Window):
 	def UpdateBarSlot(self):
 		self.barSlot.SetPosition(0, self.SCROLLBAR_BUTTON_HEIGHT)
 		self.barSlot.SetSize(self.GetWidth() - 2, self.GetHeight() - self.SCROLLBAR_BUTTON_HEIGHT*2 - 2)
+
+	if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+		def UpdateScrollbarLenght(self, scrollableSpace):
+			minheight = self.GetHeight() - self.downButton.GetHeight()*2
+			scrollable = max(minheight, scrollableSpace)
+			scale = float(scrollable) / max(1, minheight)
+			scale = 1.0 / max(1.0, scale)
+			scale = max(0.08, scale)
+			self.SetScrollStep(scale / 3.0)
+			self.SetMiddleBarSize(scale)
 
 	def GetPos(self):
 		return self.curPos

@@ -686,6 +686,8 @@ class AffectShower(ui.Window):
 	if app.ENABLE_DRAGON_SOUL_SYSTEM:
 		_AFFECT_TEMPLATE[chr.NEW_AFFECT_DRAGON_SOUL_DECK1] = ("TOOLTIP_DRAGON_SOUL_DECK1", "d:/ymir work/ui/dragonsoul/buff_ds_sky1.tga")
 		_AFFECT_TEMPLATE[chr.NEW_AFFECT_DRAGON_SOUL_DECK2] = ("TOOLTIP_DRAGON_SOUL_DECK2", "d:/ymir work/ui/dragonsoul/buff_ds_land1.tga")
+	if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0) and getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0) and hasattr(chr, "NEW_AFFECT_SEARCH_SHOP_PREMIUM"):
+		_AFFECT_TEMPLATE[chr.NEW_AFFECT_SEARCH_SHOP_PREMIUM] = ("IKASHOP_ULTIMATE_PREMIUM_AFFECT_DESCRIPTION", "ikashop/ultimate/search_shop_preium_affect.png")
 
 	AFFECT_DATA_DICT = {}  # populated by _RebuildLocaleStrings()
 

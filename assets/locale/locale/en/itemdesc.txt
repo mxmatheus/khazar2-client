@@ -2425,3 +2425,6 @@
 40912	Christmas 2026 Bell	Special Christmas 2026 weapon skin.
 40913	Christmas 2026 Fan	Special Christmas 2026 weapon skin.
 40914	Christmas 2026 Sura Sword	Special Christmas 2026 weapon skin.
+51998	Private Shop Key	Unlocks a locked slot in your offline shop. Use CTRL + Right Click to use 10 at once.
+51999	Search Shop Premium	Enables price sorting and remote purchasing features in the Search Shop.
+52000	Shop Decoration	Changes the appearance of your offline shop with a special skin for 15 days.

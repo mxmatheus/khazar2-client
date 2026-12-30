@@ -739,6 +739,10 @@ class ItemToolTip(ToolTip):
 		self.itemSlotIndex = slotIndex
 		self.AddItemData(itemVnum, metinSlot, attrSlot, preview = 1)
 
+		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0) and getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
+			if itemVnum == 51998:
+				self.AppendTextLine(localeInfo.IKASHOP_ULTIMATE_SHOP_PRIVATE_KEY_MULTIUSE_TOOLTIP)
+
 		if player.GetItemCount(window_type, slotIndex) > 1:
 			self.AppendSpace(3)
 			self.AppendTextLine("|Eemoji/key_shift|e + |Eemoji/key_lclick|e - İtem Böl")
@@ -935,6 +939,13 @@ class ItemToolTip(ToolTip):
 
 		if magicDefencePower > 0:
 			self.AppendTextLine(localeInfo.TOOLTIP_ITEM_MAGIC_DEF_POWER % magicDefencePower, self.GetChangeTextLineColor(magicDefencePower))
+
+	if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+		def AppendAttributes(self, attrs):
+			attrs = list(attrs)
+			for i in range(player.ATTRIBUTE_SLOT_MAX_NUM - len(attrs)):
+				attrs.append((0, 0))
+			self.__AppendAttributeInformation(attrs)
 
 	def __AppendAttributeInformation(self, attrSlot):
 		if 0 != attrSlot:

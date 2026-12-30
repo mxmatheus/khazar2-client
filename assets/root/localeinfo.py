@@ -140,6 +140,12 @@ def LoadLocaleFile(srcFileName, localeDict):
 
 LoadLocaleFile("{:s}/locale_game.txt".format(APP_GET_LOCALE_PATH), globals())
 
+if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+	try:
+		LoadLocaleFile("locale/common/locale_game_ikashop.txt", globals())
+	except Exception:
+		pass
+
 try:
     currentLocalePath = app.GetLocalePath()
     if not app.LoadLocaleData(currentLocalePath):

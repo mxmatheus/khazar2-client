@@ -1,4 +1,6 @@
 import ui
+if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+	import ikashop
 import player
 import mouseModule
 import net
@@ -767,6 +769,14 @@ class InventoryWindow(ui.ScriptWindow):
 				
 			itemVnum = getItemVNum(slotNumber)
 			setItemVNum(i, itemVnum, itemCount)
+
+			if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0) and getattr(app, "EXTEND_IKASHOP_PRO", 0):
+				self.wndItem.EnableSlot(i)
+				board = ikashop.GetBusinessBoard()
+				if board and (board.IsShow() or board.IsCreatingAuction()):
+					item.SelectItem(itemVnum)
+					if item.IsAntiFlag(item.ANTIFLAG_GIVE) or item.IsAntiFlag(item.ANTIFLAG_MYSHOP):
+						self.wndItem.DisableSlot(i)
 			
 			## Auto-potion special handling (HP: #72723~#72726, SP: #72727~#72730) - Display activation/deactivation in slot even though it's an item - [hyo]
 			if 89006 <= itemVnum <= 89013:
@@ -1428,6 +1438,12 @@ class InventoryWindow(ui.ScriptWindow):
 	def ShowToolTip(self, slotIndex):
 		if None != self.tooltipItem:
 			self.tooltipItem.SetInventoryItem(slotIndex)
+			if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+				board = ikashop.GetBusinessBoard()
+				if board and (board.IsShow() or board.IsCreatingAuction()):
+					item.SelectItem(player.GetItemIndex(player.INVENTORY, slotIndex))
+					if not item.IsAntiFlag(item.ANTIFLAG_GIVE) and not item.IsAntiFlag(item.ANTIFLAG_MYSHOP):
+						self.tooltipItem.AppendTextLine(localeInfo.IKASHOP_BUSINESS_SELL_ITEM_TOOLTIP)
 
 	def OnTop(self):
 		if None != self.tooltipItem:
@@ -1452,6 +1468,32 @@ class InventoryWindow(ui.ScriptWindow):
 			return
 
 		slotIndex = self.__InventoryLocalSlotPosToGlobalSlotPos(slotIndex)
+
+		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+			board = ikashop.GetBusinessBoard()
+			if board:
+				item.SelectItem(player.GetItemIndex(player.INVENTORY, slotIndex))
+				if not item.IsAntiFlag(item.ANTIFLAG_GIVE) and not item.IsAntiFlag(item.ANTIFLAG_MYSHOP):
+					if board.IsCreatingAuction():
+						ikashop.AddItemOnAuction(player.INVENTORY, slotIndex)
+						return
+					elif board.IsShow():
+						ikashop.AddItemOnShop(player.INVENTORY, slotIndex)
+						return
+
+			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
+				itemVnum = player.GetItemIndex(player.INVENTORY, slotIndex)
+				if itemVnum == 52000:
+					shopSkinBoard = ikashop.GetShopSkinBoard()
+					if shopSkinBoard:
+						shopSkinBoard.Open()
+					return
+				elif itemVnum == 51998:
+					if app.IsPressed(app.DIK_LCONTROL) or app.IsPressed(app.DIK_RCONTROL):
+						for i in range(min(player.GetItemCount(player.INVENTORY, slotIndex), 10)):
+							self.__UseItem(slotIndex)
+						self.OverOutItem()
+						return
 
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			if self.wndDragonSoulRefine.IsShow():

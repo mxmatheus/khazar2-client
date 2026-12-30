@@ -238,6 +238,9 @@ class GameWindow(ui.ScriptWindow):
 		# ex) cubeInformation[20383] = [ {"rewordVNUM": 72723, "rewordCount": 1, "materialInfo": "101,1&102,2", "price": 999 }, ... ]
 		self.cubeInformation = {}
 		self.currentCubeNPC = 0
+		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0) and getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
+			if self.affectShower and hasattr(self.affectShower, "SetSearchShopBoard") and self.interface.wndIkashopSearchShop:
+				self.affectShower.SetSearchShopBoard(self.interface.wndIkashopSearchShop)
 		
 	def Close(self):
 		self.Hide()
@@ -416,6 +419,9 @@ class GameWindow(ui.ScriptWindow):
 		onPressKeyDict[app.DIK_H]			= lambda: self.__PressHKey()
 		onPressKeyDict[app.DIK_B]			= lambda: self.__PressBKey()
 		onPressKeyDict[app.DIK_F]			= lambda: self.__PressFKey()
+		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+			onPressKeyDict[app.DIK_Y]		= lambda: self.__PressYKey()
+			onPressKeyDict[app.DIK_F8]		= lambda: self.__PressF8Key()
 
 		# CUBE_TEST
 		#onPressKeyDict[app.DIK_K]			= lambda : self.interface.OpenCubeWindow()
@@ -2433,4 +2439,13 @@ class GameWindow(ui.ScriptWindow):
 			constInfo.HIDDEN_WEAPON_COSTUME = int(hidden)
 			if self.interface:
 				self.interface.RefreshVisibleCostume()
+
+	if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+		def __PressYKey(self):
+			if self.interface:
+				self.interface.ToggleIkashopBusinessBoard()
+
+		def __PressF8Key(self):
+			if self.interface:
+				self.interface.ToggleIkashopSearchShopBoard()
 

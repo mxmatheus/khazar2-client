@@ -17,6 +17,8 @@ import guild
 
 import ui
 import uiHelp
+if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+	import uiikashop
 import uiwheeloffortune
 import uiWhisper
 import uiPointReset
@@ -93,6 +95,11 @@ class Interface(object):
 		self.privateShopAdvertisementBoardDict = {}
 		self.guildScoreBoardDict = {}
 		self.equipmentDialogDict = {}
+		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+			self.wndIkashopBusiness = None
+			self.wndIkashopSearchShop = None
+			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
+				self.wndIkashopShopSkin = None
 		event.SetInterfaceWindow(self)
 
 	def __del__(self):
@@ -213,6 +220,14 @@ class Interface(object):
 		self.wndMiniMap = wndMiniMap
 		self.wndSafebox = wndSafebox
 		self.wndChatLog = wndChatLog
+		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+			self.wndIkashopBusiness = uiikashop.IkarusShopBusinessBoard()
+			self.wndIkashopSearchShop = uiikashop.IkarusSearchShopBoard()
+			if getattr(app, "EXTEND_IKASHOP_PRO", 0):
+				from _weakref import proxy
+				self.wndIkashopSearchShop.SetOpenWhisper(lambda name, _s=proxy(self): _s.OpenWhisperDialog(name))
+			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
+				self.wndIkashopShopSkin = uiikashop.IkarusShopSkinBoard()
 		
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
@@ -479,6 +494,17 @@ class Interface(object):
 
 		if self.wndCube:
 			self.wndCube.Destroy()
+		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+			if self.wndIkashopBusiness:
+				self.wndIkashopBusiness.Destroy()
+				self.wndIkashopBusiness = None
+			if self.wndIkashopSearchShop:
+				self.wndIkashopSearchShop.Destroy()
+				self.wndIkashopSearchShop = None
+			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
+				if self.wndIkashopShopSkin:
+					self.wndIkashopShopSkin.Destroy()
+					self.wndIkashopShopSkin = None
 			
 		if self.wndCubeResult:
 			self.wndCubeResult.Destroy()
@@ -1277,6 +1303,13 @@ class Interface(object):
 						self.wndDragonSoulRefine,
 		if getattr(app, "ENABLE_SWITCHBOT", 0) and self.wndSwitchbot:
 			hideWindows += self.wndSwitchbot,
+		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+			if self.wndIkashopBusiness:
+				hideWindows += self.wndIkashopBusiness,
+			if self.wndIkashopSearchShop:
+				hideWindows += self.wndIkashopSearchShop,
+			if getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0) and self.wndIkashopShopSkin:
+				hideWindows += self.wndIkashopShopSkin,
 
 		hideWindows = [x for x in hideWindows if x.IsShow()]
 
@@ -1295,6 +1328,15 @@ class Interface(object):
 			self.wndChat.CloseChat()
 
 		return hideWindows
+
+	if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+		def ToggleIkashopBusinessBoard(self):
+			if self.wndIkashopBusiness:
+				self.wndIkashopBusiness.Toggle()
+
+		def ToggleIkashopSearchShopBoard(self):
+			if self.wndIkashopSearchShop:
+				self.wndIkashopSearchShop.Toggle()
 
 	def __ShowWindows(self, wnds):
 		import sys
