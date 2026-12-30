@@ -153,17 +153,25 @@ class Interface(object):
 		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_SYSTEM, ui.__mem_func__(self.ToggleSystemDialog))
 		if constInfo.ENABLE_ANTI_EXP:
 			self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_ANTI_EXP, ui.__mem_func__(self.ToggleAntiExpDialog))
+		import app
 		if uiTaskBar.TaskBar.IS_EXPANDED:
 			self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_EXPAND, ui.__mem_func__(self.ToggleExpandedButton))
 			self.wndExpandedTaskBar = uiTaskBar.ExpandedTaskBar()
 			self.wndExpandedTaskBar.LoadWindow()
 			self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_DRAGON_SOUL, ui.__mem_func__(self.ToggleDragonSoulWindow))
+			if uiTaskBar.ExpandedTaskBar.BUTTON_SWITCHBOT in self.wndExpandedTaskBar.toggleButtonDict:
+				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_SWITCHBOT, ui.__mem_func__(self.ToggleSwitchbotWindow))
+			if uiTaskBar.ExpandedTaskBar.BUTTON_BIOLOGIST in self.wndExpandedTaskBar.toggleButtonDict and getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
+				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_BIOLOGIST, ui.__mem_func__(self.TogglePortableBioWindow))
+			if uiTaskBar.ExpandedTaskBar.BUTTON_OFFLINESHOP in self.wndExpandedTaskBar.toggleButtonDict and getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_OFFLINESHOP, ui.__mem_func__(self.ToggleIkashopBusinessBoard))
+			if uiTaskBar.ExpandedTaskBar.BUTTON_AUTOSHOUT in self.wndExpandedTaskBar.toggleButtonDict and getattr(app, "AUTO_SHOUT", 0):
+				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_AUTOSHOUT, ui.__mem_func__(self.ToggleAutoShoutWindow))
 
 		else:
 			self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_CHAT, ui.__mem_func__(self.ToggleChat))
 		
 		self.wndEnergyBar = None
-		import app
 		if app.ENABLE_ENERGY_SYSTEM:
 			wndEnergyBar = uiTaskBar.EnergyBar()
 			wndEnergyBar.LoadWindow()
@@ -1345,12 +1353,23 @@ class Interface(object):
 			if self.wndIkashopBusiness:
 				self.wndIkashopBusiness.Toggle()
 
-		def ToggleIkashopSearchShopBoard(self):
+		def ToggleIkashopSearchShopBoard(self, premium = None):
 			if self.wndIkashopSearchShop:
+				if premium is True:
+					self.wndIkashopSearchShop.ActiveSortByPriceFeature()
+					if not self.wndIkashopSearchShop.IsShow():
+						self.wndIkashopSearchShop.Open()
+					return
+				elif premium is False:
+					self.wndIkashopSearchShop.DeactiveSortByPriceFeature()
+					if not self.wndIkashopSearchShop.IsShow():
+						self.wndIkashopSearchShop.Open()
+					return
 				self.wndIkashopSearchShop.Toggle()
 
 	if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
 		def TogglePortableBioWindow(self):
+			import net
 			if False == player.IsObserverMode() and self.wndPortableBio:
 				if False == self.wndPortableBio.IsShow():
 					if self.wndPortableBio.GetIndex() == -1:
@@ -1367,6 +1386,12 @@ class Interface(object):
 		def PortableBioForceClose(self):
 			if self.wndPortableBio:
 				self.wndPortableBio.ForceClose()
+
+	def ToggleAutoShoutWindow(self):
+		if not hasattr(self, "wndAutoShout") or self.wndAutoShout is None:
+			import uiShout
+			self.wndAutoShout = uiShout.ShoutManager()
+		self.wndAutoShout.Toggle()
 
 	def __ShowWindows(self, wnds):
 		import sys

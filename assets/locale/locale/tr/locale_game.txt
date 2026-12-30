@@ -1135,3 +1135,18 @@ DETAILS_STR	Güç
 DETAILS_DEX	Çeviklik
 DETAILS_INT	Zekâ
 DETAILS_REFLECT_CURSE	Lanet yansıtma
+BIOLOGIST_BUTTON_CLAIM	Ödülü Al
+BIOLOGIST_BUTTON_SUBMIT	Teslim Et
+BIOLOGIST_MUST_WAIT	Sonraki teslimat (%s) için beklemelisin.
+BIOLOGIST_NO_ITEM	Gerekli eşya (%s) envanterinde yok.
+POINT_DEF_BONUS	Savunma +%%%d
+POINT_ATT_BONUS	Saldırı +%%%d
+POINT_RESIST_WARRIOR	Savaşçılara karşı savunma +%%%d
+POINT_RESIST_ASSASSIN	Ninjalara karşı savunma +%%%d
+POINT_RESIST_SURA	Suralara karşı savunma +%%%d
+POINT_RESIST_SHAMAN	Şamanlara karşı savunma +%%%d
+POINT_ATTBONUS_WARRIOR	Savaşçılara karşı güçlü +%%%d
+POINT_ATTBONUS_ASSASSIN	Ninjalara karşı güçlü +%%%d
+POINT_ATTBONUS_SURA	Suralara karşı güçlü +%%%d
+POINT_ATTBONUS_SHAMAN	Şamanlara karşı güçlü +%%%d
+POINT_MAGIC_DEF_GRADE	Büyü Savunması +%d

@@ -2100,6 +2100,7 @@
 71033	Duygu Maskesi	Bu maske sayesinde duygularını ifade edebilirsin.
 71034	Saldırı İksiri +15	Saldırı hızını 15% attırır. | Süresi 30 dakika.
 71035	Araştırmacının Özütü	Topladığınız araştırma nesnelerinin kalitesini arttırır, böylece kabul edilmeleri kolaylaşır.
+72347	Araştırmacının Hızlandırıcısı	Biyolog araştırmaları arasındaki bekleme süresini sıfırlar.
 71036	Kağıt-Ork Şefi	Kullanıldığında Ork reisini karakterin yanına getirir.
 71037	Kağıt-Karanlık Lider	Kullanıldığında Karanlık Lideri karakterin yanına getirir.
 71038	Kağıt-Kraliçe Örümcek	Kullanıldığında kraliçe örümcegi karakterin yanına getirir.

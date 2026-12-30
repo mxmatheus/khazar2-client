@@ -3048,9 +3048,9 @@ class IkarusSearchShopItem(IkarusShopWindow):
 		self.offerButton.SetText(locale.IKASHOP_SEARCH_SHOP_OFFER_BUTTON_TEXT)
 
 		self.openSellingBoard = self.CreateWidget(ui.Button, pos = (50, 84), show = False)
-		self.openSellingBoard.SetUpVisual("ikashop/lite/search_shop/offer_button/default.png")
-		self.openSellingBoard.SetDownVisual("ikashop/lite/search_shop/offer_button/default.png")
-		self.openSellingBoard.SetOverVisual("ikashop/lite/search_shop/offer_button/hover.png")
+		self.openSellingBoard.SetUpVisual("ikashop/lite/search_shop/warp_button/default.png")
+		self.openSellingBoard.SetDownVisual("ikashop/lite/search_shop/warp_button/default.png")
+		self.openSellingBoard.SetOverVisual("ikashop/lite/search_shop/warp_button/hover.png")
 		self.openSellingBoard.SAFE_SetEvent(self._OnClickOpenSellingBoardButton)
 
 		if app.EXTEND_IKASHOP_PRO:
@@ -3658,7 +3658,7 @@ class IkarusSearchShopBoard(IkashopBoardWithTitleBar):
 		# making automatically close the combo box
 		# and setting them on top, with 0th element selected
 		self.comboBoxes = []
-		for value in vars(self).values() + self.attrComboBoxes:
+		for value in list(vars(self).values()) + self.attrComboBoxes:
 			if isinstance(value, IkarusShopComboBox):
 				value.AddFlag("float")
 				value.SetTop()
@@ -4120,3 +4120,77 @@ if app.EXTEND_IKASHOP_ULTIMATE:
 			self.questionDialog.Hide()
 			self.Close()
 			ikashop.SendShopDecorationUse(self.selected+1)
+
+# --- ENABLE_IKASHOP_RENEWAL_TITEL: Floating clickable shop title banners ---
+_ikashopTitleBoards = {}
+
+class IkaShopTitleBoard(ui.ThinBoard):
+	def __init__(self, vid, ownerID, title):
+		ui.ThinBoard.__init__(self, "UI_BOTTOM")
+		self.vid = vid
+		self.ownerID = ownerID
+		self.titleText = title
+
+		self.textLine = ui.TextLine()
+		self.textLine.SetParent(self)
+		self.textLine.SetHorizontalAlignCenter()
+		self.textLine.SetVerticalAlignCenter()
+		self.textLine.SetWindowHorizontalAlignCenter()
+		self.textLine.SetWindowVerticalAlignCenter()
+		self.textLine.SetText(title)
+		self.textLine.SetPackedFontColor(0xFFFFD86A)
+		self.textLine.Show()
+
+		self.SetTitleText(title)
+		self.Show()
+
+	def SetTitleText(self, title):
+		self.titleText = title
+		self.textLine.SetText(title)
+		tw, th = self.textLine.GetTextSize()
+		self.SetSize(max(80, tw + 24), max(22, th + 10))
+
+	def OnMouseLeftButtonUp(self):
+		if self.ownerID > 0:
+			ikashop.SendShopOpen(self.ownerID)
+		return True
+
+	def OnUpdate(self):
+		try:
+			dist = ikashop.GetMainCharacterDistance(self.vid)
+			if dist < 0 or dist > getattr(ikashop, "MAX_VIEW_DISTANCE", 5000):
+				self.Hide()
+				return
+			x, y = ikashop.GetProjectPosition(self.vid, 190)
+			if x == -100 and y == -100:
+				self.Hide()
+				return
+			self.SetPosition(x - self.GetWidth() // 2, y - self.GetHeight() // 2)
+			if not self.IsShow():
+				self.Show()
+		except Exception:
+			pass
+
+def CreateIkaShopTitleBoard(vid, ownerID, title):
+	global _ikashopTitleBoards
+	if not title:
+		DeleteIkaShopTitleBoard(vid)
+		return
+	board = _ikashopTitleBoards.get(vid)
+	if board:
+		board.ownerID = ownerID
+		board.SetTitleText(title)
+	else:
+		_ikashopTitleBoards[vid] = IkaShopTitleBoard(vid, ownerID, title)
+
+def DeleteIkaShopTitleBoard(vid):
+	global _ikashopTitleBoards
+	board = _ikashopTitleBoards.pop(vid, None)
+	if board:
+		board.Hide()
+		board.textLine = None
+
+def ClearIkaShopTitleBoards():
+	global _ikashopTitleBoards
+	for vid in list(_ikashopTitleBoards.keys()):
+		DeleteIkaShopTitleBoard(vid)

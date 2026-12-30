@@ -176,6 +176,18 @@ class Window(object):
 		def ClearWheelTopWindow(self):
 			wndMgr.ClearWheelTopWindow()
 
+	def SetMouseWheelEvent(self, event):
+		self.mouseWheelEvent = event
+
+	def OnMouseWheel(self, nLen):
+		ev = getattr(self, "mouseWheelEvent", None)
+		if ev:
+			return ev(nLen)
+		return False
+
+	def OnRunMouseWheel(self, nLen):
+		return self.OnMouseWheel(nLen)
+
 	def Lock(self):
 		wndMgr.Lock(self.hWnd)
 

@@ -189,6 +189,10 @@ class EnergyBar(ui.ScriptWindow):
 
 class ExpandedTaskBar(ui.ScriptWindow):
 	BUTTON_DRAGON_SOUL = 0
+	BUTTON_SWITCHBOT = 1
+	BUTTON_BIOLOGIST = 2
+	BUTTON_OFFLINESHOP = 3
+	BUTTON_AUTOSHOUT = 4
 	def __init__(self):
 		ui.Window.__init__(self)
 		self.SetWindowName("ExpandedTaskBar")
@@ -211,6 +215,17 @@ class ExpandedTaskBar(ui.ScriptWindow):
 		self.toggleButtonDict = {}
 		self.toggleButtonDict[ExpandedTaskBar.BUTTON_DRAGON_SOUL] = self.GetChild("DragonSoulButton")
 		self.toggleButtonDict[ExpandedTaskBar.BUTTON_DRAGON_SOUL].SetParent(self)
+		for btnId, btnName in (
+			(ExpandedTaskBar.BUTTON_SWITCHBOT, "SwitchbotButton"),
+			(ExpandedTaskBar.BUTTON_BIOLOGIST, "BiologistButton"),
+			(ExpandedTaskBar.BUTTON_OFFLINESHOP, "OfflineShopButton"),
+			(ExpandedTaskBar.BUTTON_AUTOSHOUT, "AutoShoutButton"),
+		):
+			try:
+				self.toggleButtonDict[btnId] = self.GetChild(btnName)
+				self.toggleButtonDict[btnId].SetParent(self)
+			except:
+				pass
 	
 	def SetTop(self):
 		super(ExpandedTaskBar, self).SetTop()	

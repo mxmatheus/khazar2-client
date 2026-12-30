@@ -2035,6 +2035,9 @@ class ItemToolTip(ToolTip):
 
 
 
+	def ExternGetAffectString(self, affectType, affectValue):
+		return self.__GetAffectString(affectType, affectValue)
+
 	def __GetAffectString(self, affectType, affectValue):
 		if 0 == affectType:
 			return None

@@ -361,6 +361,8 @@ class GameWindow(ui.ScriptWindow):
 		onPressKeyDict[app.DIK_F4]	= lambda: self.__PressQuickSlot(7)
 		if getattr(app, "ENABLE_SWITCHBOT", 0):
 			onPressKeyDict[app.DIK_F5]	= lambda: self.interface.ToggleSwitchbotWindow()
+		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
+			onPressKeyDict[app.DIK_F6]	= lambda: self.interface.TogglePortableBioWindow()
 		if getattr(app, "AUTO_SHOUT", 0):
 			onPressKeyDict[app.DIK_F10]	= lambda: self.__ToggleAutoShoutWindow()
 

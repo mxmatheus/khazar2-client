@@ -146,6 +146,25 @@ if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
 	except Exception:
 		pass
 
+def NumberToString(n):
+	try:
+		n = int(n)
+	except (TypeError, ValueError):
+		return str(n)
+	if n < 0:
+		return "-" + NumberToString(-n)
+	s = str(n)
+	parts = []
+	while len(s) > 3:
+		parts.append(s[-3:])
+		s = s[:-3]
+	if s:
+		parts.append(s)
+	return ".".join(reversed(parts))
+
+def NumberToCheque(n):
+	return "%s Won" % NumberToString(n)
+
 try:
     currentLocalePath = app.GetLocalePath()
     if not app.LoadLocaleData(currentLocalePath):
@@ -509,3 +528,10 @@ def RTSecondToDHMS(time):
 			text += str(s) + " " + SECOND
 
 	return text.strip()
+
+def SecondToHMS(time):
+	time = max(0, int(time))
+	h = time // 3600
+	m = (time % 3600) // 60
+	s = time % 60
+	return "%02d:%02d:%02d" % (h, m, s)

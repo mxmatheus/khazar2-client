@@ -938,3 +938,18 @@ SWITCHBOT_SAVE_BUTTON	Ayarları Aç / Kaydet
 SWITCHBOT_SAVE	Kaydet
 SWITCHBOT_LOAD_CONFIGURATION	Yükle
 SWITCHBOT_CLEAR_CONFIGURATION	Sil
+BIOLOGIST_BUTTON_CLAIM	Claim Reward
+BIOLOGIST_BUTTON_SUBMIT	Deliver
+BIOLOGIST_MUST_WAIT	You must wait before delivering %s again.
+BIOLOGIST_NO_ITEM	You do not have the required item: %s.
+POINT_DEF_BONUS	Defense +%%%d
+POINT_ATT_BONUS	Attack +%%%d
+POINT_RESIST_WARRIOR	Defense against Warriors +%%%d
+POINT_RESIST_ASSASSIN	Defense against Ninjas +%%%d
+POINT_RESIST_SURA	Defense against Sura +%%%d
+POINT_RESIST_SHAMAN	Defense against Shamans +%%%d
+POINT_ATTBONUS_WARRIOR	Strong against Warriors +%%%d
+POINT_ATTBONUS_ASSASSIN	Strong against Ninjas +%%%d
+POINT_ATTBONUS_SURA	Strong against Sura +%%%d
+POINT_ATTBONUS_SHAMAN	Strong against Shamans +%%%d
+POINT_MAGIC_DEF_GRADE	Magic Defense +%d

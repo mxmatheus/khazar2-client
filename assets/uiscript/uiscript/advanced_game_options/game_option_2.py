@@ -32,7 +32,7 @@ window = {
 	"x" : 222,
 	"y" :1,
 	"width" : 371,
-	"height" : 485,
+	"height" : 404,
 	# Dont touch these lines!
 	"children" :
 	(
@@ -40,9 +40,9 @@ window = {
 			"name" : "show_damage_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : 5,
+			"y" : 4,
 			"width":304,
-			"height":NORMAL_OPTION_HEIGHT,
+			"height":66,
 			"children":
 			(
 				{
@@ -100,9 +100,9 @@ window = {
 			"name" : "camera_mode_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : NORMAL_OPTION_HEIGHT,
+			"y" : 70,
 			"width":304,
-			"height":SMALL_OPTION_HEIGHT,
+			"height":56,
 			"children":
 			(
 				{
@@ -151,9 +151,9 @@ window = {
 			"name" : "fog_mode_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : NORMAL_OPTION_HEIGHT+SMALL_OPTION_HEIGHT,
+			"y" : 126,
 			"width":304,
-			"height":SMALL_OPTION_HEIGHT,
+			"height":56,
 			"children":
 			(
 				{
@@ -213,9 +213,9 @@ window = {
 			"name" : "fov_option_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : NORMAL_OPTION_HEIGHT+SMALL_OPTION_HEIGHT*2,
+			"y" : 182,
 			"width":304,
-			"height":SLIDER_OPTION_HEIGHT,
+			"height":62,
 			"children":
 			(
 				{
@@ -248,9 +248,9 @@ window = {
 			"name" : "skybox_mode_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : NORMAL_OPTION_HEIGHT+SMALL_OPTION_HEIGHT*2+SLIDER_OPTION_HEIGHT,
+			"y" : 244,
 			"width":304,
-			"height":NORMAL_OPTION_HEIGHT+10,
+			"height":80,
 			"children":
 			(
 				{
@@ -343,9 +343,9 @@ window = {
 			"name" : "extra_hide_options_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : NORMAL_OPTION_HEIGHT*2+SMALL_OPTION_HEIGHT*2+SLIDER_OPTION_HEIGHT+10,
-			"width" : 304,
-			"height" : 115,
+			"y" : 324,
+			"width" : 365,
+			"height" : 78,
 			"children" :
 			(
 				{
@@ -369,8 +369,8 @@ window = {
 				{
 					"name" : "extra_always_show_name_btn",
 					"type" : "toggle_button",
-					"x" : OPTION_START_X,
-					"y" : 33,
+					"x" : 10,
+					"y" : 31,
 					"default_image" : IMG_DIR + "toggle_unselected.png",
 					"over_image" : IMG_DIR + "toggle_unselected.png",
 					"down_image" : IMG_DIR + "toggle_selected.png",
@@ -379,10 +379,10 @@ window = {
 						{
 							"name" : "extra_always_show_name_txt",
 							"type" : "text",
-							"x" : TOGGLE_BUTTON_TEXT_X,
+							"x" : 38,
 							"y" : 2,
 							"text_horizontal_align" : "left",
-							"text" : "Her Zaman İsim Göster",
+							"text" : "Her Zaman İsim",
 							"color" : PRIMARY_COLOR,
 						},
 					),
@@ -390,8 +390,8 @@ window = {
 				{
 					"name" : "extra_show_salestext_btn",
 					"type" : "toggle_button",
-					"x" : OPTION_START_X,
-					"y" : 55,
+					"x" : 185,
+					"y" : 31,
 					"default_image" : IMG_DIR + "toggle_unselected.png",
 					"over_image" : IMG_DIR + "toggle_unselected.png",
 					"down_image" : IMG_DIR + "toggle_selected.png",
@@ -400,10 +400,10 @@ window = {
 						{
 							"name" : "extra_show_salestext_txt",
 							"type" : "text",
-							"x" : TOGGLE_BUTTON_TEXT_X,
+							"x" : 38,
 							"y" : 2,
 							"text_horizontal_align" : "left",
-							"text" : "Pazar İsimlerini Göster",
+							"text" : "Pazar İsimleri",
 							"color" : PRIMARY_COLOR,
 						},
 					),
@@ -411,8 +411,8 @@ window = {
 				{
 					"name" : "extra_buff_effect_btn",
 					"type" : "toggle_button",
-					"x" : OPTION_START_X,
-					"y" : 77,
+					"x" : 10,
+					"y" : 53,
 					"default_image" : IMG_DIR + "toggle_unselected.png",
 					"over_image" : IMG_DIR + "toggle_unselected.png",
 					"down_image" : IMG_DIR + "toggle_selected.png",
@@ -421,10 +421,10 @@ window = {
 						{
 							"name" : "extra_buff_effect_txt",
 							"type" : "text",
-							"x" : TOGGLE_BUTTON_TEXT_X,
+							"x" : 38,
 							"y" : 2,
 							"text_horizontal_align" : "left",
-							"text" : "Buff Efektlerini Göster",
+							"text" : "Buff Efektleri",
 							"color" : PRIMARY_COLOR,
 						},
 					),
@@ -432,8 +432,8 @@ window = {
 				{
 					"name" : "extra_skill_effect_btn",
 					"type" : "toggle_button",
-					"x" : OPTION_START_X,
-					"y" : 99,
+					"x" : 185,
+					"y" : 53,
 					"default_image" : IMG_DIR + "toggle_unselected.png",
 					"over_image" : IMG_DIR + "toggle_unselected.png",
 					"down_image" : IMG_DIR + "toggle_selected.png",
@@ -442,10 +442,10 @@ window = {
 						{
 							"name" : "extra_skill_effect_txt",
 							"type" : "text",
-							"x" : TOGGLE_BUTTON_TEXT_X,
+							"x" : 38,
 							"y" : 2,
 							"text_horizontal_align" : "left",
-							"text" : "Beceri Efektlerini Göster",
+							"text" : "Beceri Efektleri",
 							"color" : PRIMARY_COLOR,
 						},
 					),

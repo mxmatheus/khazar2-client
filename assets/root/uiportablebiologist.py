@@ -134,18 +134,18 @@ class RewardButton(object):
 			return self.button
 
 class PortableBiologistWindow(ui.ScriptWindow):
-	POINT_DICT = { ## If the quest uses add_collect_point rather than add_collect, you must add the translation here
-		item.POINT_DEF_BONUS : localeInfo.POINT_DEF_BONUS,
-		item.POINT_ATT_BONUS : localeInfo.POINT_ATT_BONUS,
-		item.POINT_RESIST_WARRIOR : localeInfo.POINT_RESIST_WARRIOR,
-		item.POINT_RESIST_ASSASSIN : localeInfo.POINT_RESIST_ASSASSIN,
-		item.POINT_RESIST_SURA : localeInfo.POINT_RESIST_SURA,
-		item.POINT_RESIST_SHAMAN : localeInfo.POINT_RESIST_SHAMAN,
-		item.POINT_ATTBONUS_WARRIOR : localeInfo.POINT_ATTBONUS_WARRIOR,
-		item.POINT_ATTBONUS_ASSASSIN : localeInfo.POINT_ATTBONUS_ASSASSIN,
-		item.POINT_ATTBONUS_SURA : localeInfo.POINT_ATTBONUS_SURA,
-		item.POINT_ATTBONUS_SHAMAN : localeInfo.POINT_ATTBONUS_SHAMAN,
-		item.POINT_MAGIC_DEF_GRADE : localeInfo.POINT_MAGIC_DEF_GRADE,
+	POINT_DICT = {
+		getattr(item, "POINT_DEF_BONUS", 94) : getattr(localeInfo, "POINT_DEF_BONUS", "Savunma +%%%d"),
+		getattr(item, "POINT_ATT_BONUS", 93) : getattr(localeInfo, "POINT_ATT_BONUS", "Saldiri +%%%d"),
+		getattr(item, "POINT_RESIST_WARRIOR", 59) : getattr(localeInfo, "POINT_RESIST_WARRIOR", "Savascilara karsi savunma +%%%d"),
+		getattr(item, "POINT_RESIST_ASSASSIN", 60) : getattr(localeInfo, "POINT_RESIST_ASSASSIN", "Ninjalara karsi savunma +%%%d"),
+		getattr(item, "POINT_RESIST_SURA", 61) : getattr(localeInfo, "POINT_RESIST_SURA", "Suralara karsi savunma +%%%d"),
+		getattr(item, "POINT_RESIST_SHAMAN", 62) : getattr(localeInfo, "POINT_RESIST_SHAMAN", "Samanlara karsi savunma +%%%d"),
+		getattr(item, "POINT_ATTBONUS_WARRIOR", 54) : getattr(localeInfo, "POINT_ATTBONUS_WARRIOR", "Savascilara karsi guclu +%%%d"),
+		getattr(item, "POINT_ATTBONUS_ASSASSIN", 55) : getattr(localeInfo, "POINT_ATTBONUS_ASSASSIN", "Ninjalara karsi guclu +%%%d"),
+		getattr(item, "POINT_ATTBONUS_SURA", 56) : getattr(localeInfo, "POINT_ATTBONUS_SURA", "Suralara karsi guclu +%%%d"),
+		getattr(item, "POINT_ATTBONUS_SHAMAN", 57) : getattr(localeInfo, "POINT_ATTBONUS_SHAMAN", "Samanlara karsi guclu +%%%d"),
+		getattr(item, "POINT_MAGIC_DEF_GRADE", 36) : getattr(localeInfo, "POINT_MAGIC_DEF_GRADE", "Buyu Savunmasi +%d"),
 	}
 
 	def __init__(self):
@@ -281,13 +281,11 @@ class PortableBiologistWindow(ui.ScriptWindow):
 		self.deliveredTimeText.SetText(localeInfo.SecondToHMS(itemTime))
 		
 		item.SelectItem(CHANCE_POTION_VNUM)
-		width, height = item.GetItemSize()
-		self.chanceItemSlot.SetSlot(0, 0, width, height, item.GetIconImage())
+		self.chanceItemSlot.SetSlot(0, 0, 1, 1, item.GetIconImage())
 		self.chanceItemSlot.SetSlotCount(0, 1)
 		
 		item.SelectItem(TIMER_POTION_VNUM)
-		width, height = item.GetItemSize()
-		self.timerItemSlot.SetSlot(0, 0, width, height, item.GetIconImage())
+		self.timerItemSlot.SetSlot(0, 0, 1, 1, item.GetIconImage())
 		self.timerItemSlot.SetSlotCount(0, 1)
 		
 		if deliveredCount < itemCount:

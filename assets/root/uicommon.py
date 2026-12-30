@@ -10,6 +10,7 @@ class PopupDialog(ui.ScriptWindow):
 		ui.ScriptWindow.__init__(self)
 		self.__LoadDialog()
 		self.acceptEvent = lambda *arg: None
+		self.autoCloseTime = 0
 
 	def __del__(self):
 		ui.ScriptWindow.__del__(self)
@@ -29,11 +30,24 @@ class PopupDialog(ui.ScriptWindow):
 			exception.Abort("PopupDialog.LoadDialog.BindObject")
 
 	def Open(self):
+		self.autoCloseTime = 0
 		self.SetCenterPosition()
 		self.SetTop()
 		self.Show()
 
+	def SetAutoClose(self, seconds = 3):
+		if seconds > 0:
+			self.autoCloseTime = app.GetTime() + seconds
+		else:
+			self.autoCloseTime = 0
+
+	def OnUpdate(self):
+		if self.autoCloseTime > 0 and app.GetTime() >= self.autoCloseTime:
+			self.autoCloseTime = 0
+			self.Close()
+
 	def Close(self):
+		self.autoCloseTime = 0
 		self.Hide()
 		self.acceptEvent()
 
@@ -424,6 +438,14 @@ class MoneyInputDialog(ui.ScriptWindow):
 		self.cancelButton = None
 		self.inputValue = None
 		self.Hide()
+
+	def SoftClose(self):
+		if self.inputValue:
+			self.inputValue.KillFocus()
+		self.Hide()
+
+	def SetPriceAverage(self, price):
+		self.priceAverage = price
 
 	def SetTitle(self, name):
 		self.board.SetTitleName(name)
