@@ -739,22 +739,6 @@ class ItemToolTip(ToolTip):
 		self.itemSlotIndex = slotIndex
 		self.AddItemData(itemVnum, metinSlot, attrSlot, preview = 1)
 
-		if getattr(app, "SILAH_EVRIM_SISTEMI", 0):
-			item.SelectItem(itemVnum)
-			if item.GetItemType() == item.ITEM_TYPE_WEAPON:
-				evo = player.GetItemEvolution(window_type, slotIndex)
-				evo_names = (
-					("Evrimsiz (+0 Saldiri)", 0xFFA0A0A0),
-					("Yaygin Evrim (+10 Saldiri)", 0xFF7CFC00),
-					("Seyrek Evrim (+30 Saldiri)", 0xFF00BFFF),
-					("Nadir Evrim (+50 Saldiri)", 0xFFBA55D3),
-					("Efsane Evrim (+70 Saldiri)", 0xFFFF8C00),
-					("Essiz Evrim (+100 Saldiri)", 0xFFFFD700),
-				)
-				evo_idx = min(max(0, evo), 5)
-				self.AppendSpace(3)
-				self.AppendTextLine("[Evrim: %d/5] %s" % (evo_idx, evo_names[evo_idx][0]), evo_names[evo_idx][1])
-
 		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0) and getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
 			if itemVnum == 51997:
 				self.AppendSpace(3)
@@ -1016,10 +1000,40 @@ class ItemToolTip(ToolTip):
 	def __SetSpecialItemTitle(self):
 		self.AppendTextLine(item.GetItemName(), self.SPECIAL_TITLE_COLOR)
 
+	def __GetWeaponEvolutionInfo(self, itemVnum):
+		if not getattr(app, "SILAH_EVRIM_SISTEMI", 0):
+			return (0, "", 0, 0)
+		item.SelectItem(itemVnum)
+		if item.GetItemType() != item.ITEM_TYPE_WEAPON:
+			return (0, "", 0, 0)
+		wt = getattr(self, "itemWindowType", player.INVENTORY)
+		si = getattr(self, "itemSlotIndex", -1)
+		if si < 0:
+			return (0, "", 0, 0)
+		evo = min(max(0, player.GetItemEvolution(wt, si)), 5)
+		if evo <= 0:
+			return (0, "", 0, 0)
+		table = (
+			("", 0, 0),
+			("Yaygin", 10, 0xFF33FF59),
+			("Seyrek", 30, 0xFF0DB8FF),
+			("Nadir", 50, 0xFFC240FF),
+			("Efsane", 70, 0xFFFF730D),
+			("Essiz", 100, 0xFFFFD914),
+		)
+		name, bonus, color = table[evo]
+		return (evo, name, bonus, color)
+
 	def __SetItemTitle(self, itemVnum, metinSlot, attrSlot):
 		if self.__IsPolymorphItem(itemVnum):
 			self.__SetPolymorphItemTitle(metinSlot[0])
 		else:
+			evo, evo_name, _, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
+			if evo > 0:
+				item.SelectItem(itemVnum)
+				hex_col = "%06x" % (evo_color & 0xFFFFFF)
+				self.SetTitle("|cff%s%s %s" % (hex_col, evo_name, item.GetItemName()))
+				return
 			if self.__IsAttr(attrSlot):
 				self.__SetSpecialItemTitle()
 				return
@@ -1195,6 +1209,9 @@ class ItemToolTip(ToolTip):
 				self.__AppendMagicAttackInfo()
 
 			self.__AppendAffectInformation()
+			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
+			if evo > 0:
+				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			self.AppendWearableInformation()
@@ -1217,6 +1234,9 @@ class ItemToolTip(ToolTip):
 
 			self.__AppendMagicDefenceInfo()
 			self.__AppendAffectInformation()
+			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
+			if evo > 0:
+				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			self.AppendWearableInformation()
@@ -1234,6 +1254,9 @@ class ItemToolTip(ToolTip):
 		elif item.ITEM_TYPE_RING == itemType:
 			self.__AppendLimitInformation()
 			self.__AppendAffectInformation()
+			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
+			if evo > 0:
+				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			#Planning for the ring socket system has not yet been decided
@@ -1258,6 +1281,9 @@ class ItemToolTip(ToolTip):
 		elif item.ITEM_TYPE_BELT == itemType:
 			self.__AppendLimitInformation()
 			self.__AppendAffectInformation()
+			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
+			if evo > 0:
+				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			self.__AppendAccessoryMetinSlotInfo(metinSlot, constInfo.GET_BELT_MATERIAL_VNUM(itemVnum))
@@ -1266,6 +1292,9 @@ class ItemToolTip(ToolTip):
 		elif 0 != isCostumeItem:
 			self.__AppendLimitInformation()
 			self.__AppendAffectInformation()
+			evo, _, evo_bonus, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
+			if evo > 0:
+				self.AppendTextLine("Evrim Saldiri Degeri +%d" % evo_bonus, evo_color)
 			self.__AppendAttributeInformation(attrSlot)
 
 			self.AppendWearableInformation()
