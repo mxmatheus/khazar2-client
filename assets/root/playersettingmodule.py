@@ -214,6 +214,11 @@ def __InitData():
 
 	# Love Pendant equip effect
 	chrmgr.RegisterCacheEffect(chrmgr.EFFECT_LOVE_PENDANT_EQUIP, "", "d:/ymir work/effect/etc/buff/buff_item4.mse")
+	if getattr(app, "ENABLE_NEW_EFFECT_AMULET", 0):
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_HALLOWEEN_CANDY_EQUIP2, "", "d:/ymir work/effect/etc/buff/buff_item8.mse")
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_CHOCOLATE_AMULET, "", "d:/ymir work/effect/etc/buff/buff_item10.mse")
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_NAZAR_AMULET, "", "d:/ymir work/effect/etc/buff/buff_item13.mse")
+		chrmgr.RegisterCacheEffect(chrmgr.EFFECT_GUARDIANS_AMULET, "", "d:/ymir work/effect/etc/buff/buff_item14.mse")
 
 	chrmgr.RegisterCacheEffect(chrmgr.EFFECT_PENETRATE, "Bip01", "d:/ymir work/effect/hit/gwantong.mse")
 	#chrmgr.RegisterCacheEffect(chrmgr.EFFECT_BLOCK, "", "d:/ymir work/effect/etc/")

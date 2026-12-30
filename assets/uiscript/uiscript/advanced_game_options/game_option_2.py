@@ -32,7 +32,7 @@ window = {
 	"x" : 222,
 	"y" :1,
 	"width" : 371,
-	"height" : 404,
+	"height" : 485,
 	# Dont touch these lines!
 	"children" :
 	(
@@ -336,6 +336,119 @@ window = {
 					"default_image" : IMG_DIR + "radio_unselected.png",
 					"over_image" : IMG_DIR + "radio_unselected.png",
 					"down_image" : IMG_DIR + "radio_selected.png",
+				},
+			),
+		},
+		{
+			"name" : "extra_hide_options_window",
+			"type" : "window",
+			"x" : 0,
+			"y" : NORMAL_OPTION_HEIGHT*2+SMALL_OPTION_HEIGHT*2+SLIDER_OPTION_HEIGHT+10,
+			"width" : 304,
+			"height" : 115,
+			"children" :
+			(
+				{
+					"name" : "extra_hide_title_img",
+					"type" : "expanded_image",
+					"x" : 5,
+					"y" : 0,
+					"image" : IMG_DIR+"option_title.png",
+					"children" :
+					(
+						{
+							"name" : "title_extra_hide",
+							"type" : "text",
+							"x" : TITLE_IMAGE_TEXT_X,
+							"y" : TITLE_IMAGE_TEXT_Y,
+							"text_horizontal_align" : "left",
+							"text" : "Gizleme & Efekt Seçenekleri",
+						},
+					),
+				},
+				{
+					"name" : "extra_always_show_name_btn",
+					"type" : "toggle_button",
+					"x" : OPTION_START_X,
+					"y" : 33,
+					"default_image" : IMG_DIR + "toggle_unselected.png",
+					"over_image" : IMG_DIR + "toggle_unselected.png",
+					"down_image" : IMG_DIR + "toggle_selected.png",
+					"children" :
+					(
+						{
+							"name" : "extra_always_show_name_txt",
+							"type" : "text",
+							"x" : TOGGLE_BUTTON_TEXT_X,
+							"y" : 2,
+							"text_horizontal_align" : "left",
+							"text" : "Her Zaman İsim Göster",
+							"color" : PRIMARY_COLOR,
+						},
+					),
+				},
+				{
+					"name" : "extra_show_salestext_btn",
+					"type" : "toggle_button",
+					"x" : OPTION_START_X,
+					"y" : 55,
+					"default_image" : IMG_DIR + "toggle_unselected.png",
+					"over_image" : IMG_DIR + "toggle_unselected.png",
+					"down_image" : IMG_DIR + "toggle_selected.png",
+					"children" :
+					(
+						{
+							"name" : "extra_show_salestext_txt",
+							"type" : "text",
+							"x" : TOGGLE_BUTTON_TEXT_X,
+							"y" : 2,
+							"text_horizontal_align" : "left",
+							"text" : "Pazar İsimlerini Göster",
+							"color" : PRIMARY_COLOR,
+						},
+					),
+				},
+				{
+					"name" : "extra_buff_effect_btn",
+					"type" : "toggle_button",
+					"x" : OPTION_START_X,
+					"y" : 77,
+					"default_image" : IMG_DIR + "toggle_unselected.png",
+					"over_image" : IMG_DIR + "toggle_unselected.png",
+					"down_image" : IMG_DIR + "toggle_selected.png",
+					"children" :
+					(
+						{
+							"name" : "extra_buff_effect_txt",
+							"type" : "text",
+							"x" : TOGGLE_BUTTON_TEXT_X,
+							"y" : 2,
+							"text_horizontal_align" : "left",
+							"text" : "Buff Efektlerini Göster",
+							"color" : PRIMARY_COLOR,
+						},
+					),
+				},
+				{
+					"name" : "extra_skill_effect_btn",
+					"type" : "toggle_button",
+					"x" : OPTION_START_X,
+					"y" : 99,
+					"default_image" : IMG_DIR + "toggle_unselected.png",
+					"over_image" : IMG_DIR + "toggle_unselected.png",
+					"down_image" : IMG_DIR + "toggle_selected.png",
+					"children" :
+					(
+						{
+							"name" : "extra_skill_effect_txt",
+							"type" : "text",
+							"x" : TOGGLE_BUTTON_TEXT_X,
+							"y" : 2,
+							"text_horizontal_align" : "left",
+							"text" : "Beceri Efektlerini Göster",
+							"color" : PRIMARY_COLOR,
+						},
+					),
 				},
 			),
 		},

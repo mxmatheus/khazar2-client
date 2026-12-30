@@ -386,7 +386,7 @@ Group Particle
         }
         List TextureFiles
         {
-            "D:\Ymir Work\effect\hit\blow_2\14 line.dds"
+            "D:\Ymir Work\pc\warrior\effect\14 line.dds"
         }
     }
 }

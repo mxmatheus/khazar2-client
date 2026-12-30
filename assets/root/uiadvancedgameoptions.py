@@ -814,6 +814,27 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 					self.showDamageButtonList.SetToggleDownEvent(self.__OnClickShowDamage)
 					self.RefreshShowDamage()
 
+					try:
+						self.extraAlwaysShowNameBtn = GetObject("extra_always_show_name_btn")
+						self.extraAlwaysShowNameBtn.SetToggleUpEvent(self.__OnClickExtraAlwaysShowName)
+						self.extraAlwaysShowNameBtn.SetToggleDownEvent(self.__OnClickExtraAlwaysShowName)
+						self.RefreshExtraAlwaysShowName()
+
+						self.extraShowSalesTextBtn = GetObject("extra_show_salestext_btn")
+						self.extraShowSalesTextBtn.SetToggleUpEvent(self.__OnClickExtraShowSalesText)
+						self.extraShowSalesTextBtn.SetToggleDownEvent(self.__OnClickExtraShowSalesText)
+						self.RefreshExtraShowSalesText()
+
+						self.extraBuffEffectBtn = GetObject("extra_buff_effect_btn")
+						self.extraBuffEffectBtn.SetToggleUpEvent(self.__OnClickBLEffect, 0)
+						self.extraBuffEffectBtn.SetToggleDownEvent(self.__OnClickBLEffect, 0)
+						self.extraSkillEffectBtn = GetObject("extra_skill_effect_btn")
+						self.extraSkillEffectBtn.SetToggleUpEvent(self.__OnClickBLEffect, 1)
+						self.extraSkillEffectBtn.SetToggleDownEvent(self.__OnClickBLEffect, 1)
+						self.RefreshBLEffects()
+					except Exception:
+						pass
+
 					self.cameraModeButtonList.append(GetObject("camera_short"))
 					self.cameraModeButtonList[0].SAFE_SetEvent(self.__OnClickCameraMode)
 					self.cameraModeButtonList.append(GetObject("camera_long"))
@@ -1187,6 +1208,41 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 		systemSetting.SetShowDamageFlag(not systemSetting.IsShowDamage())
 		self.RefreshShowDamage()
 	# Show Damage - Mode
+
+	def RefreshExtraAlwaysShowName(self):
+		if systemSetting.IsAlwaysShowName():
+			self.extraAlwaysShowNameBtn.Down()
+		else:
+			self.extraAlwaysShowNameBtn.SetUp()
+	def __OnClickExtraAlwaysShowName(self):
+		systemSetting.SetAlwaysShowNameFlag(not systemSetting.IsAlwaysShowName())
+		self.RefreshExtraAlwaysShowName()
+
+	def RefreshExtraShowSalesText(self):
+		if systemSetting.IsShowSalesText():
+			self.extraShowSalesTextBtn.Down()
+		else:
+			self.extraShowSalesTextBtn.SetUp()
+	def __OnClickExtraShowSalesText(self):
+		systemSetting.SetShowSalesTextFlag(not systemSetting.IsShowSalesText())
+		self.RefreshExtraShowSalesText()
+
+	def RefreshBLEffects(self):
+		if not hasattr(systemSetting, "GetBLEffectOption"):
+			return
+		if systemSetting.GetBLEffectOption(0):
+			self.extraBuffEffectBtn.Down()
+		else:
+			self.extraBuffEffectBtn.SetUp()
+		if systemSetting.GetBLEffectOption(1):
+			self.extraSkillEffectBtn.Down()
+		else:
+			self.extraSkillEffectBtn.SetUp()
+	def __OnClickBLEffect(self, idx):
+		if not hasattr(systemSetting, "GetBLEffectOption"):
+			return
+		systemSetting.SetBLEffectOption(idx, not systemSetting.GetBLEffectOption(idx))
+		self.RefreshBLEffects()
 
 	# Sales Text - Mode
 	def __OnClickSalesText(self):
