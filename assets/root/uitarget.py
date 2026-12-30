@@ -758,6 +758,31 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.Close()
 			return True
 
+if getattr(app, "ENABLE_ELEMENTAL_TARGET", 0):
+	ELEMENTAL_PATH = "d:/ymir work/ui/game/12zi/element/{}.sub"
+
+	SUB_RACE_FLAG_TO_FILENAME = {
+		nonplayer.RACE_FLAG_ATT_ELEC:	ELEMENTAL_PATH.format("elect"),
+		nonplayer.RACE_FLAG_ATT_FIRE:	ELEMENTAL_PATH.format("fire"),
+		nonplayer.RACE_FLAG_ATT_ICE:	ELEMENTAL_PATH.format("ice"),
+		nonplayer.RACE_FLAG_ATT_WIND:	ELEMENTAL_PATH.format("wind"),
+		nonplayer.RACE_FLAG_ATT_EARTH:	ELEMENTAL_PATH.format("earth"),
+		nonplayer.RACE_FLAG_ATT_DARK:	ELEMENTAL_PATH.format("dark"),
+	}
+
+	def _HAS_ELEMENT_FLAG(value, flag):
+		return (value & flag) == flag
+
+	def GetElementalFilename(mobVnum):
+		if not mobVnum or mobVnum < 0:
+			return ""
+
+		dwRaceFlag = nonplayer.GetMonsterRaceFlag(mobVnum)
+		for k, v in SUB_RACE_FLAG_TO_FILENAME.items():
+			if _HAS_ELEMENT_FLAG(dwRaceFlag, k):
+				return v
+		return ""
+
 class TargetBoard(ui.ThinBoard):
 
 	# Locale-independent button identifiers (never use translated strings as dict keys)
@@ -829,6 +854,12 @@ class TargetBoard(ui.ThinBoard):
 		hpGauge.SetParent(self)
 		hpGauge.MakeGauge(130, "red")
 		hpGauge.Hide()
+
+		if getattr(app, "ENABLE_ELEMENTAL_TARGET", 0):
+			elementImage = ui.ImageBox()
+			elementImage.SetParent(self)
+			elementImage.Hide()
+			self.elementImage = elementImage
 
 		closeButton = ui.Button()
 		closeButton.SetParent(self)
@@ -938,6 +969,8 @@ class TargetBoard(ui.ThinBoard):
 		self.buttonDict = None
 		self.name = None
 		self.hpGauge = None
+		if getattr(app, "ENABLE_ELEMENTAL_TARGET", 0):
+			self.elementImage = None
 		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.target_details_button = None
 			if getattr(self, "target_details_thinboard", None):
@@ -1049,6 +1082,8 @@ class TargetBoard(ui.ThinBoard):
 		self.name.SetHorizontalAlignCenter()
 		self.name.SetWindowHorizontalAlignCenter()
 		self.hpGauge.Hide()
+		if getattr(app, "ENABLE_ELEMENTAL_TARGET", 0) and getattr(self, "elementImage", None):
+			self.elementImage.Hide()
 		if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.target_details_button.Hide()
 			if getattr(self, "target_details_thinboard", None):
@@ -1058,8 +1093,24 @@ class TargetBoard(ui.ThinBoard):
 	def SetTargetVID(self, vid):
 		self.vid = vid
 
+	if getattr(app, "ENABLE_ELEMENTAL_TARGET", 0):
+		def SetRaceElement(self, vid):
+			if not getattr(self, "elementImage", None):
+				return
+			mobVnum = nonplayer.GetVnumByVID(vid)
+			imagePath = GetElementalFilename(mobVnum)
+			if imagePath:
+				self.elementImage.LoadImage(imagePath)
+				self.elementImage.SetPosition(-self.elementImage.GetWidth(), 0)
+				self.elementImage.Show()
+			else:
+				self.elementImage.Hide()
+
 	def SetEnemyVID(self, vid):
 		self.SetTargetVID(vid)
+
+		if getattr(app, "ENABLE_ELEMENTAL_TARGET", 0):
+			self.SetRaceElement(vid)
 
 		name = chr.GetNameByVID(vid)
 		level = nonplayer.GetLevelByVID(vid)

@@ -2704,3 +2704,7 @@
 51998	Çevrimdışı Pazar Anahtarı	Çevrimdışı pazarındaki kilitli bir yuvayı açar. CTRL + Sağ Tık ile aynı anda 10 adet kullanılabilir.
 51999	Ticaret Camı (Premium)	Ticaret Camı'nda fiyata göre sıralama ve uzaktan satın alma özelliğini etkinleştirir.
 52000	Pazar Dekorasyon Paketi	Çevrimdışı pazarının görünümünü 15 gün boyunca özel bir tasarımla değiştirmeni sağlar.
+
+11113	Cila Fırçası	Silahını güçlendirmen için gereken başarı oranına bonus verir.|%15 Ekstra şans
+11114	Premium Cila Fırçası	Silahını güçlendirmen için gereken başarı oranına bonus verir.|%30 Ekstra şans
+11115	Evrim Parşömeni	Silahını evrimleştirme penceresini açar.

@@ -65,9 +65,11 @@ _extra_unique_slots = []
 if hasattr(item, "EQUIPMENT_UNIQUE3"):
 	_extra_unique_slots.append({"index":item.EQUIPMENT_UNIQUE3, "x":0, "y":0, "width":32, "height":32})
 if hasattr(item, "EQUIPMENT_UNIQUE4"):
-	_extra_unique_slots.append({"index":item.EQUIPMENT_UNIQUE4, "x":42, "y":0, "width":32, "height":32})
+	_extra_unique_slots.append({"index":item.EQUIPMENT_UNIQUE4, "x":35, "y":0, "width":32, "height":32})
 if hasattr(item, "EQUIPMENT_UNIQUE5"):
-	_extra_unique_slots.append({"index":item.EQUIPMENT_UNIQUE5, "x":84, "y":0, "width":32, "height":32})
+	_extra_unique_slots.append({"index":item.EQUIPMENT_UNIQUE5, "x":70, "y":0, "width":32, "height":32})
+if getattr(app, "ENABLE_MOUNT_COSTUME_SYSTEM", 0) and hasattr(item, "COSTUME_SLOT_MOUNT"):
+	_extra_unique_slots.append({"index":item.COSTUME_SLOT_MOUNT, "x":35, "y":37, "width":32, "height":32})
 
 window = {
 	"name" : "CostumeWindow",
@@ -78,7 +80,7 @@ window = {
 	"style" : ("movable", "float",),
 
 	"width" : 140,
-	"height" : 228,
+	"height" : 266,
 
 	"children" :
 	(
@@ -91,7 +93,7 @@ window = {
 			"y" : 0,
 
 			"width" : 140,
-			"height" : 228,
+			"height" : 266,
 			
 			"children" :
 			(
@@ -131,11 +133,11 @@ window = {
 					"name" : "ExtraUniqueSlot",
 					"type" : "slot",
 
-					"x" : 12,
-					"y" : 186,
+					"x" : 19,
+					"y" : 178,
 
-					"width" : 116,
-					"height" : 32,
+					"width" : 102,
+					"height" : 70,
 
 					"image" : "d:/ymir work/ui/public/slot_base.sub",
 

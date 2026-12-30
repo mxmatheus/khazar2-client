@@ -953,3 +953,7 @@ POINT_ATTBONUS_ASSASSIN	Strong against Ninjas +%%%d
 POINT_ATTBONUS_SURA	Strong against Sura +%%%d
 POINT_ATTBONUS_SHAMAN	Strong against Shamans +%%%d
 POINT_MAGIC_DEF_GRADE	Magic Defense +%d
+
+QUICKSLOT_EXPAND_BUTTON_TOOLTIP	Expand: See all skills and items in quick slots (4x8)
+QUICKSLOT_SHRINK_BUTTON_TOOLTIP	Collapse: See only one quick slot bar (1x8)
+QUICKSLOT_SWITCH_BUTTON_DESC_0	Changes the selected quick slot bar (%s)

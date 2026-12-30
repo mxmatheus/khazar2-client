@@ -158,6 +158,8 @@ class CostumeWindow(ui.ScriptWindow):
 				if hasattr(item, attrName):
 					slotNumber = getattr(item, attrName)
 					self.wndExtraUnique.SetItemSlot(slotNumber, getItemVNum(slotNumber), 0)
+			if getattr(app, "ENABLE_MOUNT_COSTUME_SYSTEM", 0) and hasattr(item, "COSTUME_SLOT_MOUNT"):
+				self.wndExtraUnique.SetItemSlot(item.COSTUME_SLOT_MOUNT, getItemVNum(item.COSTUME_SLOT_MOUNT), 0)
 			self.wndExtraUnique.RefreshSlot()
 
 		self.RefreshVisibleCostume()

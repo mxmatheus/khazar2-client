@@ -48,6 +48,8 @@ import localeInfo
 
 import playerSettingModule
 import interfaceModule
+if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+	import quickslotState
 
 import musicInfo
 import debugInfo
@@ -72,6 +74,8 @@ class GameWindow(ui.ScriptWindow):
 		self.SetWindowName("game")
 		net.SetPhaseWindow(net.PHASE_WINDOW_GAME, self)
 		player.SetGameWindow(self)
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			quickslotState.Activate(0)
 
 		self.quickSlotPageIndex = 0
 		self.lastPKModeSendedTime = 0
@@ -139,7 +143,15 @@ class GameWindow(ui.ScriptWindow):
 		if getattr(app, "ENABLE_DS_GRADE_MYTH", 0) and self.interface:
 			self.interface.DragonSoulGiveQuilification()
 
-		self.quickSlotPageIndex = 0
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			characterSlot = self.stream.GetCharacterSlot()
+			characterID = net.GetAccountCharacterSlotDataInteger(characterSlot, net.ACCOUNT_CHARACTER_SLOT_ID)
+			quickslotState.Activate(characterID)
+			self.quickSlotPageIndex = quickslotState.GetPage()
+			self.interface.SetQuickPageEvent(ui.__mem_func__(self.__SelectQuickPage))
+			self.interface.ApplyQuickSlotState()
+		else:
+			self.quickSlotPageIndex = 0
 		self.PickingCharacterIndex = -1
 		self.PickingItemIndex = -1
 		self.consoleEnable = False
@@ -568,6 +580,9 @@ class GameWindow(ui.ScriptWindow):
 	def __SelectQuickPage(self, pageIndex):
 		self.quickSlotPageIndex = pageIndex
 		player.SetQuickPage(pageIndex)
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.quickSlotPageIndex = player.GetQuickPage()
+			quickslotState.SetPage(self.quickSlotPageIndex)
 
 	def ToggleDebugInfo(self):
 		self.isShowDebugInfo = not self.isShowDebugInfo
@@ -2080,11 +2095,36 @@ class GameWindow(ui.ScriptWindow):
 			if getattr(app, "ENABLE_WEAPON_COSTUME_SYSTEM", 0):
 				serverCommandList["SetWeaponCostumeHidden"] = self.SetWeaponCostumeHidden
 
+		if getattr(app, "SILAH_EVRIM_SISTEMI", 0):
+			serverCommandList["OpenRarityRefine"] = self.__OpenRarityRefine
+			serverCommandList["RarityRefine_NeedItem"] = self.__RarityRefineNeedItem
+			serverCommandList["RarityRefine_Success"] = self.__RarityRefineSuccess
+			serverCommandList["RarityRefine_Fail"] = self.__RarityRefineFail
+
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in list(serverCommandList.items()):
 			self.serverCommander.SAFE_RegisterCallBack(
 				serverCommandItem[0], serverCommandItem[1]
 			)
+
+	if getattr(app, "SILAH_EVRIM_SISTEMI", 0):
+		def __OpenRarityRefine(self):
+			if not getattr(self, "wndRarityRefine", None):
+				import uirarityrefine
+				self.wndRarityRefine = uirarityrefine.RefineRarityWindow()
+			self.wndRarityRefine.Open()
+
+		def __RarityRefineNeedItem(self, idx):
+			if getattr(self, "wndRarityRefine", None):
+				self.wndRarityRefine.OnNeedItem(int(idx))
+
+		def __RarityRefineSuccess(self):
+			if getattr(self, "wndRarityRefine", None):
+				self.wndRarityRefine.OnSuccess()
+
+		def __RarityRefineFail(self):
+			if getattr(self, "wndRarityRefine", None):
+				self.wndRarityRefine.OnFail()
 
 	def __SkillBookProgress(self, skillIndex, remaining):
 		message = getattr(localeInfo, "SKILL_BOOK_PROGRESS", "%d more successful readings needed.")

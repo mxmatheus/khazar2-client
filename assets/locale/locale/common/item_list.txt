@@ -6720,3 +6720,7 @@
 51998	ETC	icon/item/51998.tga
 51999	ETC	icon/item/51999.tga
 52000	ETC	icon/item/52000.tga
+
+11113	ETC	icon/item/11113.tga
+11114	ETC	icon/item/11114.tga
+11115	ETC	icon/item/11115.tga

@@ -9,6 +9,9 @@ import constInfo
 import mouseModule
 import uiScriptLocale
 import app
+if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+	from _weakref import proxy
+	import quickslotState
 
 MOUSE_SETTINGS = [0, 0]
 
@@ -194,7 +197,10 @@ class ExpandedTaskBar(ui.ScriptWindow):
 	BUTTON_OFFLINESHOP = 3
 	BUTTON_AUTOSHOUT = 4
 	def __init__(self):
-		ui.Window.__init__(self)
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			ui.ScriptWindow.__init__(self, "TOP_MOST")
+		else:
+			ui.Window.__init__(self)
 		self.SetWindowName("ExpandedTaskBar")
 	
 	def LoadWindow(self):
@@ -226,17 +232,34 @@ class ExpandedTaskBar(ui.ScriptWindow):
 				self.toggleButtonDict[btnId].SetParent(self)
 			except:
 				pass
-	
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.AdjustPositionByExpansion(quickslotState.IsExpanded())
+
+	if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+		def AdjustPositionByExpansion(self, expanded):
+			y = wndMgr.GetScreenHeight() - 74
+			if expanded:
+				y -= 121
+			self.SetPosition(wndMgr.GetScreenWidth() // 2 - 5, y)
+
 	def SetTop(self):
 		super(ExpandedTaskBar, self).SetTop()	
 		for button in list(self.toggleButtonDict.values()):
 			button.SetTop()
 	
 	def Show(self):
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.AdjustPositionByExpansion(quickslotState.IsExpanded())
 		ui.ScriptWindow.Show(self)
 	
 	def Close(self):
 		self.Hide()
+
+	if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+		def Destroy(self):
+			self.ClearDictionary()
+			self.toggleButtonDict = {}
+			self.expandedTaskBarBoard = None
 	
 	def SetToolTipText(self, eButton, text):
 		self.toggleButtonDict[eButton].SetToolTipText(text)
@@ -403,6 +426,13 @@ class TaskBar(ui.ScriptWindow):
 
 	def __init__(self):
 		#print "NEW TASKBAR  ----------------------------------------------------------------------------"
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.quickPageEvent = None
+			self.expandedQuickSlotToggleEvent = None
+			self.expandedQuickSlot = None
+			self.expandedRows = []
+			self.expandedSwitchButtons = []
+			self.expandedSwitchTooltips = [None] * 4
 
 		ui.ScriptWindow.__init__(self, "TOP_MOST")
 
@@ -502,9 +532,14 @@ class TaskBar(ui.ScriptWindow):
 
 		self.GetChild("QuickPageUpButton").SetEvent(ui.__mem_func__(self.__OnClickQuickPageUpButton))
 		self.GetChild("QuickPageDownButton").SetEvent(ui.__mem_func__(self.__OnClickQuickPageDownButton))
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.__LoadExpandedQuickSlot(pyScrLoader)
 
 		mouseLeftButtonModeButton = self.GetChild("LeftMouseButton")
 		mouseRightButtonModeButton = self.GetChild("RightMouseButton")
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			leftX, leftY = mouseLeftButtonModeButton.GetLocalPosition()
+			mouseLeftButtonModeButton.SetPosition(leftX - 10, leftY)
 		mouseLeftButtonModeButton.SetEvent(ui.__mem_func__(self.ToggleLeftMouseButtonModeWindow))		
 		mouseRightButtonModeButton.SetEvent(ui.__mem_func__(self.ToggleRightMouseButtonModeWindow))
 		self.curMouseModeButton = [ mouseLeftButtonModeButton, mouseRightButtonModeButton ]
@@ -573,6 +608,96 @@ class TaskBar(ui.ScriptWindow):
 		self.RefreshStatus()
 		self.RefreshQuickSlot()
 
+	if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+		def SetQuickPageEvent(self, event):
+			self.quickPageEvent = event
+
+		def SetExpandedQuickSlotToggleEvent(self, event):
+			self.expandedQuickSlotToggleEvent = event
+
+		def __ChangeQuickPage(self, page):
+			if self.quickPageEvent:
+				self.quickPageEvent(page)
+			else:
+				player.SetQuickPage(page)
+
+		def __LoadExpandedQuickSlot(self, loader):
+			self.expandQuickSlotButton = ui.Button()
+			self.expandQuickSlotButton.SetParent(self)
+			self.expandQuickSlotButton.SetPosition(wndMgr.GetScreenWidth() // 2 - 104, 3)
+			path = "d:/ymir work/ui/game/taskbar/expanded_quickslot_show_button_"
+			self.expandQuickSlotButton.SetUpVisual(path + "default.sub")
+			self.expandQuickSlotButton.SetOverVisual(path + "over.sub")
+			self.expandQuickSlotButton.SetDownVisual(path + "down.sub")
+			self.expandQuickSlotButton.SetToolTipText(getattr(localeInfo, "QUICKSLOT_EXPAND_BUTTON_TOOLTIP", "4x8 Hizli Slotlari Ac"))
+			self.expandQuickSlotButton.SetEvent(ui.__mem_func__(self.ToggleExpandedQuickSlot))
+			self.expandQuickSlotButton.Show()
+			self.expandedQuickSlot = ui.ScriptWindow("TOP_MOST")
+			loader.LoadScriptFile(self.expandedQuickSlot, "UIScript/expandedquickslot.py")
+			self.expandedQuickSlot.SetPosition(wndMgr.GetScreenWidth() // 2 - 113, wndMgr.GetScreenHeight() - 159)
+			taskBar = proxy(self)
+			for page in range(4):
+				row = self.expandedQuickSlot.GetChild("quickslot_%d" % page)
+				button = self.expandedQuickSlot.GetChild("switch_button_%d" % page)
+				button.SetEvent(lambda page=page: taskBar.__ChangeQuickPage(page))
+				button.SetOverEvent(lambda page=page: taskBar.__RefreshQuickPageTooltip(page))
+				self.expandedSwitchButtons.append(button)
+				slots = (
+					self.expandedQuickSlot.GetChild("expanded_quickslot_line_left_%d" % page),
+					self.expandedQuickSlot.GetChild("expanded_quickslot_line_right_%d" % page),
+				)
+				for slot in slots:
+					slot.SetSlotStyle(wndMgr.SLOT_STYLE_NONE)
+					slot.SetSelectEmptySlotEvent(lambda index, page=page: taskBar.__SelectEmptyExpandedSlot(page, index))
+					slot.SetSelectItemSlotEvent(lambda index, page=page: taskBar.__SelectExpandedSlot(page, index))
+					slot.SetUnselectItemSlotEvent(lambda index, page=page: taskBar.__UnselectExpandedSlot(page, index))
+					slot.SetOverInItemEvent(lambda index, page=page: taskBar.OverInGlobalItem(page * 8 + index))
+					slot.SetOverOutItemEvent(ui.__mem_func__(self.OverOutItem))
+				self.expandedRows.append((row, slots))
+			for page in range(4):
+				self.__RefreshQuickPageTooltip(page)
+			self.expandedQuickSlot.Hide()
+
+		def __RefreshQuickPageTooltip(self, page):
+			shortcut = "SHIFT + %d" % (page + 1)
+			fmt = getattr(localeInfo, "QUICKSLOT_SWITCH_BUTTON_DESC_0", "Secili hizli slot cubugunu degistirir (%s)")
+			text = fmt % shortcut
+			if self.expandedSwitchTooltips[page] != text:
+				self.expandedSwitchButtons[page].SetToolTipText(text)
+				self.expandedSwitchTooltips[page] = text
+
+		def ApplyQuickSlotState(self):
+			path = "d:/ymir work/ui/game/taskbar/expanded_quickslot_"
+			if quickslotState.IsExpanded():
+				self.expandQuickSlotButton.SetUpVisual(path + "hide_button_default.sub")
+				self.expandQuickSlotButton.SetOverVisual(path + "hide_button_over.sub")
+				self.expandQuickSlotButton.SetDownVisual(path + "hide_button_down.sub")
+				self.expandQuickSlotButton.SetToolTipText(getattr(localeInfo, "QUICKSLOT_SHRINK_BUTTON_TOOLTIP", "Hizli Slotlari Kapat"))
+				self.expandedQuickSlot.Show()
+			else:
+				self.expandQuickSlotButton.SetUpVisual(path + "show_button_default.sub")
+				self.expandQuickSlotButton.SetOverVisual(path + "show_button_over.sub")
+				self.expandQuickSlotButton.SetDownVisual(path + "show_button_down.sub")
+				self.expandQuickSlotButton.SetToolTipText(getattr(localeInfo, "QUICKSLOT_EXPAND_BUTTON_TOOLTIP", "4x8 Hizli Slotlari Ac"))
+				self.expandedQuickSlot.Hide()
+			self.RefreshQuickSlot()
+			if self.expandedQuickSlotToggleEvent:
+				self.expandedQuickSlotToggleEvent(quickslotState.IsExpanded())
+
+		def ToggleExpandedQuickSlot(self):
+			quickslotState.SetExpanded(not quickslotState.IsExpanded())
+			self.ApplyQuickSlotState()
+
+		def Show(self):
+			ui.ScriptWindow.Show(self)
+			if self.expandedQuickSlot and quickslotState.IsExpanded():
+				self.expandedQuickSlot.Show()
+
+		def Hide(self):
+			if self.expandedQuickSlot:
+				self.expandedQuickSlot.Hide()
+			ui.ScriptWindow.Hide(self)
+
 	def __RampageGauge_OverIn(self):
 		print("rampage_over_in")
 		self.rampageGauge2.Show()
@@ -617,6 +742,16 @@ class TaskBar(ui.ScriptWindow):
 	def Destroy(self):		
 		SaveMouseButtonSettings()
 
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0) and self.expandedQuickSlot:
+			self.expandedQuickSlot.Hide()
+			self.expandedQuickSlot.ClearDictionary()
+			self.expandedQuickSlot = None
+			self.expandedRows = []
+			self.expandedSwitchButtons = []
+			self.expandedSwitchTooltips = []
+			self.quickPageEvent = None
+			self.expandedQuickSlotToggleEvent = None
+
 		self.ClearDictionary()
 		self.mouseModeButtonList[0].ClearDictionary()
 		self.mouseModeButtonList[1].ClearDictionary()
@@ -652,10 +787,16 @@ class TaskBar(ui.ScriptWindow):
 		self.mouseImage = None
 
 	def __OnClickQuickPageUpButton(self):
-		player.SetQuickPage(player.GetQuickPage()-1)
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.__ChangeQuickPage((player.GetQuickPage() - 1) % 4)
+		else:
+			player.SetQuickPage(player.GetQuickPage()-1)
 
 	def __OnClickQuickPageDownButton(self):
-		player.SetQuickPage(player.GetQuickPage()+1)
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.__ChangeQuickPage((player.GetQuickPage() + 1) % 4)
+		else:
+			player.SetQuickPage(player.GetQuickPage()+1)
 
 	def SetToggleButtonEvent(self, eButton, kEventFunc):
 		self.toggleButtonDict[eButton].SetEvent(kEventFunc)
@@ -871,6 +1012,70 @@ class TaskBar(ui.ScriptWindow):
 
 			slot.RefreshSlot()
 			startNumber += 4
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.__RefreshExpandedQuickSlot()
+
+	if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+		def __RefreshQuickSlotCell(self, slot, index, Type, Position):
+			if player.SLOT_TYPE_NONE == Type:
+				slot.ClearSlot(index)
+				return
+
+			if player.SLOT_TYPE_INVENTORY == Type:
+				itemIndex = player.GetItemIndex(Position)
+				itemCount = player.GetItemCount(Position)
+				if itemCount <= 1:
+					itemCount = 0
+				if constInfo.IS_AUTO_POTION(itemIndex):
+					metinSocket = [player.GetItemMetinSocket(Position, j) for j in range(player.METIN_SOCKET_MAX_NUM)]
+					if int(metinSocket[0]):
+						slot.ActivateSlot(index)
+					else:
+						slot.DeactivateSlot(index)
+				slot.SetItemSlot(index, itemIndex, itemCount)
+
+			elif player.SLOT_TYPE_SKILL == Type:
+				skillIndex = player.GetSkillIndex(Position)
+				if not skillIndex:
+					slot.ClearSlot(index)
+					return
+				if skill.SKILL_TYPE_GUILD == skill.GetSkillType(skillIndex):
+					import guild
+					skillGrade = 0
+					skillLevel = guild.GetSkillLevel(Position)
+				else:
+					skillGrade = player.GetSkillGrade(Position)
+					skillLevel = player.GetSkillLevel(Position)
+				slot.SetSkillSlotNew(index, skillIndex, skillGrade, skillLevel)
+				slot.SetSlotCountNew(index, skillGrade, skillLevel)
+				slot.SetCoverButton(index)
+				if player.IsSkillCoolTime(Position):
+					(coolTime, elapsedTime) = player.GetSkillCoolTime(Position)
+					slot.SetSlotCoolTime(index, coolTime, elapsedTime)
+				if player.IsSkillActive(Position):
+					slot.ActivateSlot(index)
+
+			elif player.SLOT_TYPE_EMOTION == Type:
+				slot.SetEmotionSlot(index, Position)
+				slot.SetCoverButton(index)
+				slot.SetSlotCount(index, 0)
+
+		def __RefreshExpandedQuickSlot(self):
+			if not self.expandedQuickSlot or not quickslotState.IsExpanded():
+				return
+			currentPage = player.GetQuickPage()
+			if currentPage:
+				self.expandedRows[0][0].SetPosition(9, 125 - 39 * currentPage)
+			for page, (row, slots) in enumerate(self.expandedRows):
+				if page == currentPage:
+					row.Hide()
+					continue
+				row.Show()
+				for side, slot in enumerate(slots):
+					for index in range(side * 4, side * 4 + 4):
+						(Type, Position) = player.GetGlobalQuickSlot(page * 8 + index)
+						self.__RefreshQuickSlotCell(slot, index, Type, Position)
+					slot.RefreshSlot()
 
 	def canAddQuickSlot(self, Type, slotNumber):
 
@@ -914,6 +1119,40 @@ class TaskBar(ui.ScriptWindow):
 		mouseModule.mouseController.DeattachObject()
 		self.RefreshQuickSlot()
 
+	if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+		def __AddExpandedQuickSlot(self, page, index):
+			if not 0 <= page < 4 or not 0 <= index < 8:
+				return
+			globalIndex = page * 8 + index
+			attachedType = mouseModule.mouseController.GetAttachedType()
+			attachedSlot = mouseModule.mouseController.GetAttachedSlotNumber()
+			attachedItem = mouseModule.mouseController.GetAttachedItemIndex()
+			if attachedType == player.SLOT_TYPE_QUICK_SLOT:
+				player.RequestMoveGlobalQuickSlot(attachedSlot, globalIndex)
+			elif attachedType == player.SLOT_TYPE_EMOTION:
+				player.RequestAddGlobalQuickSlot(globalIndex, attachedType, attachedItem)
+			elif self.canAddQuickSlot(attachedType, attachedSlot):
+				player.RequestAddGlobalQuickSlot(globalIndex, attachedType, attachedSlot)
+			mouseModule.mouseController.DeattachObject()
+			self.RefreshQuickSlot()
+
+		def __SelectEmptyExpandedSlot(self, page, index):
+			if mouseModule.mouseController.isAttached():
+				self.__AddExpandedQuickSlot(page, index)
+
+		def __SelectExpandedSlot(self, page, index):
+			if mouseModule.mouseController.isAttached():
+				self.__AddExpandedQuickSlot(page, index)
+			else:
+				globalIndex = page * 8 + index
+				mouseModule.mouseController.AttachObject(self, player.SLOT_TYPE_QUICK_SLOT, globalIndex, globalIndex)
+
+		def __UnselectExpandedSlot(self, page, index):
+			if mouseModule.mouseController.isAttached():
+				mouseModule.mouseController.DeattachObject()
+			else:
+				player.RequestUseGlobalQuickSlot(page * 8 + index)
+
 	def SelectEmptyQuickSlot(self, slotIndex):
 
 		if True == mouseModule.mouseController.isAttached():
@@ -940,6 +1179,8 @@ class TaskBar(ui.ScriptWindow):
 
 
 	def OnUseSkill(self, usedSlotIndex, coolTime):
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.__UpdateExpandedSkill(usedSlotIndex, 'cool', coolTime)
 
 		QUICK_SLOT_SLOT_COUNT = 4
 		slotIndex = 0
@@ -963,6 +1204,8 @@ class TaskBar(ui.ScriptWindow):
 				slotIndex += 1
 
 	def OnActivateSkill(self, usedSlotIndex):
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.__UpdateExpandedSkill(usedSlotIndex, 'activate')
 		slotIndex = 0
 
 		## Current Skill Button
@@ -984,6 +1227,8 @@ class TaskBar(ui.ScriptWindow):
 				slotIndex += 1
 
 	def OnDeactivateSkill(self, usedSlotIndex):
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.__UpdateExpandedSkill(usedSlotIndex, 'deactivate')
 		slotIndex = 0
 
 		## Current Skill Button
@@ -1004,8 +1249,30 @@ class TaskBar(ui.ScriptWindow):
 
 				slotIndex += 1
 
+	if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+		def __UpdateExpandedSkill(self, skillPosition, action, coolTime=0):
+			if not quickslotState.IsExpanded():
+				return
+			for page, (row, slots) in enumerate(self.expandedRows):
+				if page == player.GetQuickPage():
+					continue
+				for side, slot in enumerate(slots):
+					for index in range(side * 4, side * 4 + 4):
+						(Type, Position) = player.GetGlobalQuickSlot(page * 8 + index)
+						if Type != player.SLOT_TYPE_SKILL or Position != skillPosition:
+							continue
+						if action == 'cool':
+							slot.SetSlotCoolTime(index, coolTime)
+						elif action == 'activate':
+							slot.ActivateSlot(index)
+						else:
+							slot.DeactivateSlot(index)
+
 	## ToolTip
 	def OverInItem(self, slotNumber):
+		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+			self.OverInGlobalItem(player.LocalQuickSlotIndexToGlobalQuickSlotIndex(slotNumber))
+			return
 		if mouseModule.mouseController.isAttached():
 			return
 
@@ -1031,6 +1298,27 @@ class TaskBar(ui.ScriptWindow):
 
 			self.tooltipSkill.SetSkillNew(Position, skillIndex, skillGrade, skillLevel)
 			self.tooltipItem.HideToolTip()
+
+	if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+		def OverInGlobalItem(self, globalIndex):
+			if mouseModule.mouseController.isAttached():
+				return
+
+			(Type, Position) = player.GetGlobalQuickSlot(globalIndex)
+			if player.SLOT_TYPE_INVENTORY == Type:
+				self.tooltipItem.SetInventoryItem(Position)
+				self.tooltipSkill.HideToolTip()
+			elif player.SLOT_TYPE_SKILL == Type:
+				skillIndex = player.GetSkillIndex(Position)
+				if skill.SKILL_TYPE_GUILD == skill.GetSkillType(skillIndex):
+					import guild
+					skillGrade = 0
+					skillLevel = guild.GetSkillLevel(Position)
+				else:
+					skillGrade = player.GetSkillGrade(Position)
+					skillLevel = player.GetSkillLevel(Position)
+				self.tooltipSkill.SetSkillNew(Position, skillIndex, skillGrade, skillLevel)
+				self.tooltipItem.HideToolTip()
 
 	def OverOutItem(self):
 		if 0 != self.tooltipItem:

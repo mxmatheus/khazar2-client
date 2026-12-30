@@ -739,6 +739,22 @@ class ItemToolTip(ToolTip):
 		self.itemSlotIndex = slotIndex
 		self.AddItemData(itemVnum, metinSlot, attrSlot, preview = 1)
 
+		if getattr(app, "SILAH_EVRIM_SISTEMI", 0):
+			item.SelectItem(itemVnum)
+			if item.GetItemType() == item.ITEM_TYPE_WEAPON:
+				evo = player.GetItemEvolution(window_type, slotIndex)
+				evo_names = (
+					("Evrimsiz (+0 Saldiri)", 0xFFA0A0A0),
+					("Yaygin Evrim (+10 Saldiri)", 0xFF7CFC00),
+					("Seyrek Evrim (+30 Saldiri)", 0xFF00BFFF),
+					("Nadir Evrim (+50 Saldiri)", 0xFFBA55D3),
+					("Efsane Evrim (+70 Saldiri)", 0xFFFF8C00),
+					("Essiz Evrim (+100 Saldiri)", 0xFFFFD700),
+				)
+				evo_idx = min(max(0, evo), 5)
+				self.AppendSpace(3)
+				self.AppendTextLine("[Evrim: %d/5] %s" % (evo_idx, evo_names[evo_idx][0]), evo_names[evo_idx][1])
+
 		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0) and getattr(app, "EXTEND_IKASHOP_ULTIMATE", 0):
 			if itemVnum == 51997:
 				self.AppendSpace(3)

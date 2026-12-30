@@ -159,6 +159,8 @@ class Interface(object):
 			self.wndExpandedTaskBar = uiTaskBar.ExpandedTaskBar()
 			self.wndExpandedTaskBar.LoadWindow()
 			self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_DRAGON_SOUL, ui.__mem_func__(self.ToggleDragonSoulWindow))
+			if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+				self.wndTaskBar.SetExpandedQuickSlotToggleEvent(ui.__mem_func__(self.wndExpandedTaskBar.AdjustPositionByExpansion))
 			if uiTaskBar.ExpandedTaskBar.BUTTON_SWITCHBOT in self.wndExpandedTaskBar.toggleButtonDict:
 				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_SWITCHBOT, ui.__mem_func__(self.ToggleSwitchbotWindow))
 			if uiTaskBar.ExpandedTaskBar.BUTTON_BIOLOGIST in self.wndExpandedTaskBar.toggleButtonDict and getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
@@ -674,6 +676,13 @@ class Interface(object):
 			self.wndExtendedInventory.RefreshItemSlot()
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.RefreshItemSlot()
+
+	if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
+		def SetQuickPageEvent(self, event):
+			self.wndTaskBar.SetQuickPageEvent(event)
+
+		def ApplyQuickSlotState(self):
+			self.wndTaskBar.ApplyQuickSlotState()
 
 	def SetInventoryPageKilit(self):
 		if getattr(self, "wndInventory", None) and hasattr(self.wndInventory, "RefreshInventoryLock"):
