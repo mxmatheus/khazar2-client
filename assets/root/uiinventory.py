@@ -1,10 +1,10 @@
 import ui
-if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
-	import ikashop
 import player
 import mouseModule
 import net
 import app
+if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
+	import ikashop
 import snd
 import item
 import player
