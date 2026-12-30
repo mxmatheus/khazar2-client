@@ -626,6 +626,7 @@ class AffectShower(ui.Window):
 		550 : ("TOOLTIP_APPLY_CRITICAL_PCT", "icon/item/71044.tga"),
 		551 : ("TOOLTIP_APPLY_PENETRATE_PCT", "icon/item/71045.tga"),
 		552 : ("TOOLTIP_AZRAEL_SET", "icon/item/ch2026_05_costume_m.tga"),
+		553 : ("TOOLTIP_AZRAEL_SET_FULL", "icon/item/71225.tga"),
 		chr.AFFECT_POISON : ("SKILL_TOXICDIE", "d:/ymir work/ui/skill/common/affect/poison.sub"),
 		chr.AFFECT_SLOW : ("SKILL_SLOW", "d:/ymir work/ui/skill/common/affect/slow.sub"),
 		chr.AFFECT_STUN : ("SKILL_STUN", "d:/ymir work/ui/skill/common/affect/stun.sub"),

@@ -157,8 +157,10 @@ class CharacterDetailsUI(ui.ScriptWindow):
 		
 	def __Initialize(self):
 		self.object_list.append(Title(self, self.GetChild("object_area_window"), localeInfo.DETAILS_CATE_1))
+		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_0, localeInfo.DETAILS_TOOLTIP_0, item.GetApplyPoint(item.APPLY_ATTBONUS_METIN)))
+		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_BOSS, localeInfo.DETAILS_BOSS, item.GetApplyPoint(item.APPLY_ATTBONUS_BOSS)))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_1, localeInfo.DETAILS_TOOLTIP_1, item.GetApplyPoint( item.APPLY_ATTBONUS_HUMAN )))
-		# self.item_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_2, localeInfo.DETAILS_TOOLTIP_2, item.GetApplyPoint( item.APPLY_RESIST_HUMAN )))
+		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_2, localeInfo.DETAILS_TOOLTIP_2, item.GetApplyPoint( item.APPLY_RESIST_HUMAN )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_3, localeInfo.DETAILS_TOOLTIP_3, item.GetApplyPoint( item.APPLY_ATTBONUS_ORC )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_4, localeInfo.DETAILS_TOOLTIP_4, item.GetApplyPoint( item.APPLY_ATTBONUS_UNDEAD )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_5, localeInfo.DETAILS_TOOLTIP_5, item.GetApplyPoint( item.APPLY_ATTBONUS_MONSTER )))
@@ -185,6 +187,9 @@ class CharacterDetailsUI(ui.ScriptWindow):
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_76, localeInfo.DETAILS_TOOLTIP_76, item.GetApplyPoint( item.APPLY_RESIST_MAGIC )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_24, localeInfo.DETAILS_TOOLTIP_24, item.GetApplyPoint( item.APPLY_RESIST_ELEC )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_27, localeInfo.DETAILS_TOOLTIP_27, item.GetApplyPoint( item.APPLY_RESIST_FIRE )))
+		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_25, localeInfo.DETAILS_25, item.GetApplyPoint(item.APPLY_RESIST_ICE)))
+		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_26, localeInfo.DETAILS_26, item.GetApplyPoint(item.APPLY_RESIST_DARK)))
+		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_29, localeInfo.DETAILS_29, item.GetApplyPoint(item.APPLY_RESIST_EARTH)))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_28, localeInfo.DETAILS_TOOLTIP_28, item.GetApplyPoint( item.APPLY_RESIST_WIND )))
 		# self.item_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_77, localeInfo.DETAILS_TOOLTIP_77, item.GetApplyPoint( item.APPLY_RESIST_MAGIC_REDUCTION )))
 		# if app.ENABLE_ELEMENT_ADD:
@@ -252,6 +257,37 @@ class CharacterDetailsUI(ui.ScriptWindow):
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_74, localeInfo.DETAILS_74, item.GetApplyPoint( item.APPLY_MALL_ITEMBONUS )))
 		self.object_list.append(Label(self, self.GetChild("object_area_window"), localeInfo.DETAILS_75, localeInfo.DETAILS_75, item.GetApplyPoint( item.APPLY_MALL_GOLDBONUS )))
 		
+		area = self.GetChild("object_area_window")
+		for name, applyType in (
+			(localeInfo.DETAILS_MELEE, item.APPLY_MELEE_ATTBONUS_PER),
+			(localeInfo.DETAILS_MAGIC_ATTACK, item.APPLY_MAGIC_ATT_GRADE),
+			(localeInfo.DETAILS_MAGIC_DEFENSE, item.APPLY_MAGIC_DEF_GRADE),
+			(localeInfo.DETAILS_ATTACK_SPEED, item.APPLY_ATT_SPEED),
+			(localeInfo.DETAILS_MOVE_SPEED, item.APPLY_MOV_SPEED),
+			(localeInfo.DETAILS_CAST, item.APPLY_CAST_SPEED),
+			(localeInfo.DETAILS_MAX_HP, item.APPLY_MAX_HP),
+			(localeInfo.DETAILS_MAX_SP, item.APPLY_MAX_SP),
+			(localeInfo.DETAILS_MAX_STAMINA, item.APPLY_MAX_STAMINA),
+			(localeInfo.DETAILS_CON, item.APPLY_CON),
+			(localeInfo.DETAILS_STR, item.APPLY_STR),
+			(localeInfo.DETAILS_DEX, item.APPLY_DEX),
+			(localeInfo.DETAILS_INT, item.APPLY_INT),
+			(localeInfo.DETAILS_REFLECT_CURSE, item.APPLY_REFLECT_CURSE),
+			(localeInfo.DETAILS_HP_PCT, item.APPLY_MAX_HP_PCT),
+			(localeInfo.DETAILS_SP_PCT, item.APPLY_MAX_SP_PCT),
+			(localeInfo.DETAILS_BOW_DISTANCE, item.APPLY_BOW_DISTANCE),
+			(localeInfo.DETAILS_MANA_BURN, item.APPLY_MANA_BURN_PCT),
+			(localeInfo.DETAILS_SP_RECOVERY, item.APPLY_DAMAGE_SP_RECOVER),
+			(localeInfo.DETAILS_POTION, item.APPLY_POTION_BONUS),
+			(localeInfo.DETAILS_ENERGY, item.APPLY_ENERGY),
+			(localeInfo.DETAILS_COSTUME, item.APPLY_COSTUME_ATTR_BONUS),
+			(localeInfo.DETAILS_SKILL_IMMUNE, item.APPLY_IMMUNE_STUN),
+			(localeInfo.DETAILS_SLOW_IMMUNE, item.APPLY_IMMUNE_SLOW),
+			(localeInfo.DETAILS_FALL_IMMUNE, item.APPLY_IMMUNE_FALL),
+		):
+			self.object_list.append(Label(self, area, name, name, item.GetApplyPoint(applyType)))
+		self.object_list.append(Label(self, area, localeInfo.DETAILS_SET_EXP, localeInfo.DETAILS_SET_EXP, player.POINT_AZRAEL_SET_EXP))
+
 		self.total_gap = LABEL_START_Y
 		for obj in self.object_list:
 			self.total_gap += obj.GetGap()
@@ -261,6 +297,7 @@ class CharacterDetailsUI(ui.ScriptWindow):
 		self.ArrangePosition()
 		
 	def Show(self):
+		self.RefreshLabel()
 		ui.ScriptWindow.Show(self)
 		self.SetTop()
 		if getattr(app, "__BL_MOUSE_WHEEL_TOP_WINDOW__", 0):

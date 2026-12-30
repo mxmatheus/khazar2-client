@@ -2873,7 +2873,7 @@ class SkillToolTip(ToolTip):
 					self.AppendTextLine(localeInfo.TOOLTIP_SKILL_LEVEL_MASTER % (skillLevel), self.NORMAL_COLOR)
 				else:
 					self.AppendTextLine(localeInfo.TOOLTIP_SKILL_LEVEL % (skillLevel), self.NORMAL_COLOR)
-				self.AppendSkillLevelDescriptionNew(skillIndex, skillCurrentPercentage, self.ENABLE_COLOR)
+				self.AppendSkillLevelDescriptionNew(skillIndex, skillCurrentPercentage, self.ENABLE_COLOR, realSkillGrade)
 
 		## Next Level
 		if skillGrade != skill.SKILL_GRADE_COUNT:
@@ -2885,9 +2885,9 @@ class SkillToolTip(ToolTip):
 						self.AppendTextLine(localeInfo.TOOLTIP_NEXT_SKILL_LEVEL_3 % (skillLevel+1), self.DISABLE_COLOR)
 					else:
 						self.AppendTextLine(localeInfo.TOOLTIP_NEXT_SKILL_LEVEL_1 % (skillLevel+1, skillMaxLevelEnd), self.DISABLE_COLOR)
-					self.AppendSkillLevelDescriptionNew(skillIndex, skillNextPercentage, self.DISABLE_COLOR)
+					self.AppendSkillLevelDescriptionNew(skillIndex, skillNextPercentage, self.DISABLE_COLOR, realSkillGrade)
 
-	def AppendSkillLevelDescriptionNew(self, skillIndex, skillPercentage, color):
+	def AppendSkillLevelDescriptionNew(self, skillIndex, skillPercentage, color, skillGrade=0):
 
 		affectDataCount = skill.GetNewAffectDataCount(skillIndex)
 		if affectDataCount > 0:
@@ -2927,6 +2927,8 @@ class SkillToolTip(ToolTip):
 
 		## Duration
 		duration = skill.GetDuration(skillIndex, skillPercentage)
+		if duration > 0 and skillIndex in (3, 4, 19, 34, 49, 63, 64, 65, 78, 79, 94, 95, 96, 110, 111):
+			duration = {1: 3600, 2: 7200, 3: 14400}.get(skillGrade, duration)
 		if duration > 0:
 			self.AppendTextLine(localeInfo.TOOLTIP_SKILL_DURATION % (duration), color)
 

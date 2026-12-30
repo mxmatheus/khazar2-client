@@ -189,6 +189,31 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 				if not any(v == vnum for v, _ in groups[key]):
 					groups[key].append((vnum, count))
 
+			if self.race_vnum == 2598 or 8001 <= self.race_vnum <= 8114:
+				priority = (50186, 50513, 25040, 25041, 89014, 900012, 100500, 70102, 71158)
+				if self.race_vnum != 2598:
+					priority = (50300, 50513, 71094, 71001, 100300, 25040, 71026)
+
+				def reward_order(key):
+					vnum = groups[key][0][0]
+					if vnum in priority:
+						return (0, priority.index(vnum))
+					if key[0] in ("book", "metin"):
+						return (1, vnum)
+					if vnum == 71225:
+						return (3, 0)
+					item.SelectItem(vnum)
+					kind = item.GetItemType()
+					if kind == item.ITEM_TYPE_COSTUME:
+						return (3, vnum)
+					if kind == item.ITEM_TYPE_ARMOR:
+						return (4, vnum)
+					if kind == item.ITEM_TYPE_WEAPON:
+						return (5, vnum)
+					return (2, vnum)
+
+				order.sort(key=reward_order)
+
 			# Sort equip variants by vnum (+0 -> +9)
 			for key in order:
 				if key[0] == "metin":
@@ -286,9 +311,7 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			if self.page in self.drop_dict:
 				for pos, (gtype, variants) in self.drop_dict[self.page].items():
 					vnum, count = variants[self.slide_idx % len(variants)]
-					# Show stack count for single items; show variety count when grouped
-					show_count = count if len(variants) == 1 else count
-					self.slot_window.SetItemSlot(pos, vnum, show_count)
+					self.slot_window.SetItemSlot(pos, vnum, count)
 
 			self.slot_window.RefreshSlot()
 
@@ -305,6 +328,11 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 			self.slide_time = app.GetTime()
 			_, raw_drop_list = nonplayer.GetMonsterItemDrop(self.race_vnum)
 			self.page_count, self.drop_dict = self.__BuildGroupedDropDict(raw_drop_list)
+			for control in (self.prev_button, self.next_button, self.page_bar, self.page_text):
+				if self.page_count:
+					control.Show()
+				else:
+					control.Hide()
 			self.__SetPage(0)
 
 		def OnUpdate(self):

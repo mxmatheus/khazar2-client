@@ -643,7 +643,8 @@ TOOLTIP_APPLY_MANA_BURN_PCT	SP çalma şansı %%%d	SA
 TOOLTIP_APPLY_MAX_HP_PCT	Maks. HP %%%d	SA
 TOOLTIP_APPLY_MAX_SP_PCT	Maks. SP +%%%d	SA
 TOOLTIP_APPLY_NOAFFECT	Efekt yok.
-TOOLTIP_AZRAEL_SET	Azrail Seti - Büyü/Yakın Dövüş Saldırı +%10, Canavarlara Karşı Güçlü +%5, EXP +%75	SNA
+TOOLTIP_AZRAEL_SET	Azrail Seti (4/5) - Büyü/Yakın Dövüş Saldırı +%10, Canavarlara Karşı Güçlü +%5, EXP +%75	SNA
+TOOLTIP_AZRAEL_SET_FULL	Azrail Seti (5/5) - Büyü/Yakın Dövüş Saldırı +%10, Canavarlara Karşı Güçlü +%10, EXP +%100	SNA
 TOOLTIP_APPLY_NO_DEATH_PENALTY	Karakter ölüp burada başla dediğinde deneyim kaybetmeyecek.	SNA
 TOOLTIP_APPLY_PENETRATE_PCT	Delici Vuruş için şansı %%%d	SA
 TOOLTIP_APPLY_POISON_PCT	Zehirleme şansı %%%d	SA
@@ -906,6 +907,25 @@ NEW_EXCHANGE_LEVEL	Lv. %d
 NEW_EXCHANGE_ALERT1	Karşılığında hiçbir şey almadan eşya/yang veriyorsun,
 NEW_EXCHANGE_ALERT2	daha sonra geri alamayacaksın.
 DETAILS_0	Metine karşı güçlü
+DETAILS_BOSS	Bosslara karşı güçlü
+DETAILS_MELEE	Yakın dövüş saldırısı
+DETAILS_COSTUME	Kostüm bonusu
+DETAILS_HP_PCT	Azami HP bonusu
+DETAILS_SP_PCT	Azami SP bonusu
+DETAILS_CAST	Büyü hızı
+DETAILS_ATTACK_SPEED	Saldırı hızı
+DETAILS_MOVE_SPEED	Hareket hızı
+DETAILS_MAGIC_ATTACK	Büyü saldırı değeri
+DETAILS_MAGIC_DEFENSE	Büyü savunma değeri
+DETAILS_BOW_DISTANCE	Yay menzili
+DETAILS_MANA_BURN	SP yakma şansı
+DETAILS_SP_RECOVERY	Hasarla SP yenileme
+DETAILS_POTION	İksir bonusu
+DETAILS_ENERGY	Enerji bonusu
+DETAILS_SET_EXP	Azrail seti EXP bonusu
+DETAILS_SKILL_IMMUNE	Sersemliğe bağışıklık
+DETAILS_SLOW_IMMUNE	Yavaşlığa bağışıklık
+DETAILS_FALL_IMMUNE	Düşmeye bağışıklık
 DETAILS_1	Yr. insanl. krş. gç.
 DETAILS_10	Çöl cana. krş. güçlü
 DETAILS_11	Böcekl. karşı güçlü
@@ -1107,3 +1127,11 @@ SWITCHBOT_SAVE_BUTTON	Ayarları Aç / Kaydet
 SWITCHBOT_SAVE	Kaydet
 SWITCHBOT_LOAD_CONFIGURATION	Yükle
 SWITCHBOT_CLEAR_CONFIGURATION	Sil
+DETAILS_MAX_HP	Azami HP
+DETAILS_MAX_SP	Azami SP
+DETAILS_MAX_STAMINA	Azami dayanıklılık
+DETAILS_CON	Canlılık
+DETAILS_STR	Güç
+DETAILS_DEX	Çeviklik
+DETAILS_INT	Zekâ
+DETAILS_REFLECT_CURSE	Lanet yansıtma
