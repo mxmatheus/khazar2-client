@@ -87,12 +87,21 @@ class RefineRarityWindow(ui.ScriptWindow):
 	def AutoFillHerbs(self):
 		for slotIdx, vnum in enumerate(HERB_VNUMS, start=1):
 			cnt = player.GetItemCountByVnum(vnum)
+			self.refineRaritySlot.SetItemSlot(slotIdx, vnum, cnt if cnt > 0 else 0)
 			if cnt > 0:
+				found = False
 				for invPos in range(player.INVENTORY_PAGE_SIZE * 4):
 					if player.GetItemIndex(player.INVENTORY, invPos) == vnum:
 						self.slotPositionsDict[slotIdx] = (player.INVENTORY, invPos)
-						self.refineRaritySlot.SetItemSlot(slotIdx, vnum, cnt)
+						found = True
 						break
+				if not found and hasattr(player, "UPGRADE_ITEMS_INVENTORY"):
+					for invPos in range(45 * 4):
+						if player.GetItemIndex(player.UPGRADE_ITEMS_INVENTORY, invPos) == vnum:
+							self.slotPositionsDict[slotIdx] = (player.UPGRADE_ITEMS_INVENTORY, invPos)
+							break
+			else:
+				self.slotPositionsDict[slotIdx] = (player.INVENTORY, -vnum)
 
 	def __UpdateChanceText(self):
 		if self.percentage <= 0:
@@ -154,6 +163,9 @@ class RefineRarityWindow(ui.ScriptWindow):
 		if slotIndex not in self.slotPositionsDict:
 			return
 		invenType, invenPos = self.slotPositionsDict[slotIndex]
+		if invenPos < 0:
+			self.tooltipItem.SetItemToolTip(-invenPos)
+			return
 		self.tooltipItem.SetInventoryItem(invenPos, invenType)
 
 	def __OnOverOutRaritySlotItem(self):
