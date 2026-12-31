@@ -42,7 +42,7 @@ import uiRefine
 import uiEquipmentDialog
 import uiGameButton
 import uiTip
-import uiCube
+import uiCubeRenewal
 import miniMap
 # ACCESSORY_REFINE_ADD_METIN_STONE
 import uiselectitem
@@ -314,14 +314,9 @@ class Interface(object):
 		self.wndWeb.Hide()
 
 	def __MakeCubeWindow(self):
-		self.wndCube = uiCube.CubeWindow()
+		self.wndCube = uiCubeRenewal.CubeRenewalWindows()
 		self.wndCube.LoadWindow()
 		self.wndCube.Hide()
-
-	def __MakeCubeResultWindow(self):
-		self.wndCubeResult = uiCube.CubeResultWindow()
-		self.wndCubeResult.LoadWindow()
-		self.wndCubeResult.Hide()
 
 	# ACCESSORY_REFINE_ADD_METIN_STONE
 	def __MakeItemSelectWindow(self):
@@ -344,7 +339,6 @@ class Interface(object):
 		self.__MakeTipBoard()
 		self.__MakeWebWindow()
 		self.__MakeCubeWindow()
-		self.__MakeCubeResultWindow()
 		
 		
 		# ACCESSORY_REFINE_ADD_METIN_STONE
@@ -368,7 +362,6 @@ class Interface(object):
 
 		self.wndSafebox.SetItemToolTip(self.tooltipItem)
 		self.wndCube.SetItemToolTip(self.tooltipItem)
-		self.wndCubeResult.SetItemToolTip(self.tooltipItem)
 		if getattr(app, "ENABLE_SWITCHBOT", 0) and self.wndSwitchbot:
 			self.wndSwitchbot.SetItemToolTip(self.tooltipItem)
 
@@ -525,8 +518,6 @@ class Interface(object):
 			self.wndPortableBio.Destroy()
 			self.wndPortableBio = None
 			
-		if self.wndCubeResult:
-			self.wndCubeResult.Destroy()
 
 		if self.wndMessenger:
 			self.wndMessenger.Destroy()
@@ -603,7 +594,6 @@ class Interface(object):
 		del self.wndParty
 		del self.wndHelp
 		del self.wndCube
-		del self.wndCubeResult
 		del self.privateShopBuilder
 		del self.inputDialog
 		del self.wndChatLog
@@ -1287,9 +1277,6 @@ class Interface(object):
 		if FALSE == self.wndInventory.IsShow():
 			self.wndInventory.Show()
 
-	def UpdateCubeInfo(self, gold, itemVnum, count):
-		self.wndCube.UpdateInfo(gold, itemVnum, count)
-
 	def CloseCubeWindow(self):
 		self.wndCube.Close()
 
@@ -1298,14 +1285,6 @@ class Interface(object):
 
 	def SucceedCubeWork(self, itemVnum, count):
 		self.wndCube.Refresh()
-
-		print(("Cube crafting successful! [%d:%d]" % (itemVnum, count)))
-
-		if 0: # Skip showing result message
-			self.wndCubeResult.SetPosition(*self.wndCube.GetGlobalPosition())
-			self.wndCubeResult.SetCubeResultItem(itemVnum, count)
-			self.wndCubeResult.Open()
-			self.wndCubeResult.SetTop()
 
 	def __HideWindows(self):
 		hideWindows = self.wndTaskBar,\

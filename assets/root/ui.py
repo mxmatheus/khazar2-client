@@ -682,6 +682,7 @@ class EditLine(TextLine):
 		self.eventEscape = Window.NoneMethod
 		self.eventTab = None
 		self.numberMode = False
+		self.CanClick = True
 		self.useIME = True
 		self.secretMode = False
 
@@ -913,12 +914,17 @@ class EditLine(TextLine):
 	#def OnMouseLeftButtonDown(self):
 	#	self.SetFocus()
 	def OnMouseLeftButtonDown(self):
-		if False == self.IsIn():
+		if not self.CanClick or not self.IsIn():
 			return False
 
 		self.SetFocus()
 		PixelPosition = wndMgr.GetCursorPosition(self.hWnd)
 		ime.SetCursorPosition(PixelPosition)
+
+	def CanEdit(self, flag):
+		self.CanClick = bool(flag)
+		if not self.CanClick and self.IsFocus():
+			self.KillFocus()
 
 class MarkBox(Window):
 	def __init__(self, layer = "UI"):
