@@ -753,6 +753,10 @@ class ItemToolTip(ToolTip):
 				self.AppendTextLine("Fiyata göre sıralama ve teklif aktif.", self.POSITIVE_COLOR)
 				self.AppendTextLine("Ticarete ve pazara açıktır.", self.POSITIVE_COLOR)
 
+		if itemVnum == 89019:
+			self.AppendSpace(3)
+			self.AppendTextLine(localeInfo.RAZADOR_CHEST_REMAINING % metinSlot[0])
+
 		if player.GetItemCount(window_type, slotIndex) > 1:
 			self.AppendSpace(3)
 			self.AppendTextLine("|Eemoji/key_shift|e + |Eemoji/key_lclick|e - İtem Böl")

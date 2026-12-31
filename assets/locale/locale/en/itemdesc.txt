@@ -2429,3 +2429,8 @@
 51998	Private Shop Key	Unlocks a locked slot in your offline shop. Use CTRL + Right Click to use 10 at once.
 51999	Search Shop Premium	Enables price sorting and remote purchasing features in the Search Shop.
 52000	Shop Decoration	Changes the appearance of your offline shop with a special skin for 15 days.
+89019	Razador Chest	Opens three times. Each opening grants one item.
+89020	Poison Sword Fragment	Bring 20 fragments to the Weaponsmith to craft the corresponding +0 weapon.
+89021	Grudge Sword Fragment	Bring 20 fragments to the Weaponsmith to craft the corresponding +0 weapon.
+89022	Orchid Bell Fragment	Bring 20 fragments to the Weaponsmith to craft the corresponding +0 weapon.
+89023	Steel Bow Fragment	Bring 20 fragments to the Weaponsmith to craft the corresponding +0 weapon.

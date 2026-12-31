@@ -1517,3 +1517,4 @@
 20412	jinno_patrol_spear
 20413	japanese_pirate_2
 20415	warp_blue
+20990	young_merchant

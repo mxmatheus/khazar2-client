@@ -2708,3 +2708,8 @@
 11113	Cila Fırçası	Silahını güçlendirmen için gereken başarı oranına bonus verir.|%15 Ekstra şans
 11114	Premium Cila Fırçası	Silahını güçlendirmen için gereken başarı oranına bonus verir.|%30 Ekstra şans
 11115	Evrim Parşömeni	Silahını evrimleştirme penceresini açar.
+89019	Razadör'ün Sandığı	Üç kez açılabilir. Her açılışta bir eşya verir.
+89020	Zehir Kılıcı Parçası	20 parçayı Silah Ustası’na götürerek ilgili +0 silahı üretebilirsin.
+89021	Kin Kılıcı Parçası	20 parçayı Silah Ustası’na götürerek ilgili +0 silahı üretebilirsin.
+89022	Orkide Çan Parçası	20 parçayı Silah Ustası’na götürerek ilgili +0 silahı üretebilirsin.
+89023	Havalı Çelik Yay Parçası	20 parçayı Silah Ustası’na götürerek ilgili +0 silahı üretebilirsin.

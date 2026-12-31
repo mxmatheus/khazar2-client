@@ -6724,3 +6724,8 @@
 11113	ETC	icon/item/11113.tga
 11114	ETC	icon/item/11114.tga
 11115	ETC	icon/item/11115.tga
+89019	ETC	icon/item/89019.tga
+89020	ETC	icon/item/89020.tga
+89021	ETC	icon/item/89021.tga
+89022	ETC	icon/item/89022.tga
+89023	ETC	icon/item/89023.tga
