@@ -325,6 +325,9 @@ class QuestDialog(ui.ScriptWindow):
 
 		try:
 			self.board = self.GetChild('board')
+			# Disable per-frame background blur on quest dialog to prevent page-switch flicker/artifacts
+			if hasattr(wndMgr, "SetBackgroundBlur") and self.board:
+				wndMgr.SetBackgroundBlur(self.board.hWnd, 0)
 		except RuntimeError:
 			dbg.TraceError("QuestDialog.BindObject")
 
@@ -345,9 +348,27 @@ class QuestDialog(ui.ScriptWindow):
 			self.bCancelled = False
 
 		QuestDialog.QuestCurtain.CurtainMode = self.nextCurtainMode
+		if self.btnAnswer:
+			for btn in self.btnAnswer:
+				try:
+					btn.Hide()
+				except Exception:
+					pass
+		if self.prevbutton:
+			try:
+				self.prevbutton.Hide()
+			except Exception:
+				pass
+		if self.nextbutton:
+			try:
+				self.nextbutton.Hide()
+			except Exception:
+				pass
 		self.btnNext = None
 		self.descWindow = None
 		self.btnAnswer = None
+		self.prevbutton = None
+		self.nextbutton = None
 		self.Destroy()
 		if self.descIndex:
 			event.ClearEventSet(self.descIndex)
@@ -495,11 +516,13 @@ class QuestDialog(ui.ScriptWindow):
 		self.prevbutton.SetPosition(self.sx+self.board.GetWidth()//2-164, self.board.GetHeight()//2-16)
 		self.prevbutton.SetText(localeInfo.UI_PREVPAGE)
 		self.prevbutton.SetEvent(self.PrevQuestPageEvent, 1, n)
+		self.prevbutton.Hide()
 		
 		self.nextbutton = self.MakeNextPrevPageButton()
 		self.nextbutton.SetPosition(self.sx+self.board.GetWidth()//2+112, self.board.GetHeight()//2-16)
 		self.nextbutton.SetText(localeInfo.UI_NEXTPAGE)		
 		self.nextbutton.SetEvent(self.NextQuestPageEvent, 1, n)
+		self.nextbutton.Hide()
 		
 		if cur_questpage_number != 1:
 			cur_questpage_number = 1		
