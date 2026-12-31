@@ -1969,6 +1969,12 @@ class GameWindow(ui.ScriptWindow):
 		if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
 			serverCommandList["RewardInfo"] = self.SetRewardPlayers
 
+		if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+			serverCommandList["BattlePassActive"] = self.SetBattlePassActive
+		if getattr(app, "ENABLE_TREASURE_HUNT", 0):
+			serverCommandList["treasure_hunt_event"] = self.__TreasureHuntEvent
+			serverCommandList["ex_enable_treasure_hunt_event"] = self.__TreasureHuntEvent
+
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in list(serverCommandList.items()):
 			self.serverCommander.SAFE_RegisterCallBack(
@@ -2388,4 +2394,27 @@ class GameWindow(ui.ScriptWindow):
 		def SetRewardPlayers(self, data):
 			if self.interface:
 				self.interface.SetRewardPlayers(str(data))
+
+	if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+		def SetBattlePassActive(self, active):
+			if self.interface:
+				self.interface.SetBattlePassButtonVisible(int(active))
+
+	if getattr(app, "BL_67_ATTR", 0):
+		def OpenAttr67AddDlg(self):
+			if self.interface:
+				self.interface.OpenAttr67AddDlg()
+
+	if getattr(app, "ENABLE_TREASURE_HUNT", 0):
+		def __TreasureHuntEvent(self, end_time):
+			import constInfo
+			constInfo.IS_ENABLE_TREASURE_HUNT_EVENT = (int(end_time) != 0)
+
+		def TreasureHuntProcess(self, packetType, data=None):
+			try:
+				if self.interface:
+					self.interface.TreasureHuntProcess(packetType, data)
+			except Exception as e:
+				import dbg
+				dbg.TraceError("GameWindow.TreasureHuntProcess failed type=%s err=%s" % (str(packetType), str(e)))
 

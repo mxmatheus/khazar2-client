@@ -26,7 +26,8 @@ class BattlePassWindow(ui.ScriptWindow):
 
     def Close(self):
         self.Hide()
-        map(MissionButtons.Close, self.MissionContainer.GetItems())
+        for btn in self.MissionContainer.itemList:
+            btn.Close()
 
     def OnPressEscapeKey(self):
         self.Close()
@@ -79,13 +80,16 @@ class BattlePassWindow(ui.ScriptWindow):
 
     def UpdatePlayerValue(self, idx, value):
         try:
-            self.missionsList[idx]['player_val'] = int(value)
-            item = self.MissionContainer.GetItemWithIndex(int(idx))
-            if item is not None:
-                item.UpdatePlayerValue(value)
-                if int(idx) == self.selectedIndex:
+            i = int(idx)
+            if 0 <= i < len(self.missionsList):
+                self.missionsList[i]['player_val'] = int(value)
+            items = self.MissionContainer.itemList
+            if 0 <= i < len(items):
+                items[i].UpdatePlayerValue(value)
+                if i == self.selectedIndex:
                     self.LoadMissionInfos()
-        except: pass
+        except Exception as e:
+            pass
 
     def LoadMissions(self):
         self.MissionContainer.RemoveAllItems()
@@ -96,8 +100,8 @@ class BattlePassWindow(ui.ScriptWindow):
         self.SelectFirstItem()
 
     def SelectFirstItem(self):
-        firstItem = self.MissionContainer.GetFirstItem()
-        firstItem.ButtonAction()
+        if self.MissionContainer.itemList:
+            self.MissionContainer.itemList[0].ButtonAction()
 
     def EnableRefreshSymbol(self):
         self.RefreshSymbol.Show()
@@ -106,24 +110,31 @@ class BattlePassWindow(ui.ScriptWindow):
         self.RefreshSymbol.Hide()
 
     def SetUpButtons(self):
-        for btn in self.MissionContainer.GetItems():
+        for btn in self.MissionContainer.itemList:
             btn.UpButton()
 
     def LoadMissionInfos(self):
         info = self.missionsList[self.selectedIndex]
         statText = "Devam ediyor"
         if info['player_val'] >= info['mission_value']:
-            statText = "Tamamland\xfd"
+            statText = "Tamamlandı"
         self.status_text.SetText(statText)
 
-        for idx, aff in enumerate(info['aff_arr']):
-            cls = uiToolTip.ItemToolTip()
-            affText = cls.GetAffectString(aff[0], aff[1])
-            self.affect_text_list[idx].SetText(affText)
+        for lbl in self.affect_text_list:
+            lbl.SetText("")
 
-        self.desc_text_list[0].SetText("Hedef : {}".format(nonplayer.GetMonsterName(info['target_value'])))
-        self.desc_text_list[1].SetText("Aciklama: %s" % info['desc'])
-        self.desc_text_list[2].SetText("Ilerleme : {} / {}".format(info['player_val'], info['mission_value']))
+        cls = uiToolTip.ItemToolTip()
+        for idx, aff in enumerate(info['aff_arr']):
+            if idx >= len(self.affect_text_list):
+                break
+            affText = cls.ExternGetAffectString(aff[0], aff[1])
+            self.affect_text_list[idx].SetText(affText if affText else "")
+
+        targetVnum = info['target_value']
+        targetName = nonplayer.GetMonsterName(targetVnum) if targetVnum > 0 else "-"
+        self.desc_text_list[0].SetText("Hedef : {}".format(targetName if targetName else str(targetVnum)))
+        self.desc_text_list[1].SetText("Açıklama : %s" % info['desc'])
+        self.desc_text_list[2].SetText("İlerleme : {} / {}".format(info['player_val'], info['mission_value']))
 
     def OnRunMouseWheel(self, a):
         if not self.IsInPosition():
@@ -156,6 +167,7 @@ class MissionButtons(ui.Window):
         self.SetSize(self.WIDTH + 40, 44)
         self.InitItem()
         self.LoadItemRewards()
+        self.UpdatePlayerValue(self.player_val)
 
     def __del__(self):
         super(MissionButtons, self).__del__()

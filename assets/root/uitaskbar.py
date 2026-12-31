@@ -196,6 +196,7 @@ class ExpandedTaskBar(ui.ScriptWindow):
 	BUTTON_BIOLOGIST = 2
 	BUTTON_OFFLINESHOP = 3
 	BUTTON_AUTOSHOUT = 4
+	BUTTON_SERVERFIRST = 5
 	def __init__(self):
 		if getattr(app, "ENABLE_QUICKSLOT_IMPROVE", 0):
 			ui.ScriptWindow.__init__(self, "TOP_MOST")
@@ -226,6 +227,7 @@ class ExpandedTaskBar(ui.ScriptWindow):
 			(ExpandedTaskBar.BUTTON_BIOLOGIST, "BiologistButton"),
 			(ExpandedTaskBar.BUTTON_OFFLINESHOP, "OfflineShopButton"),
 			(ExpandedTaskBar.BUTTON_AUTOSHOUT, "AutoShoutButton"),
+			(ExpandedTaskBar.BUTTON_SERVERFIRST, "ServerFirstButton"),
 		):
 			try:
 				self.toggleButtonDict[btnId] = self.GetChild(btnName)

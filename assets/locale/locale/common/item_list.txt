@@ -6729,3 +6729,166 @@
 89021	ETC	icon/item/89021.tga
 89022	ETC	icon/item/89022.tga
 89023	ETC	icon/item/89023.tga
+281125	ETC	icon/item/281125.tga
+281126	ETC	icon/item/281126.tga
+41911	ARMOR	icon/item/zency_model/low_level_armor01/armor_m.tga
+41912	ARMOR	icon/item/zency_model/low_level_armor01/armor_f.tga
+45911	ETC	icon/item/zency_model/low_level_armor01/hair.tga
+45912	ETC	icon/item/zency_model/low_level_armor01/hair.tga
+40921	WEAPON	icon/item/zency_model/low_level_armor01/sword.tga	d:/ymir work/zency_model/low_level_armor01/weapon/sword.gr2
+40922	WEAPON	icon/item/zency_model/low_level_armor01/dagger.tga	d:/ymir work/zency_model/low_level_armor01/weapon/dagger.gr2
+40923	WEAPON	icon/item/zency_model/low_level_armor01/bow.tga	d:/ymir work/zency_model/low_level_armor01/weapon/bow.gr2
+40924	WEAPON	icon/item/zency_model/low_level_armor01/2hand.tga	d:/ymir work/zency_model/low_level_armor01/weapon/2hand.gr2
+40925	WEAPON	icon/item/zency_model/low_level_armor01/bell.tga	d:/ymir work/zency_model/low_level_armor01/weapon/bell_asa.gr2
+40926	WEAPON	icon/item/zency_model/low_level_armor01/fan.tga	d:/ymir work/zency_model/low_level_armor01/weapon/fan.gr2
+40931	WEAPON	icon/item/517154.tga	d:/ymir work/pc/rubinum/frozen_ghost/item/weapon/frozen_ghost_sura_sword.gr2
+40932	WEAPON	icon/item/517155.tga	d:/ymir work/pc/rubinum/frozen_ghost/item/weapon/frozen_ghost_dagger.gr2
+40933	WEAPON	icon/item/517156.tga	d:/ymir work/pc/rubinum/frozen_ghost/item/weapon/frozen_ghost_bow.gr2
+40934	WEAPON	icon/item/517157.tga	d:/ymir work/pc/rubinum/frozen_ghost/item/weapon/frozen_ghost_twohand.gr2
+40935	WEAPON	icon/item/517158.tga	d:/ymir work/pc/rubinum/frozen_ghost/item/weapon/frozen_ghost_bell.gr2
+40936	WEAPON	icon/item/517159.tga	d:/ymir work/pc/rubinum/frozen_ghost/item/weapon/frozen_ghost_fan.gr2
+41913	ARMOR	icon/item/525017.tga
+41914	ARMOR	icon/item/525018.tga
+45913	ETC	icon/item/529045.tga
+45914	ETC	icon/item/529046.tga
+41915	ARMOR	icon/item/170624.tga
+41916	ARMOR	icon/item/170625.tga
+45915	ETC	icon/item/170626.tga
+45916	ETC	icon/item/170627.tga
+40941	WEAPON	icon/item/64780.tga	d:/ymir work/item/weapon/shadow_samurai/shadow_sword.gr2
+40942	WEAPON	icon/item/64781.tga	d:/ymir work/item/weapon/shadow_samurai/shadow_dagger.gr2
+40943	WEAPON	icon/item/64782.tga	d:/ymir work/item/weapon/shadow_samurai/shadow_bow.gr2
+40944	WEAPON	icon/item/64783.tga	d:/ymir work/item/weapon/shadow_samurai/shadow_twohand.gr2
+40945	WEAPON	icon/item/64784.tga	d:/ymir work/item/weapon/shadow_samurai/shadow_bell.gr2
+40946	WEAPON	icon/item/64785.tga	d:/ymir work/item/weapon/shadow_samurai/shadow_fan.gr2
+71226	ETC	icon/item/89932.tga
+39067	ETC	icon/item/39067.tga
+39068	ETC	icon/item/39068.tga
+39069	ETC	icon/item/39069.tga
+39070	ETC	icon/item/39070.tga
+39071	ETC	icon/item/39071.tga
+39072	ETC	icon/item/39072.tga
+39073	ETC	icon/item/39073.tga
+39074	ETC	icon/item/39074.tga
+39075	ETC	icon/item/39075.tga
+39076	ETC	icon/item/39076.tga
+39077	ETC	icon/item/39077.tga
+39078	ETC	icon/item/39078.tga
+39079	ETC	icon/item/39079.tga
+39080	ETC	icon/item/39080.tga
+39081	ETC	icon/item/39081.tga
+72064	ETC	icon/item/72064.tga
+72065	ETC	icon/item/72064.tga
+72066	ETC	icon/item/72064.tga
+72067	ETC	icon/item/72064.tga
+72346	ETC	icon/item/72346.tga
+72351	ETC	icon/item/72351.tga
+70617	ETC	icon/item/70617.tga
+70618	ETC	icon/item/70618.tga
+70619	ETC	icon/item/70619.tga
+310	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+311	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+312	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+313	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+314	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+315	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+316	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+317	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+318	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+319	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+2200	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2201	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2202	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2203	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2204	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2205	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2206	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2207	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2208	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+2209	WEAPON	icon/item/2200.tga	d:/ymir work/item/weapon/02200.gr2
+5160	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5161	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5162	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5163	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5164	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5165	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5166	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5167	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5168	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+5169	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
+6120	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6121	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6122	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6123	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6124	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6125	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6126	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6127	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6128	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+6129	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
+7300	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7301	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7302	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7303	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7304	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7305	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7306	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7307	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7308	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+7309	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
+19290	ARMOR	icon/item/19290.tga
+19291	ARMOR	icon/item/19290.tga
+19292	ARMOR	icon/item/19290.tga
+19293	ARMOR	icon/item/19290.tga
+19294	ARMOR	icon/item/19290.tga
+19295	ARMOR	icon/item/19290.tga
+19296	ARMOR	icon/item/19290.tga
+19297	ARMOR	icon/item/19290.tga
+19298	ARMOR	icon/item/19290.tga
+19299	ARMOR	icon/item/19290.tga
+19490	ARMOR	icon/item/19490.tga
+19491	ARMOR	icon/item/19490.tga
+19492	ARMOR	icon/item/19490.tga
+19493	ARMOR	icon/item/19490.tga
+19494	ARMOR	icon/item/19490.tga
+19495	ARMOR	icon/item/19490.tga
+19496	ARMOR	icon/item/19490.tga
+19497	ARMOR	icon/item/19490.tga
+19498	ARMOR	icon/item/19490.tga
+19499	ARMOR	icon/item/19490.tga
+19690	ARMOR	icon/item/19690.tga
+19691	ARMOR	icon/item/19690.tga
+19692	ARMOR	icon/item/19690.tga
+19693	ARMOR	icon/item/19690.tga
+19694	ARMOR	icon/item/19690.tga
+19695	ARMOR	icon/item/19690.tga
+19696	ARMOR	icon/item/19690.tga
+19697	ARMOR	icon/item/19690.tga
+19698	ARMOR	icon/item/19690.tga
+19699	ARMOR	icon/item/19690.tga
+19890	ARMOR	icon/item/19890.tga
+19891	ARMOR	icon/item/19890.tga
+19892	ARMOR	icon/item/19890.tga
+19893	ARMOR	icon/item/19890.tga
+19894	ARMOR	icon/item/19890.tga
+19895	ARMOR	icon/item/19890.tga
+19896	ARMOR	icon/item/19890.tga
+19897	ARMOR	icon/item/19890.tga
+19898	ARMOR	icon/item/19890.tga
+19899	ARMOR	icon/item/19890.tga
+21200	ARMOR	icon/item/21200.tga
+21201	ARMOR	icon/item/21200.tga
+21202	ARMOR	icon/item/21200.tga
+21203	ARMOR	icon/item/21200.tga
+21204	ARMOR	icon/item/21200.tga
+21205	ARMOR	icon/item/21200.tga
+21206	ARMOR	icon/item/21200.tga
+21207	ARMOR	icon/item/21200.tga
+21208	ARMOR	icon/item/21200.tga
+21209	ARMOR	icon/item/21200.tga
+33032	ETC	icon/item/33025.tga
+33033	ETC	icon/item/33033.tga
+45314	ETC	icon/item/45314.tga
+45315	ETC	icon/item/45315.tga
+45316	ETC	icon/item/45314.tga
+45317	ETC	icon/item/45315.tga

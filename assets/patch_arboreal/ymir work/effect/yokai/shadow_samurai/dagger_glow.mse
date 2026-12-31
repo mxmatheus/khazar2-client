@@ -1,0 +1,925 @@
+BoundingSphereRadius   110.000000
+BoundingSpherePosition 0.000000 0.000000 0.000000
+
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" -0.575686 0.000000 27.300000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        4
+
+        CycleLength             2.000000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            5.000000 2.000000 9.000000
+        EmitterEmitFromEdgeFlag  0
+        EmittingDirection       0.000800 0.000800 0.001000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 1.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 10.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 2.700000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.800000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 9.000000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 17.000000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  60
+        RotationRandomStartingEnd    120
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.050000
+        TexAniRandomStartFrameEnable 1
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 1.000000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.250000 0.580000
+            0.600000 0.406000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme1.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme2.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme3.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme4.tga"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" -1.751004 0.000000 40.300000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        4
+
+        CycleLength             2.000000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            5.000000 2.000000 9.000000
+        EmitterEmitFromEdgeFlag  0
+        EmittingDirection       0.000800 0.000800 0.001000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 1.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 10.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 2.700000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.800000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 8.300000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 15.600000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  60
+        RotationRandomStartingEnd    120
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.050000
+        TexAniRandomStartFrameEnable 1
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 1.000000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.250000 0.580000
+            0.600000 0.406000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme1.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme2.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme3.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme4.tga"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" -3.486141 0.000000 53.300000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        4
+
+        CycleLength             2.000000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            5.000000 2.000000 9.000000
+        EmitterEmitFromEdgeFlag  0
+        EmittingDirection       0.000800 0.000800 0.001000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 1.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 10.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 2.700000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.800000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 7.600000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 14.200000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  60
+        RotationRandomStartingEnd    120
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.050000
+        TexAniRandomStartFrameEnable 1
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 1.000000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.250000 0.580000
+            0.600000 0.406000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme1.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme2.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme3.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme4.tga"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" -5.781097 0.000000 66.300000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        4
+
+        CycleLength             2.000000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            5.000000 2.000000 9.000000
+        EmitterEmitFromEdgeFlag  0
+        EmittingDirection       0.000800 0.000800 0.001000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 1.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 10.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 2.700000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.800000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 6.900000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 12.800000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  60
+        RotationRandomStartingEnd    120
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.050000
+        TexAniRandomStartFrameEnable 1
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 1.000000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.250000 0.580000
+            0.600000 0.406000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme1.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme2.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme3.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme4.tga"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" -8.635872 0.000000 79.300000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        4
+
+        CycleLength             2.000000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            5.000000 2.000000 9.000000
+        EmitterEmitFromEdgeFlag  0
+        EmittingDirection       0.000800 0.000800 0.001000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 1.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 10.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 2.700000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.800000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 6.200000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 11.400000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  60
+        RotationRandomStartingEnd    120
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.050000
+        TexAniRandomStartFrameEnable 1
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.500000
+            0.350000 1.000000
+            1.000000 0.300000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 1.000000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.250000 0.580000
+            0.600000 0.406000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme1.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme2.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme3.tga"
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_flamme4.tga"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" 0.000000 0.000000 16.700000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        1
+
+        CycleLength             2.400000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            0
+        EmitterAdvancedType     0
+        EmittingSize            0.000000 0.000000 0.000000
+        EmitterEmitFromEdgeFlag  0
+        EmittingDirection       0.000000 0.000000 0.000000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 1.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 20.000000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 2.380000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 20.000000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 20.000000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  0
+        RotationRandomStartingEnd    0
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.050000
+        TexAniRandomStartFrameEnable 0
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.850000
+            0.180000 1.100000
+            0.400000 0.900000
+            1.000000 0.850000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.850000
+            0.180000 1.100000
+            0.400000 0.900000
+            1.000000 0.850000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 1.000000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.175000
+            0.160000 0.500000
+            0.320000 0.250000
+            0.460000 0.400000
+            0.800000 0.150000
+            1.000000 0.175000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_schein.tga"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" -3.000000 0.000000 47.300000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        13
+
+        CycleLength             2.000000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            12.000000 8.000000 60.000000
+        EmitterEmitFromEdgeFlag  0
+        EmittingDirection       0.001000 0.001000 0.001000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 1.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 14.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 7.000000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 1.400000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 1.400000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 1.400000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  0
+        RotationRandomStartingEnd    0
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.050000
+        TexAniRandomStartFrameEnable 0
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.400000
+            0.300000 1.000000
+            1.000000 0.200000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.400000
+            0.300000 1.000000
+            1.000000 0.200000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 1.000000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 1.000000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.200000 1.000000
+            0.700000 0.800000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/yokai/shadow_samurai/ss_funke.tga"
+        }
+    }
+}

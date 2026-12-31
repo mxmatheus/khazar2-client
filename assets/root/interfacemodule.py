@@ -47,6 +47,11 @@ if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
 	import uinewbattlepass
 if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
 	import uireward
+if getattr(app, "BL_67_ATTR", 0):
+	import uiattr67add
+if getattr(app, "ENABLE_TREASURE_HUNT", 0):
+	import uitreasurehunt
+	import uitreasurehuntdungeon
 import miniMap
 # ACCESSORY_REFINE_ADD_METIN_STONE
 import uiselectitem
@@ -113,6 +118,11 @@ class Interface(object):
 			self.wndBattlePassButton = None
 		if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
 			self.wndReward = None
+		if getattr(app, "BL_67_ATTR", 0):
+			self.wndAttr67Add = None
+		if getattr(app, "ENABLE_TREASURE_HUNT", 0):
+			self.wndTreasureIsland = None
+			self.wndTreasureHunt = None
 		event.SetInterfaceWindow(self)
 
 	def __del__(self):
@@ -178,6 +188,8 @@ class Interface(object):
 				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_OFFLINESHOP, ui.__mem_func__(self.ToggleIkashopBusinessBoard))
 			if uiTaskBar.ExpandedTaskBar.BUTTON_AUTOSHOUT in self.wndExpandedTaskBar.toggleButtonDict and getattr(app, "AUTO_SHOUT", 0):
 				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_AUTOSHOUT, ui.__mem_func__(self.ToggleAutoShoutWindow))
+			if uiTaskBar.ExpandedTaskBar.BUTTON_SERVERFIRST in self.wndExpandedTaskBar.toggleButtonDict and getattr(app, "ENABLE_REWARD_SYSTEM", 0):
+				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_SERVERFIRST, ui.__mem_func__(self.OpenRewardWindow))
 
 		else:
 			self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_CHAT, ui.__mem_func__(self.ToggleChat))
@@ -209,6 +221,8 @@ class Interface(object):
 		return True
 		
 	def __MakeWindows(self):
+		if getattr(app, "ENABLE_TREASURE_HUNT", 0):
+			self.__MakeTreasureIslandWindow()
 		wndCharacter = uiCharacter.CharacterWindow()
 		wndInventory = uiInventory.InventoryWindow()
 		wndInventory.BindInterfaceClass(self)
@@ -246,12 +260,12 @@ class Interface(object):
 		if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
 			self.wndBattlePass = uinewbattlepass.BattlePassWindow()
 			wndBattlePassButton = ui.Button()
-			wndBattlePassButton.SetUpVisual("d:/ymir work/battle_pass/open_battlepass.tga")
-			wndBattlePassButton.SetOverVisual("d:/ymir work/battle_pass/open_battlepass2.tga")
-			wndBattlePassButton.SetDownVisual("d:/ymir work/battle_pass/open_battlepass3.tga")
-			wndBattlePassButton.SetPosition(wndMgr.GetScreenWidth() - 280, 30)
+			wndBattlePassButton.SetUpVisual("d:/ymir work/battle_pass/1open_battlepass.tga")
+			wndBattlePassButton.SetOverVisual("d:/ymir work/battle_pass/1open_battlepass_over.tga")
+			wndBattlePassButton.SetDownVisual("d:/ymir work/battle_pass/1open_battlepass_down.tga")
+			wndBattlePassButton.SetPosition(wndMgr.GetScreenWidth() - 117, 185)
 			wndBattlePassButton.SetEvent(ui.__mem_func__(self.OpenBattlePass))
-			wndBattlePassButton.Show()
+			wndBattlePassButton.Hide()
 			self.wndBattlePassButton = wndBattlePassButton
 		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
 			self.wndIkashopBusiness = uiikashop.IkarusShopBusinessBoard()
@@ -534,6 +548,10 @@ class Interface(object):
 				self.wndReward.Hide()
 				self.wndReward.Destroy()
 				self.wndReward = None
+		if getattr(app, "BL_67_ATTR", 0):
+			if self.wndAttr67Add:
+				self.wndAttr67Add.Destroy()
+				self.wndAttr67Add = None
 		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
 			if self.wndIkashopBusiness:
 				self.wndIkashopBusiness.Destroy()
@@ -1987,6 +2005,15 @@ class Interface(object):
 		self.wndGameButton.HideBuildButton()
 
 	if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+		def SetBattlePassButtonVisible(self, visible):
+			if self.wndBattlePassButton:
+				if visible:
+					self.wndBattlePassButton.Show()
+				else:
+					self.wndBattlePassButton.Hide()
+					if self.wndBattlePass and self.wndBattlePass.IsShow():
+						self.wndBattlePass.Close()
+
 		def OpenBattlePass(self):
 			if False == player.IsObserverMode() and self.wndBattlePass:
 				if self.wndBattlePass.IsShow():
@@ -2009,6 +2036,63 @@ class Interface(object):
 				self.wndReward.Close()
 			else:
 				self.wndReward.Open()
+
+	if getattr(app, "BL_67_ATTR", 0):
+		def OpenAttr67AddDlg(self):
+			if self.wndAttr67Add is None:
+				self.wndAttr67Add = uiattr67add.Attr67AddWindow()
+				self.wndAttr67Add.BindInterface(self)
+			self.wndAttr67Add.Show()
+
+	if getattr(app, "ENABLE_TREASURE_HUNT", 0):
+		def __MakeTreasureIslandWindow(self):
+			self.wndTreasureIsland = uitreasurehuntdungeon.TreasureIsland()
+			self.wndTreasureIsland.BindInterface(self)
+			self.wndTreasureIsland.Hide()
+
+		def __MakeTreasureHuntWindow(self):
+			self.wndTreasureHunt = uitreasurehunt.TreasureHuntEvent()
+			self.wndTreasureHunt.BindInterface(self)
+			if self.tooltipItem:
+				self.wndTreasureHunt.BindTooltip(self.tooltipItem)
+
+		def OpenTreasureHunt(self):
+			if not self.wndTreasureHunt:
+				self.__MakeTreasureHuntWindow()
+			self.wndTreasureHunt.Open()
+
+		def TreasureHuntProcess(self, packetType, data=None):
+			if not self.wndTreasureIsland:
+				self.__MakeTreasureIslandWindow()
+			if packetType == uitreasurehunt.GC_MESSAGE and data:
+				uitreasurehunt.TreasureHuntUtil.AppendChat(data[0], data[1], data[2] if len(data) > 2 else 0, self)
+				if data[1] in (uitreasurehunt.MSG_DUNGEON_GIVEUP_1, uitreasurehunt.MSG_DUNGEON_GIVEUP_2):
+					self.HideTreasureIslandUI()
+			elif packetType == 1 and data:
+				import constInfo
+				constInfo.IS_ENABLE_TREASURE_HUNT_EVENT = (data[0] == 1)
+				if not self.wndTreasureHunt:
+					self.__MakeTreasureHuntWindow()
+				self.wndTreasureHunt.ProcessPacket(packetType, data)
+				if data[0] == 0:
+					self.HideTreasureIslandUI()
+			elif packetType in (3, 5) and data:
+				if not self.wndTreasureHunt:
+					self.__MakeTreasureHuntWindow()
+				self.wndTreasureHunt.ProcessPacket(packetType, data)
+			elif packetType == 2 and data and len(data) >= 10:
+				import constInfo
+				constInfo.IS_ENABLE_TREASURE_HUNT_EVENT = (data[0] == 1)
+				if data[0] == 0:
+					if self.wndTreasureHunt:
+						self.wndTreasureHunt.Close()
+					self.HideTreasureIslandUI()
+				else:
+					self.wndTreasureIsland.ProcessDungeonState(data[1], data[2], data[8], data[9], data[7])
+
+		def HideTreasureIslandUI(self):
+			if self.wndTreasureIsland:
+				self.wndTreasureIsland.Hide()
 
 	#####################################################################################
 

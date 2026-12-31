@@ -112,3 +112,5 @@ metin2_map_n_flame_dungeon_01	742400	614400	3	3
 metin2_map_n_snow_dungeon_01	512000	153600	4	3
 metin2_map_Mt_Th_dungeon_01	844800	1408000	3	3
 metin2_map_dawnmist_dungeon_01	768000	1408000	3	4
+metin2_map_treasure_hunt	512000	1203200	3	3
+metin2_12zi_stage	332800	1433600	4	4

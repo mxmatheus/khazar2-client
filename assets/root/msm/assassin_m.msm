@@ -7,7 +7,7 @@ Group HairData
 {
 	PathName	"d:/ymir Work/pc2/assassin/"
 
-	HairDataCount 			63
+	HairDataCount			67
 	Group HairData00
 	{	
 		HairIndex			0
@@ -457,13 +457,52 @@ Group HairData
 		TargetSkin			"plechito_tex_m.dds"
 	}
 
+	Group HairData63
+		{
+			SpecialPath			"d:/ymir work/"
+			
+			HairIndex			8012
+			Model			"zency_model/low_level_armor01/hair/assassin_m.gr2"
+			SourceSkin			"zency_model/low_level_armor01/hair/hair.dds"
+			TargetSkin			"zency_model/low_level_armor01/hair/hair.dds"
+		}
+	Group HairData64
+		{
+			SpecialPath			"d:/ymir work/pc/rubinum/frozen_ghost/costume/hair/"
+			HairIndex				8013
+			Model				"beginner_hero/assassin_m.gr2"
+			SourceSkin			"beginner_hero/hair_m.dds"
+			TargetSkin			"beginner_hero/hair_m.dds"
+		}
+	Group HairData65
+		{
+			SpecialPath			"d:/ymir work/pc/shadow_samurai/"
+	
+			HairIndex			8014
+			Model				"hair/assassin_m.gr2"
+			SourceSkin			"ss_kapuze.dds"
+			TargetSkin			"ss_kapuze.dds"
+			SourceSkin2			"ss_blatt.dds"
+			TargetSkin2			"ss_blatt.dds"
+		}
+	Group HairData66
+		{
+			SpecialPath			"d:/ymir work/pc/shadow_samurai/"
+	
+			HairIndex			8015
+			Model				"hair/assassin_m.gr2"
+			SourceSkin			"ss_kapuze.dds"
+			TargetSkin			"ss_kapuze.dds"
+			SourceSkin2			"ss_blatt.dds"
+			TargetSkin2			"ss_blatt.dds"
+		}
 }
 
 Group ShapeData
 {
 	PathName	"d:/ymir Work/pc2/assassin/"
 
-	ShapeDataCount				148
+	ShapeDataCount			152
 
 	Group ShapeData00
 	{
@@ -1526,6 +1565,47 @@ Group ShapeData
 		TargetSkin			"plechito_tex_m.dds"
 	}
 
+	Group ShapeData148
+		{
+			SpecialPath			"d:/ymir work/"
+			
+			ShapeIndex			8016
+			Model			"zency_model/low_level_armor01/assassin_m.gr2"
+			SourceSkin			"zency_model/low_level_armor01/texture/assassin_m.dds"
+			TargetSkin			"zency_model/low_level_armor01/texture/assassin_m.dds"
+		}
+	Group ShapeData149
+		{
+			SpecialPath			"d:/ymir work/pc/rubinum/frozen_ghost/costume/"
+			ShapeIndex				8017
+			Model				"assassin_m.GR2"
+			SourceSkin			"assassin_m.dds"
+			TargetSkin			"beginner_hero/assassin_m.dds"
+			SourceSkin2			"frozen_ghost_details.dds"
+			TargetSkin2			"beginner_hero/frozen_ghost_details.dds"
+		}
+	Group ShapeData150
+		{
+			SpecialPath			"d:/ymir work/pc/shadow_samurai/"
+	
+			ShapeIndex			8018
+			Model				"assassin_m.gr2"
+			SourceSkin			"ss_blatt.dds"
+			TargetSkin			"ss_blatt.dds"
+			SourceSkin2			"ss_koerper.dds"
+			TargetSkin2			"ss_koerper.dds"
+		}
+	Group ShapeData151
+		{
+			SpecialPath			"d:/ymir work/pc/shadow_samurai/"
+	
+			ShapeIndex			8019
+			Model				"assassin_m.gr2"
+			SourceSkin			"ss_blatt.dds"
+			TargetSkin			"ss_blatt.dds"
+			SourceSkin2			"ss_koerper.dds"
+			TargetSkin2			"ss_koerper.dds"
+		}
 }
 
 Group AttachingData

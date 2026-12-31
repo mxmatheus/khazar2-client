@@ -95,6 +95,7 @@ def SET_ITEM_QUESTION_DIALOG_STATUS(flag):
 
 import app
 import net
+IS_ENABLE_TREASURE_HUNT_EVENT = False
 
 if getattr(app, "ENABLE_REFINE_RENEWAL", 0):
 	IS_AUTO_REFINE = False
