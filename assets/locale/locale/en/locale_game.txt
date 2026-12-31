@@ -968,3 +968,20 @@ RAZADOR_EXP	%s EXP
 RAZADOR_GOLD	%s Yang
 CUBE_ARMOR	Armour
 CUBE_JEWELS	Accessories
+GOREV_BITIR	Complete Mission
+REWARD_WINDOW_TITLE	Server First
+REWARD_LVL_75	First Level 75
+REWARD_LVL_90	First Level 90
+REWARD_LVL_105	First Level 105
+REWARD_LUCIFER	First Lucifer
+REWARD_BARONES	First Baroness
+REWARD_AZRAEL	First Catacomb Azrael
+REWARD_BERAN	First Beran-Setaou
+REWARD_RAZADOR	First Razador
+REWARD_NEMERE	First Nemere
+REWARD_BATTLEPASS	First BattlePass Clear
+REWARD_BIOLOGIST_94	First Lv.94 Biologist
+REWARD_AVERAGE	First 50%+ Average DMG
+REWARD_LEGENDARY_SKILL	First P Skill
+REWARD_METIN_10K	First 10,000 Metin Stones
+REWARD_LEADER_SHIP	First P Leadership

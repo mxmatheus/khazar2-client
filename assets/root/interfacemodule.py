@@ -43,6 +43,10 @@ import uiEquipmentDialog
 import uiGameButton
 import uiTip
 import uiCubeRenewal
+if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+	import uinewbattlepass
+if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
+	import uireward
 import miniMap
 # ACCESSORY_REFINE_ADD_METIN_STONE
 import uiselectitem
@@ -104,6 +108,11 @@ class Interface(object):
 				self.wndIkashopShopSkin = None
 		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
 			self.wndPortableBio = None
+		if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+			self.wndBattlePass = None
+			self.wndBattlePassButton = None
+		if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
+			self.wndReward = None
 		event.SetInterfaceWindow(self)
 
 	def __del__(self):
@@ -234,6 +243,16 @@ class Interface(object):
 		self.wndMiniMap = wndMiniMap
 		self.wndSafebox = wndSafebox
 		self.wndChatLog = wndChatLog
+		if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+			self.wndBattlePass = uinewbattlepass.BattlePassWindow()
+			wndBattlePassButton = ui.Button()
+			wndBattlePassButton.SetUpVisual("d:/ymir work/battle_pass/open_battlepass.tga")
+			wndBattlePassButton.SetOverVisual("d:/ymir work/battle_pass/open_battlepass2.tga")
+			wndBattlePassButton.SetDownVisual("d:/ymir work/battle_pass/open_battlepass3.tga")
+			wndBattlePassButton.SetPosition(wndMgr.GetScreenWidth() - 280, 30)
+			wndBattlePassButton.SetEvent(ui.__mem_func__(self.OpenBattlePass))
+			wndBattlePassButton.Show()
+			self.wndBattlePassButton = wndBattlePassButton
 		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
 			self.wndIkashopBusiness = uiikashop.IkarusShopBusinessBoard()
 			self.wndIkashopSearchShop = uiikashop.IkarusSearchShopBoard()
@@ -503,6 +522,18 @@ class Interface(object):
 
 		if self.wndCube:
 			self.wndCube.Destroy()
+		if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+			if self.wndBattlePass:
+				self.wndBattlePass.Destroy()
+				self.wndBattlePass = None
+			if self.wndBattlePassButton:
+				self.wndBattlePassButton.Hide()
+				self.wndBattlePassButton = None
+		if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
+			if self.wndReward:
+				self.wndReward.Hide()
+				self.wndReward.Destroy()
+				self.wndReward = None
 		if getattr(app, "ENABLE_IKASHOP_RENEWAL", 0):
 			if self.wndIkashopBusiness:
 				self.wndIkashopBusiness.Destroy()
@@ -1954,6 +1985,30 @@ class Interface(object):
 
 	def BULID_ExitGuildArea(self, areaID):
 		self.wndGameButton.HideBuildButton()
+
+	if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+		def OpenBattlePass(self):
+			if False == player.IsObserverMode() and self.wndBattlePass:
+				if self.wndBattlePass.IsShow():
+					self.wndBattlePass.Close()
+				else:
+					self.wndBattlePass.Open()
+
+	if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
+		def MakeRewardWindow(self):
+			if self.wndReward is None:
+				self.wndReward = uireward.RewardWindow(self.tooltipItem)
+
+		def SetRewardPlayers(self, data):
+			self.MakeRewardWindow()
+			self.wndReward.SetRewardPlayers(data)
+
+		def OpenRewardWindow(self):
+			self.MakeRewardWindow()
+			if self.wndReward.IsShow():
+				self.wndReward.Close()
+			else:
+				self.wndReward.Open()
 
 	#####################################################################################
 

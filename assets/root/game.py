@@ -367,6 +367,8 @@ class GameWindow(ui.ScriptWindow):
 		onPressKeyDict[app.DIK_F2]	= lambda: self.__PressQuickSlot(5)
 		onPressKeyDict[app.DIK_F3]	= lambda: self.__PressQuickSlot(6)
 		onPressKeyDict[app.DIK_F4]	= lambda: self.__PressQuickSlot(7)
+		if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
+			onPressKeyDict[app.DIK_F8]	= lambda: self.interface.OpenRewardWindow()
 		if getattr(app, "ENABLE_SWITCHBOT", 0):
 			onPressKeyDict[app.DIK_F5]	= lambda: self.interface.ToggleSwitchbotWindow()
 		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
@@ -1964,6 +1966,9 @@ class GameWindow(ui.ScriptWindow):
 			serverCommandList["RarityRefine_Success"] = self.__RarityRefineSuccess
 			serverCommandList["RarityRefine_Fail"] = self.__RarityRefineFail
 
+		if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
+			serverCommandList["RewardInfo"] = self.SetRewardPlayers
+
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in list(serverCommandList.items()):
 			self.serverCommander.SAFE_RegisterCallBack(
@@ -2357,4 +2362,30 @@ class GameWindow(ui.ScriptWindow):
 		def OnPortableBioForceClose(self):
 			if self.interface:
 				self.interface.PortableBioForceClose()
+
+	if getattr(app, "ENABLE_NEW_BATTLE_PASS", 0):
+		def BINARY_LoadBattlePassUI(self):
+			if self.interface and self.interface.wndBattlePass:
+				self.interface.wndBattlePass.LoadMissions()
+
+		def BINARY_UpdateMissions(self, missionValue, targetValue, desc):
+			if self.interface and self.interface.wndBattlePass:
+				self.interface.wndBattlePass.UpdateMissions(missionValue, targetValue, desc)
+
+		def BINARY_UpdateItemRewards(self, idx, vnum, count):
+			if self.interface and self.interface.wndBattlePass:
+				self.interface.wndBattlePass.UpdateMissionItemReward(idx, vnum, count)
+
+		def BINARY_UpdateAffRewards(self, idx, affType, affVal):
+			if self.interface and self.interface.wndBattlePass:
+				self.interface.wndBattlePass.UpdateMissionAffReward(idx, affType, affVal)
+
+		def BINARY_UpdatePlayerValue(self, idx, value):
+			if self.interface and self.interface.wndBattlePass:
+				self.interface.wndBattlePass.UpdatePlayerValue(idx, value)
+
+	if getattr(app, "ENABLE_REWARD_SYSTEM", 0):
+		def SetRewardPlayers(self, data):
+			if self.interface:
+				self.interface.SetRewardPlayers(str(data))
 

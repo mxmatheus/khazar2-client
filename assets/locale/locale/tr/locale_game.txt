@@ -1165,3 +1165,20 @@ RAZADOR_EXP	%s EXP
 RAZADOR_GOLD	%s Yang
 CUBE_ARMOR	Zırhlar
 CUBE_JEWELS	Takılar
+GOREV_BITIR	Görevi Bitir
+REWARD_WINDOW_TITLE	Sunucu İlkleri
+REWARD_LVL_75	İlk 75. Seviye
+REWARD_LVL_90	İlk 90. Seviye
+REWARD_LVL_105	İlk 105. Seviye
+REWARD_LUCIFER	İlk Lusifer
+REWARD_BARONES	İlk Barones
+REWARD_AZRAEL	İlk Catacomb Azrail
+REWARD_BERAN	İlk Beran-Setaou
+REWARD_RAZADOR	İlk Razador
+REWARD_NEMERE	İlk Nemere
+REWARD_BATTLEPASS	İlk BattlePass Tamamlayan
+REWARD_BIOLOGIST_94	İlk 94 Biyolog Görevi
+REWARD_AVERAGE	İlk %50+ Ortalama Zarar
+REWARD_LEGENDARY_SKILL	İlk P Beceri
+REWARD_METIN_10K	İlk 10.000 Metin Taşı
+REWARD_LEADER_SHIP	İlk Liderlik P
