@@ -1764,7 +1764,6 @@ class GameWindow(ui.ScriptWindow):
 	def BINARY_Cube_Open(self, npcVNUM):
 		self.currentCubeNPC = npcVNUM
 		
-		self.interface.wndCube.npcVnum = npcVNUM
 		self.interface.OpenCubeWindow()
 
 		
@@ -1776,10 +1775,10 @@ class GameWindow(ui.ScriptWindow):
 			i = 0
 			for cubeInfo in cubeInfoList:								
 				self.interface.wndCube.AddCubeResultItem(cubeInfo["vnum"], cubeInfo["count"])
-				self.interface.wndCube.SetRecipeGold(i, cubeInfo.get("gold", 0))
+				self.interface.wndCube.SetRecipeDetails(i, cubeInfo.get("gold", 0), cubeInfo.get("percent"))
 				
 				j = 0				
-				for materialList in cubeInfo["materialList"]:
+				for materialList in cubeInfo.get("materialList", []):
 					for materialInfo in materialList:
 						itemVnum, itemCount = materialInfo
 						self.interface.wndCube.AddMaterialInfo(i, j, itemVnum, itemCount)
@@ -1868,7 +1867,9 @@ class GameWindow(ui.ScriptWindow):
 				if 1 < len(splitResult):
 					gold = int(splitResult[1])
 				cubeInfo[startIndex + itemIndex]["gold"] = gold
-				self.interface.wndCube.SetRecipeGold(startIndex + itemIndex, gold)
+				percent = int(splitResult[2]) if len(splitResult) > 2 else None
+				cubeInfo[startIndex + itemIndex]["percent"] = percent
+				self.interface.wndCube.SetRecipeDetails(startIndex + itemIndex, gold, percent)
 					
 				#print "splitResult : ", splitResult
 				eachMaterialList = splitResult[0].split("&")

@@ -1297,7 +1297,7 @@ class Interface(object):
 		self.wndCube.Refresh()
 
 	def SucceedCubeWork(self, itemVnum, count):
-		self.wndCube.Clear()
+		self.wndCube.Refresh()
 
 		print(("Cube crafting successful! [%d:%d]" % (itemVnum, count)))
 

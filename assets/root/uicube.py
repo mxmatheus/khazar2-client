@@ -3,11 +3,9 @@ import app
 import net
 import mouseModule
 import player
-import snd
 import localeInfo
 import item
 import grp
-import uiScriptLocale
 import uiToolTip
 
 class CubeResultWindow(ui.ScriptWindow):
@@ -88,540 +86,312 @@ class RecipeRow(ui.Bar):
 	def __init__(self, parent, y):
 		ui.Bar.__init__(self)
 		self.SetParent(parent)
-		self.SetPosition(14, y)
-		self.SetSize(232, 23)
+		self.y = y
 		self.label = ui.TextLine()
 		self.label.SetParent(self)
 		self.label.AddFlag("not_pick")
-		self.label.SetPosition(8, 4)
+		self.label.SetPosition(10, 5)
 		self.label.Show()
 
-	def ShowRecipe(self, text, active, heading, event):
-		self.event = event
-		self.SetColor(0xff59412b if active else 0xff35291e if heading else 0xff252321)
-		self.label.SetPackedFontColor(0xffffd386 if heading else 0xffefebe4)
+	def Display(self, depth, text, selected, action):
+		self.action = action
+		self.SetPosition(16 + 18 * depth, self.y)
+		self.SetSize(364 - 18 * depth, 24)
+		self.SetColor(0xff604f37 if selected else (0xff402d20, 0xff262321, 0xff303035)[depth])
+		self.label.SetPackedFontColor((0xfff5e5c4, 0xffe0b669, 0xffeee9e1)[depth])
 		self.label.SetText(text)
 		self.Show()
 
 	def OnMouseLeftButtonUp(self):
-		self.event()
+		self.action()
 
 
 class CubeWindow(ui.ScriptWindow):
+	MAX_BATCH = 99
+	MAX_SLOTS = 24
 
 	def __init__(self):
 		ui.ScriptWindow.__init__(self)
-		self.xShopStart = 0
-		self.yShopStart = 0
-		self.isUsable	= False
-
-	def __del__(self):
-		ui.ScriptWindow.__del__(self)
-
-	def LoadWindow(self):
-		try:
-			pyScrLoader = ui.PythonScriptLoader()
-			pyScrLoader.LoadScriptFile(self, "UIScript/CubeWindow.py")
-			
-		except:
-			import exception
-			exception.Abort("CubeWindow.LoadDialog.LoadScript")
-
-		try:
-			GetObject=self.GetChild
-			if app.IsRTL():
-				self.board = GetObject("board")
-				self.board.SetScale(-1.0, 1.0)
-				self.board.SetRenderingRect(-1.0, 0.0, 1.0, 0.0)
-
-			self.titleBar = GetObject("TitleBar")
-			self.btnAccept = GetObject("AcceptButton")
-			self.btnCancel = GetObject("CancelButton")
-			self.cubeSlot = GetObject("CubeSlot")
-			self.needMoney = GetObject("NeedMoney")
-			self.contentScrollbar = GetObject("contentScrollbar")
-			self.resultSlots = [GetObject("result1"), GetObject("result2"), GetObject("result3")]
-			self.materialSlots = [ 
-				[GetObject("material11"), GetObject("material12"), GetObject("material13"), GetObject("material14"), GetObject("material15")],
-				[GetObject("material21"), GetObject("material22"), GetObject("material23"), GetObject("material24"), GetObject("material25")],
-				[GetObject("material31"), GetObject("material32"), GetObject("material33"), GetObject("material34"), GetObject("material35")],
-			]
-
-
-			row = 0
-			for materialRow in self.materialSlots:
-				j = 0
-				for material in materialRow:
-					material.SetOverInItemEvent(lambda trash = 0, rowIndex = row,  col = j: self.__OverInMaterialSlot(trash, rowIndex, col))
-					material.SetSelectItemSlotEvent(lambda trash = 0, rowIndex = row,  col = j: self.__OnSelectMaterialSlot(trash, rowIndex, col))
-					material.SetOverOutItemEvent(lambda : self.__OverOutMaterialSlot())
-					j = j + 1
-				row = row + 1
-
-			row = 0
-			for resultSlot in self.resultSlots:
-				resultSlot.SetOverInItemEvent(lambda trash = 0, rowIndex = row: self.__OverInCubeResultSlot(trash, rowIndex))
-				resultSlot.SetOverOutItemEvent(lambda : self.__OverOutMaterialSlot())
-				row = row + 1
-
-
-
-		except:
-			import exception
-			exception.Abort("CubeWindow.LoadDialog.BindObject")
-
-		self.contentScrollbar.SetScrollStep(0.15)
-		self.contentScrollbar.SetScrollEvent(ui.__mem_func__(self.OnScrollResultList))
-		self.cubeSlot.SetSelectEmptySlotEvent(ui.__mem_func__(self.__OnSelectEmptySlot))
-		self.cubeSlot.SetSelectItemSlotEvent(ui.__mem_func__(self.__OnSelectItemSlot))
-		self.cubeSlot.SetOverInItemEvent(ui.__mem_func__(self.__OnOverInItem))
-		self.cubeSlot.SetOverOutItemEvent(ui.__mem_func__(self.__OnOverOutItem))
-		
-		self.titleBar.SetCloseEvent(ui.__mem_func__(self.__OnCloseButtonClick))
-		self.btnCancel.SetEvent(ui.__mem_func__(self.__OnCloseButtonClick))
-		self.btnAccept.SetEvent(ui.__mem_func__(self.__OnAcceptButtonClick))
-
-		self.cubeItemInfo = {}
+		self.nextCheck = 0
+		self.tooltipItem = None
+		self.isUsable = False
+		self.rows = []
 		self.cubeResultInfos = []
 		self.cubeMaterialInfos = {}
-
-		self.tooltipItem = None
-
-		self.firstSlotIndex = 0
-		self.RESULT_SLOT_COUNT = 1
-		self.rows = [RecipeRow(self, 38 + index * 24) for index in range(10)]
-		self.contentScrollbar.SetScrollBarSize(240)
-		self.GetChild("result1board").SetPosition(25, 279)
-		self.GetChild("result2board").Hide()
-		self.GetChild("result3board").Hide()
-		self.categories = set()
+		self.recipeDetails = {}
 		self.recipeRows = []
-		self.recipeGold = {}
+		self.expanded = set()
 		self.selected = None
-		self.npcVnum = 0
-		self.SLOT_SIZEX	= 32
-		self.SLOT_SIZEY	= 32
-		self.CUBE_SLOT_COUNTX = 8
-		self.CUBE_SLOT_COUNTY = 3
+		self.quantity = 1
+		self.registered = []
+		self.inventory = {}
+
+	def LoadWindow(self):
+		ui.PythonScriptLoader().LoadScriptFile(self, "UIScript/CubeWindow.py")
+		self.GetChild("TitleBar").SetCloseEvent(ui.__mem_func__(self.__OnCloseButtonClick))
+		self.GetChild("CancelButton").SetEvent(ui.__mem_func__(self.__OnCloseButtonClick))
+		self.accept = self.GetChild("AcceptButton")
+		self.accept.SetEvent(ui.__mem_func__(self.__OnAcceptButtonClick))
+		self.scroll = self.GetChild("contentScrollbar")
+		self.scroll.SetScrollEvent(ui.__mem_func__(self.__RefreshRows))
+		self.scroll.SetScrollStep(0.1)
+		self.rows = [RecipeRow(self, 42 + index * 26) for index in range(12)]
+		self.result = self.GetChild("result")
+		self.result.SetOverInItemEvent(ui.__mem_func__(self.__OverResult))
+		self.result.SetOverOutItemEvent(ui.__mem_func__(self.__HideTooltip))
+		self.materials = []
+		self.counts = []
+		for i in range(5):
+			slot = self.GetChild("material%d" % i)
+			slot.SetOverInItemEvent(lambda unused, index=i: self.__OverMaterial(index))
+			slot.SetOverOutItemEvent(ui.__mem_func__(self.__HideTooltip))
+			self.materials.append(slot)
+			self.counts.append(self.GetChild("count%d" % i))
+		self.amount = self.GetChild("amount")
+		self.money = self.GetChild("NeedMoney")
+		self.GetChild("minus").SetEvent(ui.__mem_func__(self.__ChangeQuantity), -1)
+		self.GetChild("plus").SetEvent(ui.__mem_func__(self.__ChangeQuantity), 1)
 
 	def SetItemToolTip(self, itemTooltip):
 		self.tooltipItem = itemTooltip
 
-	def GetResultCount(self):
-		return len(self.cubeResultInfos)
-
-	def OnScrollResultList(self):
-		self.__RefreshRecipes()
-
-	def OnRunMouseWheel(self, delta):
-		if delta > 0:
-			self.contentScrollbar.OnUp()
-		else:
-			self.contentScrollbar.OnDown()
-		return True
-
-	def AddCubeResultItem(self, itemVnum, count):
-		self.cubeResultInfos.append((itemVnum, count))
-		self.__BuildRecipes()
-		#self.Refresh()
-
-	def SetRecipeGold(self, index, gold):
-		self.recipeGold[index] = gold
-
-	def __BuildRecipes(self):
-		groups = [[], [], []]
-		for index, (vnum, count) in enumerate(self.cubeResultInfos):
-			item.SelectItem(vnum)
-			kind = item.GetItemType()
-			group = 0 if kind == item.ITEM_TYPE_WEAPON else 1 if kind == item.ITEM_TYPE_METIN else 2
-			groups[group].append(index)
-		self.recipeRows = []
-		for group, indices in enumerate(groups):
-			if indices:
-				self.recipeRows.append((group, None))
-				if group in self.categories:
-					self.recipeRows.extend((group, index) for index in indices)
-
-	def __ToggleCategory(self, group):
-		if group in self.categories:
-			self.categories.remove(group)
-		else:
-			self.categories.add(group)
-		self.__BuildRecipes()
-		self.contentScrollbar.SetPos(0)
-		self.Refresh()
-
-	def __SelectRecipe(self, index):
-		if index != self.selected:
-			for slot in list(self.cubeItemInfo):
-				net.SendChatPacket("/cube del %d" % slot)
-			self.cubeItemInfo.clear()
-			self.selected = index
-			self.firstSlotIndex = index
-			self.Refresh()
-		if self.npcVnum == 20990:
-			self.__OnSelectMaterialSlot(0, 0, 0)
-
-	def __RefreshRecipes(self):
-		labels = (localeInfo.CUBE_WEAPONS, localeInfo.CUBE_STONES, localeInfo.CUBE_OTHER)
-		overflow = max(0, len(self.recipeRows) - len(self.rows))
-		if overflow:
-			self.contentScrollbar.Show()
-		else:
-			self.contentScrollbar.Hide()
-		start = int(overflow * self.contentScrollbar.GetPos() + 0.5)
-		for offset, row in enumerate(self.rows):
-			if start + offset >= len(self.recipeRows):
-				row.Hide()
-				continue
-			group, index = self.recipeRows[start + offset]
-			if index is None:
-				text = ("- " if group in self.categories else "+ ") + labels[group]
-				row.ShowRecipe(text, False, True, lambda g=group: self.__ToggleCategory(g))
-			else:
-				item.SelectItem(self.cubeResultInfos[index][0])
-				text = "    " + item.GetItemName()
-				if self.npcVnum == 20990:
-					text += " (100%)"
-				row.ShowRecipe(text, index == self.selected, False, lambda i=index: self.__SelectRecipe(i))
-
-	def AddMaterialInfo(self, itemIndex, orderIndex, itemVnum, itemCount):
-		if itemIndex not in self.cubeMaterialInfos:
-			self.cubeMaterialInfos[itemIndex] = [[], [], [], [], []]
-
-		self.cubeMaterialInfos[itemIndex][orderIndex].append((itemVnum, itemCount))
-		#print "AddMaterialInfo", itemIndex, orderIndex, itemVnum, itemCount, self.cubeMaterialInfos
-
-	def ClearCubeResultItem(self):
-		self.cubeResultInfos = []
-		self.recipeRows = []
-		self.selected = None
-		self.Refresh()
-
 	def Destroy(self):
 		self.ClearDictionary()
-		
-		self.titleBar = None
-		self.btnAccept = None
-		self.btnCancel = None
-		self.cubeSlot = None
-		self.tooltipItem = None
-		self.needMoney = None
 		self.rows = []
-
-	def __OverOutMaterialSlot(self):
-		self.tooltipItem.SetCannotUseItemForceSetDisableColor(True)
-		self.tooltipItem.HideToolTip()
-
-	def __OverInCubeResultSlot(self, trash, resultIndex):
-		self.tooltipItem.ClearToolTip()
-		self.tooltipItem.SetCannotUseItemForceSetDisableColor(True)
-
-		metinSlot = []
-		for i in range(player.METIN_SOCKET_MAX_NUM):
-			metinSlot.append(0)
-		attrSlot = []
-		for i in range(player.ATTRIBUTE_SLOT_MAX_NUM):
-			attrSlot.append((0, 0))
-
-		#print "resultIndex, firstSlotIndex", resultIndex, self.firstSlotIndex
-
-		resultIndex = resultIndex + self.firstSlotIndex
-		itemVnum, itemCount = self.cubeResultInfos[resultIndex]
-
-		self.tooltipItem.AddItemData(itemVnum, metinSlot, attrSlot)
-		
-
-	# Click material to find and register item from inventory.
-	def __OnSelectMaterialSlot(self, trash, resultIndex, materialIndex):
-		resultIndex = resultIndex + self.firstSlotIndex
-		if resultIndex not in self.cubeMaterialInfos:
-			return
-
-		materialInfo = self.cubeMaterialInfos[resultIndex]
-		materialCount = len(materialInfo[materialIndex])
-
-		if 0 == materialCount:
-			return
-
-		for itemVnum, itemCount in materialInfo[materialIndex]:
-			remaining = itemCount
-			for pos, cell in self.cubeItemInfo.items():
-				if player.GetItemIndex(cell) == itemVnum:
-					remaining -= player.GetItemCount(cell)
-			if remaining <= 0:
-				return
-			cells = []
-			for cell in self.__InventoryCells():
-				if cell not in self.cubeItemInfo.values() and player.GetItemIndex(cell) == itemVnum:
-					cells.append(cell)
-					remaining -= player.GetItemCount(cell)
-					if remaining <= 0:
-						break
-			if remaining > 0:
-				continue
-			occupied = set()
-			for pos, cell in self.cubeItemInfo.items():
-				item.SelectItem(player.GetItemIndex(cell))
-				occupied.update(pos + y * self.CUBE_SLOT_COUNTX for y in range(item.GetItemSize()[1]))
-			item.SelectItem(itemVnum)
-			height = item.GetItemSize()[1]
-			placements = []
-			for cell in cells:
-				for pos in range(self.CUBE_SLOT_COUNTX * (self.CUBE_SLOT_COUNTY - height + 1)):
-					area = {pos + y * self.CUBE_SLOT_COUNTX for y in range(height)}
-					if not area.intersection(occupied):
-						occupied.update(area)
-						placements.append((pos, cell))
-						break
-				else:
-					return
-			for pos, cell in placements:
-				self.cubeItemInfo[pos] = cell
-				net.SendChatPacket("/cube add %d %d" % (pos, cell))
-			self.Refresh()
-			return
-
-	def __InventoryCells(self):
-		yield from range(player.INVENTORY_PAGE_SIZE * player.INVENTORY_PAGE_COUNT)
-		for kind in ("UPGRADE_ITEMS", "STONE"):
-			start = getattr(item, kind + "_INVENTORY_SLOT_START", None)
-			if start is not None:
-				yield from range(start, start + getattr(player, kind + "_INVENTORY_SLOT_COUNT"))
-
-	def __OverInMaterialSlot(self, trash, resultIndex, col):
-		self.tooltipItem.ClearToolTip()
-		self.tooltipItem.SetCannotUseItemForceSetDisableColor(False)
-
-		resultIndex = resultIndex + self.firstSlotIndex
-
-		if resultIndex not in self.cubeMaterialInfos:
-			return
-
-		i = 0
-		materialInfo = self.cubeMaterialInfos[resultIndex]
-		materialCount = len(materialInfo[col])
-
-		for itemVnum, count in materialInfo[col]:
-			item.SelectItem(itemVnum)
-			if sum(player.GetItemCount(cell) for cell in self.__InventoryCells() if player.GetItemIndex(cell) == itemVnum) >= count:
-				self.tooltipItem.AppendTextLine("%s" % (item.GetItemName()), grp.GenerateColor(0.5411, 0.7254, 0.5568, 1.0)).SetFeather()
-			else:
-				self.tooltipItem.AppendTextLine("%s" % (item.GetItemName()), grp.GenerateColor(0.9, 0.4745, 0.4627, 1.0)).SetFeather()
-			
-			if i < materialCount - 1:
-				self.tooltipItem.AppendTextLine(uiScriptLocale.CUBE_REQUIRE_MATERIAL_OR)
-				
-			i = i + 1
-
-		self.tooltipItem.Show()
-	
+		self.materials = []
+		self.counts = []
+		self.tooltipItem = None
 
 	def Open(self):
-		self.cubeItemInfo = {}
 		self.cubeResultInfos = []
 		self.cubeMaterialInfos = {}
-		self.recipeGold = {}
-		self.selected = None
-		self.categories = set()
+		self.recipeDetails = {}
 		self.recipeRows = []
-		self.contentScrollbar.SetPos(0)
+		self.expanded.clear()
+		self.selected = None
+		self.quantity = 1
+		self.registered = []
+		self.inventory = {}
+		self.scroll.SetPos(0)
+		self.isUsable = True
+		self.xShopStart, self.yShopStart, z = player.GetMainCharacterPosition()
+		self.SetCenterPosition()
 		self.Refresh()
 		self.Show()
+		self.SetTop()
 
-		self.isUsable	= True
-		(self.xShopStart, self.yShopStart, z) = player.GetMainCharacterPosition()
+	def Close(self):
+		self.__HideTooltip()
+		self.isUsable = False
+		self.Hide()
 
-	def UpdateInfo(self, gold, itemVnum, count):
-		if self.needMoney and self.selected is not None:
-			self.needMoney.SetText(localeInfo.NumberToMoneyString(self.recipeGold.get(self.selected, gold)))
-
-		self.Refresh()
+	def __OnCloseButtonClick(self):
+		if self.isUsable:
+			net.SendChatPacket("/cube close")
+		self.Close()
 
 	def OnPressEscapeKey(self):
 		self.__OnCloseButtonClick()
 		return True
-	
-	def Close(self):
-		if self.tooltipItem:
-			self.tooltipItem.HideToolTip()
 
-		self.Hide()
-		self.cubeItemInfo = {}
-		self.cubeMaterialInfos = {}
-		self.cubeResultInfos = []
-		self.firstSlotIndex = 0
-		self.contentScrollbar.SetPos(0)
+	def AddCubeResultItem(self, itemVnum, count):
+		self.cubeResultInfos.append((itemVnum, count))
 
-		if self.needMoney:
-			self.needMoney.SetText("0")		
+	def SetRecipeDetails(self, index, gold, percent):
+		self.recipeDetails[index] = (gold, percent)
 
-	def Clear(self):
+	def AddMaterialInfo(self, itemIndex, orderIndex, itemVnum, itemCount):
+		groups = self.cubeMaterialInfos.setdefault(itemIndex, [[], [], [], [], []])
+		groups[orderIndex].append((itemVnum, itemCount))
+
+	def __BuildRecipes(self):
+		groups = {}
+		for index, (vnum, count) in enumerate(self.cubeResultInfos):
+			item.SelectItem(vnum)
+			kind = item.GetItemType()
+			if kind == item.ITEM_TYPE_WEAPON:
+				category = localeInfo.CUBE_WEAPONS
+			elif kind == item.ITEM_TYPE_METIN:
+				category = localeInfo.CUBE_STONES
+			elif kind == item.ITEM_TYPE_ARMOR:
+				category = localeInfo.CUBE_ARMOR if item.GetItemSubType() == item.ARMOR_BODY else localeInfo.CUBE_JEWELS
+			else:
+				category = localeInfo.CUBE_OTHER
+			name = item.GetItemName()
+			base, sep, level = name.rpartition("+")
+			family = base.strip() if sep and level.isdigit() else name
+			groups.setdefault(category, {}).setdefault(family, []).append((index, name))
+
+		self.recipeRows = []
+		for category, families in groups.items():
+			self.__AddBranch((category,), category)
+			if (category,) not in self.expanded:
+				continue
+			for family, variants in families.items():
+				key = (category, family)
+				self.__AddBranch(key, family)
+				if key not in self.expanded:
+					continue
+				for index, name in variants:
+					percent = self.recipeDetails.get(index, (0, None))[1]
+					if percent is not None:
+						name += "  (%d%%)" % percent
+					self.recipeRows.append((2, "•  " + name, index == self.selected, lambda i=index: self.__Select(i)))
+
+	def __AddBranch(self, key, label):
+		marker = "−  " if key in self.expanded else "+  "
+		self.recipeRows.append((len(key) - 1, marker + label, False, lambda k=key: self.__Toggle(k)))
+
+	def __Toggle(self, key):
+		if key in self.expanded:
+			self.expanded.remove(key)
+		else:
+			self.expanded.add(key)
+		self.__BuildRecipes()
+		self.__RefreshRows()
+
+	def __RefreshRows(self):
+		overflow = max(0, len(self.recipeRows) - len(self.rows))
+		if overflow:
+			self.scroll.Show()
+			self.scroll.SetScrollStep(1.0 / overflow)
+		else:
+			self.scroll.Hide()
+		start = int(self.scroll.GetPos() * overflow + 0.5)
+		for offset, row in enumerate(self.rows):
+			if start + offset < len(self.recipeRows):
+				row.Display(*self.recipeRows[start + offset])
+			else:
+				row.Hide()
+
+	def OnRunMouseWheel(self, delta):
+		if delta > 0:
+			self.scroll.OnUp()
+		else:
+			self.scroll.OnDown()
+		return True
+
+	def __Select(self, index):
+		self.selected = index
+		self.quantity = 1
+		self.__HideTooltip()
 		self.Refresh()
 
+	def __ChangeQuantity(self, direction):
+		if self.selected is not None:
+			self.quantity = max(1, min(self.MAX_BATCH, self.quantity + direction))
+			self.__UpdateDetails()
+
+	def __InventoryCells(self):
+		yield from range(player.INVENTORY_PAGE_SIZE * player.INVENTORY_PAGE_COUNT)
+		for kind in ("UPGRADE_ITEMS", "STONE", "SKILL_BOOK", "BOX", "EFSUN", "CICEK"):
+			start = getattr(item, kind + "_INVENTORY_SLOT_START", None)
+			if start is not None:
+				yield from range(start, start + getattr(player, kind + "_INVENTORY_SLOT_COUNT", 0))
+
+	def __ReadInventory(self):
+		stock = {}
+		for cell in self.__InventoryCells():
+			vnum = player.GetItemIndex(cell)
+			if vnum:
+				stock.setdefault(vnum, []).append((cell, player.GetItemCount(cell)))
+		return stock
+
 	def Refresh(self):
-		self.__RefreshRecipes()
-		for slotPos in range(self.cubeSlot.GetSlotCount()):
+		self.__BuildRecipes()
+		self.__RefreshRows()
+		self.inventory = self.__ReadInventory() if self.selected is not None else {}
+		self.__UpdateDetails()
 
-			if not slotPos in self.cubeItemInfo:
-				self.cubeSlot.ClearSlot(slotPos)
-				continue
-
-			invenPos = self.cubeItemInfo[slotPos]
-			itemCount = player.GetItemCount(invenPos)
-			if itemCount > 0:
-				self.cubeSlot.SetItemSlot(slotPos, player.GetItemIndex(invenPos), itemCount)
-			else:
-				del self.cubeItemInfo[slotPos]
-				self.cubeSlot.ClearSlot(slotPos)
-
-		self.cubeSlot.RefreshSlot()
-		self.resultSlots[0].ClearSlot(0)
-		for slot in self.materialSlots[0]:
+	def __UpdateDetails(self):
+		self.result.ClearSlot(0)
+		for slot, label in zip(self.materials, self.counts):
 			slot.ClearSlot(0)
+			label.SetText("")
+		self.lastGold = player.GetElk()
+		self.ready = False
+		self.accept.Disable()
+		self.amount.SetText(str(self.quantity))
+		self.money.SetText("")
+		self.requiredCells = []
 		if self.selected is None:
-			self.GetChild("result1board").Hide()
-			self.needMoney.SetText("0")
 			return
-		self.GetChild("result1board").Show()
-		self.needMoney.SetText(localeInfo.NumberToMoneyString(self.recipeGold.get(self.selected, 0)))
-		i = 0
-		for itemVnum, count in self.cubeResultInfos[self.firstSlotIndex:self.firstSlotIndex + 1]:
-			currentSlot = self.resultSlots[i]
-
-			item.SelectItem(itemVnum)
-			
-			currentSlot.SetItemSlot(0, itemVnum, count)
-			currentSlot.Show()
-
-			# Center Align
-			item.SelectItem(itemVnum)
-			sizeX, sizeY = item.GetItemSize()
-			localX, localY = currentSlot.GetLocalPosition()
-
-			currentSlot.SetSize(self.SLOT_SIZEX, self.SLOT_SIZEY * sizeY)
-
-			adjustLocalY = 0
-			if sizeY < 3:
-				adjustLocalY = int(32 / sizeY)
-
-			currentSlot.SetPosition(localX, 0 + adjustLocalY)
-
-			i = i + 1
-			if self.RESULT_SLOT_COUNT <= i:
-				break
-
-		#print "self.cubeMaterialInfos : ", self.cubeMaterialInfos
-		if self.firstSlotIndex in self.cubeMaterialInfos:
-			for i in range(self.RESULT_SLOT_COUNT):
-				materialList = self.cubeMaterialInfos[self.firstSlotIndex + i]
-				#print "Refresh ::: ", materialList
-				j = 0
-				for materialInfo in materialList:
-					if 0 < len(materialInfo):
-						currentSlot = self.materialSlots[i][j]
-						itemVnum, itemCount = materialInfo[0]
-						currentSlot.SetItemSlot(0, itemVnum, itemCount)
-						j = j + 1
-
-						# Center Align
-						item.SelectItem(itemVnum)
-						sizeX, sizeY = item.GetItemSize()
-						localX, localY = currentSlot.GetLocalPosition()
-
-						currentSlot.SetSize(self.SLOT_SIZEX, self.SLOT_SIZEY * sizeY)
-
-						adjustLocalY = 0
-						if sizeY < 3:
-							adjustLocalY = int(32 / sizeY)
-
-						currentSlot.SetPosition(localX, 0 + adjustLocalY)
-
-				for k in range(5):
-					if k >= j:
-						self.materialSlots[i][k].ClearSlot(0)
-
-				if self.RESULT_SLOT_COUNT <= i:
+		vnum, count = self.cubeResultInfos[self.selected]
+		self.result.SetItemSlot(0, vnum, count * self.quantity)
+		self.result.RefreshSlot()
+		gold = self.recipeDetails.get(self.selected, (0, None))[0] * self.quantity
+		self.money.SetText(localeInfo.NumberToMoneyString(gold))
+		self.money.SetPackedFontColor(0xffe9c484 if player.GetElk() >= gold else 0xffef8174)
+		groups = self.cubeMaterialInfos.get(self.selected, [])
+		ready = bool(groups) and player.GetElk() >= gold
+		for slot, label, options in zip(self.materials, self.counts, groups):
+			if not options:
+				continue
+			for material, amount in options:
+				needed = amount * self.quantity
+				stacks = self.inventory.get(material, [])
+				available = sum(count for cell, count in stacks)
+				if available >= needed:
 					break
+			slot.SetItemSlot(0, material, needed)
+			slot.RefreshSlot()
+			label.SetText("%d/%d" % (available, needed))
+			label.SetPackedFontColor(0xff92cda7 if available >= needed else 0xffef8174)
+			ready = ready and available >= needed
+			for cell, count in stacks:
+				if needed <= 0:
+					break
+				self.requiredCells.append(cell)
+				needed -= count
+		if ready and len(self.requiredCells) <= self.MAX_SLOTS:
+			self.ready = True
+			self.accept.Enable()
 
-		self.cubeSlot.RefreshSlot()
+	def __OverResult(self, unused):
+		if self.selected is not None:
+			self.tooltipItem.SetItemToolTip(self.cubeResultInfos[self.selected][0])
 
-	def __OnCloseButtonClick(self):
-		if self.isUsable:
-			self.isUsable = False
-
-			print("Close cube")
-			net.SendChatPacket("/cube close")
-
-		self.Close()
-
-	def __OnAcceptButtonClick(self):
-		if not self.cubeItemInfo or self.selected is None:
+	def __OverMaterial(self, index):
+		if self.selected is None:
 			return
-		
-		print("Start cube crafting")		
-		#for invenPos in self.cubeItemInfo.values():
-		#	net.SendChatPacket("/cube add " + str(invenPos))
-		net.SendChatPacket("/cube make")			
-		
-	def __OnSelectEmptySlot(self, selectedSlotPos):
+		groups = self.cubeMaterialInfos.get(self.selected, [])
+		if not groups or not groups[index]:
+			return
+		self.tooltipItem.ClearToolTip()
+		for vnum, count in groups[index]:
+			item.SelectItem(vnum)
+			self.tooltipItem.AppendTextLine("%s  ×%d" % (item.GetItemName(), count * self.quantity))
+		self.tooltipItem.Show()
 
-		isAttached = mouseModule.mouseController.isAttached()
-		if isAttached:
-			attachedSlotType = mouseModule.mouseController.GetAttachedType()
-			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
-			mouseModule.mouseController.DeattachObject()
-
-			if attachedSlotType not in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1),
-					getattr(player, "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY", -1)):
-				return
-
-			for slotPos, invenPos in list(self.cubeItemInfo.items()):
-				if invenPos == attachedSlotPos:
-					del self.cubeItemInfo[slotPos]
-			
-			if self.selected is not None and self.npcVnum == 20990:
-				materials = self.cubeMaterialInfos.get(self.selected, [])
-				if not any(v == player.GetItemIndex(attachedSlotPos) for group in materials for v, count in group):
-					return
-			self.cubeItemInfo[selectedSlotPos] = attachedSlotPos
-			net.SendChatPacket("/cube add %d %d" % (selectedSlotPos, attachedSlotPos))
-
-			self.Refresh()
-
-	def __OnSelectItemSlot(self, selectedSlotPos):
-
-		isAttached = mouseModule.mouseController.isAttached()
-		if isAttached:
-			snd.PlaySound("sound/ui/loginfail.wav")
-			mouseModule.mouseController.DeattachObject()
-
-		else:
-			if not selectedSlotPos in self.cubeItemInfo:
-				return
-
-			snd.PlaySound("sound/ui/drop.wav")
-
-			net.SendChatPacket("/cube del %d " % selectedSlotPos)
-			del self.cubeItemInfo[selectedSlotPos]
-
-			self.Refresh()
-
-	def __OnOverInItem(self, slotIndex):
-		if self.tooltipItem:
-			if slotIndex in self.cubeItemInfo:
-				self.tooltipItem.SetInventoryItem(self.cubeItemInfo[slotIndex])
-
-	def __OnOverOutItem(self):
+	def __HideTooltip(self):
 		if self.tooltipItem:
 			self.tooltipItem.HideToolTip()
 
-	def OnUpdate(self):
-		USE_SHOP_LIMIT_RANGE = 1000
+	def UpdateInfo(self, gold, itemVnum, count):
+		self.__UpdateDetails()
 
-		(x, y, z) = player.GetMainCharacterPosition()
-		if abs(x - self.xShopStart) > USE_SHOP_LIMIT_RANGE or abs(y - self.yShopStart) > USE_SHOP_LIMIT_RANGE:
+	def __OnAcceptButtonClick(self):
+		self.inventory = self.__ReadInventory()
+		self.__UpdateDetails()
+		if self.ready and self.requiredCells:
+			for slot in range(len(self.registered)):
+				net.SendChatPacket("/cube del %d" % slot)
+			self.registered = list(self.requiredCells)
+			for slot, cell in enumerate(self.registered):
+				net.SendChatPacket("/cube add %d %d" % (slot, cell))
+			net.SendChatPacket("/cube make count %d" % self.quantity)
+
+	def OnUpdate(self):
+		x, y, z = player.GetMainCharacterPosition()
+		if abs(x - self.xShopStart) > 1000 or abs(y - self.yShopStart) > 1000:
 			self.__OnCloseButtonClick()
+			return
+		if self.selected is not None and app.GetTime() >= self.nextCheck:
+			self.nextCheck = app.GetTime() + 0.3
+			stock = self.__ReadInventory()
+			if stock != self.inventory or self.lastGold != player.GetElk():
+				self.inventory = stock
+				self.__UpdateDetails()
 
 if __name__ == "__main__":
 
