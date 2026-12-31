@@ -36,6 +36,10 @@ option_data = [
     {
         "category": "Sound", # uiscript/advanced_game_options/game_option_3.py
         "subcategories": []
+    },
+    {
+        "category": "Graphics", # uiscript/advanced_game_options/game_option_4.py
+        "subcategories": []
     }
 ]
 
@@ -841,30 +845,10 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 					self.cameraModeButtonList[1].SAFE_SetEvent(self.__OnClickCameraMode)
 					self.RefreshCameraMode()
 
-					self.fogModeButtonList.append(GetObject("fog_level0"))
-					self.fogModeButtonList[0].SAFE_SetEvent(self.__OnClickFog, 0)
-					self.fogModeButtonList.append(GetObject("fog_level1"))
-					self.fogModeButtonList[1].SAFE_SetEvent(self.__OnClickFog, 1)
-					self.fogModeButtonList.append(GetObject("fog_level2"))
-					self.fogModeButtonList[2].SAFE_SetEvent(self.__OnClickFog, 2)
-					self.RefreshFog()
-					try:
-						import app as _app
-						if getattr(_app, "ENABLE_FOV_OPTION", 0):
-							self.ctrlFOV = GetObject("fov_controller")
-							fov = systemSetting.GetFOV()
-							pos = max(0.0, min(1.0, (fov - 30.0) / 70.0))
-							self.ctrlFOV.SetSliderPos(pos)
-							self.ctrlFOV.SetEvent(ui.__mem_func__(self.OnChangeFOV))
-					except Exception:
-						self.ctrlFOV = None
+					self.fogModeButtonList = []
+					self.ctrlFOV = None
 
 					self.skyboxButtonList = []
-					for i in range(6):
-						btn = GetObject("skybox_%d" % i)
-						btn.SAFE_SetEvent(self.__OnClickSkybox, i)
-						self.skyboxButtonList.append(btn)
-					self.RefreshSkybox()
 
 			if optionIndex == 3 or self.children["filteringEnabled"]:#Sound-Options
 
@@ -886,6 +870,41 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 					self.selectMusicButton = GetObject("bgm_button")
 					self.selectMusicButton.SetToggleDownEvent(self.__OnClickChangeMusicButton)
 					self.selectMusicFile = GetObject("bgm_file")
+
+			if optionIndex == 4 or self.children["filteringEnabled"]:#Graphics-Options
+					self.gfxRadioGroups = {}
+					def _bind_group(prefix, count, getter, setter):
+						btns = []
+						for i in range(count):
+							b = GetObject("%s_%d" % (prefix, i))
+							b.SAFE_SetEvent(self.__OnClickGfxOption, prefix, i, setter)
+							btns.append(b)
+						self.gfxRadioGroups[prefix] = (btns, getter)
+
+					if hasattr(systemSetting, "GetGfxProfile"):
+						_bind_group("gfx_profile", 3, systemSetting.GetGfxProfile, systemSetting.SetGfxProfile)
+						_bind_group("gfx_sky", 4, systemSetting.GetGfxSky, systemSetting.SetGfxSky)
+						_bind_group("gfx_skyfog", 2, systemSetting.IsGfxSkyFog, systemSetting.SetGfxSkyFog)
+						_bind_group("gfx_view", 3, systemSetting.GetGfxViewDistance, systemSetting.SetGfxViewDistance)
+						_bind_group("gfx_godrays", 3, systemSetting.GetGfxGodrays, systemSetting.SetGfxGodrays)
+						_bind_group("gfx_bloom", 3, systemSetting.GetGfxBloom, systemSetting.SetGfxBloom)
+						_bind_group("gfx_aces", 3, systemSetting.GetGfxColorGrading, systemSetting.SetGfxColorGrading)
+						_bind_group("gfx_shadow", 4, systemSetting.GetGfxShadowQuality, systemSetting.SetGfxShadowQuality)
+						_bind_group("gfx_rim", 2, systemSetting.IsGfxRimLight, systemSetting.SetGfxRimLight)
+						_bind_group("gfx_dof", 2, systemSetting.GetGfxDoF, systemSetting.SetGfxDoF)
+						_bind_group("gfx_aniso", 4, systemSetting.GetGfxAniso, systemSetting.SetGfxAniso)
+						_bind_group("gfx_sharpen", 3, systemSetting.GetGfxSharpen, systemSetting.SetGfxSharpen)
+						_bind_group("gfx_water", 2, systemSetting.GetGfxWater, systemSetting.SetGfxWater)
+						_bind_group("gfx_wind", 2, systemSetting.IsGfxWind, systemSetting.SetGfxWind)
+						_bind_group("gfx_msaa", 3, systemSetting.GetGfxMSAA, systemSetting.SetGfxMSAA)
+						if hasattr(systemSetting, "GetGfxWeather"):
+							_bind_group("gfx_weather", 2, systemSetting.GetGfxWeather, systemSetting.SetGfxWeather)
+							_bind_group("gfx_heightfog", 2, systemSetting.IsGfxHeightFog, systemSetting.SetGfxHeightFog)
+							_bind_group("gfx_fxaa", 2, systemSetting.IsGfxFXAA, systemSetting.SetGfxFXAA)
+							_bind_group("gfx_ssao", 2, systemSetting.IsGfxSSAO, systemSetting.SetGfxSSAO)
+							_bind_group("gfx_pointlights", 2, systemSetting.IsGfxPointLights, systemSetting.SetGfxPointLights)
+						self.RefreshGraphicsOptions()
+						self.UpdateScrollBar()
 		except Exception as msg:
 			dbg.TraceError("LoadCategoryOptions : %s" % (msg))
 
@@ -1018,8 +1037,8 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 				images.append(child)
 			elif isinstance(child, ui.TextLine):
 				textLines.append(child)
-			elif isinstance(child, ui.ToggleButton) or isinstance(child, ui.RadioButton or isinstance(child, ui.Button)):
-				if child.ButtonText != None:
+			elif isinstance(child, (ui.ToggleButton, ui.RadioButton, ui.Button)):
+				if getattr(child, "ButtonText", None) != None:
 					textLines.append(child.ButtonText)
 				images.append(child)
 			elif isinstance(child, ui.SliderBar):
@@ -1047,16 +1066,23 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 						childItem.Show()
 
 			for childItem in images:
-				if _y < _wy:
-					childItem.SetRenderingRect(0,ui.calculateRect(childHeight-abs(_y-_wy),childHeight),0,0)
-				elif _y+childHeight > (_wy+windowHeight-4):
-					calculate = (_wy+windowHeight-4) - (_y+childHeight)
-					if calculate == 0:
-						return
-					f = ui.calculateRect(childHeight-abs(calculate),childHeight)
-					childItem.SetRenderingRect(0,0,0,f)
+				if _y + childHeight <= _wy or _y >= (_wy + windowHeight - 4):
+					if childItem.IsShow():
+						childItem.Hide()
 				else:
-					childItem.SetRenderingRect(0,0,0,0)
+					if not childItem.IsShow():
+						childItem.Show()
+					if _y < _wy:
+						childItem.SetRenderingRect(0, ui.calculateRect(childHeight - abs(_y - _wy), childHeight), 0, 0)
+					elif _y + childHeight > (_wy + windowHeight - 4):
+						calculate = (_wy + windowHeight - 4) - (_y + childHeight)
+						if calculate == 0:
+							childItem.SetRenderingRect(0, 0, 0, 0)
+						else:
+							f = ui.calculateRect(childHeight - abs(calculate), childHeight)
+							childItem.SetRenderingRect(0, 0, 0, f)
+					else:
+						childItem.SetRenderingRect(0, 0, 0, 0)
 	# Dont Touch #
 
 	# PvP - Mode
@@ -1312,6 +1338,23 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 		self.RefreshFog()
 	# Fog - Mode
 
+	def RefreshGraphicsOptions(self):
+		groups = getattr(self, "gfxRadioGroups", {})
+		for prefix, (btns, getter) in groups.items():
+			try:
+				self.__ClickRadioButton(btns, int(getter()))
+			except Exception:
+				pass
+
+	def __OnClickGfxOption(self, prefix, index, setter):
+		try:
+			setter(int(index))
+			if prefix == "gfx_msaa":
+				chat.AppendChat(chat.CHAT_TYPE_INFO, "MSAA degisikligi oyunu yeniden baslattiktan sonra aktif olur.")
+		except Exception:
+			pass
+		self.RefreshGraphicsOptions()
+
 	# Skybox - Mode
 	def RefreshSkybox(self):
 		btns = getattr(self, "skyboxButtonList", [])
@@ -1330,6 +1373,23 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 				background.SetEnvironmentData(index)
 				constInfo.Night = index
 		self.RefreshSkybox()
+	def RefreshGraphicsOptions(self):
+		groups = getattr(self, "gfxRadioGroups", {})
+		for prefix, (btns, getter) in groups.items():
+			try:
+				self.__ClickRadioButton(btns, int(getter()))
+			except Exception:
+				pass
+
+	def __OnClickGfxOption(self, prefix, index, setter):
+		try:
+			setter(int(index))
+			if prefix == "gfx_msaa":
+				chat.AppendChat(chat.CHAT_TYPE_INFO, "MSAA degisikligi oyunu yeniden baslattiktan sonra aktif olur.")
+		except Exception:
+			pass
+		self.RefreshGraphicsOptions()
+
 	# Skybox - Mode
 
 class ScrollBarNew(ui.Window):
