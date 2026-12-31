@@ -1,4 +1,4 @@
-# Official-Cube-Renewal, adapted to Khazar2's Python 3 client and recipe data.
+# Official-Cube-Renewal UI wired to Khazar2's Python 3.14 cube_renewal module & K-inventory totals.
 import ui
 import app
 import player
@@ -6,33 +6,124 @@ import localeInfo
 import item
 import cube_renewal
 
-class RecipeRow(ui.Bar):
+CUBE_IMG = "d:/ymir work/ui/game/cube/"
+
+
+class OfficialCubeRow(ui.Window):
+	ROW_HEIGHT = 20
+
 	def __init__(self, parent, y):
-		ui.Bar.__init__(self)
+		ui.Window.__init__(self)
 		self.SetParent(parent)
-		self.y = y
+		self.SetPosition(0, y)
+		self.SetSize(306, self.ROW_HEIGHT)
+		self.action = None
+
+		self.bgTab1 = ui.ImageBox()
+		self.bgTab1.SetParent(self)
+		self.bgTab1.AddFlag("not_pick")
+		self.bgTab1.LoadImage(CUBE_IMG + "cube_menu_tab1.sub")
+		self.bgTab1.SetPosition(0, 1)
+
+		self.bgTab2 = ui.ImageBox()
+		self.bgTab2.SetParent(self)
+		self.bgTab2.AddFlag("not_pick")
+		self.bgTab2.LoadImage(CUBE_IMG + "cube_menu_tab2.sub")
+		self.bgTab2.SetPosition(14, 1)
+
+		self.bgTab3Def = ui.ImageBox()
+		self.bgTab3Def.SetParent(self)
+		self.bgTab3Def.AddFlag("not_pick")
+		self.bgTab3Def.LoadImage(CUBE_IMG + "cube_menu_tab3_default.sub")
+		self.bgTab3Def.SetPosition(28, 1)
+
+		self.bgTab3Sel = ui.ImageBox()
+		self.bgTab3Sel.SetParent(self)
+		self.bgTab3Sel.AddFlag("not_pick")
+		self.bgTab3Sel.LoadImage(CUBE_IMG + "cube_menu_tab3_select.sub")
+		self.bgTab3Sel.SetPosition(28, 1)
+
+		self.iconT1Plus = ui.ImageBox()
+		self.iconT1Plus.SetParent(self)
+		self.iconT1Plus.AddFlag("not_pick")
+		self.iconT1Plus.LoadImage(CUBE_IMG + "cube_menu_tab1_plus.sub")
+		self.iconT1Plus.SetPosition(5, 4)
+
+		self.iconT1Minus = ui.ImageBox()
+		self.iconT1Minus.SetParent(self)
+		self.iconT1Minus.AddFlag("not_pick")
+		self.iconT1Minus.LoadImage(CUBE_IMG + "cube_menu_tab1_minus.sub")
+		self.iconT1Minus.SetPosition(5, 4)
+
+		self.iconT2Plus = ui.ImageBox()
+		self.iconT2Plus.SetParent(self)
+		self.iconT2Plus.AddFlag("not_pick")
+		self.iconT2Plus.LoadImage(CUBE_IMG + "cube_menu_tab2_plus.sub")
+		self.iconT2Plus.SetPosition(20, 5)
+
+		self.iconT2Minus = ui.ImageBox()
+		self.iconT2Minus.SetParent(self)
+		self.iconT2Minus.AddFlag("not_pick")
+		self.iconT2Minus.LoadImage(CUBE_IMG + "cube_menu_tab2_minus.sub")
+		self.iconT2Minus.SetPosition(20, 5)
+
 		self.label = ui.TextLine()
 		self.label.SetParent(self)
 		self.label.AddFlag("not_pick")
-		self.label.SetPosition(10, 5)
+		self.label.SetPosition(24, 3)
 		self.label.Show()
 
-	def Display(self, depth, text, selected, action):
+	def _hideAllBgs(self):
+		self.bgTab1.Hide()
+		self.bgTab2.Hide()
+		self.bgTab3Def.Hide()
+		self.bgTab3Sel.Hide()
+		self.iconT1Plus.Hide()
+		self.iconT1Minus.Hide()
+		self.iconT2Plus.Hide()
+		self.iconT2Minus.Hide()
+
+	def Display(self, depth, text, isExpanded, selected, action):
 		self.action = action
-		self.SetPosition(16 + 18 * depth, self.y)
-		self.SetSize(364 - 18 * depth, 24)
-		self.SetColor(0xff604f37 if selected else (0xff402d20, 0xff262321, 0xff303035)[depth])
-		self.label.SetPackedFontColor((0xfff5e5c4, 0xffe0b669, 0xffeee9e1)[depth])
+		self._hideAllBgs()
+
+		if depth == 0:
+			self.bgTab1.Show()
+			if isExpanded:
+				self.iconT1Minus.Show()
+			else:
+				self.iconT1Plus.Show()
+			self.label.SetPosition(22, 3)
+			self.label.SetPackedFontColor(0xfff5e5c4)
+		elif depth == 1:
+			self.bgTab2.Show()
+			if isExpanded:
+				self.iconT2Minus.Show()
+			else:
+				self.iconT2Plus.Show()
+			self.label.SetPosition(34, 3)
+			self.label.SetPackedFontColor(0xffe0b669)
+		else:
+			if selected:
+				self.bgTab3Sel.Show()
+				self.label.SetPackedFontColor(0xfffff2c6)
+			else:
+				self.bgTab3Def.Show()
+				self.label.SetPackedFontColor(0xffeee9e1)
+			self.label.SetPosition(45, 3)
+
 		self.label.SetText(text)
 		self.Show()
 
 	def OnMouseLeftButtonUp(self):
-		self.action()
+		if self.action:
+			self.action()
 
 
 class CubeRenewalWindows(ui.ScriptWindow):
 	MAX_BATCH = 99
 	MAX_SLOTS = 24
+	MAX_VISIBLE_ROWS = 12
 
 	def __init__(self):
 		ui.ScriptWindow.__init__(self)
@@ -48,20 +139,30 @@ class CubeRenewalWindows(ui.ScriptWindow):
 		self.selected = None
 		self.quantity = 1
 		self.inventory = {}
+		self.lastGold = 0
+		self.ready = False
+		self.requiredSlots = 0
+		self.xShopStart = 0
+		self.yShopStart = 0
 
 	def LoadWindow(self):
 		ui.PythonScriptLoader().LoadScriptFile(self, "UIScript/CubeRenewalWindow.py")
-		self.GetChild("TitleBar").SetCloseEvent(ui.__mem_func__(self.__OnCloseButtonClick))
+		self.board = self.GetChild("board")
+		self.board.SetCloseEvent(ui.__mem_func__(self.__OnCloseButtonClick))
 		self.GetChild("CancelButton").SetEvent(ui.__mem_func__(self.__OnCloseButtonClick))
 		self.accept = self.GetChild("AcceptButton")
 		self.accept.SetEvent(ui.__mem_func__(self.__OnAcceptButtonClick))
-		self.scroll = self.GetChild("contentScrollbar")
+		self.scroll = self.GetChild("cube_list_scroll_bar")
 		self.scroll.SetScrollEvent(ui.__mem_func__(self.__RefreshRows))
 		self.scroll.SetScrollStep(0.1)
-		self.rows = [RecipeRow(self, 42 + index * 26) for index in range(12)]
+
+		listContainer = self.GetChild("item_list_window")
+		self.rows = [OfficialCubeRow(listContainer, index * OfficialCubeRow.ROW_HEIGHT) for index in range(self.MAX_VISIBLE_ROWS)]
+
 		self.result = self.GetChild("result")
 		self.result.SetOverInItemEvent(ui.__mem_func__(self.__OverResult))
 		self.result.SetOverOutItemEvent(ui.__mem_func__(self.__HideTooltip))
+
 		self.materials = []
 		self.counts = []
 		for i in range(5):
@@ -70,12 +171,13 @@ class CubeRenewalWindows(ui.ScriptWindow):
 			slot.SetOverOutItemEvent(ui.__mem_func__(self.__HideTooltip))
 			self.materials.append(slot)
 			self.counts.append(self.GetChild("count%d" % i))
+
 		self.amount = self.GetChild("amount")
 		self.amount.CanEdit(False)
 		self.amount.SetReturnEvent(ui.__mem_func__(self.AceptInputItem))
 		self.money = self.GetChild("NeedMoney")
-		self.GetChild("minus").SetEvent(ui.__mem_func__(self.__ChangeQuantity), -1)
-		self.GetChild("plus").SetEvent(ui.__mem_func__(self.__ChangeQuantity), 1)
+		self.GetChild("qty_sub_button").SetEvent(ui.__mem_func__(self.__ChangeQuantity), -1)
+		self.GetChild("qty_add_button").SetEvent(ui.__mem_func__(self.__ChangeQuantity), 1)
 
 	def SetItemToolTip(self, itemTooltip):
 		self.tooltipItem = itemTooltip
@@ -107,7 +209,7 @@ class CubeRenewalWindows(ui.ScriptWindow):
 
 	def Close(self):
 		self.__HideTooltip()
-		if self.amount.IsFocus():
+		if self.amount and self.amount.IsFocus():
 			self.amount.KillFocus()
 		self.isUsable = False
 		self.Hide()
@@ -149,23 +251,22 @@ class CubeRenewalWindows(ui.ScriptWindow):
 
 		self.recipeRows = []
 		for category, families in groups.items():
-			self.__AddBranch((category,), category)
-			if (category,) not in self.expanded:
+			catKey = (category,)
+			catOpen = catKey in self.expanded
+			self.recipeRows.append((0, category, catOpen, False, lambda k=catKey: self.__Toggle(k)))
+			if not catOpen:
 				continue
 			for family, variants in families.items():
-				key = (category, family)
-				self.__AddBranch(key, family)
-				if key not in self.expanded:
+				famKey = (category, family)
+				famOpen = famKey in self.expanded
+				self.recipeRows.append((1, family, famOpen, False, lambda k=famKey: self.__Toggle(k)))
+				if not famOpen:
 					continue
 				for index, name in variants:
 					percent = self.recipeDetails.get(index, (0, None))[1]
 					if percent is not None:
 						name += "  (%d%%)" % percent
-					self.recipeRows.append((2, "•  " + name, index == self.selected, lambda i=index: self.__Select(i)))
-
-	def __AddBranch(self, key, label):
-		marker = "−  " if key in self.expanded else "+  "
-		self.recipeRows.append((len(key) - 1, marker + label, False, lambda k=key: self.__Toggle(k)))
+					self.recipeRows.append((2, name, False, index == self.selected, lambda i=index: self.__Select(i)))
 
 	def __Toggle(self, key):
 		if key in self.expanded:
@@ -300,7 +401,7 @@ class CubeRenewalWindows(ui.ScriptWindow):
 		self.tooltipItem.ClearToolTip()
 		for vnum, count in groups[index]:
 			item.SelectItem(vnum)
-			self.tooltipItem.AppendTextLine("%s  ×%d" % (item.GetItemName(), count * self.quantity))
+			self.tooltipItem.AppendTextLine("%s  x%d" % (item.GetItemName(), count * self.quantity))
 		self.tooltipItem.Show()
 
 	def __HideTooltip(self):
@@ -326,4 +427,3 @@ class CubeRenewalWindows(ui.ScriptWindow):
 			if stock != self.inventory or self.lastGold != player.GetElk():
 				self.inventory = stock
 				self.__UpdateDetails()
-
