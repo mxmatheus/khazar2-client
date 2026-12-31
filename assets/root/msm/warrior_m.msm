@@ -682,35 +682,35 @@ Group ShapeData
 	Group ShapeData28
 	{
 
-		ShapeIndex			27	
-		Model				"warrior_event1.GR2"
-		SourceSkin			"warrior_event1_yellow.dds"
-		TargetSkin			"warrior_event1_red.dds"
+		ShapeIndex			27
+		Model				"warrior_5_1.GR2"
+		SourceSkin			"warrior_5_1.dds"
+		TargetSkin			"warrior_5_1_white.dds"
 	}
 	Group ShapeData29
 	{
 
-		ShapeIndex			28	
-		Model				"warrior_event1.GR2"
-		SourceSkin			"warrior_event1_yellow.dds"
-		TargetSkin			"warrior_event1_yellow.dds"
+		ShapeIndex			28
+		Model				"warrior_5_1.GR2"
+		SourceSkin			"warrior_5_1.dds"
+		TargetSkin			"warrior_5_1_red.dds"
 	}
 	Group ShapeData30
 	{
 
-		ShapeIndex			29	
-		Model				"warrior_event1.GR2"
-		SourceSkin			"warrior_event1_yellow.dds"
-		TargetSkin			"warrior_event1_blue.dds"
+		ShapeIndex			29
+		Model				"warrior_5_1.GR2"
+		SourceSkin			"warrior_5_1.dds"
+		TargetSkin			"warrior_5_1_blue.dds"
 	}
 	Group ShapeData31
 	{
 		SpecialPath			"d:/ymir Work/pc/warrior/"
 
-		ShapeIndex			30	
-		Model				"warrior_nahan.gr2"
-		SourceSkin			"warrior_nahan.dds"
-		TargetSkin			"warrior_costume1.dds"
+		ShapeIndex			30
+		Model				"warrior_5_1.GR2"
+		SourceSkin			"warrior_5_1.dds"
+		TargetSkin			"warrior_5_1_black.dds"
 	}
 	Group ShapeData32
 	{

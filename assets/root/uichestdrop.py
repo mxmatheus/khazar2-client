@@ -6,6 +6,7 @@ import wndMgr
 import mouseModule
 import constInfo
 import ui
+import localeInfo
 
 class ChestDropWindow(ui.ScriptWindow):
 	def __init__(self):
@@ -64,6 +65,17 @@ class ChestDropWindow(ui.ScriptWindow):
 		wndItem.SetSlotBaseImage("d:/ymir work/ui/public/Slot_Base.sub", 1.0, 1.0, 1.0, 1.0)
 		wndItem.Show()
 		self.wndItem = wndItem
+		self.pageTitle = ui.TextLine()
+		self.pageTitle.SetParent(self)
+		self.pageTitle.SetPosition(172, 80)
+		self.pageTitle.SetHorizontalAlignCenter()
+		self.currencyLines = []
+		for index in range(5):
+			line = ui.TextLine()
+			line.SetParent(self)
+			line.SetPosition(172, 110 + index * 28)
+			line.SetHorizontalAlignCenter()
+			self.currencyLines.append(line)
 
 	def Close(self):
 		self.OverOutItem()
@@ -82,6 +94,9 @@ class ChestDropWindow(ui.ScriptWindow):
 		self.currentChest = 0
 		self.currentPage = 1
 		self.chestDrop = {}
+		self.pageTitle.Hide()
+		for line in self.currencyLines:
+			line.Hide()
 		self.SetTop()
 		self.SetCenterPosition()
 		self.Show()
@@ -140,8 +155,18 @@ class ChestDropWindow(ui.ScriptWindow):
 		for _ in range(openCount):
 			net.SendItemUsePacket(window_type, cell)
 
+		if player.GetItemIndex(window_type, cell) == 89019 and player.GetItemMetinSocket(window_type, cell, 0) > 1:
+			return
 		if itemCountCheck <= openCount:
 			self.Close()
+
+	def OnUpdate(self):
+		if self.currentChest == 89019:
+			window, cell = self.invItemPos
+			if player.GetItemIndex(window, cell) != 89019:
+				self.Close()
+				return
+			self.openItemSlot.SetSlotCount(0, player.GetItemMetinSocket(window, cell, 0))
 
 	def EnableMultiPage(self):
 		self.prevButton.Show()
@@ -156,6 +181,8 @@ class ChestDropWindow(ui.ScriptWindow):
 		if window_type != 0:
 			itemVnum = player.GetItemIndex(window_type, cell)
 			itemCount = player.GetItemCount(window_type, cell)
+			if itemVnum == 89019:
+				itemCount = player.GetItemMetinSocket(window_type, cell, 0)
 			self.openItemSlot.SetItemSlot(0, itemVnum, itemCount)
 			self.SlotBG.Show()
 			self.openItemSlot.Show()
@@ -163,6 +190,13 @@ class ChestDropWindow(ui.ScriptWindow):
 			self.openButton2.Show()
 			self.openButton3.Show()
 			self.openButton4.Show()
+			if itemVnum == 89019:
+				self.openButton1.SetPosition(105, 38)
+				self.openButton2.Hide()
+				self.openButton3.Hide()
+				self.openButton4.Hide()
+			else:
+				self.openButton1.SetPosition(75, 30)
 		else:
 			self.openItemSlot.SetItemSlot(0, 0, 0)
 			self.SlotBG.Hide()
@@ -177,13 +211,53 @@ class ChestDropWindow(ui.ScriptWindow):
 			self.currentChest = chestVnum
 		if self.currentChest not in self.chestDrop:
 			return
+		if self.currentChest == 89019:
+			self.__ArrangeRazador()
 		if 2 in self.chestDrop[self.currentChest]:
 			self.EnableMultiPage()
 		else:
 			self.EnableSinglePage()
 		self.RefreshItemSlot()
 
+	def __ArrangeRazador(self):
+		entries = [value for page in self.chestDrop[89019].values() for value in page.values()]
+		pages = {1: {}, 2: {}, 3: {}}
+		weapons, armor, accessories, rewards = [], [], [], []
+		for value in entries:
+			vnum = value[0]
+			if vnum < 3:
+				pages[3][len(pages[3])] = value
+			elif vnum in (11290, 11490, 11690, 11890):
+				armor.append(value)
+			elif vnum in (13140, 14200, 16200, 17200, 18080):
+				accessories.append(value)
+			elif vnum < 10000:
+				weapons.append(value)
+			else:
+				rewards.append(value)
+		for start, group in ((0, weapons), (30, armor), (34, accessories)):
+			for index, value in enumerate(sorted(group)):
+				pages[1][start + index] = value
+		for index, value in enumerate(sorted(rewards)):
+			pages[2][index] = value
+		self.chestDrop[89019] = pages
+
 	def RefreshItemSlot(self):
+		self.pageTitle.Hide()
+		for line in self.currencyLines:
+			line.Hide()
+		self.wndItem.Show()
+		if self.currentChest == 89019:
+			titles = (localeInfo.RAZADOR_EQUIPMENT, localeInfo.RAZADOR_REWARDS, localeInfo.RAZADOR_CURRENCY)
+			self.pageTitle.SetText("%s  %d/3" % (titles[self.currentPage - 1], self.currentPage))
+			self.pageTitle.Show()
+			if self.currentPage == 3:
+				self.wndItem.Hide()
+				for line, (kind, units) in zip(self.currencyLines, sorted(self.chestDrop[89019][3].values())):
+					label = localeInfo.RAZADOR_GOLD if kind == 1 else localeInfo.RAZADOR_EXP
+					line.SetText(label % format(units * 100000, ",").replace(",", "."))
+					line.Show()
+				return
 		for i in range(10 * 5):
 			self.wndItem.ClearSlot(i)
 		if self.currentChest in self.chestDrop and self.currentPage in self.chestDrop[self.currentChest]:

@@ -755,7 +755,7 @@ class ItemToolTip(ToolTip):
 
 		if itemVnum == 89019:
 			self.AppendSpace(3)
-			self.AppendTextLine(localeInfo.RAZADOR_CHEST_REMAINING % metinSlot[0])
+			self.AppendTextLine(localeInfo.RAZADOR_CHEST_REMAINING % metinSlot[0], self.POSITIVE_COLOR)
 
 		if player.GetItemCount(window_type, slotIndex) > 1:
 			self.AppendSpace(3)

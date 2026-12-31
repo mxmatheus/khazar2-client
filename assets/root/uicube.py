@@ -84,6 +84,29 @@ class CubeResultWindow(ui.ScriptWindow):
 		return True
 
 
+class RecipeRow(ui.Bar):
+	def __init__(self, parent, y):
+		ui.Bar.__init__(self)
+		self.SetParent(parent)
+		self.SetPosition(14, y)
+		self.SetSize(232, 23)
+		self.label = ui.TextLine()
+		self.label.SetParent(self)
+		self.label.AddFlag("not_pick")
+		self.label.SetPosition(8, 4)
+		self.label.Show()
+
+	def ShowRecipe(self, text, active, heading, event):
+		self.event = event
+		self.SetColor(0xff59412b if active else 0xff35291e if heading else 0xff252321)
+		self.label.SetPackedFontColor(0xffffd386 if heading else 0xffefebe4)
+		self.label.SetText(text)
+		self.Show()
+
+	def OnMouseLeftButtonUp(self):
+		self.event()
+
+
 class CubeWindow(ui.ScriptWindow):
 
 	def __init__(self):
@@ -165,7 +188,17 @@ class CubeWindow(ui.ScriptWindow):
 		self.tooltipItem = None
 
 		self.firstSlotIndex = 0
-		self.RESULT_SLOT_COUNT = len(self.resultSlots)
+		self.RESULT_SLOT_COUNT = 1
+		self.rows = [RecipeRow(self, 38 + index * 24) for index in range(10)]
+		self.contentScrollbar.SetScrollBarSize(240)
+		self.GetChild("result1board").SetPosition(25, 279)
+		self.GetChild("result2board").Hide()
+		self.GetChild("result3board").Hide()
+		self.categories = set()
+		self.recipeRows = []
+		self.recipeGold = {}
+		self.selected = None
+		self.npcVnum = 0
 		self.SLOT_SIZEX	= 32
 		self.SLOT_SIZEY	= 32
 		self.CUBE_SLOT_COUNTX = 8
@@ -178,17 +211,79 @@ class CubeWindow(ui.ScriptWindow):
 		return len(self.cubeResultInfos)
 
 	def OnScrollResultList(self):
-		count = self.GetResultCount()
-		scrollLineCount = max(0, count - self.RESULT_SLOT_COUNT)
-		startIndex = int(scrollLineCount * self.contentScrollbar.GetPos())
+		self.__RefreshRecipes()
 
-		if startIndex != self.firstSlotIndex:
-			self.firstSlotIndex = startIndex
-			self.Refresh()
+	def OnRunMouseWheel(self, delta):
+		if delta > 0:
+			self.contentScrollbar.OnUp()
+		else:
+			self.contentScrollbar.OnDown()
+		return True
 
 	def AddCubeResultItem(self, itemVnum, count):
 		self.cubeResultInfos.append((itemVnum, count))
+		self.__BuildRecipes()
 		#self.Refresh()
+
+	def SetRecipeGold(self, index, gold):
+		self.recipeGold[index] = gold
+
+	def __BuildRecipes(self):
+		groups = [[], [], []]
+		for index, (vnum, count) in enumerate(self.cubeResultInfos):
+			item.SelectItem(vnum)
+			kind = item.GetItemType()
+			group = 0 if kind == item.ITEM_TYPE_WEAPON else 1 if kind == item.ITEM_TYPE_METIN else 2
+			groups[group].append(index)
+		self.recipeRows = []
+		for group, indices in enumerate(groups):
+			if indices:
+				self.recipeRows.append((group, None))
+				if group in self.categories:
+					self.recipeRows.extend((group, index) for index in indices)
+
+	def __ToggleCategory(self, group):
+		if group in self.categories:
+			self.categories.remove(group)
+		else:
+			self.categories.add(group)
+		self.__BuildRecipes()
+		self.contentScrollbar.SetPos(0)
+		self.Refresh()
+
+	def __SelectRecipe(self, index):
+		if index != self.selected:
+			for slot in list(self.cubeItemInfo):
+				net.SendChatPacket("/cube del %d" % slot)
+			self.cubeItemInfo.clear()
+			self.selected = index
+			self.firstSlotIndex = index
+			self.Refresh()
+		if self.npcVnum == 20990:
+			self.__OnSelectMaterialSlot(0, 0, 0)
+
+	def __RefreshRecipes(self):
+		labels = (localeInfo.CUBE_WEAPONS, localeInfo.CUBE_STONES, localeInfo.CUBE_OTHER)
+		overflow = max(0, len(self.recipeRows) - len(self.rows))
+		if overflow:
+			self.contentScrollbar.Show()
+		else:
+			self.contentScrollbar.Hide()
+		start = int(overflow * self.contentScrollbar.GetPos() + 0.5)
+		for offset, row in enumerate(self.rows):
+			if start + offset >= len(self.recipeRows):
+				row.Hide()
+				continue
+			group, index = self.recipeRows[start + offset]
+			if index is None:
+				text = ("- " if group in self.categories else "+ ") + labels[group]
+				row.ShowRecipe(text, False, True, lambda g=group: self.__ToggleCategory(g))
+			else:
+				item.SelectItem(self.cubeResultInfos[index][0])
+				text = "    " + item.GetItemName()
+				if self.npcVnum == 20990:
+					text += " (100%)"
+				row.ShowRecipe(text, index == self.selected, False, lambda i=index: self.__SelectRecipe(i))
 
 	def AddMaterialInfo(self, itemIndex, orderIndex, itemVnum, itemCount):
 		if itemIndex not in self.cubeMaterialInfos:
@@ -199,6 +294,8 @@ class CubeWindow(ui.ScriptWindow):
 
 	def ClearCubeResultItem(self):
 		self.cubeResultInfos = []
+		self.recipeRows = []
+		self.selected = None
 		self.Refresh()
 
 	def Destroy(self):
@@ -210,6 +307,7 @@ class CubeWindow(ui.ScriptWindow):
 		self.cubeSlot = None
 		self.tooltipItem = None
 		self.needMoney = None
+		self.rows = []
 
 	def __OverOutMaterialSlot(self):
 		self.tooltipItem.SetCannotUseItemForceSetDisableColor(True)
@@ -247,88 +345,49 @@ class CubeWindow(ui.ScriptWindow):
 			return
 
 		for itemVnum, itemCount in materialInfo[materialIndex]:
-			bAddedNow = False	# Was item added by this click?
+			remaining = itemCount
+			for pos, cell in self.cubeItemInfo.items():
+				if player.GetItemIndex(cell) == itemVnum:
+					remaining -= player.GetItemCount(cell)
+			if remaining <= 0:
+				return
+			cells = []
+			for cell in self.__InventoryCells():
+				if cell not in self.cubeItemInfo.values() and player.GetItemIndex(cell) == itemVnum:
+					cells.append(cell)
+					remaining -= player.GetItemCount(cell)
+					if remaining <= 0:
+						break
+			if remaining > 0:
+				continue
+			occupied = set()
+			for pos, cell in self.cubeItemInfo.items():
+				item.SelectItem(player.GetItemIndex(cell))
+				occupied.update(pos + y * self.CUBE_SLOT_COUNTX for y in range(item.GetItemSize()[1]))
 			item.SelectItem(itemVnum)
-			itemSizeX, itemSizeY = item.GetItemSize()
+			height = item.GetItemSize()[1]
+			placements = []
+			for cell in cells:
+				for pos in range(self.CUBE_SLOT_COUNTX * (self.CUBE_SLOT_COUNTY - height + 1)):
+					area = {pos + y * self.CUBE_SLOT_COUNTX for y in range(height)}
+					if not area.intersection(occupied):
+						occupied.update(area)
+						placements.append((pos, cell))
+						break
+				else:
+					return
+			for pos, cell in placements:
+				self.cubeItemInfo[pos] = cell
+				net.SendChatPacket("/cube add %d %d" % (pos, cell))
+			self.Refresh()
+			return
 
-			# Do you have enough materials for crafting?
-			if player.GetItemCountByVnum(itemVnum) >= itemCount:
-				for i in range(player.INVENTORY_SLOT_COUNT):
-					vnum = player.GetItemIndex(i)
-					count= player.GetItemCount(i)
-
-					if vnum == itemVnum and count >= itemCount:
-						# Check if same item already registered, add if not
-						bAlreadyExists = False
-						for slotPos, invenPos in list(self.cubeItemInfo.items()):
-							if invenPos == i:
-								bAlreadyExists = True
-
-						if True == bAlreadyExists:
-							continue #continue inventory iterating
-
-						#print "Cube Status : ", self.cubeItemInfo
-
-						# If entered here, item not registered in cube, so add to empty cube slot
-						bCanAddSlot = False
-						for slotPos in range(self.cubeSlot.GetSlotCount()):
-							# Is this cube slot empty?
-							if not slotPos in self.cubeItemInfo:
-								upperColumnItemSizeY = -1
-								currentSlotLine = int(slotPos / self.CUBE_SLOT_COUNTX)
-								cubeColumn = int(slotPos % self.CUBE_SLOT_COUNTX)
-
-
-								# If 3-slot item registered in cube, skip this column entirely
-								if cubeColumn in self.cubeItemInfo:
-									columnVNUM = player.GetItemIndex(self.cubeItemInfo[cubeColumn])
-									item.SelectItem(columnVNUM)
-									columnItemSizeX, columnItemSizeY = item.GetItemSize()
-
-									if 3 == columnItemSizeY:
-										continue #continue cube slot iterating
-
-								if 0 < currentSlotLine and slotPos - self.CUBE_SLOT_COUNTX in self.cubeItemInfo:
-									upperColumnVNUM = player.GetItemIndex(self.cubeItemInfo[slotPos - self.CUBE_SLOT_COUNTX])
-									item.SelectItem(upperColumnVNUM)
-									columnItemSizeX, upperColumnItemSizeY = item.GetItemSize()
-								
-								# 1-slot items must have 1-slot item directly above
-								if 1 == itemSizeY: 
-									if 0 == currentSlotLine:
-										bCanAddSlot = True
-									elif 1 == currentSlotLine and 1 == upperColumnItemSizeY:
-										bCanAddSlot = True
-									elif 2 == currentSlotLine:
-										bCanAddSlot = True
-								# 2-slot items must have empty spaces above and below
-								elif 2 == itemSizeY:
-									if 0 == currentSlotLine and not cubeColumn + self.CUBE_SLOT_COUNTX in self.cubeItemInfo:
-										bCanAddSlot = True
-									elif 1 == currentSlotLine and 1 == upperColumnItemSizeY and not cubeColumn + (self.CUBE_SLOT_COUNTX * 2) in self.cubeItemInfo:
-										bCanAddSlot = True
-								# 3-slot items require entire column to be empty
-								else:
-									if not cubeColumn in self.cubeItemInfo and not cubeColumn + self.CUBE_SLOT_COUNTX in self.cubeItemInfo and not cubeColumn + (self.CUBE_SLOT_COUNTX * 2) in self.cubeItemInfo:
-										bCanAddSlot = True
-
-								if True == bCanAddSlot:
-									self.cubeItemInfo[slotPos] = i
-									self.cubeSlot.SetItemSlot(slotPos, vnum, count)
-									net.SendChatPacket("/cube add %d %d" % (slotPos, i))
-									
-									bAddedNow = True
-
-							if True == bAddedNow:
-								break #break cube slot iterating
-
-						if True == bAddedNow:
-							break #break inventory iterating
-
-				if True == bAddedNow:
-					break #break material iterating
-
-				
+	def __InventoryCells(self):
+		yield from range(player.INVENTORY_PAGE_SIZE * player.INVENTORY_PAGE_COUNT)
+		for kind in ("UPGRADE_ITEMS", "STONE"):
+			start = getattr(item, kind + "_INVENTORY_SLOT_START", None)
+			if start is not None:
+				yield from range(start, start + getattr(player, kind + "_INVENTORY_SLOT_COUNT"))
 
 	def __OverInMaterialSlot(self, trash, resultIndex, col):
 		self.tooltipItem.ClearToolTip()
@@ -345,7 +404,7 @@ class CubeWindow(ui.ScriptWindow):
 
 		for itemVnum, count in materialInfo[col]:
 			item.SelectItem(itemVnum)
-			if player.GetItemCountByVnum(itemVnum) >= count:
+			if sum(player.GetItemCount(cell) for cell in self.__InventoryCells() if player.GetItemIndex(cell) == itemVnum) >= count:
 				self.tooltipItem.AppendTextLine("%s" % (item.GetItemName()), grp.GenerateColor(0.5411, 0.7254, 0.5568, 1.0)).SetFeather()
 			else:
 				self.tooltipItem.AppendTextLine("%s" % (item.GetItemName()), grp.GenerateColor(0.9, 0.4745, 0.4627, 1.0)).SetFeather()
@@ -362,7 +421,11 @@ class CubeWindow(ui.ScriptWindow):
 		self.cubeItemInfo = {}
 		self.cubeResultInfos = []
 		self.cubeMaterialInfos = {}
-
+		self.recipeGold = {}
+		self.selected = None
+		self.categories = set()
+		self.recipeRows = []
+		self.contentScrollbar.SetPos(0)
 		self.Refresh()
 		self.Show()
 
@@ -370,8 +433,8 @@ class CubeWindow(ui.ScriptWindow):
 		(self.xShopStart, self.yShopStart, z) = player.GetMainCharacterPosition()
 
 	def UpdateInfo(self, gold, itemVnum, count):
-		if self.needMoney:
-			self.needMoney.SetText(localeInfo.NumberToMoneyString(gold))
+		if self.needMoney and self.selected is not None:
+			self.needMoney.SetText(localeInfo.NumberToMoneyString(self.recipeGold.get(self.selected, gold)))
 
 		self.Refresh()
 
@@ -386,7 +449,7 @@ class CubeWindow(ui.ScriptWindow):
 		self.Hide()
 		self.cubeItemInfo = {}
 		self.cubeMaterialInfos = {}
-		self.cubeResultInfos = {}
+		self.cubeResultInfos = []
 		self.firstSlotIndex = 0
 		self.contentScrollbar.SetPos(0)
 
@@ -397,6 +460,7 @@ class CubeWindow(ui.ScriptWindow):
 		self.Refresh()
 
 	def Refresh(self):
+		self.__RefreshRecipes()
 		for slotPos in range(self.cubeSlot.GetSlotCount()):
 
 			if not slotPos in self.cubeItemInfo:
@@ -411,8 +475,18 @@ class CubeWindow(ui.ScriptWindow):
 				del self.cubeItemInfo[slotPos]
 				self.cubeSlot.ClearSlot(slotPos)
 
+		self.cubeSlot.RefreshSlot()
+		self.resultSlots[0].ClearSlot(0)
+		for slot in self.materialSlots[0]:
+			slot.ClearSlot(0)
+		if self.selected is None:
+			self.GetChild("result1board").Hide()
+			self.needMoney.SetText("0")
+			return
+		self.GetChild("result1board").Show()
+		self.needMoney.SetText(localeInfo.NumberToMoneyString(self.recipeGold.get(self.selected, 0)))
 		i = 0
-		for itemVnum, count in self.cubeResultInfos[self.firstSlotIndex:]:
+		for itemVnum, count in self.cubeResultInfos[self.firstSlotIndex:self.firstSlotIndex + 1]:
 			currentSlot = self.resultSlots[i]
 
 			item.SelectItem(itemVnum)
@@ -434,7 +508,7 @@ class CubeWindow(ui.ScriptWindow):
 			currentSlot.SetPosition(localX, 0 + adjustLocalY)
 
 			i = i + 1
-			if 3 <= i:
+			if self.RESULT_SLOT_COUNT <= i:
 				break
 
 		#print "self.cubeMaterialInfos : ", self.cubeMaterialInfos
@@ -482,8 +556,7 @@ class CubeWindow(ui.ScriptWindow):
 		self.Close()
 
 	def __OnAcceptButtonClick(self):
-		if len(self.cubeItemInfo) == 0:
-			"Empty cube"
+		if not self.cubeItemInfo or self.selected is None:
 			return
 		
 		print("Start cube crafting")		
@@ -499,13 +572,18 @@ class CubeWindow(ui.ScriptWindow):
 			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
 			mouseModule.mouseController.DeattachObject()
 
-			if player.SLOT_TYPE_INVENTORY != attachedSlotType:
+			if attachedSlotType not in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1),
+					getattr(player, "SLOT_TYPE_UPGRADE_ITEMS_INVENTORY", -1)):
 				return
 
 			for slotPos, invenPos in list(self.cubeItemInfo.items()):
 				if invenPos == attachedSlotPos:
 					del self.cubeItemInfo[slotPos]
 			
+			if self.selected is not None and self.npcVnum == 20990:
+				materials = self.cubeMaterialInfos.get(self.selected, [])
+				if not any(v == player.GetItemIndex(attachedSlotPos) for group in materials for v, count in group):
+					return
 			self.cubeItemInfo[selectedSlotPos] = attachedSlotPos
 			net.SendChatPacket("/cube add %d %d" % (selectedSlotPos, attachedSlotPos))
 

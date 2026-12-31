@@ -707,34 +707,34 @@ Group ShapeData
 	Group ShapeData28
 	{
 
-		ShapeIndex			27	
-		Model				"sura_event1.GR2"
-		SourceSkin			"sura_event1_yellow.dds"
-		TargetSkin			"sura_event1_red.dds"
+		ShapeIndex			27
+		Model				"sura_5_1.GR2"
+		SourceSkin			"sura_5_1.dds"
+		TargetSkin			"sura_5_1_white.dds"
 	}
 	Group ShapeData29
 	{
 
-		ShapeIndex			28	
-		Model				"sura_event1.GR2"
-		SourceSkin			"sura_event1_yellow.dds"
-		TargetSkin			"sura_event1_yellow.dds"
+		ShapeIndex			28
+		Model				"sura_5_1.GR2"
+		SourceSkin			"sura_5_1.dds"
+		TargetSkin			"sura_5_1_red.dds"
 	}
 	Group ShapeData30
 	{
 
-		ShapeIndex			29	
-		Model				"sura_event1.GR2"
-		SourceSkin			"sura_event1_yellow.dds"
-		TargetSkin			"sura_event1_blue.dds"
+		ShapeIndex			29
+		Model				"sura_5_1.GR2"
+		SourceSkin			"sura_5_1.dds"
+		TargetSkin			"sura_5_1_blue.dds"
 	}
 	Group ShapeData31
 	{
 
 		ShapeIndex			30
-		Model				"sura_jinhon.gr2"
-		SourceSkin			"sura_jinhon.dds"
-		TargetSkin			"sura_costume1.dds"
+		Model				"sura_5_1.GR2"
+		SourceSkin			"sura_5_1.dds"
+		TargetSkin			"sura_5_1_black.dds"
 	}
 	Group ShapeData32
 	{
