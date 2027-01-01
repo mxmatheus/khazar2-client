@@ -1992,6 +1992,8 @@ class GameWindow(ui.ScriptWindow):
 		serverCommandList["ZodiacTimeClear"] = self.__ZodiacTimeClear
 		serverCommandList["NextFloorButton"] = self.__NextFloorButton
 		serverCommandList["OpenUI12zi"] = self.__OpenUI12zi
+		serverCommandList["OpenReviveDialog"] = self.__OpenReviveDialog
+		serverCommandList["NotEnoughPrism"] = self.__NotEnoughPrism
 
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in list(serverCommandList.items()):
@@ -2459,4 +2461,11 @@ class GameWindow(ui.ScriptWindow):
 	def __OpenUI12zi(self, yellowmark, greenmark, yellowreward, greenreward, goldreward):
 		if self.interface:
 			self.interface.OpenUI12zi(int(yellowmark, 16), int(greenmark, 16), int(yellowreward), int(greenreward), int(goldreward))
+
+	def __OpenReviveDialog(self, vid, itemcount):
+		if self.targetBoard and hasattr(self.targetBoard, "OpenReviveDialog"):
+			self.targetBoard.OpenReviveDialog(int(vid), int(itemcount))
+
+	def __NotEnoughPrism(self, itemcount):
+		chat.AppendChat(chat.CHAT_TYPE_INFO, "Yeterli Prizma yok! Gereken: %d" % int(itemcount))
 

@@ -1391,5 +1391,33 @@ class TargetBoard(ui.ThinBoard):
 				if distance < self.EXCHANGE_LIMIT_RANGE:
 					self.RefreshButton()
 
+	def __OnReviveQustionDialog(self):
+		net.SendChatPacket("/revivedialog %d" % (self.vid))
+
+	def OpenReviveDialog(self, vid, itemcount):
+		self.questionDialog = uiCommon.QuestionDialog2()
+		if player.IsMainCharacterIndex(vid):
+			t1 = getattr(localeInfo, "REVIVE_SELF_QUESTION1", "Kendini burada diriltmek istiyor musun?")
+			t2 = getattr(localeInfo, "REVIVE_SELF_QUESTION2", "Gerekli Prizma: %d") % (itemcount)
+		else:
+			t1 = getattr(localeInfo, "REVIVE_QUESTION1", "%s karakterini diriltmek istiyor musun?") % chr.GetNameByVID(vid)
+			t2 = getattr(localeInfo, "REVIVE_QUESTION2", "Gerekli Prizma: %d") % (itemcount)
+
+		self.questionDialog.SetText1(t1)
+		self.questionDialog.SetText2(t2)
+		self.questionDialog.SetAcceptEvent(lambda arg=vid: self.OnRivive(arg))
+		self.questionDialog.SetCancelEvent(ui.__mem_func__(self.OnQuestionDialogClose))
+		self.questionDialog.Open()
+
+	def OnRivive(self, virId):
+		net.SendChatPacket("/revive %d" % (virId))
+		self.OnQuestionDialogClose()
+
+	def OnQuestionDialogClose(self):
+		if self.questionDialog:
+			self.questionDialog.Close()
+			self.questionDialog = None
+		return True
+
 TargetBoard._RebuildLocaleStrings()
 localeInfo.RegisterReloadCallback(TargetBoard._RebuildLocaleStrings)
