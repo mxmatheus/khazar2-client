@@ -645,6 +645,7 @@ TOOLTIP_APPLY_MAX_SP_PCT	Maks. SP +%%%d	SA
 TOOLTIP_APPLY_NOAFFECT	Efekt yok.
 TOOLTIP_AZRAEL_SET	Azrail Seti (4/5) - Büyü/Yakın Dövüş Saldırı +%10, Canavarlara Karşı Güçlü +%5, EXP +%75	SNA
 TOOLTIP_AZRAEL_SET_FULL	Azrail Seti (5/5) - Büyü/Yakın Dövüş Saldırı +%10, Canavarlara Karşı Güçlü +%10, EXP +%100	SNA
+TOOLTIP_RAZADOR_SET	Kızıl Kıyamet Seti (5/5) - Büyü/Yakın Dövüş Saldırı +%10, Canavarlara Karşı Güçlü +%5, Metinlere Karşı Güçlü +%10, Patronlara Karşı Güçlü +%10	SNA
 TOOLTIP_APPLY_NO_DEATH_PENALTY	Karakter ölüp burada başla dediğinde deneyim kaybetmeyecek.	SNA
 TOOLTIP_APPLY_PENETRATE_PCT	Delici Vuruş için şansı %%%d	SA
 TOOLTIP_APPLY_POISON_PCT	Zehirleme şansı %%%d	SA
@@ -1158,7 +1159,7 @@ RAZADOR_CHEST_REMAINING	Kalan: %d
 CUBE_WEAPONS	Silahlar
 CUBE_STONES	Zihin Taşları
 CUBE_OTHER	Diğer
-RAZADOR_EQUIPMENT	Ekipman
+RAZADOR_EQUIPMENT	Ekipman ve Ödüller
 RAZADOR_REWARDS	Ödüller
 RAZADOR_CURRENCY	EXP ve Yang
 RAZADOR_EXP	%s EXP

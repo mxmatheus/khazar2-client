@@ -2438,7 +2438,7 @@
 281126	BattlePass Ticket	Right-click to activate the BattlePass system.
 39067	Powershard Chest	May contain a Powershard of a random color.
 39068	Elegant Powershard Chest	Higher chance to contain a random Powershard.
-39069	Lucent Powershard Chest	Contains 5 random Powershards.
+39069	Lucent Powershard Chest	Contains one random Powershard.
 39070	Grey Powershard	Adds chance for 6th/7th bonus. Item level: 0-29
 39071	White Powershard	Adds chance for 6th/7th bonus. Item level: 31-39
 39072	Green Powershard	Adds chance for 6th/7th bonus. Item level: 40-49
@@ -5914,16 +5914,16 @@
 9997	Buz Tılsımı+167
 9998	Buz Tılsımı+168
 9999	Buz Tılsımı+169
-41911	Azrail Zırhı (E)	30 days. Strong against monsters and Metins +10%.
-41912	Azrail Zırhı (K)	30 days. Strong against monsters and Metins +10%.
-45911	Azrail Saçı (E)	30 days. Strong against monsters and Metins +10%.
-45912	Azrail Saçı (K)	30 days. Strong against monsters and Metins +10%.
-40921	Azrail Kılıcı	30 days. Strong against monsters and Metins +10%.
-40922	Azrail Hançeri	30 days. Strong against monsters and Metins +10%.
-40923	Azrail Yayı	30 days. Strong against monsters and Metins +10%.
-40924	Azrail Palası	30 days. Strong against monsters and Metins +10%.
-40925	Azrail Çanı	30 days. Strong against monsters and Metins +10%.
-40926	Azrail Yelpazesi	30 days. Strong against monsters and Metins +10%.
+41911	Azrail Zırhı (E)	7 days. Strong against monsters and Metins +10%.
+41912	Azrail Zırhı (K)	7 days. Strong against monsters and Metins +10%.
+45911	Azrail Saçı (E)	7 days. Strong against monsters and Metins +10%.
+45912	Azrail Saçı (K)	7 days. Strong against monsters and Metins +10%.
+40921	Azrail Kılıcı	7 days. Strong against monsters and Metins +10%.
+40922	Azrail Hançeri	7 days. Strong against monsters and Metins +10%.
+40923	Azrail Yayı	7 days. Strong against monsters and Metins +10%.
+40924	Azrail Palası	7 days. Strong against monsters and Metins +10%.
+40925	Azrail Çanı	7 days. Strong against monsters and Metins +10%.
+40926	Azrail Yelpazesi	7 days. Strong against monsters and Metins +10%.
 41915	Kızıl Kıyamet Zırhı (E)	7 days. Strong against monsters and Metins +20%.
 41916	Kızıl Kıyamet Zırhı (K)	7 days. Strong against monsters and Metins +20%.
 45915	Kızıl Kıyamet Saç Modeli (E)	7 days. Strong against monsters and Metins +20%.

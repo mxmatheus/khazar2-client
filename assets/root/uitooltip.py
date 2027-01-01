@@ -319,14 +319,14 @@ class ToolTip(ui.ThinBoard):
 
 	def OnUpdate(self):
 
-		if not self.followFlag:
-			return
-
 		for timeText in self.timeInfoList:
 			if timeText["line"]:
 				leftSec = max(0, timeText["value"] - app.GetGlobalTimeStamp())
 				if not self.isShopItem:
 					timeText["line"].SetText(localeInfo.LEFT_TIME + ": " + localeInfo.RTSecondToDHMS(leftSec))
+
+		if not self.followFlag:
+			return
 
 		x = 0
 		y = 0
@@ -755,7 +755,7 @@ class ItemToolTip(ToolTip):
 
 		if itemVnum == 89019:
 			self.AppendSpace(3)
-			self.AppendTextLine(localeInfo.RAZADOR_CHEST_REMAINING % metinSlot[0], self.POSITIVE_COLOR)
+			self.AppendTextLine(localeInfo.RAZADOR_CHEST_REMAINING % metinSlot[0], 0xFF9BFF83)
 
 		if player.GetItemCount(window_type, slotIndex) > 1:
 			self.AppendSpace(3)
@@ -1301,19 +1301,15 @@ class ItemToolTip(ToolTip):
 				elif itemSubType == 3:
 					self.__ModelPreview(itemVnum, 3, race)
 		
-			bHasRealtimeFlag = 0
 			for i in range(item.LIMIT_MAX_NUM):
-				(limitType, limitValue) = item.GetLimit(i)
+				limitType, duration = item.GetLimit(i)
+				if limitType == item.LIMIT_REAL_TIME:
+					if metinSlot and metinSlot[0] > 0 and not self.isShopItem:
+						self.AppendMallItemLastTime(metinSlot[0], duration)
+					elif duration > 0:
+						self.AppendTextLine(localeInfo.LEFT_TIME + ": " + localeInfo.RTSecondToDHMS(duration))
+					break
 
-				if item.LIMIT_REAL_TIME == limitType:
-					bHasRealtimeFlag = 1
-
-			if 1 == bHasRealtimeFlag:
-				if item.LIMIT_REAL_TIME == item.GetLimitType(0) or item.LIMIT_REAL_TIME_START_FIRST_USE == item.GetLimitType(0):
-					self.AppendMallItemLastTime(metinSlot[0], item.GetLimitValue(0))
-				else:
-					self.AppendMallItemLastTime(metinSlot[0], item.GetLimitValue(1))
-				
 		## Rod ##
 		elif item.ITEM_TYPE_ROD == itemType:
 			if 0 != metinSlot:

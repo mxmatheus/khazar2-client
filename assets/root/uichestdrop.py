@@ -69,13 +69,28 @@ class ChestDropWindow(ui.ScriptWindow):
 		self.pageTitle.SetParent(self)
 		self.pageTitle.SetPosition(172, 80)
 		self.pageTitle.SetHorizontalAlignCenter()
-		self.currencyLines = []
-		for index in range(5):
-			line = ui.TextLine()
-			line.SetParent(self)
-			line.SetPosition(172, 110 + index * 28)
-			line.SetHorizontalAlignCenter()
-			self.currencyLines.append(line)
+		self.currencyWidgets = []
+		self.currencyAmounts = {}
+		for kind, x, title, icon in ((1, 94, "YANG", "razador_yang"), (2, 240, "EXP", "razador_exp")):
+			heading = ui.TextLine()
+			heading.SetParent(self)
+			heading.SetHorizontalAlignCenter()
+			heading.SetPosition(x, 104)
+			heading.SetText(title)
+			heading.SetPackedFontColor(0xFFFFDB86 if kind == 1 else 0xFF9ADFFF)
+			image = ui.ImageBox()
+			image.SetParent(self)
+			image.SetPosition(x - 16, 124)
+			image.LoadImage("icon/item/" + icon + ".tga")
+			self.currencyWidgets.extend((heading, image))
+			self.currencyAmounts[kind] = []
+			for index in range(3):
+				line = ui.TextLine()
+				line.SetParent(self)
+				line.SetPosition(x, 166 + index * 22)
+				line.SetHorizontalAlignCenter()
+				self.currencyAmounts[kind].append(line)
+				self.currencyWidgets.append(line)
 
 	def Close(self):
 		self.OverOutItem()
@@ -95,7 +110,7 @@ class ChestDropWindow(ui.ScriptWindow):
 		self.currentPage = 1
 		self.chestDrop = {}
 		self.pageTitle.Hide()
-		for line in self.currencyLines:
+		for line in self.currencyWidgets:
 			line.Hide()
 		self.SetTop()
 		self.SetCenterPosition()
@@ -222,29 +237,38 @@ class ChestDropWindow(ui.ScriptWindow):
 	def __ArrangeRazador(self):
 		entries = [value for page in self.chestDrop[89019].values() for value in page.values()]
 		pages = {1: {}, 2: {}, 3: {}}
-		weapons, armor, accessories, rewards = [], [], [], []
+		equipment, rewards = [], []
 		for value in entries:
 			vnum = value[0]
-			if vnum < 3:
+			if vnum in (1, 2):
 				pages[3][len(pages[3])] = value
-			elif vnum in (11290, 11490, 11690, 11890):
-				armor.append(value)
-			elif vnum in (13140, 14200, 16200, 17200, 18080):
-				accessories.append(value)
-			elif vnum < 10000:
-				weapons.append(value)
+				continue
+			item.SelectItem(vnum)
+			height = item.GetItemSize()[1]
+			if vnum < 10000 or vnum in (11290, 11490, 11690, 11890, 13140, 14200, 16200, 17200, 18080):
+				equipment.append((-height, vnum, value))
 			else:
-				rewards.append(value)
-		for start, group in ((0, weapons), (30, armor), (34, accessories)):
-			for index, value in enumerate(sorted(group)):
-				pages[1][start + index] = value
-		for index, value in enumerate(sorted(rewards)):
-			pages[2][index] = value
+				rewards.append((-height, vnum, value))
+
+		# Reserve the full height of each icon before filling gaps with smaller rewards.
+		occupied = [set(), set()]
+		for negativeHeight, vnum, value in sorted(equipment) + sorted(rewards):
+			height = -negativeHeight
+			for page, cells in enumerate(occupied, 1):
+				for slot in range(10 * (6 - height)):
+					span = set(slot + row * 10 for row in range(height))
+					if cells.isdisjoint(span):
+						cells.update(span)
+						pages[page][slot] = value
+						break
+				else:
+					continue
+				break
 		self.chestDrop[89019] = pages
 
 	def RefreshItemSlot(self):
 		self.pageTitle.Hide()
-		for line in self.currencyLines:
+		for line in self.currencyWidgets:
 			line.Hide()
 		self.wndItem.Show()
 		if self.currentChest == 89019:
@@ -253,10 +277,15 @@ class ChestDropWindow(ui.ScriptWindow):
 			self.pageTitle.Show()
 			if self.currentPage == 3:
 				self.wndItem.Hide()
-				for line, (kind, units) in zip(self.currencyLines, sorted(self.chestDrop[89019][3].values())):
-					label = localeInfo.RAZADOR_GOLD if kind == 1 else localeInfo.RAZADOR_EXP
-					line.SetText(label % format(units * 100000, ",").replace(",", "."))
-					line.Show()
+				for widget in self.currencyWidgets:
+					widget.Show()
+				for kind, lines in self.currencyAmounts.items():
+					amounts = sorted(units for currency, units in self.chestDrop[89019][3].values() if currency == kind)
+					for index, line in enumerate(lines):
+						if index < len(amounts):
+							line.SetText(format(amounts[index] * 100000, ",").replace(",", "."))
+						else:
+							line.Hide()
 				return
 		for i in range(10 * 5):
 			self.wndItem.ClearSlot(i)

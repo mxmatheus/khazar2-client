@@ -2717,7 +2717,7 @@
 281126	BattlePass Bileti	Sağ tıklayarak BattlePass sistemini aktifleştirir.
 39067	Güç Parçası Sandığı	Biraz şansla rastgele renkte bir güç parçası içerir.
 39068	Zarif Güç Parçası Sandığı	Rastgele renkte güç parçası kazanma şansı normal sandıktan daha yüksektir.
-39069	Parlak Güç Parçası Sandığı	Rastgele renkte 5 adet güç parçası içerir.
+39069	Parlak Güç Parçası Sandığı	Rastgele renkte 1 adet güç parçası içerir.
 39070	Gri Güç Parçası	6. veya 7. bonus ekleme şansı verir. Eşya seviyesi: 0-29
 39071	Beyaz Güç Parçası	6. veya 7. bonus ekleme şansı verir. Eşya seviyesi: 31-39
 39072	Yeşil Güç Parçası	6. veya 7. bonus ekleme şansı verir. Eşya seviyesi: 40-49
@@ -5967,16 +5967,16 @@
 9997	Buz Tılsımı+167
 9998	Buz Tılsımı+168
 9999	Buz Tılsımı+169
-41911	Azrail Zırhı (E)	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-41912	Azrail Zırhı (K)	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-45911	Azrail Saçı (E)	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-45912	Azrail Saçı (K)	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40921	Azrail Kılıcı	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40922	Azrail Hançeri	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40923	Azrail Yayı	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40924	Azrail Palası	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40925	Azrail Çanı	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40926	Azrail Yelpazesi	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+41911	Azrail Zırhı (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+41912	Azrail Zırhı (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+45911	Azrail Saçı (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+45912	Azrail Saçı (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40921	Azrail Kılıcı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40922	Azrail Hançeri	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40923	Azrail Yayı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40924	Azrail Palası	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40925	Azrail Çanı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40926	Azrail Yelpazesi	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
 41915	Kızıl Kıyamet Zırhı (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
 41916	Kızıl Kıyamet Zırhı (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
 45915	Kızıl Kıyamet Saç Modeli (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
