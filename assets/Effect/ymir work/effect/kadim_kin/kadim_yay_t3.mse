@@ -1,0 +1,764 @@
+BoundingSphereRadius   115.000000
+BoundingSpherePosition 0.000000 0.000000 0.000000
+
+Group Mesh
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" 0.000000 0.000000 0.000000
+    }
+
+    MeshFileName               	"d:/ymir work/effect/kadim_kin/kadim_yay_glow.mde"
+    MeshAnimationLoopEnable    	1
+    MeshAnimationLoopCount     	0
+    MeshAnimationFrameDelay    	0.020000
+
+    MeshElementCount           	1
+    Group MeshElement00
+    {
+        BillboardType              	0
+        BlendingEnable             	1
+        BlendingSrcType            	5
+        BlendingDestType           	2
+
+        TextureAnimationLoopEnable 	1
+        TextureAnimationFrameDelay 	0.020000
+        TextureAnimationStartFrame 	0
+
+        ColorOperationType         	4
+        ColorFactor                	1.000000 0.540000 0.120000 1.000000
+        List TimeEventAlpha
+        {
+            0.000000 0.150000
+            0.600000 0.280000
+            1.200000 0.400000
+            1.800000 0.280000
+            2.400000 0.150000
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" 6.500000 0.000000 -82.000000
+        0.064815 "MOVING_TYPE_DIRECT" 5.512313 3.444475 -75.925926
+        0.129630 "MOVING_TYPE_DIRECT" 2.849412 5.842161 -69.851852
+        0.194444 "MOVING_TYPE_DIRECT" -0.679435 6.464392 -63.777778
+        0.259259 "MOVING_TYPE_DIRECT" -4.001800 5.122070 -57.703704
+        0.324074 "MOVING_TYPE_DIRECT" -6.108002 2.223131 -51.629630
+        0.388889 "MOVING_TYPE_DIRECT" -6.357959 -1.351426 -45.555556
+        0.453704 "MOVING_TYPE_DIRECT" -4.675709 -4.515279 -39.481481
+        0.518519 "MOVING_TYPE_DIRECT" -1.572492 -6.306922 -33.407407
+        0.583333 "MOVING_TYPE_DIRECT" 2.008610 -6.181867 -27.333333
+        0.648148 "MOVING_TYPE_DIRECT" 4.979289 -4.178119 -21.259259
+        0.712963 "MOVING_TYPE_DIRECT" 6.436742 -0.904625 -15.185185
+        0.777778 "MOVING_TYPE_DIRECT" 5.938045 2.643788 -9.111111
+        0.842593 "MOVING_TYPE_DIRECT" 3.634754 5.388744 -3.037037
+        0.907407 "MOVING_TYPE_DIRECT" 0.226847 6.496040 3.037037
+        0.972222 "MOVING_TYPE_DIRECT" -3.250000 5.629165 9.111111
+        1.037037 "MOVING_TYPE_DIRECT" -5.739159 3.051565 15.185185
+        1.101852 "MOVING_TYPE_DIRECT" -6.484166 -0.453417 21.259259
+        1.166667 "MOVING_TYPE_DIRECT" -5.258610 -3.820604 27.333333
+        1.231481 "MOVING_TYPE_DIRECT" -2.434943 -6.026695 33.407407
+        1.296296 "MOVING_TYPE_DIRECT" 1.128713 -6.401250 39.481481
+        1.361111 "MOVING_TYPE_DIRECT" 4.349349 -4.830441 45.555556
+        1.425926 "MOVING_TYPE_DIRECT" 6.248201 -1.791643 51.629630
+        1.490741 "MOVING_TYPE_DIRECT" 6.248201 1.791643 57.703704
+        1.555556 "MOVING_TYPE_DIRECT" 4.349349 4.830441 63.777778
+        1.620370 "MOVING_TYPE_DIRECT" 1.128713 6.401250 69.851852
+        1.685185 "MOVING_TYPE_DIRECT" -2.434943 6.026695 75.925926
+        1.750000 "MOVING_TYPE_DIRECT" -5.258610 3.820604 82.000000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        32
+
+        CycleLength             1.750000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            0
+        EmitterAdvancedType     0
+        EmitterEmitFromEdgeFlag 0
+        EmittingDirection       0.000000 0.000000 0.000000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 52.000000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.380000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 13.000000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 13.000000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  0
+        RotationRandomStartingEnd    360
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.030000
+        TexAniRandomStartFrameEnable 0
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.780000
+            0.400000 0.520000
+            1.000000 0.000000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.780000
+            0.400000 0.520000
+            1.000000 0.000000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+            1.000000 0.960000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 0.840000
+            0.550000 0.520000
+            1.000000 0.320000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 0.300000
+            0.500000 0.080000
+            1.000000 0.020000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.120000 0.860000
+            0.600000 0.460000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/kadim_kin/kadim_aura.dds"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" -6.500000 0.000000 -82.000000
+        0.064815 "MOVING_TYPE_DIRECT" -5.512313 -3.444475 -75.925926
+        0.129630 "MOVING_TYPE_DIRECT" -2.849412 -5.842161 -69.851852
+        0.194444 "MOVING_TYPE_DIRECT" 0.679435 -6.464392 -63.777778
+        0.259259 "MOVING_TYPE_DIRECT" 4.001800 -5.122070 -57.703704
+        0.324074 "MOVING_TYPE_DIRECT" 6.108002 -2.223131 -51.629630
+        0.388889 "MOVING_TYPE_DIRECT" 6.357959 1.351426 -45.555556
+        0.453704 "MOVING_TYPE_DIRECT" 4.675709 4.515279 -39.481481
+        0.518519 "MOVING_TYPE_DIRECT" 1.572492 6.306922 -33.407407
+        0.583333 "MOVING_TYPE_DIRECT" -2.008610 6.181867 -27.333333
+        0.648148 "MOVING_TYPE_DIRECT" -4.979289 4.178119 -21.259259
+        0.712963 "MOVING_TYPE_DIRECT" -6.436742 0.904625 -15.185185
+        0.777778 "MOVING_TYPE_DIRECT" -5.938045 -2.643788 -9.111111
+        0.842593 "MOVING_TYPE_DIRECT" -3.634754 -5.388744 -3.037037
+        0.907407 "MOVING_TYPE_DIRECT" -0.226847 -6.496040 3.037037
+        0.972222 "MOVING_TYPE_DIRECT" 3.250000 -5.629165 9.111111
+        1.037037 "MOVING_TYPE_DIRECT" 5.739159 -3.051565 15.185185
+        1.101852 "MOVING_TYPE_DIRECT" 6.484166 0.453417 21.259259
+        1.166667 "MOVING_TYPE_DIRECT" 5.258610 3.820604 27.333333
+        1.231481 "MOVING_TYPE_DIRECT" 2.434943 6.026695 33.407407
+        1.296296 "MOVING_TYPE_DIRECT" -1.128713 6.401250 39.481481
+        1.361111 "MOVING_TYPE_DIRECT" -4.349349 4.830441 45.555556
+        1.425926 "MOVING_TYPE_DIRECT" -6.248201 1.791643 51.629630
+        1.490741 "MOVING_TYPE_DIRECT" -6.248201 -1.791643 57.703704
+        1.555556 "MOVING_TYPE_DIRECT" -4.349349 -4.830441 63.777778
+        1.620370 "MOVING_TYPE_DIRECT" -1.128713 -6.401250 69.851852
+        1.685185 "MOVING_TYPE_DIRECT" 2.434943 -6.026695 75.925926
+        1.750000 "MOVING_TYPE_DIRECT" 5.258610 -3.820604 82.000000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        32
+
+        CycleLength             1.750000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            0
+        EmitterAdvancedType     0
+        EmitterEmitFromEdgeFlag 0
+        EmittingDirection       0.000000 0.000000 0.000000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 52.000000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.380000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 13.000000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 13.000000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  0
+        RotationRandomStartingEnd    360
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.030000
+        TexAniRandomStartFrameEnable 0
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.780000
+            0.400000 0.520000
+            1.000000 0.000000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.780000
+            0.400000 0.520000
+            1.000000 0.000000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+            1.000000 0.960000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 0.720000
+            0.550000 0.520000
+            1.000000 0.240000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 0.300000
+            0.500000 0.080000
+            1.000000 0.020000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.120000 0.860000
+            0.600000 0.460000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/kadim_kin/kadim_aura.dds"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" 0.000000 0.000000 0.000000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        24
+
+        CycleLength             0.800000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            13.000000 3.000000 164.000000
+        EmitterEmitFromEdgeFlag 0
+        EmittingDirection       0.000000 0.000000 0.000000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 22.000000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 1.050000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 32.000000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 40.000000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 0
+        RotationSpeed                0.000000
+        RotationRandomStartingBegin  0
+        RotationRandomStartingEnd    360
+
+        AttachEnable                 1
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.030000
+        TexAniRandomStartFrameEnable 0
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.880000
+            0.500000 1.080000
+            1.000000 0.900000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.880000
+            0.500000 1.080000
+            1.000000 0.900000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+            1.000000 0.950000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 0.640000
+            0.500000 0.440000
+            1.000000 0.240000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 0.140000
+            0.500000 0.050000
+            1.000000 0.020000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.350000 0.190000
+            0.700000 0.136800
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/kadim_kin/kadim_aura.dds"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" 0.000000 0.000000 0.000000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        26
+
+        CycleLength             0.500000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            12.350000 3.000000 164.000000
+        EmitterEmitFromEdgeFlag 0
+        EmittingDirection       0.000000 0.000000 1.000000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.500000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 7.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 5.500000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 26.000000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.460000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 7.150000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 8.937500
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 4
+        RotationSpeed                50.000000
+        RotationRandomStartingBegin  0
+        RotationRandomStartingEnd    360
+
+        AttachEnable                 0
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.030000
+        TexAniRandomStartFrameEnable 0
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+            0.000000 0.400000
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.650000
+            0.400000 0.900000
+            1.000000 0.000000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.650000
+            0.400000 1.000000
+            1.000000 0.000000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+            1.000000 0.850000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 0.720000
+            0.500000 0.400000
+            1.000000 0.140000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 0.250000
+            0.500000 0.060000
+            1.000000 0.010000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.150000 0.880000
+            0.650000 0.616000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/kadim_kin/kadim_koz.dds"
+        }
+    }
+}
+Group Particle
+{
+    StartTime           0.000000
+    List TimeEventPosition
+    {
+        0.000000 "MOVING_TYPE_DIRECT" 0.000000 0.000000 0.000000
+    }
+
+    Group EmitterProperty
+    {
+        MaxEmissionCount        18
+
+        CycleLength             0.500000
+        CycleLoopEnable         1
+        LoopCount               0
+
+        EmitterShape            2
+        EmitterAdvancedType     0
+        EmittingSize            10.400000 3.000000 164.000000
+        EmitterEmitFromEdgeFlag 0
+        EmittingDirection       0.000000 0.000000 1.000000
+
+        List TimeEventEmittingSize
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingAngularVelocity
+        {
+            0.000000 0.500000
+        }
+        List TimeEventEmittingDirectionX
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionY
+        {
+            0.000000 0.000000
+        }
+        List TimeEventEmittingDirectionZ
+        {
+            0.000000 7.000000
+        }
+        List TimeEventEmittingVelocity
+        {
+            0.000000 3.000000
+        }
+        List TimeEventEmissionCountPerSecond
+        {
+            0.000000 16.000000
+        }
+        List TimeEventLifeTime
+        {
+            0.000000 0.550000
+        }
+        List TimeEventSizeX
+        {
+            0.000000 16.000000
+        }
+        List TimeEventSizeY
+        {
+            0.000000 20.000000
+        }
+    }
+
+    Group ParticleProperty
+    {
+        SrcBlendType                 5
+        DestBlendType                2
+        ColorOperationType           4
+        BillboardType                1
+        RotationType                 4
+        RotationSpeed                50.000000
+        RotationRandomStartingBegin  0
+        RotationRandomStartingEnd    360
+
+        AttachEnable                 0
+        StretchEnable                0
+
+        TexAniType                   0
+        TexAniDelay                  0.030000
+        TexAniRandomStartFrameEnable 0
+
+        List TimeEventGravity
+        {
+        }
+        List TimeEventAirResistance
+        {
+            0.000000 0.400000
+        }
+        List TimeEventScaleX
+        {
+            0.000000 0.650000
+            0.400000 0.900000
+            1.000000 0.000000
+        }
+        List TimeEventScaleY
+        {
+            0.000000 0.650000
+            0.400000 1.000000
+            1.000000 0.000000
+        }
+        List TimeEventColorRed
+        {
+            0.000000 1.000000
+            1.000000 0.850000
+        }
+        List TimeEventColorGreen
+        {
+            0.000000 0.720000
+            0.500000 0.400000
+            1.000000 0.140000
+        }
+        List TimeEventColorBlue
+        {
+            0.000000 0.250000
+            0.500000 0.060000
+            1.000000 0.010000
+        }
+        List TimeEventAlpha
+        {
+            0.000000 0.000000
+            0.150000 0.160000
+            0.650000 0.112000
+            1.000000 0.000000
+        }
+        List TimeEventRotation
+        {
+            0.000000 0.000000
+        }
+        List TextureFiles
+        {
+            "d:/ymir work/effect/kadim_kin/kadim_duman.dds"
+        }
+    }
+}
