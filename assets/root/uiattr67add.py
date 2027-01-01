@@ -295,7 +295,7 @@ class Attr67AddWindow(ui.ScriptWindow):
 
         self.TotalSuccessText.SetText(localeInfo.ATTR_6TH_7TH_TOTAL_SUCCESS_PERCENT % percent)
         
-        if app.WJ_ENABLE_TRADABLE_ICON:
+        if getattr(app, "WJ_ENABLE_TRADABLE_ICON", 0):
             self.RefreshLockedSlot()
 
     def __ClearData(self):
@@ -448,7 +448,7 @@ class Attr67AddWindow(ui.ScriptWindow):
         self.__ClearData()
         net.Send67AttrClosePacket()
 
-        if app.WJ_ENABLE_TRADABLE_ICON:
+        if getattr(app, "WJ_ENABLE_TRADABLE_ICON", 0):
             if hasattr(self.interface, "SetOnTopWindow") and hasattr(player, "ON_TOP_WND_NONE"):
                 self.interface.SetOnTopWindow(player.ON_TOP_WND_NONE)
             self.interface.RefreshMarkInventoryBag()
@@ -457,7 +457,7 @@ class Attr67AddWindow(ui.ScriptWindow):
         self.Close()
         return True
 
-    if app.WJ_ENABLE_TRADABLE_ICON:
+    if getattr(app, "WJ_ENABLE_TRADABLE_ICON", 0):
         
         @staticmethod
         def IsSupportItem(inven_slot):
@@ -496,7 +496,7 @@ class Attr67AddWindow(ui.ScriptWindow):
             if self.tooltipitem:
                 self.tooltipitem.SetTop()
 
-            if app.WJ_ENABLE_TRADABLE_ICON and self.interface:
+            if getattr(app, "WJ_ENABLE_TRADABLE_ICON", 0) and self.interface:
                 if hasattr(self.interface, "SetOnTopWindow") and hasattr(player, "ON_TOP_WND_ATTR_67"):
                     self.interface.SetOnTopWindow(player.ON_TOP_WND_ATTR_67)
                 self.interface.RefreshMarkInventoryBag()

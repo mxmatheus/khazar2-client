@@ -1,5 +1,5 @@
-# ÀÌº¥Æ® º¸»ó ¸ñ·Ï (index ¼ø¼­´ë·Î 0~24±îÁö ÀĞÀ½)
-# ¼öÁ¤½Ã Å¬¶óÀÌ¾ğÆ® ÆÄÀÏµµ °°ÀÌ ¼öÁ¤ ÇÊ¿ä
+# ì´ë²¤íŠ¸ ë³´ìƒ ëª©ë¡ (index ìˆœì„œëŒ€ë¡œ 0~24ê¹Œì§€ ì½ìŒ)
+# ìˆ˜ì •ì‹œ í´ë¼ì´ì–¸íŠ¸ íŒŒì¼ë„ ê°™ì´ ìˆ˜ì • í•„ìš”
 Group event_reward
 {
 	#index	item_vnum	count
@@ -30,17 +30,17 @@ Group event_reward
 	24	55031	1
 }
 
-# ÀÌº¥Æ® ´©Àû º¸»ó ¸ñ·Ï
-# Å¬¶óÀÌ¾ğÆ®µµ ¶È°°Àº Group Á¸Àç, ´Ù¸¥Á¡Àº È®·ü°ªÀÌ Ãß°¡ µÊ
-# vnum, count ¼öÁ¤½Ã Å¬¶óÀÌ¾ğÆ® ÆÄÀÏµµ °°ÀÌ ¼öÁ¤ ÇÊ¿ä
-# probability : È®·ü (È®·ü°ª/probability ÃÑÇÕ)
-# º¸»óÀº reward_info ±×·ì´ç º¸»óÀ» ÃÑ 15°³ ±îÁö ¼¼ÆÃÇÒ ¼ö ÀÖ´Ù.
+# ì´ë²¤íŠ¸ ëˆ„ì  ë³´ìƒ ëª©ë¡
+# í´ë¼ì´ì–¸íŠ¸ë„ ë˜‘ê°™ì€ Group ì¡´ì¬, ë‹¤ë¥¸ì ì€ í™•ë¥ ê°’ì´ ì¶”ê°€ ë¨
+# vnum, count ìˆ˜ì •ì‹œ í´ë¼ì´ì–¸íŠ¸ íŒŒì¼ë„ ê°™ì´ ìˆ˜ì • í•„ìš”
+# probability : í™•ë¥  (í™•ë¥ ê°’/probability ì´í•©)
+# ë³´ìƒì€ reward_info ê·¸ë£¹ë‹¹ ë³´ìƒì„ ì´ 15ê°œ ê¹Œì§€ ì„¸íŒ…í•  ìˆ˜ ìˆë‹¤.
 Group event_accumulated_reward_list
 {
-	# 1È¸ ´©Àû
+	# 1íšŒ ëˆ„ì 
 	Group 1
 	{
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -49,10 +49,10 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 2È¸ ´©Àû
+	# 2íšŒ ëˆ„ì 
 	Group 2
 	{
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -61,10 +61,10 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 3È¸ ´©Àû
+	# 3íšŒ ëˆ„ì 
 	Group 3
 	{
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -73,10 +73,10 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 4È¸ ´©Àû
+	# 4íšŒ ëˆ„ì 
 	Group 4
 	{
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -85,10 +85,10 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 5È¸ ´©Àû
+	# 5íšŒ ëˆ„ì 
 	Group 5
 	{
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -103,17 +103,17 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 6È¸ ´©Àû
+	# 6íšŒ ëˆ„ì 
 	Group 6
 	{
-		# ¹öÇÁ
+		# ë²„í”„
 		Group affect_reward
 		{
 			#index	first_come	affect_type	point_type	apply_point	flag	duration
 			0	100	668	0	10	93	259200
 		}
 
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -121,10 +121,10 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 7È¸ ´©Àû
+	# 7íšŒ ëˆ„ì 
 	Group 7
 	{
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -133,10 +133,10 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 8È¸ ´©Àû
+	# 8íšŒ ëˆ„ì 
 	Group 8
 	{
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -151,20 +151,20 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 9È¸ ´©Àû
-	# °³·® Àç·á ¾øÀÌ °³·®ÇÒ ¼ö ÀÖ´Â ¹öÇÁ 1È¸±Ç
-	# 51È¸ ´©Àû ºÎÅÍ, 9È¸Â÷ º¸»ó¸¸ Áö±Ş
-	# ¹öÇÁ´Â °¢ ¼­¹ö´ç ¼±Âø¼ø 50¸í¿¡°Ô¸¸ Áö±Ş, 10°³ ¹Ì¸¸ ÀÌÈÄºÎÅÍ ¼­¹ö ³» °øÁö¸Ş½ÃÁö¸¦ ¶ç¿öÁØ´Ù.
+	# 9íšŒ ëˆ„ì 
+	# ê°œëŸ‰ ì¬ë£Œ ì—†ì´ ê°œëŸ‰í•  ìˆ˜ ìˆëŠ” ë²„í”„ 1íšŒê¶Œ
+	# 51íšŒ ëˆ„ì  ë¶€í„°, 9íšŒì°¨ ë³´ìƒë§Œ ì§€ê¸‰
+	# ë²„í”„ëŠ” ê° ì„œë²„ë‹¹ ì„ ì°©ìˆœ 50ëª…ì—ê²Œë§Œ ì§€ê¸‰, 10ê°œ ë¯¸ë§Œ ì´í›„ë¶€í„° ì„œë²„ ë‚´ ê³µì§€ë©”ì‹œì§€ë¥¼ ë„ì›Œì¤€ë‹¤.
 	Group 9
 	{
-		# ¹öÇÁ
+		# ë²„í”„
 		Group affect_reward
 		{
 			#index	first_come	affect_type	point_type	apply_point	flag	duration
 			0	50	669	0	0	94	259200
 		}
 
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability
@@ -172,11 +172,11 @@ Group event_accumulated_reward_list
 		}
 	}
 
-	# 10È¸ ´©Àû
-	# 11È¸Â÷ ÀÌ»ó´©Àû ´Ş¼º ½Ã, 10È¸Â÷ º¸»óÀ¸·Î °è¼Ó ¼ö·É
+	# 10íšŒ ëˆ„ì 
+	# 11íšŒì°¨ ì´ìƒëˆ„ì  ë‹¬ì„± ì‹œ, 10íšŒì°¨ ë³´ìƒìœ¼ë¡œ ê³„ì† ìˆ˜ë ¹
 	Group 10
 	{
-		# ·£´ı ¾ÆÀÌÅÛ º¸»ó
+		# ëœë¤ ì•„ì´í…œ ë³´ìƒ
 		Group random_reward
 		{
 			#index	vnum	count	probability

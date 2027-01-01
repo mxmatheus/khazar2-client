@@ -13,8 +13,8 @@ import event
 import chr
 
 try:
-	import treasureHunt
-except ImportError:
+	import treasurehunt as treasureHunt
+except Exception:
 	class treasureHunt(object):
 		ITEM_TICKET = 70617
 		ITEM_GOBLIN_KEY = 70618
@@ -43,7 +43,7 @@ except ImportError:
 			0: (0, 1, 2, 5, 6, 7, 10, 11, 12),
 			1: (0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18),
 			2: (0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23, 24),
-			3: tuple(xrange(25)),
+			3: tuple(range(25)),
 		}
 
 		_DEFAULT_REWARD_TABLE = (
@@ -92,7 +92,7 @@ except ImportError:
 			inGroup = False
 			entries = {}
 
-			for lineIndex in xrange(lineCount):
+			for lineIndex in range(lineCount):
 				line = app.GetTextFileLine(handle, lineIndex)
 				if not line:
 					continue
@@ -125,7 +125,7 @@ except ImportError:
 				return None
 
 			table = []
-			for index in xrange(cls.REWARD_LIST_COUNT):
+			for index in range(cls.REWARD_LIST_COUNT):
 				table.append(entries.get(index, (0, 0)))
 			return table
 
@@ -159,7 +159,7 @@ except ImportError:
 
 		@classmethod
 		def GetSlotRewardType(cls, slotIndex):
-			for rewardType, slotList in cls.SLOT_REWARD_TYPE_DATA.iteritems():
+			for rewardType, slotList in cls.SLOT_REWARD_TYPE_DATA.items():
 				if slotIndex in slotList:
 					return rewardType
 			return cls.REWARD_LIST_TYPE_NORMAL
@@ -307,7 +307,7 @@ def _IsTreasureHuntRefineAffectVnum(vnum):
 
 def _SetTreasureHuntRefineBuffSlot(rewardSlot, slotIndex):
 	# SetSlot expects a CGraphicImage handle, not a path string — use SetSlotImage instead.
-	if app.ENABLE_SLOT_SCALE and hasattr(rewardSlot, "SetSlotImage"):
+	if getattr(app, "ENABLE_SLOT_SCALE", 0) and hasattr(rewardSlot, "SetSlotImage"):
 		rewardSlot.SetSlotImage(slotIndex, TREASURE_HUNT_REFINE_BUFF_IMAGE)
 
 
@@ -965,7 +965,7 @@ class TreasureHuntWindow(ui.ScriptWindow):
 
 	def __SyncSlotDataClaimedFlags(self):
 		synced = []
-		for i in xrange(REWARD_LIST_COUNT):
+		for i in range(REWARD_LIST_COUNT):
 			if i < len(self.slotData):
 				entry = self.slotData[i]
 				vnum = int(entry[0]) if len(entry) > 0 else 0
@@ -982,7 +982,7 @@ class TreasureHuntWindow(ui.ScriptWindow):
 		self.__SyncSlotDataClaimedFlags()
 		if not self.rewardSlot:
 			return
-		for i in xrange(REWARD_LIST_COUNT):
+		for i in range(REWARD_LIST_COUNT):
 			self.__ClearSlotClaimOverlay(i)
 
 	def __RefreshRewardGrid(self):
@@ -991,7 +991,7 @@ class TreasureHuntWindow(ui.ScriptWindow):
 
 		# GF: all 25 rewards stay visible after reveal. Current-tier slots are
 		# bright; higher-tier (locked) slots use a dim diffuse colour only.
-		for i in xrange(REWARD_LIST_COUNT):
+		for i in range(REWARD_LIST_COUNT):
 			self.__ClearSlotClaimOverlay(i)
 			self.rewardSlot.EnableSlot(i)
 
@@ -1103,7 +1103,7 @@ def _ReadTreasureHuntDescScript(handle):
 		if lineCount <= 0:
 			return ""
 		lines = []
-		for lineIndex in xrange(lineCount):
+		for lineIndex in range(lineCount):
 			lines.append(app.GetTextFileLine(handle, lineIndex))
 		return "\n".join(lines)
 	except:
@@ -1352,7 +1352,7 @@ class AccumulatedRewardListWindow(ui.ScriptWindow):
 
 	def __RecalcMaxRound(self):
 		configuredMaxRound = 0
-		for r in xrange(min(len(self.roundList), MAX_ROUND_INDEX + 1)):
+		for r in range(min(len(self.roundList), MAX_ROUND_INDEX + 1)):
 			info = self.roundList[r]
 			if len(info) >= 2 and len(info[1]) > 0:
 				configuredMaxRound = r
@@ -1621,7 +1621,7 @@ class AccumulatedRewardListWindow(ui.ScriptWindow):
 				self.rewardData = info[1]
 
 		if self.rewardSlot:
-			for i in xrange(ROUND_REWARD_SLOT_COUNT):
+			for i in range(ROUND_REWARD_SLOT_COUNT):
 				self.rewardSlot.ClearSlot(i)
 				self.rewardSlot.EnableSlot(i)
 				if i < len(self.rewardData):
@@ -1814,7 +1814,7 @@ class AccumultedCountRankingWindow(ui.ScriptWindow):
 		self.curPlayerAccumulatedCount = count
 
 	def RefreshRankingList(self):
-		if not app.ENABLE_RANKING_SYSTEM:
+		if not getattr(app, "ENABLE_RANKING_SYSTEM", 0):
 			return
 
 		self.__LoadWindow()
@@ -1829,7 +1829,7 @@ class AccumultedCountRankingWindow(ui.ScriptWindow):
 
 		size = ranking.GetRankingInfoSoloSize(category)
 		displayCount = min(size, self.HIGH_RANKER_MAX_COUNT)
-		for i in xrange(displayCount):
+		for i in range(displayCount):
 			name, record0, record1, startTime, empire, guildName = ranking.GetHighRankingInfoSolo(category, i)
 			if not name:
 				continue

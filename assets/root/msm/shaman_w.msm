@@ -6,7 +6,7 @@ Group HairData
 {
 	PathName	"d:/ymir Work/pc/shaman/"
 
-	HairDataCount			81
+	HairDataCount			82
 	Group HairData00
 	{	
 		HairIndex			0
@@ -594,6 +594,13 @@ Group HairData
 			SourceSkin2			"ss_blatt.dds"
 			TargetSkin2			"ss_blatt.dds"
 		}
+	Group HairData81
+	{
+		HairIndex			488
+		Model				"hair/hair_52_1.gr2"
+		SourceSkin			"hair/hair_52_1.dds"
+		TargetSkin			"hair/hair_52_1.dds"
+	}
 }
 
 Group ShapeData
@@ -796,12 +803,11 @@ Group ShapeData
 	}
 	Group ShapeData26
 	{
-		SpecialPath			"d:/ymir Work/pc/shaman/"
-
-		ShapeIndex			25	
-		Model				"shaman_lord.GR2"	
-		SourceSkin			"shaman_queen01.dds"
-		TargetSkin			"shaman_queen02.dds"	
+		SpecialPath			"d:/ymir work/pc/shaman/"
+		ShapeIndex			25
+		Model				"shaman_6_1.GR2"
+		SourceSkin			"shaman_6_1.dds"
+		TargetSkin			"shaman_6_1.dds"
 	}
 	
 	Group ShapeData27

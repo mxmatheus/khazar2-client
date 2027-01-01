@@ -7,7 +7,7 @@ Group HairData
 {
 	PathName	"d:/ymir Work/pc/assassin/"
 
-	HairDataCount			81
+	HairDataCount			82
 	Group HairData00
 	{	
 		HairIndex			0
@@ -594,6 +594,13 @@ Group HairData
 			SourceSkin2			"ss_blatt.dds"
 			TargetSkin2			"ss_blatt.dds"
 		}
+	Group HairData81
+	{
+		HairIndex			488
+		Model				"hair/hair_52_1.gr2"
+		SourceSkin			"hair/hair_52_1.dds"
+		TargetSkin			"hair/hair_52_1.dds"
+	}
 }
 
 Group ShapeData
@@ -793,11 +800,11 @@ Group ShapeData
 		TargetSkin			"assassin_salpung_a.dds"
 	}
 	Group ShapeData26
-	{	
-		ShapeIndex			25		
-		Model				"assassin_lord.GR2"
-		SourceSkin			"assassin_queen01.dds"
-		TargetSkin			"assassin_queen02.dds"
+	{
+		ShapeIndex			25
+		Model				"assassin_6_1.GR2"
+		SourceSkin			"assassin_6_1.dds"
+		TargetSkin			"assassin_6_1.dds"
 	}
 	Group ShapeData27
 	{

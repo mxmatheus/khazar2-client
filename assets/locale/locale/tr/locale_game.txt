@@ -1191,214 +1191,214 @@ ATTR_6TH_7TH_DESC3	c. Eklemeler ile ÅŸansÄ± daha da artÄ±rabilirsiniz.
 ATTR_6TH_7TH_DESC4	d. Bonus anÄ±nda uygulanÄ±r.
 ATTR_6TH_7TH_POSSIBILITY	Ek bonus eklenebilir.
 ATTR_6TH_7TH_TOTAL_SUCCESS_PERCENT	BaÅŸarÄ± ÅŸansÄ±: %.1f%%
-SOLO_RK_CATEGORY_TREASURE_HUNT	Hazine avý sýralamasý
+SOLO_RK_CATEGORY_TREASURE_HUNT	Hazine avÄ± sÄ±ralamasÄ±
 SOLO_RK_CATEGORY_TREASURE_HUNT_RECORD_0	Turlar
-TREASURE_HUNT_DUNGEON_CANNOT_GET_GOLD_IN_DUNGEON	Daha fazla Doblon alamazsýn. Ödülleri görmek için birkaç tanesini harca.
-TREASURE_HUNT_DUNGEON_ESCORT_START_1	Hazine Goblinine güvenli bir þekilde varýþ noktasýna kadar refakat et.
-TREASURE_HUNT_DUNGEON_ESCORT_START_2	Sen veya Hazine Goblini ölürse görev baþarýsýz olur.
-TREASURE_HUNT_DUNGEON_FIND_TREASURE_BOX	Hazine Goblinini baþarýyla korudun!
-TREASURE_HUNT_DUNGEON_GET_GOLD_IN_DUNGEON_WHEN_MOB_KILL	1 Doblon kazandýn.
-TREASURE_HUNT_DUNGEON_GIVEUP_1	Refakat korumasý baþarýsýz.
-TREASURE_HUNT_DUNGEON_GIVEUP_2	Birazdan buradan dýþarý ýþýnlanacaksýn
-TREASURE_HUNT_DUNGEON_GIVE_REWARD_GOLD	100 Doblon kazandýn.
-TREASURE_HUNT_DUNGEON_GIVE_UP_BUTTON	Çýk
-TREASURE_HUNT_DUNGEON_GIVE_UP_POPUP	Hazine avýný iptal etmek istiyor musun?
-TREASURE_HUNT_DUNGEON_GOBLIN_BUFF_TOOLTIP_TITLE	\nGoblin kutsamasý
-TREASURE_HUNT_DUNGEON_GOBLIN_IMMUNE_POISON_BUFF_TOOLTIP	Goblin zehir baðýþýklýðý
-TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_DEF_BUFF_TOOLTIP	Goblin savunmasý
-TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_HP_BUFF_TOOLTIP	Goblin yaþam gücü
-TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_SPEED_BUFF_TOOLTIP	Goblin hýzý
-TREASURE_HUNT_DUNGEON_OVER_TIME	Süre doldu ve buradan dýþarý ýþýnlanacaksýn.
-TREASURE_HUNT_DUNGEON_REMAINING_TIME	Kalan süre: %s
-TREASURE_HUNT_DUNGEON_REPLAY_ESCORT	Bu yanlýþ hazine sandýðý. Hazine Goblinine bir kez daha refakat et!
-TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_RANKING_BUTTON	Tur sýralamasý
-TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_TOOLTIP	1 turu tamamlamak için 9 ödül toplamalýsýn.
-TREASURE_HUNT_EVENT_BUFF_TITLE	Arýndýrma kutsamasý
-TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_LEVEL	Giriþ yapmak için en az seviye 70'e ulaþmýþ olman gerekir.
-TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_MAX_GOLD	%s Doblonun var. Tekrar katýlmak için bunlarý kullan.
-TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_PARTY	Bir grupla birlikteyken giriþ yapamazsýn.
-TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_TIME_OVER	Etkinlik sona erdiði için artýk giriþ yapamazsýn.
-TREASURE_HUNT_EVENT_CANNOT_INCREASE_ACCUMULATED_COUNT	Daha fazla tura eriþemezsin.
-TREASURE_HUNT_EVENT_CANNOT_RESET_REWARD_LIST	En az birini aldýktan sonra ödülleri sýfýrlayabilirsin.
-TREASURE_HUNT_EVENT_CANNOT_REWARD_RESET	Ödülleri sýfýrlayabilmen için tur ödüllerini kabul etmelisin.
-TREASURE_HUNT_EVENT_CANNOT_SHOW_ANCIENT_REWARD_TOOLTIP	Antika: Bu ödüllerin kilidi 5 turdan sonra açýlýr.
-TREASURE_HUNT_EVENT_CANNOT_SHOW_LEGENDARY_REWARD_TOOLTIP	Efsanevi: Bu ödüllerin kilidi 10 turdan sonra açýlýr.
-TREASURE_HUNT_EVENT_CANNOT_SHOW_REAR_REWARD_TOOLTIP	Nadir: Bu ödüllerin kilidi 3 turdan sonra açýlýr.
-TREASURE_HUNT_EVENT_CANNOT_USE_DUNGEON_TICKET_PLACE	Bunu burada kullanamazsýn.
-TREASURE_HUNT_EVENT_CANNOT_USE_MASTER_KEY_BOX	Bunu þimdi kullanamazsýn.
-TREASURE_HUNT_EVENT_CAN_TREASURE_HUNT	Ödüller belirlendi. Bunlarý Hazine Avý menüsünden alabilirsin.
-TREASURE_HUNT_EVENT_ENTER_DUNGEON_POPUP	Hazine adasýna girmek istiyor musun?
-TREASURE_HUNT_EVENT_GET_ACCUMULATED_REWARD_BUTTON_TOOLTIP	Yeni ödülleri görmek için tur ödüllerini toplamalýsýn.
+TREASURE_HUNT_DUNGEON_CANNOT_GET_GOLD_IN_DUNGEON	Daha fazla Doblon alamazsÄ±n. Ã–dÃ¼lleri gÃ¶rmek iÃ§in birkaÃ§ tanesini harca.
+TREASURE_HUNT_DUNGEON_ESCORT_START_1	Hazine Goblinine gÃ¼venli bir ÅŸekilde varÄ±ÅŸ noktasÄ±na kadar refakat et.
+TREASURE_HUNT_DUNGEON_ESCORT_START_2	Sen veya Hazine Goblini Ã¶lÃ¼rse gÃ¶rev baÅŸarÄ±sÄ±z olur.
+TREASURE_HUNT_DUNGEON_FIND_TREASURE_BOX	Hazine Goblinini baÅŸarÄ±yla korudun!
+TREASURE_HUNT_DUNGEON_GET_GOLD_IN_DUNGEON_WHEN_MOB_KILL	1 Doblon kazandÄ±n.
+TREASURE_HUNT_DUNGEON_GIVEUP_1	Refakat korumasÄ± baÅŸarÄ±sÄ±z.
+TREASURE_HUNT_DUNGEON_GIVEUP_2	Birazdan buradan dÄ±ÅŸarÄ± Ä±ÅŸÄ±nlanacaksÄ±n
+TREASURE_HUNT_DUNGEON_GIVE_REWARD_GOLD	100 Doblon kazandÄ±n.
+TREASURE_HUNT_DUNGEON_GIVE_UP_BUTTON	Ã‡Ä±k
+TREASURE_HUNT_DUNGEON_GIVE_UP_POPUP	Hazine avÄ±nÄ± iptal etmek istiyor musun?
+TREASURE_HUNT_DUNGEON_GOBLIN_BUFF_TOOLTIP_TITLE	\nGoblin kutsamasÄ±
+TREASURE_HUNT_DUNGEON_GOBLIN_IMMUNE_POISON_BUFF_TOOLTIP	Goblin zehir baÄŸÄ±ÅŸÄ±klÄ±ÄŸÄ±
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_DEF_BUFF_TOOLTIP	Goblin savunmasÄ±
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_HP_BUFF_TOOLTIP	Goblin yaÅŸam gÃ¼cÃ¼
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_SPEED_BUFF_TOOLTIP	Goblin hÄ±zÄ±
+TREASURE_HUNT_DUNGEON_OVER_TIME	SÃ¼re doldu ve buradan dÄ±ÅŸarÄ± Ä±ÅŸÄ±nlanacaksÄ±n.
+TREASURE_HUNT_DUNGEON_REMAINING_TIME	Kalan sÃ¼re: %s
+TREASURE_HUNT_DUNGEON_REPLAY_ESCORT	Bu yanlÄ±ÅŸ hazine sandÄ±ÄŸÄ±. Hazine Goblinine bir kez daha refakat et!
+TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_RANKING_BUTTON	Tur sÄ±ralamasÄ±
+TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_TOOLTIP	1 turu tamamlamak iÃ§in 9 Ã¶dÃ¼l toplamalÄ±sÄ±n.
+TREASURE_HUNT_EVENT_BUFF_TITLE	ArÄ±ndÄ±rma kutsamasÄ±
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_LEVEL	GiriÅŸ yapmak iÃ§in en az seviye 70'e ulaÅŸmÄ±ÅŸ olman gerekir.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_MAX_GOLD	%s Doblonun var. Tekrar katÄ±lmak iÃ§in bunlarÄ± kullan.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_PARTY	Bir grupla birlikteyken giriÅŸ yapamazsÄ±n.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_TIME_OVER	Etkinlik sona erdiÄŸi iÃ§in artÄ±k giriÅŸ yapamazsÄ±n.
+TREASURE_HUNT_EVENT_CANNOT_INCREASE_ACCUMULATED_COUNT	Daha fazla tura eriÅŸemezsin.
+TREASURE_HUNT_EVENT_CANNOT_RESET_REWARD_LIST	En az birini aldÄ±ktan sonra Ã¶dÃ¼lleri sÄ±fÄ±rlayabilirsin.
+TREASURE_HUNT_EVENT_CANNOT_REWARD_RESET	Ã–dÃ¼lleri sÄ±fÄ±rlayabilmen iÃ§in tur Ã¶dÃ¼llerini kabul etmelisin.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_ANCIENT_REWARD_TOOLTIP	Antika: Bu Ã¶dÃ¼llerin kilidi 5 turdan sonra aÃ§Ä±lÄ±r.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_LEGENDARY_REWARD_TOOLTIP	Efsanevi: Bu Ã¶dÃ¼llerin kilidi 10 turdan sonra aÃ§Ä±lÄ±r.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_REAR_REWARD_TOOLTIP	Nadir: Bu Ã¶dÃ¼llerin kilidi 3 turdan sonra aÃ§Ä±lÄ±r.
+TREASURE_HUNT_EVENT_CANNOT_USE_DUNGEON_TICKET_PLACE	Bunu burada kullanamazsÄ±n.
+TREASURE_HUNT_EVENT_CANNOT_USE_MASTER_KEY_BOX	Bunu ÅŸimdi kullanamazsÄ±n.
+TREASURE_HUNT_EVENT_CAN_TREASURE_HUNT	Ã–dÃ¼ller belirlendi. BunlarÄ± Hazine AvÄ± menÃ¼sÃ¼nden alabilirsin.
+TREASURE_HUNT_EVENT_ENTER_DUNGEON_POPUP	Hazine adasÄ±na girmek istiyor musun?
+TREASURE_HUNT_EVENT_GET_ACCUMULATED_REWARD_BUTTON_TOOLTIP	Yeni Ã¶dÃ¼lleri gÃ¶rmek iÃ§in tur Ã¶dÃ¼llerini toplamalÄ±sÄ±n.
 TREASURE_HUNT_EVENT_GOLD_COUNT	%d
-TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_1	Hazine Goblinini koruyarak Hazine adasýnda elde edilebilir.
-TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_2	Hazine biletini her çeþit hazine sandýðýndan alabilirsin. Maksimum Doblon miktarý: %d
-TREASURE_HUNT_EVENT_INCREASE_ACCUMULATED_COUNT	[Hazine avý] Yeni bir tura ulaþtýn!
-TREASURE_HUNT_EVENT_INCREASE_REFINE_PCT_BUFF_TOOLTIP	Bir sonraki arýndýrmanýn baþarý þansýný %10 artýrýr. (Etkinlik baþýna 1 kez kullanýlabilir)
-TREASURE_HUNT_EVENT_LAST_ACCUMULATED_COUNT_REWARD_POPUP	%d. turdan itibaren yalnýzca\n%d. turun ödüllerini alabilirsin.
-TREASURE_HUNT_EVENT_NOTICE_CAN_GET_ACCUMULATED_REWARD	Tur ödülünü Hazine Avý penceresinde al.
-TREASURE_HUNT_EVENT_NOTICE_EXHAUSTED_BUFF	%d. tur için artýk kutsama kalmadý.
-TREASURE_HUNT_EVENT_NOTICE_REMAIN_BUFF	%d. hazine avý için %d kutsama mevcut.
-TREASURE_HUNT_EVENT_NOT_ENOUGH_DRAGON_SOUL_INVENTORY_SPACE	Ejderha taþý simyasý envanterinde yeterli boþluk yok.
-TREASURE_HUNT_EVENT_NOT_ENOUGH_GOLD	Ödülleri görmek için 30 Doblona ihtiyacýn var.
+TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_1	Hazine Goblinini koruyarak Hazine adasÄ±nda elde edilebilir.
+TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_2	Hazine biletini her Ã§eÅŸit hazine sandÄ±ÄŸÄ±ndan alabilirsin. Maksimum Doblon miktarÄ±: %d
+TREASURE_HUNT_EVENT_INCREASE_ACCUMULATED_COUNT	[Hazine avÄ±] Yeni bir tura ulaÅŸtÄ±n!
+TREASURE_HUNT_EVENT_INCREASE_REFINE_PCT_BUFF_TOOLTIP	Bir sonraki arÄ±ndÄ±rmanÄ±n baÅŸarÄ± ÅŸansÄ±nÄ± %10 artÄ±rÄ±r. (Etkinlik baÅŸÄ±na 1 kez kullanÄ±labilir)
+TREASURE_HUNT_EVENT_LAST_ACCUMULATED_COUNT_REWARD_POPUP	%d. turdan itibaren yalnÄ±zca\n%d. turun Ã¶dÃ¼llerini alabilirsin.
+TREASURE_HUNT_EVENT_NOTICE_CAN_GET_ACCUMULATED_REWARD	Tur Ã¶dÃ¼lÃ¼nÃ¼ Hazine AvÄ± penceresinde al.
+TREASURE_HUNT_EVENT_NOTICE_EXHAUSTED_BUFF	%d. tur iÃ§in artÄ±k kutsama kalmadÄ±.
+TREASURE_HUNT_EVENT_NOTICE_REMAIN_BUFF	%d. hazine avÄ± iÃ§in %d kutsama mevcut.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_DRAGON_SOUL_INVENTORY_SPACE	Ejderha taÅŸÄ± simyasÄ± envanterinde yeterli boÅŸluk yok.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_GOLD	Ã–dÃ¼lleri gÃ¶rmek iÃ§in 30 Doblona ihtiyacÄ±n var.
 TREASURE_HUNT_EVENT_NOT_ENOUGH_INVENTORY_SPACE	Envanterde yeterli alan yok.
-TREASURE_HUNT_EVENT_NOT_ENOUGH_LEVEL	Seviyen bu etkinliðe katýlmak için çok düþük.
-TREASURE_HUNT_EVENT_NOT_ENOUGH_MASTER_KEY	Yeterli Goblin anahtarýn yok.
-TREASURE_HUNT_EVENT_OFF	Hazine avý sona erdi.
-TREASURE_HUNT_EVENT_ON	Hazine avý baþladý.
-TREASURE_HUNT_EVENT_OPEN_ANCIENT_LIST_TYPE	5. tura ulaþýldý: Antika ödüllerin kilidi açýldý!
-TREASURE_HUNT_EVENT_OPEN_LEGENDARY_LIST_TYPE	10. tura ulaþýldý: Efsanevi ödüllerin kilidi açýldý!
-TREASURE_HUNT_EVENT_OPEN_RARE_LIST_TYPE	3. tura ulaþýldý: Nadir ödüllerin kilidi açýldý!
-TREASURE_HUNT_EVENT_REFINE_FREE_MATERIAL_BUFF_TOOLTIP	Bir sonraki arýndýrmada hiçbir malzeme tüketilmeyecek. (Etkinlik baþýna 1 kez kullanýlabilir)
+TREASURE_HUNT_EVENT_NOT_ENOUGH_LEVEL	Seviyen bu etkinliÄŸe katÄ±lmak iÃ§in Ã§ok dÃ¼ÅŸÃ¼k.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_MASTER_KEY	Yeterli Goblin anahtarÄ±n yok.
+TREASURE_HUNT_EVENT_OFF	Hazine avÄ± sona erdi.
+TREASURE_HUNT_EVENT_ON	Hazine avÄ± baÅŸladÄ±.
+TREASURE_HUNT_EVENT_OPEN_ANCIENT_LIST_TYPE	5. tura ulaÅŸÄ±ldÄ±: Antika Ã¶dÃ¼llerin kilidi aÃ§Ä±ldÄ±!
+TREASURE_HUNT_EVENT_OPEN_LEGENDARY_LIST_TYPE	10. tura ulaÅŸÄ±ldÄ±: Efsanevi Ã¶dÃ¼llerin kilidi aÃ§Ä±ldÄ±!
+TREASURE_HUNT_EVENT_OPEN_RARE_LIST_TYPE	3. tura ulaÅŸÄ±ldÄ±: Nadir Ã¶dÃ¼llerin kilidi aÃ§Ä±ldÄ±!
+TREASURE_HUNT_EVENT_REFINE_FREE_MATERIAL_BUFF_TOOLTIP	Bir sonraki arÄ±ndÄ±rmada hiÃ§bir malzeme tÃ¼ketilmeyecek. (Etkinlik baÅŸÄ±na 1 kez kullanÄ±labilir)
 TREASURE_HUNT_EVENT_REMAIN_BUFF_MAX_TOOLTIP	Sadece %d karakter kutsama alacak.
 TREASURE_HUNT_EVENT_REMAIN_BUFF_REWARD_TOOLTIP	Kalan: %d
-TREASURE_HUNT_EVENT_RESET_BUTTON_TOOLTIP	Sýfýrla
-TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_1	Hazine avý
-TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_2	Ödülleri görmeden hazine arayamazsýn.
-TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_1	Ödülleri sýfýrlamak istiyor musun?
-TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_2	Tüm ödüller sýfýrlanacak.
-TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_1	Ödüllere bak
-TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_2	%d Doblon karþýlýðýnda ödüllere bak.
-TREASURE_HUNT_EVENT_SHOW_ACCUMULATE_REWARD_BUTTON_TOOLTIP	Tur ödüllerine git
-ACCE_ABSORB_COST	Emiþ fiyatý: %d
-ACCE_ALREADY_REGISTER	Bu eþya zaten kullanýldý.
+TREASURE_HUNT_EVENT_RESET_BUTTON_TOOLTIP	SÄ±fÄ±rla
+TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_1	Hazine avÄ±
+TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_2	Ã–dÃ¼lleri gÃ¶rmeden hazine arayamazsÄ±n.
+TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_1	Ã–dÃ¼lleri sÄ±fÄ±rlamak istiyor musun?
+TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_2	TÃ¼m Ã¶dÃ¼ller sÄ±fÄ±rlanacak.
+TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_1	Ã–dÃ¼llere bak
+TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_2	%d Doblon karÅŸÄ±lÄ±ÄŸÄ±nda Ã¶dÃ¼llere bak.
+TREASURE_HUNT_EVENT_SHOW_ACCUMULATE_REWARD_BUTTON_TOOLTIP	Tur Ã¶dÃ¼llerine git
+ACCE_ABSORB_COST	EmiÅŸ fiyatÄ±: %d
+ACCE_ALREADY_REGISTER	Bu eÅŸya zaten kullanÄ±ldÄ±.
 ACCE_DEL_ABSORDITEM	Nesneyi em ve yok et?
-ACCE_DEL_SERVEITEM	Kombinasyon baþarýsýz olursa kuþak 2 yok edilir.
-ACCE_DEL_SERVEITEM2	Kombinasyon baþarýsýz olursa kuþak 2 yok edilir.
-ACCE_INITEM	Nesneleri pencereye çek.
-ACCE_MAXGRADE	Bu kiþiye özel üretimdir.
-ACCE_MAX_DRAINRATE	Maksimum emiþ oraný
-ACCE_NOTABSORBITEM	Emilmiþ olan bir silah veya zýrhý kullanamazsýn.
-ACCE_NOT_SEALITEM	Ruha baðlý nesneler kullanamazsýn.
-ACCE_NOT_USINGITEM	Kuþanýlan bir nesne kombine edilemez.
-ACCE_NOT_WINDOWOPEN	Kombinasyon penceresi açýkken bu nesneyi kullanamazsýn.
-ACCE_POSSIBLE_ACCE	Sadece omuz kuþaklarý kullanabilirsin.
-ACCE_POSSIBLE_ACCEITEM	Bonusu sadece silah ve zýrhlardan elde edebilirsin.
-ATTACK_ERROR_UNKNOWN	Bilinmeyen Saldýrý Hatasý: %s
-ATTENDANCE_REWARD_QUESTION	Ödülünü almak ister misin?
-AUTO_TOOLTIP_LINE1	Beceriler: Savaþ için beceriler seç ve onlarý boþluklara çek. (Premium)
-AUTO_TOOLTIP_LINE2	Not: Becerilerin altýnda etkinleþtirme sýklýðýný (saniye olarak) ayarlayabilirsin.
-AUTO_TOOLTIP_LINE3	Ýksirler: Savaþ için iksirler seç ve onlarý boþluklara çek. (Premium)
-AUTO_TOOLTIP_LINE4	Not: HP ve SP iksirleri iksirin altýnda bulunan % deðerinin altýna düþüldüðünde etkinleþir.
-AUTO_TOOLTIP_LINE5	Not: Diðer iksirlerin süresi saniye olarak gösterilir.
-AUTO_TOOLTIP_TITLE	Otomatik Av Yardýmý
-BATTLE_POINT	Savaþ Puanlarý
+ACCE_DEL_SERVEITEM	Kombinasyon baÅŸarÄ±sÄ±z olursa kuÅŸak 2 yok edilir.
+ACCE_DEL_SERVEITEM2	Kombinasyon baÅŸarÄ±sÄ±z olursa kuÅŸak 2 yok edilir.
+ACCE_INITEM	Nesneleri pencereye Ã§ek.
+ACCE_MAXGRADE	Bu kiÅŸiye Ã¶zel Ã¼retimdir.
+ACCE_MAX_DRAINRATE	Maksimum emiÅŸ oranÄ±
+ACCE_NOTABSORBITEM	EmilmiÅŸ olan bir silah veya zÄ±rhÄ± kullanamazsÄ±n.
+ACCE_NOT_SEALITEM	Ruha baÄŸlÄ± nesneler kullanamazsÄ±n.
+ACCE_NOT_USINGITEM	KuÅŸanÄ±lan bir nesne kombine edilemez.
+ACCE_NOT_WINDOWOPEN	Kombinasyon penceresi aÃ§Ä±kken bu nesneyi kullanamazsÄ±n.
+ACCE_POSSIBLE_ACCE	Sadece omuz kuÅŸaklarÄ± kullanabilirsin.
+ACCE_POSSIBLE_ACCEITEM	Bonusu sadece silah ve zÄ±rhlardan elde edebilirsin.
+ATTACK_ERROR_UNKNOWN	Bilinmeyen SaldÄ±rÄ± HatasÄ±: %s
+ATTENDANCE_REWARD_QUESTION	Ã–dÃ¼lÃ¼nÃ¼ almak ister misin?
+AUTO_TOOLTIP_LINE1	Beceriler: SavaÅŸ iÃ§in beceriler seÃ§ ve onlarÄ± boÅŸluklara Ã§ek. (Premium)
+AUTO_TOOLTIP_LINE2	Not: Becerilerin altÄ±nda etkinleÅŸtirme sÄ±klÄ±ÄŸÄ±nÄ± (saniye olarak) ayarlayabilirsin.
+AUTO_TOOLTIP_LINE3	Ä°ksirler: SavaÅŸ iÃ§in iksirler seÃ§ ve onlarÄ± boÅŸluklara Ã§ek. (Premium)
+AUTO_TOOLTIP_LINE4	Not: HP ve SP iksirleri iksirin altÄ±nda bulunan % deÄŸerinin altÄ±na dÃ¼ÅŸÃ¼ldÃ¼ÄŸÃ¼nde etkinleÅŸir.
+AUTO_TOOLTIP_LINE5	Not: DiÄŸer iksirlerin sÃ¼resi saniye olarak gÃ¶sterilir.
+AUTO_TOOLTIP_TITLE	Otomatik Av YardÄ±mÄ±
+BATTLE_POINT	SavaÅŸ PuanlarÄ±
 BEAD	Animasfer
-BEAD_TIME_REMAINING_TO_GET	Animasferin yüklenmesine kalan süre: %d dak.
-CANNOT_SKILL_BLUE	Kýrmýzý kurt ruhu etkinken, çivit kurt ruhunu kullanamazsýn.
-CANNOT_SKILL_RED	Çivit kurt ruhu etkinken, kýrmýzý kurt ruhunu kullanamazsýn.
-CATEGORY_ARMOR_ARMOR_BODY	Zýrhlar
-CATEGORY_ARMOR_ARMOR_HEAD	Miðferler
+BEAD_TIME_REMAINING_TO_GET	Animasferin yÃ¼klenmesine kalan sÃ¼re: %d dak.
+CANNOT_SKILL_BLUE	KÄ±rmÄ±zÄ± kurt ruhu etkinken, Ã§ivit kurt ruhunu kullanamazsÄ±n.
+CANNOT_SKILL_RED	Ã‡ivit kurt ruhu etkinken, kÄ±rmÄ±zÄ± kurt ruhunu kullanamazsÄ±n.
+CATEGORY_ARMOR_ARMOR_BODY	ZÄ±rhlar
+CATEGORY_ARMOR_ARMOR_HEAD	MiÄŸferler
 CATEGORY_ARMOR_ARMOR_SHIELD	Kalkanlar
-CATEGORY_COSTUMES	Kostümler
-CATEGORY_COSTUMES_COSTUME_BODY	Kostümler
-CATEGORY_COSTUMES_COSTUME_HAIR	Saç Modelleri
-CATEGORY_COSTUMES_COSTUME_WEAPON	Silah Görünümleri
-CATEGORY_COSTUMES_ETC	Diðerleri
-CATEGORY_COSTUMES_SASH	Omuz Kuþaklarý
-CATEGORY_DRAGON_STONE	Ejderha Taþý Simyasý
+CATEGORY_COSTUMES	KostÃ¼mler
+CATEGORY_COSTUMES_COSTUME_BODY	KostÃ¼mler
+CATEGORY_COSTUMES_COSTUME_HAIR	SaÃ§ Modelleri
+CATEGORY_COSTUMES_COSTUME_WEAPON	Silah GÃ¶rÃ¼nÃ¼mleri
+CATEGORY_COSTUMES_ETC	DiÄŸerleri
+CATEGORY_COSTUMES_SASH	Omuz KuÅŸaklarÄ±
+CATEGORY_DRAGON_STONE	Ejderha TaÅŸÄ± SimyasÄ±
 CATEGORY_DRAGON_STONE_DRAGON_DIAMOND	Elmas
 CATEGORY_DRAGON_STONE_DRAGON_GARNET	Grena
-CATEGORY_DRAGON_STONE_DRAGON_JADE	Yeþim
+CATEGORY_DRAGON_STONE_DRAGON_JADE	YeÅŸim
 CATEGORY_DRAGON_STONE_DRAGON_ONYX	Oniks
 CATEGORY_DRAGON_STONE_DRAGON_RUBY	Yakut
 CATEGORY_DRAGON_STONE_DRAGON_SAPPHIRE	Safir
-CATEGORY_DRAGON_STONE_ETC	Diðerleri
+CATEGORY_DRAGON_STONE_ETC	DiÄŸerleri
 CATEGORY_EQUIPMENT_ARMOR	Ekipmanlar
-CATEGORY_EQUIPMENT_JEWELRY	Mücevher
+CATEGORY_EQUIPMENT_JEWELRY	MÃ¼cevher
 CATEGORY_EQUIPMENT_WEAPON	Silahlar
-CATEGORY_ETC	Diðerleri
-CATEGORY_ETC_ETC	Diðerleri
-CATEGORY_ETC_EVENT	Etkinlik Eþyalarý
-CATEGORY_ETC_GIFTBOX	Sandýklar | Kutular
-CATEGORY_ETC_MATRIMORY	Düðün
-CATEGORY_ETC_PARTI	Savaþ Becerisi Kitaplarý
-CATEGORY_ETC_POLYMORPH	Dönüþüm Küreleri
-CATEGORY_ETC_RECIPE	Ýksir Oluþturma
-CATEGORY_ETC_SEAL	Ruha Baðlama
-CATEGORY_FISHING_PICK	Balýkçýlýk | Madencilik
+CATEGORY_ETC	DiÄŸerleri
+CATEGORY_ETC_ETC	DiÄŸerleri
+CATEGORY_ETC_EVENT	Etkinlik EÅŸyalarÄ±
+CATEGORY_ETC_GIFTBOX	SandÄ±klar | Kutular
+CATEGORY_ETC_MATRIMORY	DÃ¼ÄŸÃ¼n
+CATEGORY_ETC_PARTI	SavaÅŸ Becerisi KitaplarÄ±
+CATEGORY_ETC_POLYMORPH	DÃ¶nÃ¼ÅŸÃ¼m KÃ¼releri
+CATEGORY_ETC_RECIPE	Ä°ksir OluÅŸturma
+CATEGORY_ETC_SEAL	Ruha BaÄŸlama
+CATEGORY_FISHING_PICK	BalÄ±kÃ§Ä±lÄ±k | Madencilik
 CATEGORY_FISHING_PICK_EQUIPMENT_PICK	Kazmalar
-CATEGORY_FISHING_PICK_ETC	Diðerleri
+CATEGORY_FISHING_PICK_ETC	DiÄŸerleri
 CATEGORY_FISHING_PICK_FISHING_POLE	Oltalar
-CATEGORY_FISHING_PICK_FOOD	Balýklar
+CATEGORY_FISHING_PICK_FOOD	BalÄ±klar
 CATEGORY_FISHING_PICK_PICK_BOOK	Madencilik Rehberleri
 CATEGORY_FISHING_PICK_STONE	Cevherler
-CATEGORY_JEWELRY_ARMOR_EAR	Küpeler
-CATEGORY_JEWELRY_ARMOR_FOOTS	Ayakkabýlar
+CATEGORY_JEWELRY_ARMOR_EAR	KÃ¼peler
+CATEGORY_JEWELRY_ARMOR_FOOTS	AyakkabÄ±lar
 CATEGORY_JEWELRY_ARMOR_NECK	Kolyeler
-CATEGORY_JEWELRY_ARMOR_PENDANT	Týlsým
+CATEGORY_JEWELRY_ARMOR_PENDANT	TÄ±lsÄ±m
 CATEGORY_JEWELRY_ARMOR_WRIST	Bilezikler
 CATEGORY_JEWELRY_ITEM_BELT	Kemerler
 CATEGORY_MOUNT_PET	Binekler | Petler
 CATEGORY_MOUNT_PET_CHARGED_PET	Petler
-CATEGORY_MOUNT_PET_EGG	Pet Yumurtalarý
+CATEGORY_MOUNT_PET_EGG	Pet YumurtalarÄ±
 CATEGORY_MOUNT_PET_FREE_PET	Seviye Atlayabilen Petler
 CATEGORY_MOUNT_PET_MOUNT	Binekler
-CATEGORY_POTION	Ýksirler
-CATEGORY_POTION_ABILITY	Kullaným Mallarý
-CATEGORY_POTION_ETC	Diðerleri
-CATEGORY_POTION_HAIRDYE	Saç Renkleri
+CATEGORY_POTION	Ä°ksirler
+CATEGORY_POTION_ABILITY	KullanÄ±m MallarÄ±
+CATEGORY_POTION_ETC	DiÄŸerleri
+CATEGORY_POTION_HAIRDYE	SaÃ§ Renkleri
 CATEGORY_SKILL	Beceriler
-CATEGORY_SKILL_BOOK_OF_OBLIVION	Unutkanlýk Kitaplarý
-CATEGORY_SKILL_ETC	Diðerleri
-CATEGORY_SKILL_PAHAE	Misilleme | Güçlendirme
-CATEGORY_SKILL_SKILL_BOOK	Beceri Kitaplarý
-CATEGORY_TUNING	Geliþtirmeler
-CATEGORY_TUNING_ETC	Diðerleri
+CATEGORY_SKILL_BOOK_OF_OBLIVION	UnutkanlÄ±k KitaplarÄ±
+CATEGORY_SKILL_ETC	DiÄŸerleri
+CATEGORY_SKILL_PAHAE	Misilleme | GÃ¼Ã§lendirme
+CATEGORY_SKILL_SKILL_BOOK	Beceri KitaplarÄ±
+CATEGORY_TUNING	GeliÅŸtirmeler
+CATEGORY_TUNING_ETC	DiÄŸerleri
 CATEGORY_TUNING_RESOURCE	Malzemeler
-CATEGORY_TUNING_STONE	Zihin Taþlarý
-CATEGORY_UNIQUE	Özel Eþyalar
-CATEGORY_UNIQUE_ABILITY	Tüketim Mallarý
-CATEGORY_UNIQUE_ETC	Diðerleri
+CATEGORY_TUNING_STONE	Zihin TaÅŸlarÄ±
+CATEGORY_UNIQUE	Ã–zel EÅŸyalar
+CATEGORY_UNIQUE_ABILITY	TÃ¼ketim MallarÄ±
+CATEGORY_UNIQUE_ETC	DiÄŸerleri
 CATEGORY_WEAPON_WEAPON_ARROW	Oklar
-CATEGORY_WEAPON_WEAPON_BELL	Çanlar
+CATEGORY_WEAPON_WEAPON_BELL	Ã‡anlar
 CATEGORY_WEAPON_WEAPON_BOW	Yaylar
-CATEGORY_WEAPON_WEAPON_CLAW	Pençe
-CATEGORY_WEAPON_WEAPON_DAGGER	Hançerler
+CATEGORY_WEAPON_WEAPON_CLAW	PenÃ§e
+CATEGORY_WEAPON_WEAPON_DAGGER	HanÃ§erler
 CATEGORY_WEAPON_WEAPON_FAN	Yelpazeler
-CATEGORY_WEAPON_WEAPON_MOUNT_SPEAR	Mýzraklar
-CATEGORY_WEAPON_WEAPON_QUIVER	Ok Çantalarý
+CATEGORY_WEAPON_WEAPON_MOUNT_SPEAR	MÄ±zraklar
+CATEGORY_WEAPON_WEAPON_QUIVER	Ok Ã‡antalarÄ±
 CATEGORY_WEAPON_WEAPON_SWORD	Tek Elli Silah
-CATEGORY_WEAPON_WEAPON_TWO_HANDED	Çift Elli Silahlar
-CHANGE_ALREADY_REGISTER	[Yansýtma] Bu nesne kaydedildi.
-CHANGE_LOOK_CHANGE_ITEM	Bu nesneyi yansýtmak istiyor musun?
-CHANGE_LOOK_CHECK_OUT_REGISTER_ITEM	[Yansýtma] Lütfen önce yansýtmanýn uygulanacaðý nesneyi kaldýr.
-CHANGE_LOOK_COST	Yansýtmanýn fiyatý: %s Yang
-CHANGE_LOOK_DEL_ITEM	Kaldýrýlan nesne silinir.
-CHANGE_LOOK_DO_NOT_CHANGE_LOOK_ITEM	[Yansýtma] Bu nesne yansýtýlamaz.
-CHANGE_LOOK_DO_NOT_EQUIP_ITEM	[Yansýtma] Nesneyi kuþanmýþ durumdayken onu yansýtamazsýn.
-CHANGE_LOOK_DO_NOT_REGISTER_ITEM	[Yansýtma] Bu nesne kaydedilemez.
-CHANGE_LOOK_DO_NOT_SEAL_ITEM	[Yansýtma] Bu nesne ruha baðlý.
-CHANGE_LOOK_INSERT_CHANGE_LOOK_ITEM	[Yansýtma] Lütfen yansýtmak istediðin nesneyi kaydet.
-CHANGE_LOOK_INSERT_ITEM	[Yansýtma] Önce nesneyi kaydetmelisin.
-CHANGE_LOOK_OPEN_OTHER_WINDOW	[Yansýtma] "Yansýtma" penceresi açýkken bu iþlem yapýlamaz.
-CHANGE_LOOK_TITLE	Yansýtma
-CHANGE_PET_PLEASE_APPEND_FIRST	Ýlk önce pet seçilmeli
-CHANGE_TOOLTIP_LINE1	Üzerine yansýtýlmasýný istediðin nesneyi sola koy.
-CHANGE_TOOLTIP_LINE2	Diðer nesneyi saða koy.
-CHANGE_TOOLTIP_LINE3	Soldaki nesnenin görünümü
-CHANGE_TOOLTIP_LINE4	Yansýtma'yý (V) onayladýðýn ve senden Yang çekildiði takdirde deðiþir.
-CHANGE_TOOLTIP_LINE5	Bu nesneyi kullandýðýnda,
-CHANGE_TOOLTIP_LINE6	Yang kullanmadan eþyaný yansýtabilirsin.
-CHANGE_TOOLTIP_TITLE	Yansýtma
+CATEGORY_WEAPON_WEAPON_TWO_HANDED	Ã‡ift Elli Silahlar
+CHANGE_ALREADY_REGISTER	[YansÄ±tma] Bu nesne kaydedildi.
+CHANGE_LOOK_CHANGE_ITEM	Bu nesneyi yansÄ±tmak istiyor musun?
+CHANGE_LOOK_CHECK_OUT_REGISTER_ITEM	[YansÄ±tma] LÃ¼tfen Ã¶nce yansÄ±tmanÄ±n uygulanacaÄŸÄ± nesneyi kaldÄ±r.
+CHANGE_LOOK_COST	YansÄ±tmanÄ±n fiyatÄ±: %s Yang
+CHANGE_LOOK_DEL_ITEM	KaldÄ±rÄ±lan nesne silinir.
+CHANGE_LOOK_DO_NOT_CHANGE_LOOK_ITEM	[YansÄ±tma] Bu nesne yansÄ±tÄ±lamaz.
+CHANGE_LOOK_DO_NOT_EQUIP_ITEM	[YansÄ±tma] Nesneyi kuÅŸanmÄ±ÅŸ durumdayken onu yansÄ±tamazsÄ±n.
+CHANGE_LOOK_DO_NOT_REGISTER_ITEM	[YansÄ±tma] Bu nesne kaydedilemez.
+CHANGE_LOOK_DO_NOT_SEAL_ITEM	[YansÄ±tma] Bu nesne ruha baÄŸlÄ±.
+CHANGE_LOOK_INSERT_CHANGE_LOOK_ITEM	[YansÄ±tma] LÃ¼tfen yansÄ±tmak istediÄŸin nesneyi kaydet.
+CHANGE_LOOK_INSERT_ITEM	[YansÄ±tma] Ã–nce nesneyi kaydetmelisin.
+CHANGE_LOOK_OPEN_OTHER_WINDOW	[YansÄ±tma] "YansÄ±tma" penceresi aÃ§Ä±kken bu iÅŸlem yapÄ±lamaz.
+CHANGE_LOOK_TITLE	YansÄ±tma
+CHANGE_PET_PLEASE_APPEND_FIRST	Ä°lk Ã¶nce pet seÃ§ilmeli
+CHANGE_TOOLTIP_LINE1	Ãœzerine yansÄ±tÄ±lmasÄ±nÄ± istediÄŸin nesneyi sola koy.
+CHANGE_TOOLTIP_LINE2	DiÄŸer nesneyi saÄŸa koy.
+CHANGE_TOOLTIP_LINE3	Soldaki nesnenin gÃ¶rÃ¼nÃ¼mÃ¼
+CHANGE_TOOLTIP_LINE4	YansÄ±tma'yÄ± (V) onayladÄ±ÄŸÄ±n ve senden Yang Ã§ekildiÄŸi takdirde deÄŸiÅŸir.
+CHANGE_TOOLTIP_LINE5	Bu nesneyi kullandÄ±ÄŸÄ±nda,
+CHANGE_TOOLTIP_LINE6	Yang kullanmadan eÅŸyanÄ± yansÄ±tabilirsin.
+CHANGE_TOOLTIP_TITLE	YansÄ±tma
 CHANNEL	Kanal
-CHANNELING_CANNOT_LOGOUT	Kaydolma ekranýna tekrar dönemezsiniz.
-CHANNEL_STATUS_BUSY	Kalabalýk
+CHANNELING_CANNOT_LOGOUT	Kaydolma ekranÄ±na tekrar dÃ¶nemezsiniz.
+CHANNEL_STATUS_BUSY	KalabalÄ±k
 CHANNEL_STATUS_FULL	Dolu
 CHANNEL_STATUS_OFFLINE	Bilinmeyen
 CHANNEL_STATUS_RECOMMENDED	Tavsiye edilen
-CHANNEL_STATUS_VACANT	Boþ
+CHANNEL_STATUS_VACANT	BoÅŸ
 CHANNEL_TEST_SERVER	Sunucuyu test et
 CHANNEL_TEST_SERVER_ADDR	Test %s:%d
-CHARACTER_CREATE_MODE	Karakter oluþtur
-CHARACTER_NAME	Ýsim
-CHARACTER_SELECT_MODE	Karakter seç
+CHARACTER_CREATE_MODE	Karakter oluÅŸtur
+CHARACTER_NAME	Ä°sim
+CHARACTER_SELECT_MODE	Karakter seÃ§
 CHARGE_BEAD_QUESTION	Gereken animasfer: %d. Devam etmek istiyor musun?
 CHAT_BLOCK	Blok
-CHAT_DICE_INFO	Atýþ
-CHAT_WHISPER	Fýsýldama
-CHEQUE_SYSTEM_DO_NOT_DROP_MONEY	Para düþüremezsin.
-CHEQUE_SYSTEM_PICK_WON	%d Won aldýn.
-CHEQUE_SYSTEM_SELL_PRICE	[Satýþ Fiyatý]
+CHAT_DICE_INFO	AtÄ±ÅŸ
+CHAT_WHISPER	FÄ±sÄ±ldama
+CHEQUE_SYSTEM_DO_NOT_DROP_MONEY	Para dÃ¼ÅŸÃ¼remezsin.
+CHEQUE_SYSTEM_PICK_WON	%d Won aldÄ±n.
+CHEQUE_SYSTEM_SELL_PRICE	[SatÄ±ÅŸ FiyatÄ±]
 CHEQUE_SYSTEM_UNIT_WON	Won
 CHEQUE_SYSTEM_UNIT_YANG	Yang
 CHEQUE_SYSTEM_WON	%s Won
@@ -1407,187 +1407,187 @@ CLEAR_FLOOR	Kat
 CLEAR_TIME	Zaman
 ClosePetChangeWndButton	Kapat
 COMB_ACCE_IS_CONTINUE_PROCESS	Devam etmek istiyor musun?
-COMB_ACCE_WARNING_MESSAGE	Baþarý veya kýsmi baþarýda orijinal imha edilir. Transfer baþarýsýz olabilir. Baþarýsýzlýk veya kýsmi baþarý durumunda alýcýnýn emiþ oraný düþer.
-COMB_ACCE_WARNING_MESSAGE1	Baþarý veya kýsmi baþarýda orijinal imha edilir.
-COMB_ACCE_WARNING_MESSAGE2	Transfer baþarýsýz olabilir.
-COMB_ACCE_WARNING_MESSAGE3	Baþarýsýzlýk veya kýsmi baþarý durumunda alýcýnýn emiþ oraný düþer.
-COMB_ACCE_WILL_REMOVE_MATERIAL	Baþarý veya kýsmi baþarýda orijinal imha edilir.
-COMB_CANT_APPEND_ITEM	Bu nesne kullanýlamaz.
-COMB_CANT_APPEND_SEALED_ITEM	Ruha baðlý nesneler kullanamazsýn.
-COMB_CANT_BASE_ITEM	Zaten bir bonus içeren bir kuþak, alýcý olamaz.
-COMB_CANT_MATCH_DRAINRATE	Bonus transferi için her iki eþyanýn da emiþ oraný ayný olmalý.
-COMB_CANT_MATCH_GRADE	Bonus transferi için her iki eþyanýn da derecesi ayný olmalý.
-COMB_CANT_MATERIAL_ITEM	Orijinal eþya bir bonus içermeli.
-COMB_COST	Ücret: %s
+COMB_ACCE_WARNING_MESSAGE	BaÅŸarÄ± veya kÄ±smi baÅŸarÄ±da orijinal imha edilir. Transfer baÅŸarÄ±sÄ±z olabilir. BaÅŸarÄ±sÄ±zlÄ±k veya kÄ±smi baÅŸarÄ± durumunda alÄ±cÄ±nÄ±n emiÅŸ oranÄ± dÃ¼ÅŸer.
+COMB_ACCE_WARNING_MESSAGE1	BaÅŸarÄ± veya kÄ±smi baÅŸarÄ±da orijinal imha edilir.
+COMB_ACCE_WARNING_MESSAGE2	Transfer baÅŸarÄ±sÄ±z olabilir.
+COMB_ACCE_WARNING_MESSAGE3	BaÅŸarÄ±sÄ±zlÄ±k veya kÄ±smi baÅŸarÄ± durumunda alÄ±cÄ±nÄ±n emiÅŸ oranÄ± dÃ¼ÅŸer.
+COMB_ACCE_WILL_REMOVE_MATERIAL	BaÅŸarÄ± veya kÄ±smi baÅŸarÄ±da orijinal imha edilir.
+COMB_CANT_APPEND_ITEM	Bu nesne kullanÄ±lamaz.
+COMB_CANT_APPEND_SEALED_ITEM	Ruha baÄŸlÄ± nesneler kullanamazsÄ±n.
+COMB_CANT_BASE_ITEM	Zaten bir bonus iÃ§eren bir kuÅŸak, alÄ±cÄ± olamaz.
+COMB_CANT_MATCH_DRAINRATE	Bonus transferi iÃ§in her iki eÅŸyanÄ±n da emiÅŸ oranÄ± aynÄ± olmalÄ±.
+COMB_CANT_MATCH_GRADE	Bonus transferi iÃ§in her iki eÅŸyanÄ±n da derecesi aynÄ± olmalÄ±.
+COMB_CANT_MATERIAL_ITEM	Orijinal eÅŸya bir bonus iÃ§ermeli.
+COMB_COST	Ãœcret: %s
 COMB_IS_CONTINUE_PROCESS	Devam etmek istiyor musun?
-COMB_NOTICE	Kitaplarý takas etmek isterken özel dükkan açamazsýn.
-COMB_NOTICE_NOT_OPEN	Özel dükkan açýkken kitap takas edemezsin.
-COMB_NOT_ALL_SLOT_APPEND_ITEM	Bonuslarý aktarmak için orijinal, alýcý ve transfer eþyasýna ihtiyacýn var.
-COMB_NOT_FULL_BOOK	Yok, biz böyle anlaþamayýz. Sana anlattýðým gibi, takas sadece bana 10 kitap verirsen olur.
-COMB_NOT_ITEM_IN_INVENTORY	Kuþandýðýn eþyalarý kullanamazsýn.
-COMB_NOT_MEDIUM_ITEM	Bu nesne kullanýlamaz.
-COMB_WILL_REMOVE_MATERIAL	Orijinal, baþarý durumunda imha edilir.
-CREATE_ERROR_LIMIT_LEVEL	Karakterin en az seviye 80 olmalý.
-CREATE_ERROR_TIME_LIMIT	Sadece her 30 saniyede bir karakter oluþturabilirsin.
-CREATE_ERROR_WRONG_STRING	Bu karakter adý yasak.
-CREATE_FULL	Baþka karakter oluþturamazsýn.
-CREATE_PLUS_STAT	Hala statü puanýn var.
-CZ_REWARD_QUESTION_COMPLETE	Bu alaný bozdurmak mý istiyorsun?
-CZ_REWARD_TOOLTIP_10GAN	Zodyak Niþanlarý
+COMB_NOTICE	KitaplarÄ± takas etmek isterken Ã¶zel dÃ¼kkan aÃ§amazsÄ±n.
+COMB_NOTICE_NOT_OPEN	Ã–zel dÃ¼kkan aÃ§Ä±kken kitap takas edemezsin.
+COMB_NOT_ALL_SLOT_APPEND_ITEM	BonuslarÄ± aktarmak iÃ§in orijinal, alÄ±cÄ± ve transfer eÅŸyasÄ±na ihtiyacÄ±n var.
+COMB_NOT_FULL_BOOK	Yok, biz bÃ¶yle anlaÅŸamayÄ±z. Sana anlattÄ±ÄŸÄ±m gibi, takas sadece bana 10 kitap verirsen olur.
+COMB_NOT_ITEM_IN_INVENTORY	KuÅŸandÄ±ÄŸÄ±n eÅŸyalarÄ± kullanamazsÄ±n.
+COMB_NOT_MEDIUM_ITEM	Bu nesne kullanÄ±lamaz.
+COMB_WILL_REMOVE_MATERIAL	Orijinal, baÅŸarÄ± durumunda imha edilir.
+CREATE_ERROR_LIMIT_LEVEL	Karakterin en az seviye 80 olmalÄ±.
+CREATE_ERROR_TIME_LIMIT	Sadece her 30 saniyede bir karakter oluÅŸturabilirsin.
+CREATE_ERROR_WRONG_STRING	Bu karakter adÄ± yasak.
+CREATE_FULL	BaÅŸka karakter oluÅŸturamazsÄ±n.
+CREATE_PLUS_STAT	Hala statÃ¼ puanÄ±n var.
+CZ_REWARD_QUESTION_COMPLETE	Bu alanÄ± bozdurmak mÄ± istiyorsun?
+CZ_REWARD_TOOLTIP_10GAN	Zodyak NiÅŸanlarÄ±
 CZ_REWARD_TOOLTIP_10GAN_COUNT	Envanterdeki Miktar
 CZ_REWARD_TOOLTIP_10GAN_NEED_COUNT	Gerekli Miktar
-CZ_REWARD_TOOLTIP_12ZI	Bekçi Niþanlarý
+CZ_REWARD_TOOLTIP_12ZI	BekÃ§i NiÅŸanlarÄ±
 CZ_REWARD_TOOLTIP_12ZI_COUNT	Envanterdeki Miktar
 CZ_REWARD_TOOLTIP_12ZI_NEED_COUNT	Gerekli Miktar
-CZ_REWARD_TOOLTIP_ALL_BOX	Yýldýz Hazinesi
-CZ_REWARD_TOOLTIP_CAN_GET_ALL_BOX	Yýldýz hazinesi ödülünü almak için buraya týkla.
-CZ_REWARD_TOOLTIP_CAN_GET_GREEN_BOX	Aventurin hazinesi ödülünü almak için buraya týkla.
-CZ_REWARD_TOOLTIP_CAN_GET_YELLOW_BOX	Aureolin hazinesi ödülünü almak için buraya týkla.
+CZ_REWARD_TOOLTIP_ALL_BOX	YÄ±ldÄ±z Hazinesi
+CZ_REWARD_TOOLTIP_CAN_GET_ALL_BOX	YÄ±ldÄ±z hazinesi Ã¶dÃ¼lÃ¼nÃ¼ almak iÃ§in buraya tÄ±kla.
+CZ_REWARD_TOOLTIP_CAN_GET_GREEN_BOX	Aventurin hazinesi Ã¶dÃ¼lÃ¼nÃ¼ almak iÃ§in buraya tÄ±kla.
+CZ_REWARD_TOOLTIP_CAN_GET_YELLOW_BOX	Aureolin hazinesi Ã¶dÃ¼lÃ¼nÃ¼ almak iÃ§in buraya tÄ±kla.
 CZ_REWARD_TOOLTIP_COMPLETABLE	Bozdur
 CZ_REWARD_TOOLTIP_GREEN_BOX	Aventurin Hazinesi
 CZ_REWARD_TOOLTIP_GREEN_BOX_COMP_CNT	Bozdurulan Aventurin hazinesi: %d
-CZ_REWARD_TOOLTIP_WEEKLY	Gün
+CZ_REWARD_TOOLTIP_WEEKLY	GÃ¼n
 CZ_REWARD_TOOLTIP_WEEKLY_FRI	Cuma
 CZ_REWARD_TOOLTIP_WEEKLY_MON	Pazartesi
 CZ_REWARD_TOOLTIP_WEEKLY_SAT	Cumartesi
 CZ_REWARD_TOOLTIP_WEEKLY_SAT_SUN	Cumartesi/Pazar
-CZ_REWARD_TOOLTIP_WEEKLY_THU	Perþembe
-CZ_REWARD_TOOLTIP_WEEKLY_TUE	Salý
-CZ_REWARD_TOOLTIP_WEEKLY_WED	Çarþamba
+CZ_REWARD_TOOLTIP_WEEKLY_THU	PerÅŸembe
+CZ_REWARD_TOOLTIP_WEEKLY_TUE	SalÄ±
+CZ_REWARD_TOOLTIP_WEEKLY_WED	Ã‡arÅŸamba
 CZ_REWARD_TOOLTIP_YELLOW_BOX	Aureolin Hazinesi
 CZ_REWARD_TOOLTIP_YELLOW_BOX_COMP_CNT	Bozdurulan Aureolin hazinesi: %d
-DONT_USE_ITEM_WHEN_SHOW_CONFIRM	Sorgulama sýrasýnda nesne hareket ettiremezsin.
-DO_NOT_INSERT_UPBRINGING_PET	Aktif pet seçilemez.
+DONT_USE_ITEM_WHEN_SHOW_CONFIRM	Sorgulama sÄ±rasÄ±nda nesne hareket ettiremezsin.
+DO_NOT_INSERT_UPBRINGING_PET	Aktif pet seÃ§ilemez.
 DO_YOU_BUY_ITEM3	%s ile %s Won ve %s Yang almak ister misin?
-DO_YOU_BUY_ITEM4	%s nesnesini (%s adet ) %s Won ve %s Yang karþýlýðýnda satýn almak ister misin?
-DRAGON_SOUL_NOT_ENOUGH_MATERIAL2	%s\n Ýçin ihtiyacýn olan: %s %dx
-DRAGON_SOUL_NOT_ENOUGH_MONEY	Bonusunu deðiþtirmek için yeterli Yang'ýn yok.
-DRAGON_SOUL_NOT_MATCHED_SLOT	Ejderha taþý bu boþluða sýðmýyor.
+DO_YOU_BUY_ITEM4	%s nesnesini (%s adet ) %s Won ve %s Yang karÅŸÄ±lÄ±ÄŸÄ±nda satÄ±n almak ister misin?
+DRAGON_SOUL_NOT_ENOUGH_MATERIAL2	%s\n Ä°Ã§in ihtiyacÄ±n olan: %s %dx
+DRAGON_SOUL_NOT_ENOUGH_MONEY	Bonusunu deÄŸiÅŸtirmek iÃ§in yeterli Yang'Ä±n yok.
+DRAGON_SOUL_NOT_MATCHED_SLOT	Ejderha taÅŸÄ± bu boÅŸluÄŸa sÄ±ÄŸmÄ±yor.
 DS_SYSTEM_MSG_1	Daha %s %dx gerekli.
-DUTCH_AUCTION_CLOSE_OTHER_WINDOW	Hýzlý müzayedeleri açmadan önce lütfen tüm pencereleri kapat.
-EMOTION_ALCOHOL	Þerefe!
+DUTCH_AUCTION_CLOSE_OTHER_WINDOW	HÄ±zlÄ± mÃ¼zayedeleri aÃ§madan Ã¶nce lÃ¼tfen tÃ¼m pencereleri kapat.
+EMOTION_ALCOHOL	Åžerefe!
 EMOTION_BUSY	Stres
-EMOTION_CALL	Çaðrý
+EMOTION_CALL	Ã‡aÄŸrÄ±
 EMOTION_CELEBRATION	Parti
-EMOTION_CHARGING	Akü
+EMOTION_CHARGING	AkÃ¼
 EMOTION_DANCE_7	Samba
-EMOTION_DOZE	Kýsa süreli uyku
-EMOTION_EXERCISE	Isýnma
-EMOTION_HUNGRY	Açlýk
-EMOTION_LETTER	Aþk mektubu
+EMOTION_DOZE	KÄ±sa sÃ¼reli uyku
+EMOTION_EXERCISE	IsÄ±nma
+EMOTION_HUNGRY	AÃ§lÄ±k
+EMOTION_LETTER	AÅŸk mektubu
 EMOTION_NOSAY	Suskun
-EMOTION_PUSH_UP	Þýnav
+EMOTION_PUSH_UP	ÅžÄ±nav
 EMOTION_SELFIE	Selfie
 EMOTION_SIREN	Siren
-EMOTION_WEATHER_1	Güneþ
-EMOTION_WEATHER_2	Gökkuþaðý
+EMOTION_WEATHER_1	GÃ¼neÅŸ
+EMOTION_WEATHER_2	GÃ¶kkuÅŸaÄŸÄ±
 EMOTION_WEATHER_3	Ay
-EMOTION_WHIRL	Þaþkýnlýk
-EMPIRE_SELECT_MODE	Krallýk seç
-EXINVEN_USE_ITEM_FAIL_FALL_SHORT	%d envanter geniþletmesine daha ihtiyacýn var.
-EXINVEN_USE_ITEM_FAIL_FOURTH_PAGE_STAGE_MAX	Envanterin maksimum geniþletme sayýsýna ulaþtý.
-EXINVEN_USE_ITEM_QUESTION	Envanterini %d envanter geniþletmesiyle büyütmek mi istiyorsun?
+EMOTION_WHIRL	ÅžaÅŸkÄ±nlÄ±k
+EMPIRE_SELECT_MODE	KrallÄ±k seÃ§
+EXINVEN_USE_ITEM_FAIL_FALL_SHORT	%d envanter geniÅŸletmesine daha ihtiyacÄ±n var.
+EXINVEN_USE_ITEM_FAIL_FOURTH_PAGE_STAGE_MAX	Envanterin maksimum geniÅŸletme sayÄ±sÄ±na ulaÅŸtÄ±.
+EXINVEN_USE_ITEM_QUESTION	Envanterini %d envanter geniÅŸletmesiyle bÃ¼yÃ¼tmek mi istiyorsun?
 FINDM_BUTTON_01	Al
-FINDM_BUTTON_02	Geliþtir
-FINDM_POPUP_01	Mini oyuna baþlamak için tüm eþyalara sahip deðilsin.
+FINDM_BUTTON_02	GeliÅŸtir
+FINDM_POPUP_01	Mini oyuna baÅŸlamak iÃ§in tÃ¼m eÅŸyalara sahip deÄŸilsin.
 FINDM_POPUP_02	Yetersiz %s.
-FINDM_POPUP_03	Bunu artýk kullanamazsýn.
-FINDM_POPUP_04	Bu zaten en iyi ödül.
-FINDM_POPUP_05	Mini oyun için yeterli Yang yok.
-FINDM_POPUP_06	Eðer %d saniye içinde açmazsan, kartlar otomatik olarak açýlýr.
-FINDM_QUESTION_01	%d Yang ve %s harcanýr.\nDevam et?
+FINDM_POPUP_03	Bunu artÄ±k kullanamazsÄ±n.
+FINDM_POPUP_04	Bu zaten en iyi Ã¶dÃ¼l.
+FINDM_POPUP_05	Mini oyun iÃ§in yeterli Yang yok.
+FINDM_POPUP_06	EÄŸer %d saniye iÃ§inde aÃ§mazsan, kartlar otomatik olarak aÃ§Ä±lÄ±r.
+FINDM_QUESTION_01	%d Yang ve %s harcanÄ±r.\nDevam et?
 FINDM_QUESTION_02	Tekrar dene ve %s %d kullan?
-FINDM_QUESTION_03	Ödül: %s
-FINDM_QUESTION_04	Tekrar dene? Baþarýsýzlýk durumunda güncel ödülün kalýr.
-FINDM_QUESTION_05	Oyunu bitir ve ödülü al?
-FINDM_TOOLTIP_01	Belirtilen sürede denemezsen, üç kart otomatik olarak açýlýr.
-FISHING_RENEWAL_CANNOT_EMOTION	Balýk tutarken duygu ifadeleri kullanamazsýn.
-FISHING_RENEWAL_CANNOT_OPEN_1	Balýk tutarken bunu açamazsýn.
-FISHING_RENEWAL_CANNOT_OPEN_2	Balýk tutarken bu iþlemi gerçekleþtiremezsin.
-FISHING_RENEWAL_QUESTION	Oltaya bir balýk takýldý. Onu tutmak ister misin?
-FISHING_RENEWAL_TIMEOUT	Çok bekledin. Balýk kaçtý.
-FLOWER_EVENT_USE_ITEM_TEXT1	Etkinleþtirilen efekti deðiþtirmek ister misin?
-FLOWER_EVENT_USE_ITEM_TEXT2	Deneme baþarýsýz olabilir. Çiçek bu durumda solar.
+FINDM_QUESTION_03	Ã–dÃ¼l: %s
+FINDM_QUESTION_04	Tekrar dene? BaÅŸarÄ±sÄ±zlÄ±k durumunda gÃ¼ncel Ã¶dÃ¼lÃ¼n kalÄ±r.
+FINDM_QUESTION_05	Oyunu bitir ve Ã¶dÃ¼lÃ¼ al?
+FINDM_TOOLTIP_01	Belirtilen sÃ¼rede denemezsen, Ã¼Ã§ kart otomatik olarak aÃ§Ä±lÄ±r.
+FISHING_RENEWAL_CANNOT_EMOTION	BalÄ±k tutarken duygu ifadeleri kullanamazsÄ±n.
+FISHING_RENEWAL_CANNOT_OPEN_1	BalÄ±k tutarken bunu aÃ§amazsÄ±n.
+FISHING_RENEWAL_CANNOT_OPEN_2	BalÄ±k tutarken bu iÅŸlemi gerÃ§ekleÅŸtiremezsin.
+FISHING_RENEWAL_QUESTION	Oltaya bir balÄ±k takÄ±ldÄ±. Onu tutmak ister misin?
+FISHING_RENEWAL_TIMEOUT	Ã‡ok bekledin. BalÄ±k kaÃ§tÄ±.
+FLOWER_EVENT_USE_ITEM_TEXT1	EtkinleÅŸtirilen efekti deÄŸiÅŸtirmek ister misin?
+FLOWER_EVENT_USE_ITEM_TEXT2	Deneme baÅŸarÄ±sÄ±z olabilir. Ã‡iÃ§ek bu durumda solar.
 FRAGMENT_COMB_COST	Kombinasyon maliyeti: %s
-GAME_GUILDWAR_NOW_JOIN	Lonca savaþýna katýlmak istiyor musun?
-GEM_SYSTEM_ADD_SLOT	Gerekli nesne: %s.\nÞimdi %d adet kullanýp, yeni bir sýra açmak ister misin?
-GEM_SYSTEM_BUY_ITEM	Bu nesneyi satýn almak istiyor musun?
+GAME_GUILDWAR_NOW_JOIN	Lonca savaÅŸÄ±na katÄ±lmak istiyor musun?
+GEM_SYSTEM_ADD_SLOT	Gerekli nesne: %s.\nÅžimdi %d adet kullanÄ±p, yeni bir sÄ±ra aÃ§mak ister misin?
+GEM_SYSTEM_BUY_ITEM	Bu nesneyi satÄ±n almak istiyor musun?
 GEM_SYSTEM_NAME	Gaya
-GEM_SYSTEM_NOT_ENOUGHT_REFRESHITEM	[Gaya] Yeterince 'Gaya maðazasýný sýfýrlaya' sahip deðilsin.
+GEM_SYSTEM_NOT_ENOUGHT_REFRESHITEM	[Gaya] Yeterince 'Gaya maÄŸazasÄ±nÄ± sÄ±fÄ±rlaya' sahip deÄŸilsin.
 GEM_SYSTEM_NOT_ENOUGH_HP_GEM	[Gaya] Yeterli Gayan yok.
-GEM_SYSTEM_NO_MORE_ADDSLOT	[Gaya] Daha fazla yer açýlamaz.
-GEM_SYSTEM_OPEN_GEMSHOP	[Gaya] Önce Gaya maðazasýný aç.
-GEM_SYSTEM_PICK_GEM	[Gaya] Gaya miktarý: %d
-GEM_SYSTEM_REFRESH_SHOP_ITEMS	Sýfýrlamak istiyor musun?
-GIVEUP_QUESTION	Pes etmek istediðinden emin misin?
-GUILDBANK_CLEARBANK	Dikkat: Lonca deposu boþaltýlmýþ olmalý!
-GUILDBANK_DONT_MONEY_OUT	Lonca bankasýnda Yang'ýn yok!
-GUILDBANK_GOLD_IN	Yatýr
-GUILDBANK_GOLD_OUT	Öde
+GEM_SYSTEM_NO_MORE_ADDSLOT	[Gaya] Daha fazla yer aÃ§Ä±lamaz.
+GEM_SYSTEM_OPEN_GEMSHOP	[Gaya] Ã–nce Gaya maÄŸazasÄ±nÄ± aÃ§.
+GEM_SYSTEM_PICK_GEM	[Gaya] Gaya miktarÄ±: %d
+GEM_SYSTEM_REFRESH_SHOP_ITEMS	SÄ±fÄ±rlamak istiyor musun?
+GIVEUP_QUESTION	Pes etmek istediÄŸinden emin misin?
+GUILDBANK_CLEARBANK	Dikkat: Lonca deposu boÅŸaltÄ±lmÄ±ÅŸ olmalÄ±!
+GUILDBANK_DONT_MONEY_OUT	Lonca bankasÄ±nda Yang'Ä±n yok!
+GUILDBANK_GOLD_IN	YatÄ±r
+GUILDBANK_GOLD_OUT	Ã–de
 GUILDBANK_ITEM_IN	Depola
-GUILDBANK_ITEM_OUT	Dýþ tedarik
-GUILDBANK_MONEYIN	Yang yatýr
-GUILDBANK_MONEYOUT	Yang öde
+GUILDBANK_ITEM_OUT	DÄ±ÅŸ tedarik
+GUILDBANK_MONEYIN	Yang yatÄ±r
+GUILDBANK_MONEYOUT	Yang Ã¶de
 GUILDBANK_NOTUSE	Buna yetkin yok.
-GUILDBANK_NOT_ENOUGH_MONEY	Ödeme için yeterli Yang'ýn yok.
-GUILDBANK_OVER_INCOME	Hesap limiti eriþildi.
-GUILDBANK_OVER_MONEY	Lonca hesabý dolu.
-GUILDLAND_ABANDON	Lonca deposundan vazgeç
-GUILDLAND_ABANDON_VOTE	[%s] Loncanýn lonca bölgesinden vazgeç.
-GUILDLAND_ABANDON_VOTE_RESULT1	[%s] Loncasý lonca bölgesinden vazgeçildi.
-GUILDLAND_ABANDON_VOTE_RESULT2	Lonca bölgesinden vazgeçildi.
+GUILDBANK_NOT_ENOUGH_MONEY	Ã–deme iÃ§in yeterli Yang'Ä±n yok.
+GUILDBANK_OVER_INCOME	Hesap limiti eriÅŸildi.
+GUILDBANK_OVER_MONEY	Lonca hesabÄ± dolu.
+GUILDLAND_ABANDON	Lonca deposundan vazgeÃ§
+GUILDLAND_ABANDON_VOTE	[%s] LoncanÄ±n lonca bÃ¶lgesinden vazgeÃ§.
+GUILDLAND_ABANDON_VOTE_RESULT1	[%s] LoncasÄ± lonca bÃ¶lgesinden vazgeÃ§ildi.
+GUILDLAND_ABANDON_VOTE_RESULT2	Lonca bÃ¶lgesinden vazgeÃ§ildi.
 GUILDLAND_ABANDON_VOTE_RESULT3	Anket sonucu:
-GUILDLAND_ABANDON_VOTE_RESULT4	Anket geçersiz.
-GUILDLAND_ABANDON_VOTE_TEXT	Anketi gerçekten baþlatmak istiyor musun?
-GUILDLAND_ABANDON_VOTE_TEXT1	Lonca bölgesinden vazgeçmeyi kabul ediyor musun?
+GUILDLAND_ABANDON_VOTE_RESULT4	Anket geÃ§ersiz.
+GUILDLAND_ABANDON_VOTE_TEXT	Anketi gerÃ§ekten baÅŸlatmak istiyor musun?
+GUILDLAND_ABANDON_VOTE_TEXT1	Lonca bÃ¶lgesinden vazgeÃ§meyi kabul ediyor musun?
 GUILDLAND_ACCEPT	Evet
-GUILDLAND_DEAL	Lonca bölgesini sat
-GUILDLAND_DEAL_TEXT1	[%s] loncasý lonca bölgesini istiyor
-GUILDLAND_DEAL_TEXT2	[%s] Yang karþýlýðýnda sat.
+GUILDLAND_DEAL	Lonca bÃ¶lgesini sat
+GUILDLAND_DEAL_TEXT1	[%s] loncasÄ± lonca bÃ¶lgesini istiyor
+GUILDLAND_DEAL_TEXT2	[%s] Yang karÅŸÄ±lÄ±ÄŸÄ±nda sat.
 GUILDLAND_DEAL_TEXT3	Teklifi kabul ediyor musun?
-GUILDLAND_DELA_VOTE	Loncan [%s] lonca bölgemizi satýn almak istiyor.
-GUILDLAND_DELA_VOTE_RESULT1	[%s] Loncasýna lonca bölgesi satýþý
+GUILDLAND_DELA_VOTE	Loncan [%s] lonca bÃ¶lgemizi satÄ±n almak istiyor.
+GUILDLAND_DELA_VOTE_RESULT1	[%s] LoncasÄ±na lonca bÃ¶lgesi satÄ±ÅŸÄ±
 GUILDLAND_DELA_VOTE_RESULT2	Anket bitti.
-GUILDLAND_DELA_VOTE_RESULT3	Lonca bölgesi satýþý için anket sonucu:
-GUILDLAND_DELA_VOTE_RESULT4	Anket geçersiz.
-GUILDLAND_DELA_VOTE_TEXT	Lonca bölgeni hangi loncaya satmak istiyorsun?
-GUILDLAND_DELA_VOTE_TEXT1	Lonca bölgenin satýlmasýný istiyor musun?
-GUILDLAND_DONTHAVE_LAND	Lonca bölgen yok.
-GUILDLAND_NOT	Hayýr
-GUILDLAND_VOTE_TEXT	[%s] Kiþisine bölgeyi vermek istiyor musun?
-GUILDLIST_APPLICANT	Baþvurmak istiyor musun?
-GUILDVOTE_CHANGEMASTER	Lonca liderini deðiþtir
-GUILDVOTE_CHANGEMASTER_RESULT1	Lonca baþarýyla devredildi.
-GUILDVOTE_CHANGEMASTER_RESULT2	[%s] Loncasý sana devredildi.
-GUILDVOTE_CHANGEMASTER_RESULT3	Loncayý [%s] üyesine devret.
-GUILDVOTE_CHANGEMASTER_RESULT4	Anket geçersiz.
+GUILDLAND_DELA_VOTE_RESULT3	Lonca bÃ¶lgesi satÄ±ÅŸÄ± iÃ§in anket sonucu:
+GUILDLAND_DELA_VOTE_RESULT4	Anket geÃ§ersiz.
+GUILDLAND_DELA_VOTE_TEXT	Lonca bÃ¶lgeni hangi loncaya satmak istiyorsun?
+GUILDLAND_DELA_VOTE_TEXT1	Lonca bÃ¶lgenin satÄ±lmasÄ±nÄ± istiyor musun?
+GUILDLAND_DONTHAVE_LAND	Lonca bÃ¶lgen yok.
+GUILDLAND_NOT	HayÄ±r
+GUILDLAND_VOTE_TEXT	[%s] KiÅŸisine bÃ¶lgeyi vermek istiyor musun?
+GUILDLIST_APPLICANT	BaÅŸvurmak istiyor musun?
+GUILDVOTE_CHANGEMASTER	Lonca liderini deÄŸiÅŸtir
+GUILDVOTE_CHANGEMASTER_RESULT1	Lonca baÅŸarÄ±yla devredildi.
+GUILDVOTE_CHANGEMASTER_RESULT2	[%s] LoncasÄ± sana devredildi.
+GUILDVOTE_CHANGEMASTER_RESULT3	LoncayÄ± [%s] Ã¼yesine devret.
+GUILDVOTE_CHANGEMASTER_RESULT4	Anket geÃ§ersiz.
 GUILDVOTE_CHANGEMASTER_RESULT5	Yeni lonca lideri: %s
-GUILDVOTE_CHANGEMASTER_TEXT1	Loncayý þuna vermek istiyor musun: %s?
+GUILDVOTE_CHANGEMASTER_TEXT1	LoncayÄ± ÅŸuna vermek istiyor musun: %s?
 GUILDVOTE_CHANGEMASTER_TEXT2
-GUILDVOTE_CHANGEMASTER_TEXT3	Lonca liderliðini gerçekten býrakmak istiyor musun?
+GUILDVOTE_CHANGEMASTER_TEXT3	Lonca liderliÄŸini gerÃ§ekten bÄ±rakmak istiyor musun?
 GUILDVOTE_CHANGEMASTER_TEXT4
-GUILDVOTE_CHANGEMASTER_VOTETEXT1	Loncayý [%s] üyesine devret.
-GUILDVOTE_CHANGEMASTER_VOTETEXT2	Loncanýn devredilmesini kabul ediyor musun?
-GUILDVOTE_MEMBEROUT	Üyeyi çýkar
+GUILDVOTE_CHANGEMASTER_VOTETEXT1	LoncayÄ± [%s] Ã¼yesine devret.
+GUILDVOTE_CHANGEMASTER_VOTETEXT2	LoncanÄ±n devredilmesini kabul ediyor musun?
+GUILDVOTE_MEMBEROUT	Ãœyeyi Ã§Ä±kar
 GUILDVOTE_MEMBEROUT_AUTH	Buna yetkin yok.
-GUILDVOTE_MEMBEROUT_NOMAL	Bu üyeyi gerçekten çýkarmak istiyor musun?
-GUILDVOTE_MEMBEROUT_RESULT1	[%s] Üyesini çýkar
+GUILDVOTE_MEMBEROUT_NOMAL	Bu Ã¼yeyi gerÃ§ekten Ã§Ä±karmak istiyor musun?
+GUILDVOTE_MEMBEROUT_RESULT1	[%s] Ãœyesini Ã§Ä±kar
 GUILDVOTE_MEMBEROUT_RESULT2	Anket sonucu
-GUILDVOTE_MEMBEROUT_RESULT3	[%s] Loncasýndan çýkarýldýn.
+GUILDVOTE_MEMBEROUT_RESULT3	[%s] LoncasÄ±ndan Ã§Ä±karÄ±ldÄ±n.
 GUILDVOTE_MEMBEROUT_RESULT4	Anket sonucu
-GUILDVOTE_MEMBEROUT_RESULT5	Anket geçersiz.
-GUILDVOTE_MEMBEROUT_TEXT1	Anketi þuna karþý baþlatmak istiyor musun: [%s] ?
-GUILDVOTE_MEMBEROUT_TEXT2	Anket: Üye loncadan çýkarýlsýn mý?
-GUILDVOTE_MEMBEROUT_VOTETEXT1	Anket: [%s] loncadan çýkarýlsýn mý?
+GUILDVOTE_MEMBEROUT_RESULT5	Anket geÃ§ersiz.
+GUILDVOTE_MEMBEROUT_TEXT1	Anketi ÅŸuna karÅŸÄ± baÅŸlatmak istiyor musun: [%s] ?
+GUILDVOTE_MEMBEROUT_TEXT2	Anket: Ãœye loncadan Ã§Ä±karÄ±lsÄ±n mÄ±?
+GUILDVOTE_MEMBEROUT_VOTETEXT1	Anket: [%s] loncadan Ã§Ä±karÄ±lsÄ±n mÄ±?
 GUILDVOTE_MEMBEROUT_VOTETEXT2
 GUILDVOTE_NO	Red
 GUILDVOTE_OK	Kabul
 GUILDVOTE_RESULT_AGGRE_MEMBER	Kabul eden: %d
-GUILDVOTE_RESULT_ALL_MEMBER	Katýlýmcý: %d
+GUILDVOTE_RESULT_ALL_MEMBER	KatÄ±lÄ±mcÄ±: %d
 GUILDVOTE_RESULT_OPPESE_MEMBER	Reddeden: %d
-GUILDVOTE_RESULT_TIME	%d Gün %d Saat %d Dakika %d Saniye
-GUILDVOTE_SELECT_ONE	Lütfen bir karakter seç.
-GUILDWAR_ALL	Savaþlar (S)
+GUILDVOTE_RESULT_TIME	%d GÃ¼n %d Saat %d Dakika %d Saniye
+GUILDVOTE_SELECT_ONE	LÃ¼tfen bir karakter seÃ§.
+GUILDWAR_ALL	SavaÅŸlar (S)
 GUILDWAR_DRAW	Berabere (B)
 GUILDWAR_GAINSCORE_FIFTY	50 puan
 GUILDWAR_GAINSCORE_HUNDRED	100 puan
@@ -1595,128 +1595,128 @@ GUILDWAR_GAINSCORE_THIRTY	30 puan
 GUILDWAR_GAMETIME_SIXTY	60 dakika
 GUILDWAR_GAMETIME_TEN	10 dakika
 GUILDWAR_GAMETIME_THIRTY	30 dakika
-GUILDWAR_INPUT_OTHERGUILD	Lütfen rakip loncayý ekle.
-GUILDWAR_LADDER	Sýralama Puanlarý
-GUILDWAR_LIMIT_MEMBER_FIVE	Minimum katýlýmcý sayýsý 5.
-GUILDWAR_LOSE	Maðlubiyetler (M)
-GUILDWAR_OVER_MEMBERCOUNT	Üye sýnýrýna eriþtim.
-GUILDWAR_QUESTION_LINE_1	%s loncasý, senin loncana savaþ ilan etti.
+GUILDWAR_INPUT_OTHERGUILD	LÃ¼tfen rakip loncayÄ± ekle.
+GUILDWAR_LADDER	SÄ±ralama PuanlarÄ±
+GUILDWAR_LIMIT_MEMBER_FIVE	Minimum katÄ±lÄ±mcÄ± sayÄ±sÄ± 5.
+GUILDWAR_LOSE	MaÄŸlubiyetler (M)
+GUILDWAR_OVER_MEMBERCOUNT	Ãœye sÄ±nÄ±rÄ±na eriÅŸtim.
+GUILDWAR_QUESTION_LINE_1	%s loncasÄ±, senin loncana savaÅŸ ilan etti.
 GUILDWAR_QUESTION_LINE_2	kabul ediyor musun? (%s)
-GUILDWAR_RANKING	Rütbe
+GUILDWAR_RANKING	RÃ¼tbe
 GUILDWAR_RECODE_ALL	%d S, %d G, %d M, %d B
-GUILDWAR_SELECT_MEMBER_COUNT	Katýlý sayýsýný seç.
-GUILDWAR_TYPE_DEFENSE	Kalkan Savaþý
-GUILDWAR_TYPE_TIGER	Ýmha Savaþý
-GUILDWAR_TYPE_TIME	Zaman Saldýrýsý
+GUILDWAR_SELECT_MEMBER_COUNT	KatÄ±lÄ± sayÄ±sÄ±nÄ± seÃ§.
+GUILDWAR_TYPE_DEFENSE	Kalkan SavaÅŸÄ±
+GUILDWAR_TYPE_TIGER	Ä°mha SavaÅŸÄ±
+GUILDWAR_TYPE_TIME	Zaman SaldÄ±rÄ±sÄ±
 GUILDWAR_UNKNOWN_TITLE	...
 GUILDWAR_WIN	Galibiyetler (G)
-GUILDWAR_WIN_FIVE	Beþ tur
+GUILDWAR_WIN_FIVE	BeÅŸ tur
 GUILDWAR_WIN_ONE	Bir tur
-GUILDWAR_WIN_THREE	Üç tur
-GUILDWINDOW_BUTTON_BANKGOLDINFO	Lonca deposu geçmiþi
-GUILDWINDOW_BUTTON_BASEABANDON	Lonca deposundan vazgeç
-GUILDWINDOW_BUTTON_BASEDEAL	Lonca bölgesini sat
+GUILDWAR_WIN_THREE	ÃœÃ§ tur
+GUILDWINDOW_BUTTON_BANKGOLDINFO	Lonca deposu geÃ§miÅŸi
+GUILDWINDOW_BUTTON_BASEABANDON	Lonca deposundan vazgeÃ§
+GUILDWINDOW_BUTTON_BASEDEAL	Lonca bÃ¶lgesini sat
 GUILDWINDOW_BUTTON_BASEDEALVOTE	Anket
-GUILDWINDOW_BUTTON_BOARD	Lonca notlarý
-GUILDWINDOW_BUTTON_CHANGEMASTER	Lonca liderini deðiþtir
-GUILDWINDOW_BUTTON_DECLARE	Savaþ ilaný
-GUILDWINDOW_BUTTON_GOLDIN	Yatýr
-GUILDWINDOW_BUTTON_GOLDOUT	Öde
-GUILDWINDOW_BUTTON_GRADE	Yönetici Pozisyonu
+GUILDWINDOW_BUTTON_BOARD	Lonca notlarÄ±
+GUILDWINDOW_BUTTON_CHANGEMASTER	Lonca liderini deÄŸiÅŸtir
+GUILDWINDOW_BUTTON_DECLARE	SavaÅŸ ilanÄ±
+GUILDWINDOW_BUTTON_GOLDIN	YatÄ±r
+GUILDWINDOW_BUTTON_GOLDOUT	Ã–de
+GUILDWINDOW_BUTTON_GRADE	YÃ¶netici Pozisyonu
 GUILDWINDOW_BUTTON_GUILDLIST	Lonca listesi
-GUILDWINDOW_BUTTON_HEALGSP	Ejderha gücünü yükle
+GUILDWINDOW_BUTTON_HEALGSP	Ejderha gÃ¼cÃ¼nÃ¼ yÃ¼kle
 GUILDWINDOW_BUTTON_INFO	Lonca Bilgisi
-GUILDWINDOW_BUTTON_LANDINFO	Bölge bilgileri
-GUILDWINDOW_BUTTON_MARK	Lonca simgesini yükle
-GUILDWINDOW_BUTTON_MEMBER	Üyeler
-GUILDWINDOW_BUTTON_OFFER	EXP baðýþla
-GUILDWINDOW_BUTTON_OUTMEMBER	Üyeyi çýkar
+GUILDWINDOW_BUTTON_LANDINFO	BÃ¶lge bilgileri
+GUILDWINDOW_BUTTON_MARK	Lonca simgesini yÃ¼kle
+GUILDWINDOW_BUTTON_MEMBER	Ãœyeler
+GUILDWINDOW_BUTTON_OFFER	EXP baÄŸÄ±ÅŸla
+GUILDWINDOW_BUTTON_OUTMEMBER	Ãœyeyi Ã§Ä±kar
 GUILDWINDOW_BUTTON_SKILL	Lonca becerileri
-GUILDWINDOW_BUTTON_SYMBOL	Lonca bayraðýný yükle
+GUILDWINDOW_BUTTON_SYMBOL	Lonca bayraÄŸÄ±nÄ± yÃ¼kle
 GUILDWINDOW_BUTTON_VOTECHECK	Anketi denetle
-GUILDWINDOW_BUY_GUILD_LAND	Arsa Alýþý
-GUILDWINDOW_CHANGE_OBJECT	Deðiþtir
-GUILDWINDOW_CHANGE_SMELTER	Fýrýn Tadilatý
-GUILDWINDOW_CREATE_OBJECT	Bina Ýnþasý
-GUILDWINDOW_DEAL_GUILD_LAND	Arsa Satýþý
-GUILDWINDOW_GRADE_BANK	Lonca bankasý ve lonca deposunu kullanabilir
-GUILDWINDOW_GRADE_DRIVEOUTAUTHORITY	Loncadan üyeleri çýkarabilir
-GUILDWINDOW_GRADE_GRADENAME	Rütbe ismi
-GUILDWINDOW_GRADE_GRADENUMBER	Rütbe numarasý
-GUILDWINDOW_GRADE_GUILDWAR	Savaþçý olarak katýlan üyeleri seçebilir.
+GUILDWINDOW_BUY_GUILD_LAND	Arsa AlÄ±ÅŸÄ±
+GUILDWINDOW_CHANGE_OBJECT	DeÄŸiÅŸtir
+GUILDWINDOW_CHANGE_SMELTER	FÄ±rÄ±n TadilatÄ±
+GUILDWINDOW_CREATE_OBJECT	Bina Ä°nÅŸasÄ±
+GUILDWINDOW_DEAL_GUILD_LAND	Arsa SatÄ±ÅŸÄ±
+GUILDWINDOW_GRADE_BANK	Lonca bankasÄ± ve lonca deposunu kullanabilir
+GUILDWINDOW_GRADE_DRIVEOUTAUTHORITY	Loncadan Ã¼yeleri Ã§Ä±karabilir
+GUILDWINDOW_GRADE_GRADENAME	RÃ¼tbe ismi
+GUILDWINDOW_GRADE_GRADENUMBER	RÃ¼tbe numarasÄ±
+GUILDWINDOW_GRADE_GUILDWAR	SavaÅŸÃ§Ä± olarak katÄ±lan Ã¼yeleri seÃ§ebilir.
 GUILDWINDOW_GRADE_INVITEAUTHORITY	Loncaya oyuncular alabilir
-GUILDWINDOW_GRADE_NOTICEAUTHORITY	Lonca notlarýný asabilir
+GUILDWINDOW_GRADE_NOTICEAUTHORITY	Lonca notlarÄ±nÄ± asabilir
 GUILDWINDOW_GRADE_SKILLAUTHORITY	Lonca becerilerini kullanabilir
-GUILDWINDOW_INFO_LEVEL10	Maks. üye sayýsý artýrýr
-GUILDWINDOW_INFO_LEVEL15	Ýndirimde: Ejderha Gücü
+GUILDWINDOW_INFO_LEVEL10	Maks. Ã¼ye sayÄ±sÄ± artÄ±rÄ±r
+GUILDWINDOW_INFO_LEVEL15	Ä°ndirimde: Ejderha GÃ¼cÃ¼
 GUILDWINDOW_INFO_LEVEL20	Banka: Vergi Muafiyeti
-GUILDWINDOW_INFO_LEVEL5	Lonca baðýþýna +%5 EXP
-GUILDWINDOW_LIST_ALL	Tüm Krallýklar
-GUILDWINDOW_LIST_ALREADY_REGISTER	[Lonca] Zaten baþvurdun.
+GUILDWINDOW_INFO_LEVEL5	Lonca baÄŸÄ±ÅŸÄ±na +%5 EXP
+GUILDWINDOW_LIST_ALL	TÃ¼m KrallÄ±klar
+GUILDWINDOW_LIST_ALREADY_REGISTER	[Lonca] Zaten baÅŸvurdun.
 GUILDWINDOW_LIST_APPLICANT_LIST	Aday listesi
-GUILDWINDOW_LIST_CHRACTER_JOB	Sýnýf
+GUILDWINDOW_LIST_CHRACTER_JOB	SÄ±nÄ±f
 GUILDWINDOW_LIST_CHRACTER_LV	Seviye
-GUILDWINDOW_LIST_CHRACTER_NAME	Karakter Adý
+GUILDWINDOW_LIST_CHRACTER_NAME	Karakter AdÄ±
 GUILDWINDOW_LIST_CHRACTER_SUB_JOB	Ders
 GUILDWINDOW_LIST_EMPIRE_A	Shinsoo
 GUILDWINDOW_LIST_EMPIRE_B	Chunjo
 GUILDWINDOW_LIST_EMPIRE_C	Jinno
-GUILDWINDOW_LIST_GUILDMEMBER	Üyeler
+GUILDWINDOW_LIST_GUILDMEMBER	Ãœyeler
 GUILDWINDOW_LIST_GUILD_LIST	Lonca listesi
 GUILDWINDOW_LIST_GUILD_LV	Seviye
 GUILDWINDOW_LIST_GUILD_NAME	Lonca
-GUILDWINDOW_LIST_INPUT_GUILDNAME	[Lonca] Lütfen bir lonca adý gir.
-GUILDWINDOW_LIST_LADDER	Sýralama Puanlarý
-GUILDWINDOW_LIST_NOTPROMOTEGUILD	[Lonca] Bu loncanýn duyurusu yok.
-GUILDWINDOW_LIST_PROMOTE_GUILD	Baþvuru
+GUILDWINDOW_LIST_INPUT_GUILDNAME	[Lonca] LÃ¼tfen bir lonca adÄ± gir.
+GUILDWINDOW_LIST_LADDER	SÄ±ralama PuanlarÄ±
+GUILDWINDOW_LIST_NOTPROMOTEGUILD	[Lonca] Bu loncanÄ±n duyurusu yok.
+GUILDWINDOW_LIST_PROMOTE_GUILD	BaÅŸvuru
 GUILDWINDOW_LIST_PROMOTE_GUILD_LIST	Lonca listesi
 GUILDWINDOW_LIST_RANKING	Pozisyon
 GUILDWINDOW_LIST_RANKING_COUNT	Pozisyon
-GUILDWINDOW_LIST_REGISTER	Baþvurular
-GUILDWINDOW_LIST_REGISTER_GUILD	Loncaya baþvur
+GUILDWINDOW_LIST_REGISTER	BaÅŸvurular
+GUILDWINDOW_LIST_REGISTER_GUILD	Loncaya baÅŸvur
 GUILDWINDOW_LIST_SEARCH	Arama
-GUILDWINDOW_LIST_SELECT_GUILD	[Lonca] Baþvurmak için lütfen bir lonca seç.
+GUILDWINDOW_LIST_SELECT_GUILD	[Lonca] BaÅŸvurmak iÃ§in lÃ¼tfen bir lonca seÃ§.
 GUILDWINDOW_PROMOTE_REFRESH	Reklam
 GUILDWINDOW_PROMOTE_REGISTER	Reklam
-GUILDWINDOW_SP_RECOVER	Ejderha Gücü
-GUILDWINDOW_UPGRADE_ALTEROFPOWER	Sunak Geniþletmesi
-GUILDWINDOW_UPGRADE_GUILDBANK	Banka Geniþletmesi
+GUILDWINDOW_SP_RECOVER	Ejderha GÃ¼cÃ¼
+GUILDWINDOW_UPGRADE_ALTEROFPOWER	Sunak GeniÅŸletmesi
+GUILDWINDOW_UPGRADE_GUILDBANK	Banka GeniÅŸletmesi
 GUILD_BANKINFO_CLOSE	Kapat
-GUILD_BANKINFO_NAME	Üye
+GUILD_BANKINFO_NAME	Ãœye
 GUILD_BANKINFO_TYPE	Nesne/Para birimi
 GUILD_BANKINFO_USETYPE	Eylem
 GUILD_BANK_CLOSE	Kapat
-GUILD_BANK_INFO	Lonca deposu geçmiþi
-GUILD_BOARD_ID	Üye
+GUILD_BANK_INFO	Lonca deposu geÃ§miÅŸi
+GUILD_BOARD_ID	Ãœye
 GUILD_BOARD_TEXT	Mesaj
-GUILD_BUILDING_FIX_CHANGE	Posizyonu gerçekten deðiþtirmek istiyor musun?
-GUILD_BUILDING_FIX_CHANGE_GOLD	Ücret: 1.000.000 Yang
-GUILD_BUILDING_FIX_DELETE	Bu nesneyi gerçekten silmek istiyor musun?
+GUILD_BUILDING_FIX_CHANGE	Posizyonu gerÃ§ekten deÄŸiÅŸtirmek istiyor musun?
+GUILD_BUILDING_FIX_CHANGE_GOLD	Ãœcret: 1.000.000 Yang
+GUILD_BUILDING_FIX_DELETE	Bu nesneyi gerÃ§ekten silmek istiyor musun?
 GUILD_BUILDING_FIX_NEED_BUILDING	Bina yok.
 GUILD_DRAGONLAIR_MIN	Min.
 GUILD_DRAGONLAIR_PARTY_ALL	Genel en iyiler listesi
-GUILD_DRAGONLAIR_PARTY_LINE_FOUR	11. sýradan itibaren: 100 Gaya
-GUILD_DRAGONLAIR_PARTY_LINE_HELP	Yardým
-GUILD_DRAGONLAIR_PARTY_LINE_ONE	1. sýra: 400 Gaya
-GUILD_DRAGONLAIR_PARTY_LINE_THREE	4. - 10. sýra: 200 Gaya
-GUILD_DRAGONLAIR_PARTY_LINE_TWO	2. - 3. sýra: 300 Gaya
-GUILD_DRAGONLAIR_PARTY_MEMBER	Üyeler
-GUILD_DRAGONLAIR_PARTY_NOW	Haftanýn en iyiler listesi
-GUILD_DRAGONLAIR_PARTY_PAST	Önceki en iyiler listesi
+GUILD_DRAGONLAIR_PARTY_LINE_FOUR	11. sÄ±radan itibaren: 100 Gaya
+GUILD_DRAGONLAIR_PARTY_LINE_HELP	YardÄ±m
+GUILD_DRAGONLAIR_PARTY_LINE_ONE	1. sÄ±ra: 400 Gaya
+GUILD_DRAGONLAIR_PARTY_LINE_THREE	4. - 10. sÄ±ra: 200 Gaya
+GUILD_DRAGONLAIR_PARTY_LINE_TWO	2. - 3. sÄ±ra: 300 Gaya
+GUILD_DRAGONLAIR_PARTY_MEMBER	Ãœyeler
+GUILD_DRAGONLAIR_PARTY_NOW	HaftanÄ±n en iyiler listesi
+GUILD_DRAGONLAIR_PARTY_PAST	Ã–nceki en iyiler listesi
 GUILD_DRAGONLAIR_PARTY_TIME	Zaman
-GUILD_DRAGONLAIR_PARTY_TOOLTIP_TITLE	Ödül
-GUILD_DRAGONLAIR_RANKING_FAIL	BAÞARISIZ
-GUILD_DRAGONLAIR_RANKING_NONE	YENÝ
-GUILD_DRAGONLAIR_RANKING_SUCCESS	BAÞARILI
+GUILD_DRAGONLAIR_PARTY_TOOLTIP_TITLE	Ã–dÃ¼l
+GUILD_DRAGONLAIR_RANKING_FAIL	BAÅžARISIZ
+GUILD_DRAGONLAIR_RANKING_NONE	YENÄ°
+GUILD_DRAGONLAIR_RANKING_SUCCESS	BAÅžARILI
 GUILD_DRAGONLAIR_SECOND	Sn.
-GUILD_ENEMY_GUILD_NAME	Düþmanýn Lonca adý
-GUILD_MARK_UPLOAD_NOTICE	Lonca logolarýný kaydetmek için lütfen biraz bekle.
-GUILD_MEMBER_JOB	Sýnýf
-GUILD_MEMBER_KNIGHT	Savaþçý
+GUILD_ENEMY_GUILD_NAME	DÃ¼ÅŸmanÄ±n Lonca adÄ±
+GUILD_MARK_UPLOAD_NOTICE	Lonca logolarÄ±nÄ± kaydetmek iÃ§in lÃ¼tfen biraz bekle.
+GUILD_MEMBER_JOB	SÄ±nÄ±f
+GUILD_MEMBER_KNIGHT	SavaÅŸÃ§Ä±
 GUILD_MEMBER_LEVEL	Seviye
-GUILD_MEMBER_NAME	Üye
-GUILD_MEMBER_RANK	Rütbe
-GUILD_MEMBER_SPECIFIC_GRAVITY	Baðýþlanan EXP
+GUILD_MEMBER_NAME	Ãœye
+GUILD_MEMBER_RANK	RÃ¼tbe
+GUILD_MEMBER_SPECIFIC_GRAVITY	BaÄŸÄ±ÅŸlanan EXP
 GUILD_USE_MASTER_ONLY	Sadece lonca lideri bu yetkiye sahip.
 GUILD_WAR_GAINSCORE_FIFTY	50 puan
 GUILD_WAR_GAINSCORE_HUNDRED	100 puan
@@ -1724,31 +1724,31 @@ GUILD_WAR_GAINSCORE_THIRTY	30 puan
 GUILD_WAR_GAMETIME_SIXTY	60 dakika
 GUILD_WAR_GAMETIME_TEN	10 dakika
 GUILD_WAR_GAMETIME_THIRTY	30 dakika
-GUILD_WAR_SELECT_WAR	Savaþ türünü seç
-GUILD_WAR_TYPE_DEFENSE	Kalkan Savaþý
-GUILD_WAR_TYPE_DIE	Arena Savaþý
-GUILD_WAR_TYPE_FLAG	Bayrak Savaþý
-GUILD_WAR_TYPE_NORMAL	Meydan Savaþý
-GUILD_WAR_TYPE_TIGER	Ýmha Savaþý
-GUILD_WAR_TYPE_TIME	Zaman Saldýrýsý
-GUILD_WAR_WIN_FIVE	Beþ tur
+GUILD_WAR_SELECT_WAR	SavaÅŸ tÃ¼rÃ¼nÃ¼ seÃ§
+GUILD_WAR_TYPE_DEFENSE	Kalkan SavaÅŸÄ±
+GUILD_WAR_TYPE_DIE	Arena SavaÅŸÄ±
+GUILD_WAR_TYPE_FLAG	Bayrak SavaÅŸÄ±
+GUILD_WAR_TYPE_NORMAL	Meydan SavaÅŸÄ±
+GUILD_WAR_TYPE_TIGER	Ä°mha SavaÅŸÄ±
+GUILD_WAR_TYPE_TIME	Zaman SaldÄ±rÄ±sÄ±
+GUILD_WAR_WIN_FIVE	BeÅŸ tur
 GUILD_WAR_WIN_ONE	Bir tur
-GUILD_WAR_WIN_THREE	Üç tur
-INPUT_MATRIX_CARD_NUMBER	Matrix Kart Numaraný gir.
+GUILD_WAR_WIN_THREE	ÃœÃ§ tur
+INPUT_MATRIX_CARD_NUMBER	Matrix Kart NumaranÄ± gir.
 INPUT_MATRIX_CARD_TITLE	Matrix Kart
-INVENTORY_DO_NOT_PACK_WARP_SCROLL	Dönüþ Rolesi
-INVENTORY_REALLY_USE_ITEM2	Bu eþyayý kullanmak istediðinden emin misin?
-INVENTORY_REALLY_USE_PET_BAG_ITEM	Petini gerçekten nakliye kutusuna koymak istiyor musun?
-INVENTORY_REALLY_USE_PET_BAG_TAKE_OUT	Bir nakliye kutusunu açmak istiyor musun?
+INVENTORY_DO_NOT_PACK_WARP_SCROLL	DÃ¶nÃ¼ÅŸ Rolesi
+INVENTORY_REALLY_USE_ITEM2	Bu eÅŸyayÄ± kullanmak istediÄŸinden emin misin?
+INVENTORY_REALLY_USE_PET_BAG_ITEM	Petini gerÃ§ekten nakliye kutusuna koymak istiyor musun?
+INVENTORY_REALLY_USE_PET_BAG_TAKE_OUT	Bir nakliye kutusunu aÃ§mak istiyor musun?
 INVENTORY_REALLY_USE_PET_FEEDSTUFF_ITEM	%s ile %s petini besle?
-IS_NOT_PET_CHANGE_ITEM	Bu, "pet efsunla" eþyasý deðil.
-IS_NOT_PET_ITEM	Bu bir pet deðil.
+IS_NOT_PET_CHANGE_ITEM	Bu, "pet efsunla" eÅŸyasÄ± deÄŸil.
+IS_NOT_PET_ITEM	Bu bir pet deÄŸil.
 JOB_WOLFMAN	Lycan
-JOB_WOLFMAN0	Amatör Lycan
-JOB_WOLFMAN1	Ýçgüdü
+JOB_WOLFMAN0	AmatÃ¶r Lycan
+JOB_WOLFMAN1	Ä°Ã§gÃ¼dÃ¼
 JOB_WOLFMAN2	N.A.
 KEYCHANGE_DONT_SAVE_EXIT	Kaydetmeden kapat?
-KEYCHANGE_IMPOSSIBLE_CHANGE	[CTRL], [ALT], [SHIFT] burada kullanýlamaz!
+KEYCHANGE_IMPOSSIBLE_CHANGE	[CTRL], [ALT], [SHIFT] burada kullanÄ±lamaz!
 KEYCHANGE_SAVE_EXIT	Kaydet ve kapat?
 KEY_0	0
 KEY_0_LALT	ALT + 0
@@ -1800,10 +1800,10 @@ KEY_B_LALT	ALT + B
 KEY_B_LCONTROL	CTRL + B
 KEY_B_LSHIFT	SHIFT + B
 KEY_C	C
-KEY_COMMA	Ö
-KEY_COMMA_LALT	ALT + Ö
-KEY_COMMA_LCONTROL	CTRL + Ö
-KEY_COMMA_LSHIFT	SHIFT + Ö
+KEY_COMMA	Ã–
+KEY_COMMA_LALT	ALT + Ã–
+KEY_COMMA_LCONTROL	CTRL + Ã–
+KEY_COMMA_LSHIFT	SHIFT + Ã–
 KEY_C_LALT	ALT + C
 KEY_C_LCONTROL	CTRL + C
 KEY_C_LSHIFT	SHIFT + C
@@ -1916,10 +1916,10 @@ KEY_O_LALT	ALT + O
 KEY_O_LCONTROL	CTRL + O
 KEY_O_LSHIFT	SHIFT + O
 KEY_P	P
-KEY_PERIOD	Ç
-KEY_PERIOD_LALT	ALT + Ç
-KEY_PERIOD_LCONTROL	CTRL + Ç
-KEY_PERIOD_LSHIFT	SHIFT + Ç
+KEY_PERIOD	Ã‡
+KEY_PERIOD_LALT	ALT + Ã‡
+KEY_PERIOD_LCONTROL	CTRL + Ã‡
+KEY_PERIOD_LSHIFT	SHIFT + Ã‡
 KEY_PGDN	PAGEDOWN
 KEY_PGUP	PAGEUP
 KEY_P_LALT	ALT + P
@@ -1971,616 +1971,616 @@ KEY_Z	Z
 KEY_Z_LALT	ALT + Z
 KEY_Z_LCONTROL	CTRL + Z
 KEY_Z_LSHIFT	SHIFT + Z
-LEADER_NAME	Liderin Adý
-LOGIN_FAILURE_BACKEND_ERR	Bir hata oluþtu. Lütfen destek birimine baþvur.
-LOGIN_FAILURE_COUNTRY_ERR	Ülke kodu yanlýþ.\nLütfen destek birimine baþvur.
-LOGIN_FAILURE_INTEGRTING	Bu hesap þu anda birleþtiriliyor. Lütfen daha sonra tekrar dene.
-LOGIN_FAILURE_IOVATION_ERR	Ne yazýk ki bir hata oluþtu. Lütfen Destek Ekibi'ne baþvur.
-LOGIN_FAILURE_NOT_MAIL_CONFIRM	E-posta yoluyla onaylanmasý gerekir.
-LOGIN_FAILURE_STEAM_SESSION	Oturumun süresi doldu. Lütfen istemciyi yeniden baþlat.
-LOGIN_FAILURE_TNT_SESSION	Ýstemci açýlamýyor. Lütfen baþlatýcýyý yeniden baþlat ve oturum aç.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Yanlýþ numara girdiniz.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	3 kere yanlýþ numara girdiniz. Baðlantýnýz kesildi.
-LUCKY_BOX_DIALOG_RECV_TEXT	Bu eþyayý almak istiyor musun?
-LUCKY_BOX_DIALOG_RETRY_TEXT	Þansýný tekrar denemek ister misin?
+LEADER_NAME	Liderin AdÄ±
+LOGIN_FAILURE_BACKEND_ERR	Bir hata oluÅŸtu. LÃ¼tfen destek birimine baÅŸvur.
+LOGIN_FAILURE_COUNTRY_ERR	Ãœlke kodu yanlÄ±ÅŸ.\nLÃ¼tfen destek birimine baÅŸvur.
+LOGIN_FAILURE_INTEGRTING	Bu hesap ÅŸu anda birleÅŸtiriliyor. LÃ¼tfen daha sonra tekrar dene.
+LOGIN_FAILURE_IOVATION_ERR	Ne yazÄ±k ki bir hata oluÅŸtu. LÃ¼tfen Destek Ekibi'ne baÅŸvur.
+LOGIN_FAILURE_NOT_MAIL_CONFIRM	E-posta yoluyla onaylanmasÄ± gerekir.
+LOGIN_FAILURE_STEAM_SESSION	Oturumun sÃ¼resi doldu. LÃ¼tfen istemciyi yeniden baÅŸlat.
+LOGIN_FAILURE_TNT_SESSION	Ä°stemci aÃ§Ä±lamÄ±yor. LÃ¼tfen baÅŸlatÄ±cÄ±yÄ± yeniden baÅŸlat ve oturum aÃ§.
+LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	YanlÄ±ÅŸ numara girdiniz.
+LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	3 kere yanlÄ±ÅŸ numara girdiniz. BaÄŸlantÄ±nÄ±z kesildi.
+LUCKY_BOX_DIALOG_RECV_TEXT	Bu eÅŸyayÄ± almak istiyor musun?
+LUCKY_BOX_DIALOG_RETRY_TEXT	ÅžansÄ±nÄ± tekrar denemek ister misin?
 MAILBOX_POST_ALL_DELETE_FAIL_EMPTY	Mesaj yok
-MAILBOX_POST_ALL_DELETE_QUESTION1	Tüm mesajlarý sil?
+MAILBOX_POST_ALL_DELETE_QUESTION1	TÃ¼m mesajlarÄ± sil?
 MAILBOX_POST_ALL_DELETE_QUESTION2	Eklentisi olan mesajlar silinmez
-MAILBOX_POST_ALL_GET_ITEMS_FAIL_EMPTY	Posta kutunda eklentisi olan mesajýn yok.
-MAILBOX_POST_ALL_GET_ITEMS_QUESTION	Eklentiyi kabul et? (Yang için %5 vergi düþtükten sonra)
-MAILBOX_POST_DELETE_FAIL_EXIST_ITEMS	Mesaj silinemedi. Lütfen önce içindeki eklentiyi kabul et.
-MAILBOX_POST_DELETE_QUESTION	Bu mesajý gerçekten silmek istiyor musun?
-MAILBOX_POST_GET_ITEMS_NOT_ENOUGHT_INVENTORY	Eþyalar alýnamadý. Envanterin dolu.
-MAILBOX_POST_GET_ITEMS_QUESTION	Eklentiyi kabul et? (Yang için %5 vergi düþtükten sonra)
-MAILBOX_POST_GET_ITEMS_WON_OVERFLOW	Daha fazla Won alamazsýn.
-MAILBOX_POST_GET_ITEMS_YANG_OVERFLOW	Daha fazla Yang alamazsýn.
-MAILBOX_POST_GM_ARRIVE	GM mesajý
-MAILBOX_POST_NOT_CONFIRM_INFO_1	Okunmamýþ mesajlar: %d
+MAILBOX_POST_ALL_GET_ITEMS_FAIL_EMPTY	Posta kutunda eklentisi olan mesajÄ±n yok.
+MAILBOX_POST_ALL_GET_ITEMS_QUESTION	Eklentiyi kabul et? (Yang iÃ§in %5 vergi dÃ¼ÅŸtÃ¼kten sonra)
+MAILBOX_POST_DELETE_FAIL_EXIST_ITEMS	Mesaj silinemedi. LÃ¼tfen Ã¶nce iÃ§indeki eklentiyi kabul et.
+MAILBOX_POST_DELETE_QUESTION	Bu mesajÄ± gerÃ§ekten silmek istiyor musun?
+MAILBOX_POST_GET_ITEMS_NOT_ENOUGHT_INVENTORY	EÅŸyalar alÄ±namadÄ±. Envanterin dolu.
+MAILBOX_POST_GET_ITEMS_QUESTION	Eklentiyi kabul et? (Yang iÃ§in %5 vergi dÃ¼ÅŸtÃ¼kten sonra)
+MAILBOX_POST_GET_ITEMS_WON_OVERFLOW	Daha fazla Won alamazsÄ±n.
+MAILBOX_POST_GET_ITEMS_YANG_OVERFLOW	Daha fazla Yang alamazsÄ±n.
+MAILBOX_POST_GM_ARRIVE	GM mesajÄ±
+MAILBOX_POST_NOT_CONFIRM_INFO_1	OkunmamÄ±ÅŸ mesajlar: %d
 MAILBOX_POST_NOT_CONFIRM_INFO_2	Eklentisiz: %d / Eklentili: %d
-MAILBOX_POST_READ_BLOCK	Þunu engellemek istediðine emin misin: %s?
-MAILBOX_POST_WRITE_ALREADY_ITEM	[Lonca] Mesaj baþý sadece bir eþya gönderebilirsin.
-MAILBOX_POST_WRITE_CAN_NOT_SPLIT_ITEM	Bölünmüþ bir yýðýný bir mesaja ekledikten sonra envantere býrak.
-MAILBOX_POST_WRITE_CONFIRM_FAIL	Bilinmeyen alýcý. Mesaj gönderilemedi.
-MAILBOX_POST_WRITE_CONFIRM_FULL_MAILBOX	Alýcýnýn posta kutusu dolu. Mesaj gönderilemedi.
-MAILBOX_POST_WRITE_LEVEL_LIMIT	Seviye 20'den itibaren mesaj gönderebilirsin.
-MAILBOX_POST_WRITE_MONEY_NOT_ENOUGHT	Bu mesajý göndermek için yeterli Yang'ýn yok.
-MAILBOX_POST_WRITE_NAME_CHECK	"Alýcýyý kontrol et" seçeneðini týklayarak alýcý adýný onayla.
-MAILBOX_POST_WRITE_NAME_EMPTY	Bir alýcý gir.
-MAILBOX_POST_WRITE_QUESTION1	Þimdi mesajý %s kiþisine gönder?
-MAILBOX_POST_WRITE_QUESTION2	Teslimat ücreti: %d Yang
-MAILBOX_POST_WRITE_SEND_FAIL_EMPTY_NAME	Bir alýcý gir.
+MAILBOX_POST_READ_BLOCK	Åžunu engellemek istediÄŸine emin misin: %s?
+MAILBOX_POST_WRITE_ALREADY_ITEM	[Lonca] Mesaj baÅŸÄ± sadece bir eÅŸya gÃ¶nderebilirsin.
+MAILBOX_POST_WRITE_CAN_NOT_SPLIT_ITEM	BÃ¶lÃ¼nmÃ¼ÅŸ bir yÄ±ÄŸÄ±nÄ± bir mesaja ekledikten sonra envantere bÄ±rak.
+MAILBOX_POST_WRITE_CONFIRM_FAIL	Bilinmeyen alÄ±cÄ±. Mesaj gÃ¶nderilemedi.
+MAILBOX_POST_WRITE_CONFIRM_FULL_MAILBOX	AlÄ±cÄ±nÄ±n posta kutusu dolu. Mesaj gÃ¶nderilemedi.
+MAILBOX_POST_WRITE_LEVEL_LIMIT	Seviye 20'den itibaren mesaj gÃ¶nderebilirsin.
+MAILBOX_POST_WRITE_MONEY_NOT_ENOUGHT	Bu mesajÄ± gÃ¶ndermek iÃ§in yeterli Yang'Ä±n yok.
+MAILBOX_POST_WRITE_NAME_CHECK	"AlÄ±cÄ±yÄ± kontrol et" seÃ§eneÄŸini tÄ±klayarak alÄ±cÄ± adÄ±nÄ± onayla.
+MAILBOX_POST_WRITE_NAME_EMPTY	Bir alÄ±cÄ± gir.
+MAILBOX_POST_WRITE_QUESTION1	Åžimdi mesajÄ± %s kiÅŸisine gÃ¶nder?
+MAILBOX_POST_WRITE_QUESTION2	Teslimat Ã¼creti: %d Yang
+MAILBOX_POST_WRITE_SEND_FAIL_EMPTY_NAME	Bir alÄ±cÄ± gir.
 MAILBOX_POST_WRITE_SEND_FAIL_EMPTY_TITLE	Bir konu gir.
 MAILBOX_POST_WRITE_SEND_MONEY_TITLE	Parasal toplam
-MAILBOX_POST_WRITE_WRONG_ITEM	Ruha baðlý eþyalar gönderemezsin.
-MAILBOX_POST_WRITE_WRONG_MESSAGE	Bu haber yanlýþ kelimeler içeriyor.
-MAILBOX_POST_WRITE_WRONG_TITLE	Bu konu yanlýþ kelimeler içeriyor.
+MAILBOX_POST_WRITE_WRONG_ITEM	Ruha baÄŸlÄ± eÅŸyalar gÃ¶nderemezsin.
+MAILBOX_POST_WRITE_WRONG_MESSAGE	Bu haber yanlÄ±ÅŸ kelimeler iÃ§eriyor.
+MAILBOX_POST_WRITE_WRONG_TITLE	Bu konu yanlÄ±ÅŸ kelimeler iÃ§eriyor.
 MAP_BOSS_AWAKEN_DAWNMIST	TS: Efsunlu Orman
-MAP_BOSS_AWAKEN_FLAME	TS: Kýrmýzý Ejderha Kalesi
-MAP_BOSS_AWAKEN_SKIPIA	TS: Sürgün Maðarasý
-MAP_BOSS_AWAKEN_SNOW	TS: Nemere Gözlemevi
-MAP_BOSS_CRACK_DAWNMIST	ZÇ: Efsunlu Orman
-MAP_BOSS_CRACK_FLAME	ZÇ: Kýrmýzý Ejderha Kalesi
-MAP_BOSS_CRACK_SKIPIA	ZÇ: Sürgün Maðarasý
-MAP_BOSS_CRACK_SNOW	ZÇ: Nemere Gözlemevi
-MAP_BOSS_LABYRINTH	Yanýlsama Platosu
-MAP_DEFENSE_WAVE	Gemi savunmasý
+MAP_BOSS_AWAKEN_FLAME	TS: KÄ±rmÄ±zÄ± Ejderha Kalesi
+MAP_BOSS_AWAKEN_SKIPIA	TS: SÃ¼rgÃ¼n MaÄŸarasÄ±
+MAP_BOSS_AWAKEN_SNOW	TS: Nemere GÃ¶zlemevi
+MAP_BOSS_CRACK_DAWNMIST	ZÃ‡: Efsunlu Orman
+MAP_BOSS_CRACK_FLAME	ZÃ‡: KÄ±rmÄ±zÄ± Ejderha Kalesi
+MAP_BOSS_CRACK_SKIPIA	ZÃ‡: SÃ¼rgÃ¼n MaÄŸarasÄ±
+MAP_BOSS_CRACK_SNOW	ZÃ‡: Nemere GÃ¶zlemevi
+MAP_BOSS_LABYRINTH	YanÄ±lsama Platosu
+MAP_DEFENSE_WAVE	Gemi savunmasÄ±
 MAP_DEFENSE_WAVE_PORT	Liman
-MAP_MINIBOSS_01	Mavi zindan – Sv 40-80
-MAP_MINIBOSS_02	Kýrmýzý zindan – Sv 81 itibarýyla
-MC_ACCUMULATION_COUNT	Toplanan Canavar Kartlarý: %d
-MC_ALTER_TEXT	Görev seviyesi %d
+MAP_MINIBOSS_01	Mavi zindan â€“ Sv 40-80
+MAP_MINIBOSS_02	KÄ±rmÄ±zÄ± zindan â€“ Sv 81 itibarÄ±yla
+MC_ACCUMULATION_COUNT	Toplanan Canavar KartlarÄ±: %d
+MC_ALTER_TEXT	GÃ¶rev seviyesi %d
 MC_CARD_FALL_SHORT	Kaydedilen kartlar yetersiz.
-MC_CARD_SHUFFLE	Kartlarý yeniden düzenlemek mi istiyorsun?
-MC_INIT_ITEM_FALL_SHORT	%d adet yeni baþlangýç kartýna ihtiyacýn var.
-MC_MISSION_FAIL_MSG	Etkin görevin yok, ya da sýnýr aþýlmýþ.
-MC_MISSION_INIT	Görevi 1. seviyeye geri almak ister misin?
-MC_MISSION_NO_CLEAR	Önce görevi tamamlaman gerekiyor.
-MC_MOTION_BUTTON_OVER_MSG	Bu seçenek 2. yýldýzdan itibaren mevcut.
-MC_POLY_BUTTON_OVER_MSG	Bu seçenek 3. yýldýzdan itibaren mevcut.
-MC_POLY_FAIL	Þu an kendini dönüþtüremezsin.
-MC_POLY_QUESTION	Kendini bir canavara dönüþtürmek mi istiyorsun?
-MC_PROMOTION_MAX	Artýk bir geliþtirme yapýlamaz.
-MC_PROMOTION_QUESTION	Seviyeyi yükseltmek mi istiyorsun?
-MC_QUESTION_BUTTON_DESC1	Geri alma 24 saat içinde sadece 6 kez yapýlabilir.
-MC_QUESTION_BUTTON_DESC2	Bu sýnýrý aþan her geri alma iþlemi için daha fazla yeni baþlangýç kartý gerekir.
-MC_QUESTION_BUTTON_DESC3	Kalan soðuma süresini görüntülemek için buraya týkla.
+MC_CARD_SHUFFLE	KartlarÄ± yeniden dÃ¼zenlemek mi istiyorsun?
+MC_INIT_ITEM_FALL_SHORT	%d adet yeni baÅŸlangÄ±Ã§ kartÄ±na ihtiyacÄ±n var.
+MC_MISSION_FAIL_MSG	Etkin gÃ¶revin yok, ya da sÄ±nÄ±r aÅŸÄ±lmÄ±ÅŸ.
+MC_MISSION_INIT	GÃ¶revi 1. seviyeye geri almak ister misin?
+MC_MISSION_NO_CLEAR	Ã–nce gÃ¶revi tamamlaman gerekiyor.
+MC_MOTION_BUTTON_OVER_MSG	Bu seÃ§enek 2. yÄ±ldÄ±zdan itibaren mevcut.
+MC_POLY_BUTTON_OVER_MSG	Bu seÃ§enek 3. yÄ±ldÄ±zdan itibaren mevcut.
+MC_POLY_FAIL	Åžu an kendini dÃ¶nÃ¼ÅŸtÃ¼remezsin.
+MC_POLY_QUESTION	Kendini bir canavara dÃ¶nÃ¼ÅŸtÃ¼rmek mi istiyorsun?
+MC_PROMOTION_MAX	ArtÄ±k bir geliÅŸtirme yapÄ±lamaz.
+MC_PROMOTION_QUESTION	Seviyeyi yÃ¼kseltmek mi istiyorsun?
+MC_QUESTION_BUTTON_DESC1	Geri alma 24 saat iÃ§inde sadece 6 kez yapÄ±labilir.
+MC_QUESTION_BUTTON_DESC2	Bu sÄ±nÄ±rÄ± aÅŸan her geri alma iÅŸlemi iÃ§in daha fazla yeni baÅŸlangÄ±Ã§ kartÄ± gerekir.
+MC_QUESTION_BUTTON_DESC3	Kalan soÄŸuma sÃ¼resini gÃ¶rÃ¼ntÃ¼lemek iÃ§in buraya tÄ±kla.
 MC_REWARD_FAIL	Envanterinde yer yok.
-MC_REWARD_MISSION	Canavar kartýný þimdi almak ister misin?
-MC_SHUFFLE_NO_ITEM	Yeni düzen kartýn yok.
-MC_TIME	Soðuma süresi: %s
-MC_TRADE_QUESTION	%d kartýn eksilir. Devam et?
+MC_REWARD_MISSION	Canavar kartÄ±nÄ± ÅŸimdi almak ister misin?
+MC_SHUFFLE_NO_ITEM	Yeni dÃ¼zen kartÄ±n yok.
+MC_TIME	SoÄŸuma sÃ¼resi: %s
+MC_TRADE_QUESTION	%d kartÄ±n eksilir. Devam et?
 MC_USE_ITEM_FAIL	Bu kart eklenemez.
-MC_USE_ITEM_QUESTION	Bu canavar kartýný eklemek ister misin?
-MC_WARP_BUTTON_OVER_MSG	Bu seçenek 4. yýldýzdan itibaren mevcut.
-MC_WARP_FAIL	Artýk ýþýnlanamazsýn.
-MC_WARP_LIMIT_LEVEL	Þu anki seviyen ýþýnlanmaya yetmiyor.
-MC_WARP_QUESTION	Bu canavarýn bölgesine ýþýnlanmak ister misin?
-MD_POPUP_MSG_1	Sadece Zodyak Tapýnaðý'ndan girebilirsin.
-MD_POPUP_MSG_2	Zodyak bekçileri güçlerini yenilemeli.\nOnlara biraz zaman taný.
-MD_SYSTEM_MSG_1	Zombi deðilsin. Ölü iken savaþamazsýn.
+MC_USE_ITEM_QUESTION	Bu canavar kartÄ±nÄ± eklemek ister misin?
+MC_WARP_BUTTON_OVER_MSG	Bu seÃ§enek 4. yÄ±ldÄ±zdan itibaren mevcut.
+MC_WARP_FAIL	ArtÄ±k Ä±ÅŸÄ±nlanamazsÄ±n.
+MC_WARP_LIMIT_LEVEL	Åžu anki seviyen Ä±ÅŸÄ±nlanmaya yetmiyor.
+MC_WARP_QUESTION	Bu canavarÄ±n bÃ¶lgesine Ä±ÅŸÄ±nlanmak ister misin?
+MD_POPUP_MSG_1	Sadece Zodyak TapÄ±naÄŸÄ±'ndan girebilirsin.
+MD_POPUP_MSG_2	Zodyak bekÃ§ileri gÃ¼Ã§lerini yenilemeli.\nOnlara biraz zaman tanÄ±.
+MD_SYSTEM_MSG_1	Zombi deÄŸilsin. Ã–lÃ¼ iken savaÅŸamazsÄ±n.
 MESSENGER_ADD_BLOCK_FRIEND	Ekle
 MESSENGER_BLOCK	Engellendi
 MESSENGER_DO_YOU_MOVE	Devam etmek istiyor musun?
 MINIGAMEUI_CALENDAR	Etkinlik Takvimi
 MINIGAME_FISH_EVENT_ADD_ACCEPT	Bunu eklemek istiyor musun?
-MINIGAME_FISH_EVENT_DROP_ACCEPT	Bu nesneyi gerçekten düþürmek istiyor musun?
-MINIGAME_FISH_EVENT_REWARD_MSG	%s aldýn.
+MINIGAME_FISH_EVENT_DROP_ACCEPT	Bu nesneyi gerÃ§ekten dÃ¼ÅŸÃ¼rmek istiyor musun?
+MINIGAME_FISH_EVENT_REWARD_MSG	%s aldÄ±n.
 MINIGAME_FISH_EVENT_USE_ACCEPT	Bunu kullanmak istiyor musun?
 MINIMAP_OPEN_INGAMEEVENT	Etkinlikler
-MINI_GAME_CATCHKING_CHALLENGE_TOOLTIP1	Birden fazla %s kullanýrsan, ayný sayýda sandýk kazanýrsýn.
+MINI_GAME_CATCHKING_CHALLENGE_TOOLTIP1	Birden fazla %s kullanÄ±rsan, aynÄ± sayÄ±da sandÄ±k kazanÄ±rsÄ±n.
 MINI_GAME_CATCHKING_CHALLENGE_TOOLTIP2	En fazla %d kral destesi kullanabilirsin.
-MINI_GAME_CATCHKING_HELP_MSG1	Tüh! Kartýnýn deðeri daha düþük.\nPuan almýyorsun. Destenden yeni bir kart seç.
-MINI_GAME_CATCHKING_HELP_MSG2	Aferin! Kartlarýn deðeri eþit.\n Oyun hamlen sona erdi. Destenden yeni bir kart seç.
-MINI_GAME_CATCHKING_HELP_MSG3	Devam et! Kartýnýn deðeri daha yüksek.\nBir kart daha aç.
-MINI_GAME_CATCHKING_HELP_MSG4	Açtýðýn kartýn menzilinde bir [5] vardý.\nMaalesef puan alamýyorsun. Þimdi kralýný seç [K].
-MINI_GAME_CATCHKING_POPUP_CATCH_FAIL	Kral kaçtý! Oyun bitti. \nEn az 10 puan aldýysan, þimdi ödülünü etkinleþtirebilirsin.
-MINI_GAME_CATCHKING_POPUP_REWARD_FAIL	Bir ödül etkinleþtiremezsin.
-MINI_GAME_CATCHKING_SEARCH_NUMBER5	Yakýnda bir [5] var.
-MINI_GAME_CATCHKING_START_QUESTION	Bu tur için senden çekilenler: %d Yang ve %s: %d adet\nÞimdi oynamak istiyor musun?
-MINI_GAME_CATCHKING_TOOLTIP_CARD1	Þu kartý yakalayabilir: [1]
-MINI_GAME_CATCHKING_TOOLTIP_CARD2	Þu kartlarý yakalayabilir: [1], [2]
-MINI_GAME_CATCHKING_TOOLTIP_CARD3	Þu kartlarý yakalayabilir: [1], [2], [3]
-MINI_GAME_CATCHKING_TOOLTIP_CARD4	Þu kartlarý yakalayabilir: [1], [2], [3], [4]
-MINI_GAME_CATCHKING_TOOLTIP_CARD5	Þu kartlarý yakalayabilir: [1], [2], [3], [4], [5]\nBir diðer [5] açýlan kartýnla bitiþik ise,\n oyun hamlesi sonlandýrýlýr ve sen puan almazsýn.
-MINI_GAME_CATCHKING_TOOLTIP_CARD6	Þu kartý yakalayabilir: [K]
-MINI_GAME_CATCHKING_TOOLTIP_SCORE1	%s: 550 veya üzeri
-MINI_GAME_CATCHKING_TOOLTIP_SCORE2	%s: 400 - 549 arasý
-MINI_GAME_CATCHKING_TOOLTIP_SCORE3	%s: 10 - 399 arasý
-MINI_GAME_CATCHKING_TOOLTIP_SCORE4	Tüm kartlarý açarsan 10 ekstra puan alýrsýn.
-MINI_GAME_GIVEUP_QUESTION	Oyunu gerçekten durdurmak istediðinden emin misin? Bunu yaparak ödülden vazgeçiyorsun.
-MINI_GAME_NOTICE_1	Baþlangýç oyuncusunu belirlemek için "At" butonuna týkla.
-MINI_GAME_NOTICE_10	Ha! Bilgisayarý attýn.
-MINI_GAME_NOTICE_11	Ne þanssýzlýk! Bilgisayar seni attý.
-MINI_GAME_NOTICE_12	Elinde Yut ya da Mo vardý ve bir kez daha atabilirsin.
-MINI_GAME_NOTICE_13	Oyun bitti. Ödülü teslim al.
-MINI_GAME_NOTICE_2	Yut çubuklarý at.
-MINI_GAME_NOTICE_3	Bilgisayar baþlangýç oyuncusunu belirlemek için Yut çubuklarý atýyor.
-MINI_GAME_NOTICE_4	Bilgisayar daha düþük ya da eþdeðer atýþ yaptý ve baþlama hakkýný kazandý.
-MINI_GAME_NOTICE_5	Daha düþük atýþ yaptýn ve baþlama hakkýný kazandýn.
-MINI_GAME_NOTICE_6	Senin atýþýn: %s. %d kare ilerle.
-MINI_GAME_NOTICE_7	Senin atýþýn: %s. 1 kare geri gitmen gerekiyor.
-MINI_GAME_NOTICE_8	Atýþ: %s
-MINI_GAME_NOTICE_9	Sýra bilgisayarda.
-MINI_GAME_RUMI_DISCARD_QUESTION	Bu kartý atmak istediðinden emin misin?
-MINI_GAME_RUMI_EXIT_QUESTION	Oyun turunu bitirip kazancýný almak mý istersin?\nBu durumda puanlarýn ve kalan kartlarýn sýfýrlanýr!
-MINI_GAME_RUMI_START_QUESTION	Oyuna katýlmak için %d Yang ödeme yapman gerekiyor. Ayrýca %d kart setine sahip olmalýsýn.\nOyunu baþlat?
-MINI_GAME_YUTNORI_COM_WIN	Bazen sen kazanýrsýn, bazen baþkalarý.
-MINI_GAME_YUTNORI_PC_WIN	Ýþte galipler böyle olur, lalalalala!
+MINI_GAME_CATCHKING_HELP_MSG1	TÃ¼h! KartÄ±nÄ±n deÄŸeri daha dÃ¼ÅŸÃ¼k.\nPuan almÄ±yorsun. Destenden yeni bir kart seÃ§.
+MINI_GAME_CATCHKING_HELP_MSG2	Aferin! KartlarÄ±n deÄŸeri eÅŸit.\n Oyun hamlen sona erdi. Destenden yeni bir kart seÃ§.
+MINI_GAME_CATCHKING_HELP_MSG3	Devam et! KartÄ±nÄ±n deÄŸeri daha yÃ¼ksek.\nBir kart daha aÃ§.
+MINI_GAME_CATCHKING_HELP_MSG4	AÃ§tÄ±ÄŸÄ±n kartÄ±n menzilinde bir [5] vardÄ±.\nMaalesef puan alamÄ±yorsun. Åžimdi kralÄ±nÄ± seÃ§ [K].
+MINI_GAME_CATCHKING_POPUP_CATCH_FAIL	Kral kaÃ§tÄ±! Oyun bitti. \nEn az 10 puan aldÄ±ysan, ÅŸimdi Ã¶dÃ¼lÃ¼nÃ¼ etkinleÅŸtirebilirsin.
+MINI_GAME_CATCHKING_POPUP_REWARD_FAIL	Bir Ã¶dÃ¼l etkinleÅŸtiremezsin.
+MINI_GAME_CATCHKING_SEARCH_NUMBER5	YakÄ±nda bir [5] var.
+MINI_GAME_CATCHKING_START_QUESTION	Bu tur iÃ§in senden Ã§ekilenler: %d Yang ve %s: %d adet\nÅžimdi oynamak istiyor musun?
+MINI_GAME_CATCHKING_TOOLTIP_CARD1	Åžu kartÄ± yakalayabilir: [1]
+MINI_GAME_CATCHKING_TOOLTIP_CARD2	Åžu kartlarÄ± yakalayabilir: [1], [2]
+MINI_GAME_CATCHKING_TOOLTIP_CARD3	Åžu kartlarÄ± yakalayabilir: [1], [2], [3]
+MINI_GAME_CATCHKING_TOOLTIP_CARD4	Åžu kartlarÄ± yakalayabilir: [1], [2], [3], [4]
+MINI_GAME_CATCHKING_TOOLTIP_CARD5	Åžu kartlarÄ± yakalayabilir: [1], [2], [3], [4], [5]\nBir diÄŸer [5] aÃ§Ä±lan kartÄ±nla bitiÅŸik ise,\n oyun hamlesi sonlandÄ±rÄ±lÄ±r ve sen puan almazsÄ±n.
+MINI_GAME_CATCHKING_TOOLTIP_CARD6	Åžu kartÄ± yakalayabilir: [K]
+MINI_GAME_CATCHKING_TOOLTIP_SCORE1	%s: 550 veya Ã¼zeri
+MINI_GAME_CATCHKING_TOOLTIP_SCORE2	%s: 400 - 549 arasÄ±
+MINI_GAME_CATCHKING_TOOLTIP_SCORE3	%s: 10 - 399 arasÄ±
+MINI_GAME_CATCHKING_TOOLTIP_SCORE4	TÃ¼m kartlarÄ± aÃ§arsan 10 ekstra puan alÄ±rsÄ±n.
+MINI_GAME_GIVEUP_QUESTION	Oyunu gerÃ§ekten durdurmak istediÄŸinden emin misin? Bunu yaparak Ã¶dÃ¼lden vazgeÃ§iyorsun.
+MINI_GAME_NOTICE_1	BaÅŸlangÄ±Ã§ oyuncusunu belirlemek iÃ§in "At" butonuna tÄ±kla.
+MINI_GAME_NOTICE_10	Ha! BilgisayarÄ± attÄ±n.
+MINI_GAME_NOTICE_11	Ne ÅŸanssÄ±zlÄ±k! Bilgisayar seni attÄ±.
+MINI_GAME_NOTICE_12	Elinde Yut ya da Mo vardÄ± ve bir kez daha atabilirsin.
+MINI_GAME_NOTICE_13	Oyun bitti. Ã–dÃ¼lÃ¼ teslim al.
+MINI_GAME_NOTICE_2	Yut Ã§ubuklarÄ± at.
+MINI_GAME_NOTICE_3	Bilgisayar baÅŸlangÄ±Ã§ oyuncusunu belirlemek iÃ§in Yut Ã§ubuklarÄ± atÄ±yor.
+MINI_GAME_NOTICE_4	Bilgisayar daha dÃ¼ÅŸÃ¼k ya da eÅŸdeÄŸer atÄ±ÅŸ yaptÄ± ve baÅŸlama hakkÄ±nÄ± kazandÄ±.
+MINI_GAME_NOTICE_5	Daha dÃ¼ÅŸÃ¼k atÄ±ÅŸ yaptÄ±n ve baÅŸlama hakkÄ±nÄ± kazandÄ±n.
+MINI_GAME_NOTICE_6	Senin atÄ±ÅŸÄ±n: %s. %d kare ilerle.
+MINI_GAME_NOTICE_7	Senin atÄ±ÅŸÄ±n: %s. 1 kare geri gitmen gerekiyor.
+MINI_GAME_NOTICE_8	AtÄ±ÅŸ: %s
+MINI_GAME_NOTICE_9	SÄ±ra bilgisayarda.
+MINI_GAME_RUMI_DISCARD_QUESTION	Bu kartÄ± atmak istediÄŸinden emin misin?
+MINI_GAME_RUMI_EXIT_QUESTION	Oyun turunu bitirip kazancÄ±nÄ± almak mÄ± istersin?\nBu durumda puanlarÄ±n ve kalan kartlarÄ±n sÄ±fÄ±rlanÄ±r!
+MINI_GAME_RUMI_START_QUESTION	Oyuna katÄ±lmak iÃ§in %d Yang Ã¶deme yapman gerekiyor. AyrÄ±ca %d kart setine sahip olmalÄ±sÄ±n.\nOyunu baÅŸlat?
+MINI_GAME_YUTNORI_COM_WIN	Bazen sen kazanÄ±rsÄ±n, bazen baÅŸkalarÄ±.
+MINI_GAME_YUTNORI_PC_WIN	Ä°ÅŸte galipler bÃ¶yle olur, lalalalala!
 MINI_GAME_YUTNORI_PC_WIN_SCORE	Puan durumu: %d
 MINI_GAME_YUTNORI_RETHROW_BUTTON	At
-MINI_GAME_YUTNORI_RETHROW_POPUP	Þanslýsýn! Sýra yine sende.
+MINI_GAME_YUTNORI_RETHROW_POPUP	ÅžanslÄ±sÄ±n! SÄ±ra yine sende.
 MINI_GAME_YUTNORI_SCORE_FONT	Tahoma:24b
-MINI_GAME_YUTNORI_START_QUESTION	Yutnori'yi baþlatmak için %d Yang ve %d Yutnori oyun tahtasýna ihtiyacýn var. \n Þimdi oynayacak mýsýn?
+MINI_GAME_YUTNORI_START_QUESTION	Yutnori'yi baÅŸlatmak iÃ§in %d Yang ve %d Yutnori oyun tahtasÄ±na ihtiyacÄ±n var. \n Åžimdi oynayacak mÄ±sÄ±n?
 MONETARY_UNIT1	On Bin
-MONETARY_UNIT2	Yüz Milyon
+MONETARY_UNIT2	YÃ¼z Milyon
 MOVE_CHANNEL_99	CH0
-MOVE_CHANNEL_CANCEL	Ýptal
-MOVE_CHANNEL_NOTICE	Kanal %d ile baðlýsýn.
-MOVE_CHANNEL_NOT_MOVE	Kanalýný deðiþtiremezsin.
+MOVE_CHANNEL_CANCEL	Ä°ptal
+MOVE_CHANNEL_NOTICE	Kanal %d ile baÄŸlÄ±sÄ±n.
+MOVE_CHANNEL_NOT_MOVE	KanalÄ±nÄ± deÄŸiÅŸtiremezsin.
 MOVE_CHANNEL_SELECT	Tamam
-MOVE_CHANNEL_TITLE	Kanal seçimi
+MOVE_CHANNEL_TITLE	Kanal seÃ§imi
 OPEN_THE_SPECIAL_ACTION_KIT	%s duygulara eklendi.
 PARTY_ANSWER_TIMEOVER	Davet reddedildi.
-PARTY_LONGTIME_BONUS_EXP	Uzun bir grup oyunu için kazanýlan EXP: +%%%d	SA
-PARTY_MATCH_CANCEL	[%s] Ýçin grup aramasý iptal edildi.
-PARTY_MATCH_FAIL_FULL_MEMBER	Grubun baþka üye kabul edemez.
-PARTY_MATCH_FAIL_IMPOSSIBLE_MAP	Bu zindana kaydolamazsýn.
-PARTY_MATCH_FAIL_LEVEL	Seviyen çok düþük.
-PARTY_MATCH_FAIL_MEMBER_NOT_CONDITION	Üye %s gerekli þartlarý yerine getirmiyor.
-PARTY_MATCH_FAIL_NONE_MAP_INDEX	Lütfen önce bir zindan seç.
-PARTY_MATCH_FAIL_NOT_LEADER	Yalnýzca grup lideri kayýt yaptýrabilir.
+PARTY_LONGTIME_BONUS_EXP	Uzun bir grup oyunu iÃ§in kazanÄ±lan EXP: +%%%d	SA
+PARTY_MATCH_CANCEL	[%s] Ä°Ã§in grup aramasÄ± iptal edildi.
+PARTY_MATCH_FAIL_FULL_MEMBER	Grubun baÅŸka Ã¼ye kabul edemez.
+PARTY_MATCH_FAIL_IMPOSSIBLE_MAP	Bu zindana kaydolamazsÄ±n.
+PARTY_MATCH_FAIL_LEVEL	Seviyen Ã§ok dÃ¼ÅŸÃ¼k.
+PARTY_MATCH_FAIL_MEMBER_NOT_CONDITION	Ãœye %s gerekli ÅŸartlarÄ± yerine getirmiyor.
+PARTY_MATCH_FAIL_NONE_MAP_INDEX	LÃ¼tfen Ã¶nce bir zindan seÃ§.
+PARTY_MATCH_FAIL_NOT_LEADER	YalnÄ±zca grup lideri kayÄ±t yaptÄ±rabilir.
 PARTY_MATCH_FAIL_NO_ITEM	Yeterli %s yok.
 PARTY_MATCH_SEARCHING	Ara
-PARTY_MATCH_START	Grubunu þu zindana kaydettin: [%s]!
-PARTY_REGEN_BONUS	Yeniden oluþum HP- + SP primi: +%%%d	SA
-PARTY_RK_CATEGORY_CZ_CHICKEN	Bekçi Yu Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_COW	Bekçi Chou Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_DOG	Bekçi Xu Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_DRAGON	Bekçi Chen Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_HORSE	Bekçi Wu Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_MONKEY	Bekçi Shen Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_MOUSE	Bekçi Zi Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_PIG	Bekçi Hai Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_RABBIT	Bekçi Mao Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_SHEEP	Bekçi Wei Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_SNAKE	Bekçi Si Sýralama Listesi
-PARTY_RK_CATEGORY_CZ_TIGER	Bekçi Yin Sýralama Listesi
-PARTY_SKILL_HP_REGEN	HP üretimi +%.0f%%
-PARTY_SKILL_PARTY_AREA	Grup sýrasý +%%%d
-PARTY_SKILL_SP_REGEN	SP üretimi +%.0f%%
-PARTY_SKILL_WARP	Grup üyelerini çaðýrmak mümkün.
-PET_ATTR_CHANGE_DIALOG_TEXT	Petinin özniteliklerini þimdi deðiþtir?\n "Pet efsunla" eþyasý bu durumda tüketilir.\n Ýþlem baþarýsýz olabilir
-PET_ATTR_CHANGE_USE	Pet öznitelikleri dönüþtürülürken bu eylem gerçekleþtirilemez.
-PET_ATTR_DETERMINE_TYPE1	Pet tipi 1: sakar. Çok güçlü deðil.\nZamanla becerilerini artýrabilirsin.
-PET_ATTR_DETERMINE_TYPE2	Pet tipi 2: meraklý. Çok güçlü deðil\nZamanla becerileri artan sadýk bir yoldaþ.
-PET_ATTR_DETERMINE_TYPE3	Pet tipi 3: yürekli. Orta derecede güçlü.\nZamanla becerilerini artýrabilirsin.
-PET_ATTR_DETERMINE_TYPE4	Pet tipi 4: cesur. Orta derecede güçlü\nZamanla becerileri daha da artan sadýk bir yoldaþ.
-PET_ATTR_DETERMINE_TYPE5	Pet tipi 5: gözükara. Güçlü\nZamanla becerilerini daha da artýrabilirsin.
-PET_ATTR_DETERMINE_TYPE6	Pet tipi 6: efsanevi. Güçlü\nZamanla becerileri daha da artan sadýk bir yoldaþ.
-PET_ATTR_DETERMINE_TYPE7	Pet tipi 7: mitsi. Çok güçlü\nZamanla tüm potansiyeli ortaya çýkar.
-PET_ATTR_DETERMINE_TYPE8	Pet tipi 8: prizmatik. Aþýrý güçlü\nGüvenebileceðin sadýk bir yoldaþ.
+PARTY_MATCH_START	Grubunu ÅŸu zindana kaydettin: [%s]!
+PARTY_REGEN_BONUS	Yeniden oluÅŸum HP- + SP primi: +%%%d	SA
+PARTY_RK_CATEGORY_CZ_CHICKEN	BekÃ§i Yu SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_COW	BekÃ§i Chou SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_DOG	BekÃ§i Xu SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_DRAGON	BekÃ§i Chen SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_HORSE	BekÃ§i Wu SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_MONKEY	BekÃ§i Shen SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_MOUSE	BekÃ§i Zi SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_PIG	BekÃ§i Hai SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_RABBIT	BekÃ§i Mao SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_SHEEP	BekÃ§i Wei SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_SNAKE	BekÃ§i Si SÄ±ralama Listesi
+PARTY_RK_CATEGORY_CZ_TIGER	BekÃ§i Yin SÄ±ralama Listesi
+PARTY_SKILL_HP_REGEN	HP Ã¼retimi +%.0f%%
+PARTY_SKILL_PARTY_AREA	Grup sÄ±rasÄ± +%%%d
+PARTY_SKILL_SP_REGEN	SP Ã¼retimi +%.0f%%
+PARTY_SKILL_WARP	Grup Ã¼yelerini Ã§aÄŸÄ±rmak mÃ¼mkÃ¼n.
+PET_ATTR_CHANGE_DIALOG_TEXT	Petinin Ã¶zniteliklerini ÅŸimdi deÄŸiÅŸtir?\n "Pet efsunla" eÅŸyasÄ± bu durumda tÃ¼ketilir.\n Ä°ÅŸlem baÅŸarÄ±sÄ±z olabilir
+PET_ATTR_CHANGE_USE	Pet Ã¶znitelikleri dÃ¶nÃ¼ÅŸtÃ¼rÃ¼lÃ¼rken bu eylem gerÃ§ekleÅŸtirilemez.
+PET_ATTR_DETERMINE_TYPE1	Pet tipi 1: sakar. Ã‡ok gÃ¼Ã§lÃ¼ deÄŸil.\nZamanla becerilerini artÄ±rabilirsin.
+PET_ATTR_DETERMINE_TYPE2	Pet tipi 2: meraklÄ±. Ã‡ok gÃ¼Ã§lÃ¼ deÄŸil\nZamanla becerileri artan sadÄ±k bir yoldaÅŸ.
+PET_ATTR_DETERMINE_TYPE3	Pet tipi 3: yÃ¼rekli. Orta derecede gÃ¼Ã§lÃ¼.\nZamanla becerilerini artÄ±rabilirsin.
+PET_ATTR_DETERMINE_TYPE4	Pet tipi 4: cesur. Orta derecede gÃ¼Ã§lÃ¼\nZamanla becerileri daha da artan sadÄ±k bir yoldaÅŸ.
+PET_ATTR_DETERMINE_TYPE5	Pet tipi 5: gÃ¶zÃ¼kara. GÃ¼Ã§lÃ¼\nZamanla becerilerini daha da artÄ±rabilirsin.
+PET_ATTR_DETERMINE_TYPE6	Pet tipi 6: efsanevi. GÃ¼Ã§lÃ¼\nZamanla becerileri daha da artan sadÄ±k bir yoldaÅŸ.
+PET_ATTR_DETERMINE_TYPE7	Pet tipi 7: mitsi. Ã‡ok gÃ¼Ã§lÃ¼\nZamanla tÃ¼m potansiyeli ortaya Ã§Ä±kar.
+PET_ATTR_DETERMINE_TYPE8	Pet tipi 8: prizmatik. AÅŸÄ±rÄ± gÃ¼Ã§lÃ¼\nGÃ¼venebileceÄŸin sadÄ±k bir yoldaÅŸ.
 PET_BAG_DESC	%s
-PET_CAN_NOT_ATTRCHANGE_BECUASE_LIFE_TIME_END	Ölü bir petin özniteliklerini dönüþtüremezsin.
-PET_CAN_NOT_EGG_ITEM_USE	Ticaret yaparken, kampýn veya özel dükkanýn açýkken kuluçka makinesini açamazsýn.
-PET_CAN_NOT_FEED_SPLIT_ITEM	Paylaþýlan bir nesneyi bu pencereye koyamazsýn.
-PET_CAN_NOT_FEED_TYPE	Petini bu þekilde besleyemezsin. Lütfen baþka bir eylemle dene.
-PET_CAN_NOT_OPEN_EVOL_BUTTON	Petin, eðitilmesi ve bir sonraki geliþme aþamasýna yükselmesi için %d. seviyede olmalý.
-PET_CAN_NOT_OPEN_EVOL_BUTTON_EXP_LACK	Petin, eðitilmesi ve bir sonraki geliþme aþamasýna yükselmesi için %100 deneyime sahip olmalý.
-PET_CAN_NOT_OPEN_EVOL_BUTTON_LEVEL_MAX	Petin zaten en yüksek geliþme aþamasýna ulaþtý.
-PET_CAN_NOT_OPEN_SHOP_BECAUSE_SUMMON	Petini çaðýrdýktan sonra özel dükkanýný açabilirsin.
-PET_CAN_NOT_OPEN_SPECIAL_EVOL_BUTTON	Petin, eðitim ve bir sonraki geliþme aþamasýna yükselmek için %d günlük olmalý.
-PET_CAN_NOT_SUMMON_BECAUSE_LIFE_TIME_END	Petini çaðýramazsýn çünkü süresi geçmiþ.
-PET_CAN_NOT_USE_BAG	Nakliye kutusunu kullanamazsýn çünkü petinin süresi geçmiþ.
-PET_EMPTY_SKILL_SLOT_USE_ITEM	Pet sýfýrlanabilecek becerilere sahip deðil.
-PET_HATCHING_ACCEPT	Petine "%s" adýný vermek istiyor musun?
+PET_CAN_NOT_ATTRCHANGE_BECUASE_LIFE_TIME_END	Ã–lÃ¼ bir petin Ã¶zniteliklerini dÃ¶nÃ¼ÅŸtÃ¼remezsin.
+PET_CAN_NOT_EGG_ITEM_USE	Ticaret yaparken, kampÄ±n veya Ã¶zel dÃ¼kkanÄ±n aÃ§Ä±kken kuluÃ§ka makinesini aÃ§amazsÄ±n.
+PET_CAN_NOT_FEED_SPLIT_ITEM	PaylaÅŸÄ±lan bir nesneyi bu pencereye koyamazsÄ±n.
+PET_CAN_NOT_FEED_TYPE	Petini bu ÅŸekilde besleyemezsin. LÃ¼tfen baÅŸka bir eylemle dene.
+PET_CAN_NOT_OPEN_EVOL_BUTTON	Petin, eÄŸitilmesi ve bir sonraki geliÅŸme aÅŸamasÄ±na yÃ¼kselmesi iÃ§in %d. seviyede olmalÄ±.
+PET_CAN_NOT_OPEN_EVOL_BUTTON_EXP_LACK	Petin, eÄŸitilmesi ve bir sonraki geliÅŸme aÅŸamasÄ±na yÃ¼kselmesi iÃ§in %100 deneyime sahip olmalÄ±.
+PET_CAN_NOT_OPEN_EVOL_BUTTON_LEVEL_MAX	Petin zaten en yÃ¼ksek geliÅŸme aÅŸamasÄ±na ulaÅŸtÄ±.
+PET_CAN_NOT_OPEN_SHOP_BECAUSE_SUMMON	Petini Ã§aÄŸÄ±rdÄ±ktan sonra Ã¶zel dÃ¼kkanÄ±nÄ± aÃ§abilirsin.
+PET_CAN_NOT_OPEN_SPECIAL_EVOL_BUTTON	Petin, eÄŸitim ve bir sonraki geliÅŸme aÅŸamasÄ±na yÃ¼kselmek iÃ§in %d gÃ¼nlÃ¼k olmalÄ±.
+PET_CAN_NOT_SUMMON_BECAUSE_LIFE_TIME_END	Petini Ã§aÄŸÄ±ramazsÄ±n Ã§Ã¼nkÃ¼ sÃ¼resi geÃ§miÅŸ.
+PET_CAN_NOT_USE_BAG	Nakliye kutusunu kullanamazsÄ±n Ã§Ã¼nkÃ¼ petinin sÃ¼resi geÃ§miÅŸ.
+PET_EMPTY_SKILL_SLOT_USE_ITEM	Pet sÄ±fÄ±rlanabilecek becerilere sahip deÄŸil.
+PET_HATCHING_ACCEPT	Petine "%s" adÄ±nÄ± vermek istiyor musun?
 PET_HATCHING_MONEY	Fiyat: %s
-PET_HATCHING_WINDOW_OPEN_CAN_NOT_USE	Kuluçka makinesi açýkken etkileþimde bulunamazsýn.
-PET_INFORMATION_STAGE1	Genç
+PET_HATCHING_WINDOW_OPEN_CAN_NOT_USE	KuluÃ§ka makinesi aÃ§Ä±kken etkileÅŸimde bulunamazsÄ±n.
+PET_INFORMATION_STAGE1	GenÃ§
 PET_INFORMATION_STAGE2	Yabani
 PET_INFORMATION_STAGE3	Cesur
-PET_INFORMATION_STAGE4	Destansý
-PET_INFO_EXP	Güncel tecrübe:
-PET_INFO_ITEM_EXP	Güncel Nesne EXP
-PET_INFO_NEXT_EXP	Kalan tecrübe:
+PET_INFORMATION_STAGE4	DestansÄ±
+PET_INFO_EXP	GÃ¼ncel tecrÃ¼be:
+PET_INFO_ITEM_EXP	GÃ¼ncel Nesne EXP
+PET_INFO_NEXT_EXP	Kalan tecrÃ¼be:
 PET_INFO_NEXT_ITEM_EXP	Kalan Nesne EXP
-PET_MSG_NOT_ENOUGH_MONEY	Yeterli Yang'a sahip deðilsin.
-PET_NAME_CHANGE_ACCEPT	Petinin ismini "%s" olarak deðiþtirmek mi istiyorsun?
-PET_NAME_MIN	Girilen isim çok kýsa.
-PET_SKILL_DELETE_QUESTION_DLG_MSG	Beceriler þimdi mevcut.
-PET_SKILL_DELETE_QUESTION_DLG_MSG1	Petinin becerisini/becerilerini sýfýrladýðýnda, bunu geri alamazsýn.
+PET_MSG_NOT_ENOUGH_MONEY	Yeterli Yang'a sahip deÄŸilsin.
+PET_NAME_CHANGE_ACCEPT	Petinin ismini "%s" olarak deÄŸiÅŸtirmek mi istiyorsun?
+PET_NAME_MIN	Girilen isim Ã§ok kÄ±sa.
+PET_SKILL_DELETE_QUESTION_DLG_MSG	Beceriler ÅŸimdi mevcut.
+PET_SKILL_DELETE_QUESTION_DLG_MSG1	Petinin becerisini/becerilerini sÄ±fÄ±rladÄ±ÄŸÄ±nda, bunu geri alamazsÄ±n.
 PET_SKILL_DELETE_QUESTION_DLG_MSG2	Devam etmek istiyor musun?
-PET_SKILL_LEARN_FAIL_CONDITIONS	Petin uygun yaþta deðil veya gerekli seviyeye sahip deðil. Sadece kahraman petleri beceri öðrenebilir.
-PET_SKILL_LEARN_QUESTION_DLG_MSG	Kahraman eðitimine "%s" ile baþlamak istiyor musun?
-PET_SKILL_TOOLTIP_COOLTIME	Dinlenme Süresi %d saniye
-PET_SKILL_TOOLTIP_DURATION	Süre: %d saniye
-PET_SKILL_TOOLTIP_FEATHER	Pet, %%%d þansla %.1f saniye boyunca hafif adýmý etkinleþtirir.\n Saldýrý %d - %d	SAAAA
-PET_SKILL_TOOLTIP_HEAL	HP deðerin %%20 altýna düþerse \n %%%d þansla HP deðerini %d oranýnda artýrýrsýn.	SAA
-PET_SKILL_TOOLTIP_INVINVIBILITY	HP deðerin %%10 altýna düþerse\n karakterin %%%d þansla yenilmez olur. \n Etki süresi: %.1f saniye.	SAA
-PET_SKILL_TOOLTIP_REMOVAL	Karakterin etkilendiði takdirde zehir, yavaþlatma \n veya kanama gibi etkileri %%%d þansla\n hemen kaldýrýr.	SAN
-PET_SKILL_UPGRADE_QUESTION_DLG_MSG1	Kahraman eðitimini bir sonraki seviyeye yükseltmek istiyor musun?
+PET_SKILL_LEARN_FAIL_CONDITIONS	Petin uygun yaÅŸta deÄŸil veya gerekli seviyeye sahip deÄŸil. Sadece kahraman petleri beceri Ã¶ÄŸrenebilir.
+PET_SKILL_LEARN_QUESTION_DLG_MSG	Kahraman eÄŸitimine "%s" ile baÅŸlamak istiyor musun?
+PET_SKILL_TOOLTIP_COOLTIME	Dinlenme SÃ¼resi %d saniye
+PET_SKILL_TOOLTIP_DURATION	SÃ¼re: %d saniye
+PET_SKILL_TOOLTIP_FEATHER	Pet, %%%d ÅŸansla %.1f saniye boyunca hafif adÄ±mÄ± etkinleÅŸtirir.\n SaldÄ±rÄ± %d - %d	SAAAA
+PET_SKILL_TOOLTIP_HEAL	HP deÄŸerin %%20 altÄ±na dÃ¼ÅŸerse \n %%%d ÅŸansla HP deÄŸerini %d oranÄ±nda artÄ±rÄ±rsÄ±n.	SAA
+PET_SKILL_TOOLTIP_INVINVIBILITY	HP deÄŸerin %%10 altÄ±na dÃ¼ÅŸerse\n karakterin %%%d ÅŸansla yenilmez olur. \n Etki sÃ¼resi: %.1f saniye.	SAA
+PET_SKILL_TOOLTIP_REMOVAL	Karakterin etkilendiÄŸi takdirde zehir, yavaÅŸlatma \n veya kanama gibi etkileri %%%d ÅŸansla\n hemen kaldÄ±rÄ±r.	SAN
+PET_SKILL_UPGRADE_QUESTION_DLG_MSG1	Kahraman eÄŸitimini bir sonraki seviyeye yÃ¼kseltmek istiyor musun?
 PET_SKILL_UPGRADE_QUESTION_DLG_MSG2	Fiyat: %s
 PET_TOOLTIP_COSTUME_BONUS
 PET_TOOLTIP_DEF	Defans
 PET_TOOLTIP_HP	HP
 PET_TOOLTIP_LEVEL	Seviye
-PET_TOOLTIP_LIFETIME_OVER	Süresi geçmiþ
-PET_TOOLTIP_SKILL_BONUS_VALUE	Kahraman eðitiminde
+PET_TOOLTIP_LIFETIME_OVER	SÃ¼resi geÃ§miÅŸ
+PET_TOOLTIP_SKILL_BONUS_VALUE	Kahraman eÄŸitiminde
 PET_TOOLTIP_SKILL_CUR_LEVEL	Seviye: %d
 PET_TOOLTIP_SKILL_NEXT_LEVEL	Sonraki seviye: %d (maks. %d)
 PET_TOOLTIP_SP	SP
 PET_TOOLTIP_TRADABLE	Ticareti var
 PET_TOOLTUP_SKILL	%s (Seviye %d)
-PRIVATESHOPSEARCH_ABLITY_POTION	Þebnem
-PRIVATESHOPSEARCH_ACCESSORY_SOCKET	Ýnce Kumaþ
+PRIVATESHOPSEARCH_ABLITY_POTION	Åžebnem
+PRIVATESHOPSEARCH_ACCESSORY_SOCKET	Ä°nce KumaÅŸ
 PRIVATESHOPSEARCH_ARMOR	Ekipman
 PRIVATESHOPSEARCH_ARROW	Oklar
-PRIVATESHOPSEARCH_BELL	Çanlar
+PRIVATESHOPSEARCH_BELL	Ã‡anlar
 PRIVATESHOPSEARCH_BELT	Kemer
-PRIVATESHOPSEARCH_BLEND	Ýksirler
-PRIVATESHOPSEARCH_BLOOD_PEARL	Kankýrmýzý Ýnci
-PRIVATESHOPSEARCH_BLUE_PEARL	Mavi Ýnci
-PRIVATESHOPSEARCH_BODY	Zýrhlar
+PRIVATESHOPSEARCH_BLEND	Ä°ksirler
+PRIVATESHOPSEARCH_BLOOD_PEARL	KankÄ±rmÄ±zÄ± Ä°nci
+PRIVATESHOPSEARCH_BLUE_PEARL	Mavi Ä°nci
+PRIVATESHOPSEARCH_BODY	ZÄ±rhlar
 PRIVATESHOPSEARCH_BOW	Yay
-PRIVATESHOPSEARCH_BUYTIME	Seçilen nesneyi satmak ister misin?
-PRIVATESHOPSEARCH_CLAW	Pençeler
-PRIVATESHOPSEARCH_CLEAR_POTION	Özütler
-PRIVATESHOPSEARCH_COSTUME	Kostümler
-PRIVATESHOPSEARCH_COSTUMEBODY	Kostüm
-PRIVATESHOPSEARCH_COSTUMEHAIR	Saç Stili
-PRIVATESHOPSEARCH_COSTUME_ACCE	Omuz Kuþaklarý
+PRIVATESHOPSEARCH_BUYTIME	SeÃ§ilen nesneyi satmak ister misin?
+PRIVATESHOPSEARCH_CLAW	PenÃ§eler
+PRIVATESHOPSEARCH_CLEAR_POTION	Ã–zÃ¼tler
+PRIVATESHOPSEARCH_COSTUME	KostÃ¼mler
+PRIVATESHOPSEARCH_COSTUMEBODY	KostÃ¼m
+PRIVATESHOPSEARCH_COSTUMEHAIR	SaÃ§ Stili
+PRIVATESHOPSEARCH_COSTUME_ACCE	Omuz KuÅŸaklarÄ±
 PRIVATESHOPSEARCH_COSTUME_MOUNT	Binek
 PRIVATESHOPSEARCH_CRYSTAL	Kristal
-PRIVATESHOPSEARCH_DAGGER	Hançerler
-PRIVATESHOPSEARCH_DEAD	ölü
-PRIVATESHOPSEARCH_DETACHMENT	Taþ Sanatý Kitabý
+PRIVATESHOPSEARCH_DAGGER	HanÃ§erler
+PRIVATESHOPSEARCH_DEAD	Ã¶lÃ¼
+PRIVATESHOPSEARCH_DETACHMENT	TaÅŸ SanatÄ± KitabÄ±
 PRIVATESHOPSEARCH_DIAMOND	Elmas
-PRIVATESHOPSEARCH_DS	Ejderha Taþý Simyasý
+PRIVATESHOPSEARCH_DS	Ejderha TaÅŸÄ± SimyasÄ±
 PRIVATESHOPSEARCH_DS_BLACK	Oniks
 PRIVATESHOPSEARCH_DS_BLUE	Safir
-PRIVATESHOPSEARCH_DS_GREEN	Yeþim
+PRIVATESHOPSEARCH_DS_GREEN	YeÅŸim
 PRIVATESHOPSEARCH_DS_RED	Yakut
 PRIVATESHOPSEARCH_DS_WHITE	Elmas
 PRIVATESHOPSEARCH_DS_YELLOW	Grena
-PRIVATESHOPSEARCH_EAR	Küpeler
+PRIVATESHOPSEARCH_EAR	KÃ¼peler
 PRIVATESHOPSEARCH_FAN	Yelpaze
-PRIVATESHOPSEARCH_FISH	Balýklar
-PRIVATESHOPSEARCH_FOOTS	Ayakkabýlar
-PRIVATESHOPSEARCH_GEM	Mücevherler
-PRIVATESHOPSEARCH_GIFTBOX	Hediye Kutularý
+PRIVATESHOPSEARCH_FISH	BalÄ±klar
+PRIVATESHOPSEARCH_FOOTS	AyakkabÄ±lar
+PRIVATESHOPSEARCH_GEM	MÃ¼cevherler
+PRIVATESHOPSEARCH_GIFTBOX	Hediye KutularÄ±
 PRIVATESHOPSEARCH_HEAD	Kasklar
-PRIVATESHOPSEARCH_LIVE	canlý
+PRIVATESHOPSEARCH_LIVE	canlÄ±
 PRIVATESHOPSEARCH_MATERIAL	Malzemeler
-PRIVATESHOPSEARCH_METIN	Zihin Taþlarý
+PRIVATESHOPSEARCH_METIN	Zihin TaÅŸlarÄ±
 PRIVATESHOPSEARCH_NECK	Kolyeler
-PRIVATESHOPSEARCH_NEED_ITEM_BUY	Doðru paket olmadan nesne satýn alamazsýn.
-PRIVATESHOPSEARCH_NEED_ITEM_FIND	Doðru paket olmadan nesne arayamazsýn.
+PRIVATESHOPSEARCH_NEED_ITEM_BUY	DoÄŸru paket olmadan nesne satÄ±n alamazsÄ±n.
+PRIVATESHOPSEARCH_NEED_ITEM_FIND	DoÄŸru paket olmadan nesne arayamazsÄ±n.
 PRIVATESHOPSEARCH_NODELAY_POTION	HP Nesneleri
 PRIVATESHOPSEARCH_ORE	Cevher
 PRIVATESHOPSEARCH_PET	Pet Sistemi
-PRIVATESHOPSEARCH_PETAGG	Pet Yumurtalarý
-PRIVATESHOPSEARCH_PETSKILLBOOK	Pet Yetenek Kitaplarý
+PRIVATESHOPSEARCH_PETAGG	Pet YumurtalarÄ±
+PRIVATESHOPSEARCH_PETSKILLBOOK	Pet Yetenek KitaplarÄ±
 PRIVATESHOPSEARCH_PICK	Kazma
-PRIVATESHOPSEARCH_POTION	Ýksirler
-PRIVATESHOPSEARCH_QUEST	Görev
-PRIVATESHOPSEARCH_QUIVER	Ok Çantasý
-PRIVATESHOPSEARCH_RESOURCE	Nesne Geliþtirmesi
-PRIVATESHOPSEARCH_ROD	Balýkçýlýk
-PRIVATESHOPSEARCH_SELECTITEM	Nesne seçildi
+PRIVATESHOPSEARCH_POTION	Ä°ksirler
+PRIVATESHOPSEARCH_QUEST	GÃ¶rev
+PRIVATESHOPSEARCH_QUIVER	Ok Ã‡antasÄ±
+PRIVATESHOPSEARCH_RESOURCE	Nesne GeliÅŸtirmesi
+PRIVATESHOPSEARCH_ROD	BalÄ±kÃ§Ä±lÄ±k
+PRIVATESHOPSEARCH_SELECTITEM	Nesne seÃ§ildi
 PRIVATESHOPSEARCH_SHIELD	Kalkanlar
-PRIVATESHOPSEARCH_SKILLBOOK	Yetenek Kitaplarý
-PRIVATESHOPSEARCH_SKILLFORGET	Unutkanlýk Kitabý
-PRIVATESHOPSEARCH_SPECIAL	Diðer
-PRIVATESHOPSEARCH_STONE	Enerji Parçasý
-PRIVATESHOPSEARCH_SWORD	Tek El Kýlýçlar
-PRIVATESHOPSEARCH_TREASUREBOX	Sandýklar
-PRIVATESHOPSEARCH_TUNING	Parþömenler
-PRIVATESHOPSEARCH_TWOSWORD	Çift El Kýlýçlar
-PRIVATESHOPSEARCH_UNIQUE	Eþsiz
-PRIVATESHOPSEARCH_USEITEM	Tüketim Nesneleri
-PRIVATESHOPSEARCH_USESPECIAL	Diðer
+PRIVATESHOPSEARCH_SKILLBOOK	Yetenek KitaplarÄ±
+PRIVATESHOPSEARCH_SKILLFORGET	UnutkanlÄ±k KitabÄ±
+PRIVATESHOPSEARCH_SPECIAL	DiÄŸer
+PRIVATESHOPSEARCH_STONE	Enerji ParÃ§asÄ±
+PRIVATESHOPSEARCH_SWORD	Tek El KÄ±lÄ±Ã§lar
+PRIVATESHOPSEARCH_TREASUREBOX	SandÄ±klar
+PRIVATESHOPSEARCH_TUNING	ParÅŸÃ¶menler
+PRIVATESHOPSEARCH_TWOSWORD	Ã‡ift El KÄ±lÄ±Ã§lar
+PRIVATESHOPSEARCH_UNIQUE	EÅŸsiz
+PRIVATESHOPSEARCH_USEITEM	TÃ¼ketim Nesneleri
+PRIVATESHOPSEARCH_USESPECIAL	DiÄŸer
 PRIVATESHOPSEARCH_WEAPON	Silahlar
-PRIVATESHOPSEARCH_WHITE_PEARL	Beyaz Ýnci
+PRIVATESHOPSEARCH_WHITE_PEARL	Beyaz Ä°nci
 PRIVATESHOPSEARCH_WRIST	Bilezik
-PVP_TOURNAMENT_DO_NOT_AUTO	PvP turnuvasý sýrasýnda otomatik saldýrýyý kullanamazsýn.
+PVP_TOURNAMENT_DO_NOT_AUTO	PvP turnuvasÄ± sÄ±rasÄ±nda otomatik saldÄ±rÄ±yÄ± kullanamazsÄ±n.
 QUEST_ZEROSEC	0 sn.
-RANKING	Rütbe
-RANKING_BOARD_MEMBER	Üyeler
-REFINE_FAILURE	Tüh, olmadý. Beceremedik.
-REVIVE_QUESTION	%s Adlý oyuncuyu diriltmek istiyor musun? Uyanýþ prizmasý sayýsý: %d adet
-REVIVE_SELF_QUESTION	Diriltme iþlemini yapmak istiyor musun? Uyanýþ prizmasý sayýsý: %d adet
-SAFEBOX_NEED_CHANGE_PASSWORD	Þifrenin süresi doldu.\nLütfen yeni bir þifre seç.
-SAFEBOX_UNAVILABLE_PASSWORD_01	Bu þifreyi artýk kullanamazsýn.
-SAFEBOX_UNAVILABLE_PASSWORD_02	Þifren en az %d karakter içermelidir.
-SAFEBOX_UNAVILABLE_PASSWORD_03	Güncel þifreni girdin. Lütfen yeni bir þifre seç.
-SAFEBOX_UNAVILABLE_PASSWORD_04	Þifren %d eþit veya ardýþýk sayý içeremez.
-SAFEBOX_UNAVILABLE_PASSWORD_05	Özel karakterler kullanýlamaz. Ýzin verilen karakterler: a-z, A-Z, 0-9
-SECOND_CONFIRM_PET_FEED_QUESTION_1	Eþyan, %d veya daha fazla bonusa sahip.
-SECOND_CONFIRM_PET_FEED_QUESTION_2	Bunu petine yedirmek istediðine emin misin?
-SECOND_CONFIRM_SELL_ITEM_QUESTION_1	Eþyan, %d veya daha fazla bonusa sahip.
-SECOND_CONFIRM_SELL_ITEM_QUESTION_2	Bunu satmak istediðine emin misin?
-SELECT_ATTR_NOTICE	Efsun Nesnesi+ kullanýrken özel dükkan açamazsýn.
-SELECT_ATTR_NOT_OPEN	Özel dükkan açýkken Efsun Nesnesi+ kullanamazsýn.
-SELECT_ATTR_NOT_SELECT	Bonuslar kalsýn mý yoksa takas mý edersin?
-SELECT_CAN_NOT_DELETE_ATTR67	Bir bonus eklendiðinde\n karakterini silemezsin.
-SELECT_CAN_NOT_DELETE_GUILD_MEMBER	O bir lonca üyesi olduðu sürece karakterini silemezsin.
-SELECT_CAN_NOT_DELETE_HAVE_SEALED_ITEM	Ruha baðlý eþyalara sahip olduðu için karakterini silemezsin.
-SELECT_CAN_NOT_DELETE_LAST_CHAR_SAFEBOX	Deponda eþyalar olduðu için tek karakterini islemezsin.
+RANKING	RÃ¼tbe
+RANKING_BOARD_MEMBER	Ãœyeler
+REFINE_FAILURE	TÃ¼h, olmadÄ±. Beceremedik.
+REVIVE_QUESTION	%s AdlÄ± oyuncuyu diriltmek istiyor musun? UyanÄ±ÅŸ prizmasÄ± sayÄ±sÄ±: %d adet
+REVIVE_SELF_QUESTION	Diriltme iÅŸlemini yapmak istiyor musun? UyanÄ±ÅŸ prizmasÄ± sayÄ±sÄ±: %d adet
+SAFEBOX_NEED_CHANGE_PASSWORD	Åžifrenin sÃ¼resi doldu.\nLÃ¼tfen yeni bir ÅŸifre seÃ§.
+SAFEBOX_UNAVILABLE_PASSWORD_01	Bu ÅŸifreyi artÄ±k kullanamazsÄ±n.
+SAFEBOX_UNAVILABLE_PASSWORD_02	Åžifren en az %d karakter iÃ§ermelidir.
+SAFEBOX_UNAVILABLE_PASSWORD_03	GÃ¼ncel ÅŸifreni girdin. LÃ¼tfen yeni bir ÅŸifre seÃ§.
+SAFEBOX_UNAVILABLE_PASSWORD_04	Åžifren %d eÅŸit veya ardÄ±ÅŸÄ±k sayÄ± iÃ§eremez.
+SAFEBOX_UNAVILABLE_PASSWORD_05	Ã–zel karakterler kullanÄ±lamaz. Ä°zin verilen karakterler: a-z, A-Z, 0-9
+SECOND_CONFIRM_PET_FEED_QUESTION_1	EÅŸyan, %d veya daha fazla bonusa sahip.
+SECOND_CONFIRM_PET_FEED_QUESTION_2	Bunu petine yedirmek istediÄŸine emin misin?
+SECOND_CONFIRM_SELL_ITEM_QUESTION_1	EÅŸyan, %d veya daha fazla bonusa sahip.
+SECOND_CONFIRM_SELL_ITEM_QUESTION_2	Bunu satmak istediÄŸine emin misin?
+SELECT_ATTR_NOTICE	Efsun Nesnesi+ kullanÄ±rken Ã¶zel dÃ¼kkan aÃ§amazsÄ±n.
+SELECT_ATTR_NOT_OPEN	Ã–zel dÃ¼kkan aÃ§Ä±kken Efsun Nesnesi+ kullanamazsÄ±n.
+SELECT_ATTR_NOT_SELECT	Bonuslar kalsÄ±n mÄ± yoksa takas mÄ± edersin?
+SELECT_CAN_NOT_DELETE_ATTR67	Bir bonus eklendiÄŸinde\n karakterini silemezsin.
+SELECT_CAN_NOT_DELETE_GUILD_MEMBER	O bir lonca Ã¼yesi olduÄŸu sÃ¼rece karakterini silemezsin.
+SELECT_CAN_NOT_DELETE_HAVE_SEALED_ITEM	Ruha baÄŸlÄ± eÅŸyalara sahip olduÄŸu iÃ§in karakterini silemezsin.
+SELECT_CAN_NOT_DELETE_LAST_CHAR_SAFEBOX	Deponda eÅŸyalar olduÄŸu iÃ§in tek karakterini islemezsin.
 SELECT_CAN_NOT_DELETE_LIMITE_LEVEL	Karakterini sadece maksimum seviye 69'a kadar silebilirsin.
 SELECT_CAN_NOT_DELETE_MARRIAGE	Evli bir karakteri silemezsin.
-SELECT_CAN_NOT_DELETE_PRIVATE_CODE_ERROR	Silme kodu yanlýþ.
-SELECT_CAN_NOT_DELETE_REMAIN_TIME	Bu karakteri oluþturduktan hemen sonra silemezsin. Bekleme süresi: %s
+SELECT_CAN_NOT_DELETE_PRIVATE_CODE_ERROR	Silme kodu yanlÄ±ÅŸ.
+SELECT_CAN_NOT_DELETE_REMAIN_TIME	Bu karakteri oluÅŸturduktan hemen sonra silemezsin. Bekleme sÃ¼resi: %s
 SELECT_GM_NAME	GM
-SERVER_NOTIFY_CLOSED	Kapalý sunucu: Sadece VIP statülü hesaplar ve kapatmadan önce oluþturulan hesaplar buraya girebilir.
+SERVER_NOTIFY_CLOSED	KapalÄ± sunucu: Sadece VIP statÃ¼lÃ¼ hesaplar ve kapatmadan Ã¶nce oluÅŸturulan hesaplar buraya girebilir.
 SERVER_STATUS_CLOSE	KAPALI
-SERVER_STATUS_NEW	YENÝ
-SERVER_STATUS_SPECIAL	ÖZEL
-SHOP_CANNOT_SELL_EQUIPMENT	Kullanýlmakta olan nesneleri satamazsýn.
-SHOP_EXCEED_LIMIT_TODAY	Günlük puan kullanýmý limitini aþtýn.
-SHOP_LIMITED_DATA_LOADING	Veriler þu anda yükleniyor. Daha sonra tekrar dene.
+SERVER_STATUS_NEW	YENÄ°
+SERVER_STATUS_SPECIAL	Ã–ZEL
+SHOP_CANNOT_SELL_EQUIPMENT	KullanÄ±lmakta olan nesneleri satamazsÄ±n.
+SHOP_EXCEED_LIMIT_TODAY	GÃ¼nlÃ¼k puan kullanÄ±mÄ± limitini aÅŸtÄ±n.
+SHOP_LIMITED_DATA_LOADING	Veriler ÅŸu anda yÃ¼kleniyor. Daha sonra tekrar dene.
 SHOP_LIMITED_ITEM_REMAIN_COUNT	Kalan nesneler: %d
-SHOP_LIMITED_PURCHASE_OVER	Tükendi
-SHOP_LIMIT_TODAY	Günlük limit: %d/%d
-SHOP_MY_BATTLE_POINT	Savaþ Puaný: %d
-SHOP_NOT_ENOUGH_10TH_COIN	Yeterince yýl dönümü parasýna sahip deðilsin.
-SHOP_NOT_ENOUGH_BATTLE_POINT	Savaþ puanýn yetersiz.
+SHOP_LIMITED_PURCHASE_OVER	TÃ¼kendi
+SHOP_LIMIT_TODAY	GÃ¼nlÃ¼k limit: %d/%d
+SHOP_MY_BATTLE_POINT	SavaÅŸ PuanÄ±: %d
+SHOP_NOT_ENOUGH_10TH_COIN	Yeterince yÄ±l dÃ¶nÃ¼mÃ¼ parasÄ±na sahip deÄŸilsin.
+SHOP_NOT_ENOUGH_BATTLE_POINT	SavaÅŸ puanÄ±n yetersiz.
 SKILL_BLEEDING	Kanama
-SKILL_CANNOT_LEVEL_UP_ANYMORE_BY_BOOK	Bu beceriyi öðrenmek için EXP e ihtiyacýn var.
-SKILL_CANNOT_LEVEL_UP_ANYMORE_BY_STAT	Bu beceriyi ögrenmek için bir kitaba ihtiyacýn var.
-SKILL_CRITICAL	Kritik Vuruþ
+SKILL_CANNOT_LEVEL_UP_ANYMORE_BY_BOOK	Bu beceriyi Ã¶ÄŸrenmek iÃ§in EXP e ihtiyacÄ±n var.
+SKILL_CANNOT_LEVEL_UP_ANYMORE_BY_STAT	Bu beceriyi Ã¶grenmek iÃ§in bir kitaba ihtiyacÄ±n var.
+SKILL_CRITICAL	Kritik VuruÅŸ
 SKILL_ENCHANT_POISON	Zehir Uygulama
 SKILL_FAINT	Sersemletme
 SKILL_FIND_TRAP	Tuzak Kurma
 SKILL_GAMJI	Yakalama
-SKILL_GIGONG	Chi Dönüþü
+SKILL_GIGONG	Chi DÃ¶nÃ¼ÅŸÃ¼
 SKILL_JEOJU	Lanet
-SKILL_JEONGEOP	Ýyileþtirme
+SKILL_JEONGEOP	Ä°yileÅŸtirme
 SKILL_JEONSINBANGEO	Maksimum Defans
-SKILL_JEONSINGONGGYEOK	Maksimum Saldýrý
-SKILL_JEUNGSOK	Hýz +
-SKILL_SEOMGWANG	Þimþek Bombasý
+SKILL_JEONSINGONGGYEOK	Maksimum SaldÄ±rÄ±
+SKILL_JEUNGSOK	HÄ±z +
+SKILL_SEOMGWANG	ÅžimÅŸek BombasÄ±
 SKILL_SLEEP	Uyku
 SKILL_SUHO	Koruma
-SKILL_TOXICPOWER	Zehirleme saldýrýsý yükseltildi.
-SKILL_TUSOK	Hayalet Vuruþ
-SOUL_ITEM_TOOLTIP_APPLY	Efekt etkinleþtirildi
-SOUL_ITEM_TOOLTIP_BLUE1	Oyun süresi: %d/%d dak.
-SOUL_ITEM_TOOLTIP_BLUE2	Oyun süresine ulaþýldýðýnda, beceri hasarý x%.1f artar
-SOUL_ITEM_TOOLTIP_COMMON	Þunlarda geçerli deðildir: PvP, dönüþüm
-SOUL_ITEM_TOOLTIP_RED1	Oyun süresi: %d/%d dak.
-SOUL_ITEM_TOOLTIP_RED2	Oyun süresine ulaþýldýðýnda, saldýrý hasarý x%.1f artar
-SOUL_ITEM_TOOLTIP_REMAIN_COUNT	Kalan saldýrýlar: %d
+SKILL_TOXICPOWER	Zehirleme saldÄ±rÄ±sÄ± yÃ¼kseltildi.
+SKILL_TUSOK	Hayalet VuruÅŸ
+SOUL_ITEM_TOOLTIP_APPLY	Efekt etkinleÅŸtirildi
+SOUL_ITEM_TOOLTIP_BLUE1	Oyun sÃ¼resi: %d/%d dak.
+SOUL_ITEM_TOOLTIP_BLUE2	Oyun sÃ¼resine ulaÅŸÄ±ldÄ±ÄŸÄ±nda, beceri hasarÄ± x%.1f artar
+SOUL_ITEM_TOOLTIP_COMMON	Åžunlarda geÃ§erli deÄŸildir: PvP, dÃ¶nÃ¼ÅŸÃ¼m
+SOUL_ITEM_TOOLTIP_RED1	Oyun sÃ¼resi: %d/%d dak.
+SOUL_ITEM_TOOLTIP_RED2	Oyun sÃ¼resine ulaÅŸÄ±ldÄ±ÄŸÄ±nda, saldÄ±rÄ± hasarÄ± x%.1f artar
+SOUL_ITEM_TOOLTIP_REMAIN_COUNT	Kalan saldÄ±rÄ±lar: %d
 SOUL_ITEM_TOOLTIP_REMOVE_TIME	Ruhun silinmesine kalan
-SOUL_ITEM_TOOLTIP_UNAPPLIED	Efekt etkinleþtirilmedi
-SOUL_REFINE_FAILURE	Geliþtirme baþarýsýz oldu.
-SOUL_REFINE_SUCCESS	Geliþtirme baþarýlý!
+SOUL_ITEM_TOOLTIP_UNAPPLIED	Efekt etkinleÅŸtirilmedi
+SOUL_REFINE_FAILURE	GeliÅŸtirme baÅŸarÄ±sÄ±z oldu.
+SOUL_REFINE_SUCCESS	GeliÅŸtirme baÅŸarÄ±lÄ±!
 TARGET_BUTTON_BLOCK	Engelle
-TARGET_BUTTON_BLOCK_REMOVE	Engellemeyi kaldýr
+TARGET_BUTTON_BLOCK_REMOVE	Engellemeyi kaldÄ±r
 TARGET_BUTTON_REVIVE	Dirilt
 TARGET_TOOLTIP_ATTACK_COUNT	Toplam puan: %d
-TENTH_COIN	Yýl dönümü parasý
-TENTH_EVENT_ASK_EXCHANGE	%d yýl dönümü bayraðýna ihtiyacýn var. Devam etmek istiyor musun?
-TOOLTIP_AFFECT_ATT_GRADE_DOWN	Hasarý azalt	SNA
+TENTH_COIN	YÄ±l dÃ¶nÃ¼mÃ¼ parasÄ±
+TENTH_EVENT_ASK_EXCHANGE	%d yÄ±l dÃ¶nÃ¼mÃ¼ bayraÄŸÄ±na ihtiyacÄ±n var. Devam etmek istiyor musun?
+TOOLTIP_AFFECT_ATT_GRADE_DOWN	HasarÄ± azalt	SNA
 TOOLTIP_AFFECT_CONFUSION	Sersemletildin.
-TOOLTIP_AFFECT_CRITICAL_GRADE_DOWN	Kritik isabet þansýný azalt	SNA
-TOOLTIP_AFFECT_CZ_UNLIMIT_ENTER	Bekçi Ýmzasý	SNA
-TOOLTIP_AFFECT_DEFENSEWAVE_LASER	Hidro püskürtmesi kesilemedi.
-TOOLTIP_AFFECT_DEF_GRADE_DOWN	Savunmayý azalt	SNA
-TOOLTIP_AFFECT_ELECTRIC_SHOCK	Þimþek
-TOOLTIP_AFFECT_FISHING_GOLD_TUNA	Altýn ton balýðý bonusu	SNA
-TOOLTIP_AFFECT_FISHING_MOVE_SPEED_DOWN	Islak kýyafet\n Hareket hýzý -50	SNA
-TOOLTIP_AFFECT_MOUNT_FALL	Binekten düþüþ	SNA
-TOOLTIP_AFFECT_POLYMORPH	Dönüþüm	SNA
-TOOLTIP_AFFECT_RCAST_SPEED	Soðuma süresini artýr	SNA
-TOOLTIP_AFFECT_RESEARCHER_ELIXIR	Araþtýrmacýnýn özütü	SNA
-TOOLTIP_AFFECT_RHP_REGEN	Dinlenmek mümkün deðil	SNA
+TOOLTIP_AFFECT_CRITICAL_GRADE_DOWN	Kritik isabet ÅŸansÄ±nÄ± azalt	SNA
+TOOLTIP_AFFECT_CZ_UNLIMIT_ENTER	BekÃ§i Ä°mzasÄ±	SNA
+TOOLTIP_AFFECT_DEFENSEWAVE_LASER	Hidro pÃ¼skÃ¼rtmesi kesilemedi.
+TOOLTIP_AFFECT_DEF_GRADE_DOWN	SavunmayÄ± azalt	SNA
+TOOLTIP_AFFECT_ELECTRIC_SHOCK	ÅžimÅŸek
+TOOLTIP_AFFECT_FISHING_GOLD_TUNA	AltÄ±n ton balÄ±ÄŸÄ± bonusu	SNA
+TOOLTIP_AFFECT_FISHING_MOVE_SPEED_DOWN	Islak kÄ±yafet\n Hareket hÄ±zÄ± -50	SNA
+TOOLTIP_AFFECT_MOUNT_FALL	Binekten dÃ¼ÅŸÃ¼ÅŸ	SNA
+TOOLTIP_AFFECT_POLYMORPH	DÃ¶nÃ¼ÅŸÃ¼m	SNA
+TOOLTIP_AFFECT_RCAST_SPEED	SoÄŸuma sÃ¼resini artÄ±r	SNA
+TOOLTIP_AFFECT_RESEARCHER_ELIXIR	AraÅŸtÄ±rmacÄ±nÄ±n Ã¶zÃ¼tÃ¼	SNA
+TOOLTIP_AFFECT_RHP_REGEN	Dinlenmek mÃ¼mkÃ¼n deÄŸil	SNA
 TOOLTIP_AFFECT_SAFEBOX_BUFF_01	Depo bonusu\n +%3 EXP	SNA
 TOOLTIP_AFFECT_SAFEBOX_BUFF_02	Depo bonusu\n+20 savunma	SNA
-TOOLTIP_AFFECT_SAFEBOX_BUFF_03	Depo bonusu\n+%1 hayat puaný	SNA
-TOOLTIP_AFFECT_SAFEBOX_BUFF_04	Depo bonusu\n+%3 canavarlara karþý güçlü	SNA
-TOOLTIP_ALIGNMENT_DAMAGE_BONUS	Düþük rütbe puanlarýnda verilen hasar artar.	SNA
-TOOLTIP_APPLY_ACCEDRAIN_RATE	Emiþ oraný: %%%d	SA
-TOOLTIP_APPLY_ATTBONUS_BELL	Çan savunmasýndan kopuþ +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_BOW	Ok savunmasýndan kopuþ +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_CLAW	Pençe savunmasýndan kopuþ +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_CZ	Zodyak canavarýna karþý güçlü +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_DAGGER	Hançer savunmasýndan kopuþ +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_DESERT	Çöl canavarýna karþý güçlü +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_FAN	Yelpaze savunmasýndan kopuþ +%%%d	SA
-TOOLTIP_APPLY_ATTBONUS_INSECT	Böceklere karþý güçlü +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_SWORD	Kýlýç savunmasýndan kopuþ +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_TWOHAND	Çift el savunmasýndan kopuþ +%d%%	SA
-TOOLTIP_APPLY_ATTBONUS_WOLFMAN	Lycanlar'a karþý güçlü + %%%d	SA
-TOOLTIP_APPLY_BLEEDING_PCT	Kanama Saldýrýsý +%%%d	SA
-TOOLTIP_APPLY_BLEEDING_REDUCE	Kanama saldýrýlarýnda direnç +%%%d	SA
-TOOLTIP_APPLY_COMBAT_SP_RECOVER	Savaþta her 5 saniyede SP yenile %d	SA
-TOOLTIP_APPLY_ENCHANT_DARK	Karanlýðýn gücü +%d%%	SA
-TOOLTIP_APPLY_ENCHANT_EARTH	Topraðýn gücü +%d%%	SA
-TOOLTIP_APPLY_ENCHANT_ELECT	Þimþeklerin gücü +%d%%	SA
-TOOLTIP_APPLY_ENCHANT_FIRE	Ateþin gücü +%d%%	SA
-TOOLTIP_APPLY_ENCHANT_ICE	Buzun gücü +%d%%	SA
-TOOLTIP_APPLY_ENCHANT_WIND	Rüzgarýn gücü +%d%%	SA
-TOOLTIP_APPLY_NO_DEATH_PENALTY_PLUS	Ejderha Tanrýsý koruyucu kanatlarýný senin üzerinde tutuyor. Gemide dirilirsen tecrübe puaný kaybetmezsin.	SNA
-TOOLTIP_APPLY_RESIST_CLAW	Pençe savunmasý +%d%%	SA
-TOOLTIP_APPLY_RESIST_HUMAN	Yarý insanlara karþý direnç %d%%	SA
-TOOLTIP_APPLY_RESIST_MOUNT_FALL	Düþüþ direnci +%d%%	SA
-TOOLTIP_APPLY_RESIST_WOLFMAN	Lycanlar'a karþý savunma þansý +%%%d	SA
-TOOLTIP_ATTBONUS_STONE	+%%%d Metin taþý karþýsýnda güçlü	SA
-TOOLTIP_ATT_SPEED_SLOW	Saldýrý hýzý düþtü	SNA
+TOOLTIP_AFFECT_SAFEBOX_BUFF_03	Depo bonusu\n+%1 hayat puanÄ±	SNA
+TOOLTIP_AFFECT_SAFEBOX_BUFF_04	Depo bonusu\n+%3 canavarlara karÅŸÄ± gÃ¼Ã§lÃ¼	SNA
+TOOLTIP_ALIGNMENT_DAMAGE_BONUS	DÃ¼ÅŸÃ¼k rÃ¼tbe puanlarÄ±nda verilen hasar artar.	SNA
+TOOLTIP_APPLY_ACCEDRAIN_RATE	EmiÅŸ oranÄ±: %%%d	SA
+TOOLTIP_APPLY_ATTBONUS_BELL	Ã‡an savunmasÄ±ndan kopuÅŸ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_BOW	Ok savunmasÄ±ndan kopuÅŸ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_CLAW	PenÃ§e savunmasÄ±ndan kopuÅŸ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_CZ	Zodyak canavarÄ±na karÅŸÄ± gÃ¼Ã§lÃ¼ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_DAGGER	HanÃ§er savunmasÄ±ndan kopuÅŸ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_DESERT	Ã‡Ã¶l canavarÄ±na karÅŸÄ± gÃ¼Ã§lÃ¼ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_FAN	Yelpaze savunmasÄ±ndan kopuÅŸ +%%%d	SA
+TOOLTIP_APPLY_ATTBONUS_INSECT	BÃ¶ceklere karÅŸÄ± gÃ¼Ã§lÃ¼ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_SWORD	KÄ±lÄ±Ã§ savunmasÄ±ndan kopuÅŸ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_TWOHAND	Ã‡ift el savunmasÄ±ndan kopuÅŸ +%d%%	SA
+TOOLTIP_APPLY_ATTBONUS_WOLFMAN	Lycanlar'a karÅŸÄ± gÃ¼Ã§lÃ¼ + %%%d	SA
+TOOLTIP_APPLY_BLEEDING_PCT	Kanama SaldÄ±rÄ±sÄ± +%%%d	SA
+TOOLTIP_APPLY_BLEEDING_REDUCE	Kanama saldÄ±rÄ±larÄ±nda direnÃ§ +%%%d	SA
+TOOLTIP_APPLY_COMBAT_SP_RECOVER	SavaÅŸta her 5 saniyede SP yenile %d	SA
+TOOLTIP_APPLY_ENCHANT_DARK	KaranlÄ±ÄŸÄ±n gÃ¼cÃ¼ +%d%%	SA
+TOOLTIP_APPLY_ENCHANT_EARTH	TopraÄŸÄ±n gÃ¼cÃ¼ +%d%%	SA
+TOOLTIP_APPLY_ENCHANT_ELECT	ÅžimÅŸeklerin gÃ¼cÃ¼ +%d%%	SA
+TOOLTIP_APPLY_ENCHANT_FIRE	AteÅŸin gÃ¼cÃ¼ +%d%%	SA
+TOOLTIP_APPLY_ENCHANT_ICE	Buzun gÃ¼cÃ¼ +%d%%	SA
+TOOLTIP_APPLY_ENCHANT_WIND	RÃ¼zgarÄ±n gÃ¼cÃ¼ +%d%%	SA
+TOOLTIP_APPLY_NO_DEATH_PENALTY_PLUS	Ejderha TanrÄ±sÄ± koruyucu kanatlarÄ±nÄ± senin Ã¼zerinde tutuyor. Gemide dirilirsen tecrÃ¼be puanÄ± kaybetmezsin.	SNA
+TOOLTIP_APPLY_RESIST_CLAW	PenÃ§e savunmasÄ± +%d%%	SA
+TOOLTIP_APPLY_RESIST_HUMAN	YarÄ± insanlara karÅŸÄ± direnÃ§ %d%%	SA
+TOOLTIP_APPLY_RESIST_MOUNT_FALL	DÃ¼ÅŸÃ¼ÅŸ direnci +%d%%	SA
+TOOLTIP_APPLY_RESIST_WOLFMAN	Lycanlar'a karÅŸÄ± savunma ÅŸansÄ± +%%%d	SA
+TOOLTIP_ATTBONUS_STONE	+%%%d Metin taÅŸÄ± karÅŸÄ±sÄ±nda gÃ¼Ã§lÃ¼	SA
+TOOLTIP_ATT_SPEED_SLOW	SaldÄ±rÄ± hÄ±zÄ± dÃ¼ÅŸtÃ¼	SNA
 TOOLTIP_AUTO_SYSTEM_PRIMIUM	Otomatik Av	SNA
-TOOLTIP_BATTLE_POTION	Savaþ Bölgesi Muharebe Ýksiri	SNA
-TOOLTIP_DAMAGE_HP_RECOVERY	%%%d Hasarý HP olarak emer	SA
-TOOLTIP_DAMAGE_SP_RECOVERY	%%%d Hasarý SP olarak emer	SA
+TOOLTIP_BATTLE_POTION	SavaÅŸ BÃ¶lgesi Muharebe Ä°ksiri	SNA
+TOOLTIP_DAMAGE_HP_RECOVERY	%%%d HasarÄ± HP olarak emer	SA
+TOOLTIP_DAMAGE_SP_RECOVERY	%%%d HasarÄ± SP olarak emer	SA
 TOOLTIP_DS_SET	DSS Set etkisi	SNA
 TOOLTIP_ETC	v.b.
 TOOLTIP_EXP_BONUS_EVENT	EXP +%%%d	SA
 TOOLTIP_FIFTH_ATTRIBUTE_BONUS	5. eklenen Bonus +%%%d	SA
 TOOLTIP_FIRST_ATTRIBUTE_BONUS	1. eklenen Bonus +%%%d	SA
 TOOLTIP_FOURTH_ATTRIBUTE_BONUS	4. eklenen Bonus +%%%d	SA
-TOOLTIP_GUILD_SKILL_ACCEL	Hýzlandýrma +%d	SA
-TOOLTIP_GUILD_SKILL_BLESS	Ejderha Tanrýsý Kutsamasý +%d	SA
-TOOLTIP_GUILD_SKILL_BLOOD	Ejderha Tanrýsý Kaný +%d	SA
-TOOLTIP_GUILD_SKILL_BUNNO	Ejderha Tanrýsý Öfkesi +%d%%	SA
-TOOLTIP_GUILD_SKILL_JUMUN	Büyü Desteði +%d%%	SA
-TOOLTIP_GUILD_SKILL_SEONGHWI	Kutsal Zýrh +%d	SA
-TOOLTIP_HALLOWEEN_EVENT_BUFF	+%20 EXP | +5% nesne düþürme | +%10 canavarlara karþý güçlü	SNA
-TOOLTIP_HIT_BUFF_ENCHANT_DARK	Savaþta %d sn boyunca karanlýðýn gücünü al	SA
-TOOLTIP_HIT_BUFF_ENCHANT_EARTH	Savaþta %d sn boyunca topraðýn gücünü al	SA
-TOOLTIP_HIT_BUFF_ENCHANT_ELEC	Savaþta %d sn boyunca þimþeðin gücünü al	SA
-TOOLTIP_HIT_BUFF_ENCHANT_FIRE	Savaþta %d sn boyunca ateþin gücünü al	SA
-TOOLTIP_HIT_BUFF_ENCHANT_ICE	Savaþta %d sn boyunca buzun gücünü al	SA
-TOOLTIP_HIT_BUFF_ENCHANT_WIND	Savaþta %d sn boyunca rüzgarýnn gücünü al	SA
-TOOLTIP_HIT_BUFF_RESIST_DARK	Savaþta %d sn boyunca karanlýðýn direncini al	SA
-TOOLTIP_HIT_BUFF_RESIST_EARTH	Savaþta %d sn boyunca toprak direnci al	SA
-TOOLTIP_HIT_BUFF_RESIST_ELEC	Savaþta %d sn boyunca þimþek direnci al	SA
-TOOLTIP_HIT_BUFF_RESIST_FIRE	Savaþta %d sn boyunca ateþ direnci al	SA
-TOOLTIP_HIT_BUFF_RESIST_ICE	Savaþta %d sn boyunca buz direnci al	SA
-TOOLTIP_HIT_BUFF_RESIST_WIND	Savaþta %d sn boyunca rüzgar direnci al	SA
-TOOLTIP_ITEM_ATT_POWER_REFINE	Saldýrý deðeri %d - %d (+%d)
-TOOLTIP_MORE_THEN_HP90_DAMAGE_REDUCE	%%90'dan fazla HP'n olursa, aldýðýnd hasar %%%d düþer.	SA
-TOOLTIP_NEED_SKILL_POINT	Gereken Beceri Puaný:
+TOOLTIP_GUILD_SKILL_ACCEL	HÄ±zlandÄ±rma +%d	SA
+TOOLTIP_GUILD_SKILL_BLESS	Ejderha TanrÄ±sÄ± KutsamasÄ± +%d	SA
+TOOLTIP_GUILD_SKILL_BLOOD	Ejderha TanrÄ±sÄ± KanÄ± +%d	SA
+TOOLTIP_GUILD_SKILL_BUNNO	Ejderha TanrÄ±sÄ± Ã–fkesi +%d%%	SA
+TOOLTIP_GUILD_SKILL_JUMUN	BÃ¼yÃ¼ DesteÄŸi +%d%%	SA
+TOOLTIP_GUILD_SKILL_SEONGHWI	Kutsal ZÄ±rh +%d	SA
+TOOLTIP_HALLOWEEN_EVENT_BUFF	+%20 EXP | +5% nesne dÃ¼ÅŸÃ¼rme | +%10 canavarlara karÅŸÄ± gÃ¼Ã§lÃ¼	SNA
+TOOLTIP_HIT_BUFF_ENCHANT_DARK	SavaÅŸta %d sn boyunca karanlÄ±ÄŸÄ±n gÃ¼cÃ¼nÃ¼ al	SA
+TOOLTIP_HIT_BUFF_ENCHANT_EARTH	SavaÅŸta %d sn boyunca topraÄŸÄ±n gÃ¼cÃ¼nÃ¼ al	SA
+TOOLTIP_HIT_BUFF_ENCHANT_ELEC	SavaÅŸta %d sn boyunca ÅŸimÅŸeÄŸin gÃ¼cÃ¼nÃ¼ al	SA
+TOOLTIP_HIT_BUFF_ENCHANT_FIRE	SavaÅŸta %d sn boyunca ateÅŸin gÃ¼cÃ¼nÃ¼ al	SA
+TOOLTIP_HIT_BUFF_ENCHANT_ICE	SavaÅŸta %d sn boyunca buzun gÃ¼cÃ¼nÃ¼ al	SA
+TOOLTIP_HIT_BUFF_ENCHANT_WIND	SavaÅŸta %d sn boyunca rÃ¼zgarÄ±nn gÃ¼cÃ¼nÃ¼ al	SA
+TOOLTIP_HIT_BUFF_RESIST_DARK	SavaÅŸta %d sn boyunca karanlÄ±ÄŸÄ±n direncini al	SA
+TOOLTIP_HIT_BUFF_RESIST_EARTH	SavaÅŸta %d sn boyunca toprak direnci al	SA
+TOOLTIP_HIT_BUFF_RESIST_ELEC	SavaÅŸta %d sn boyunca ÅŸimÅŸek direnci al	SA
+TOOLTIP_HIT_BUFF_RESIST_FIRE	SavaÅŸta %d sn boyunca ateÅŸ direnci al	SA
+TOOLTIP_HIT_BUFF_RESIST_ICE	SavaÅŸta %d sn boyunca buz direnci al	SA
+TOOLTIP_HIT_BUFF_RESIST_WIND	SavaÅŸta %d sn boyunca rÃ¼zgar direnci al	SA
+TOOLTIP_ITEM_ATT_POWER_REFINE	SaldÄ±rÄ± deÄŸeri %d - %d (+%d)
+TOOLTIP_MORE_THEN_HP90_DAMAGE_REDUCE	%%90'dan fazla HP'n olursa, aldÄ±ÄŸÄ±nd hasar %%%d dÃ¼ÅŸer.	SA
+TOOLTIP_NEED_SKILL_POINT	Gereken Beceri PuanÄ±:
 TOOLTIP_NEXT_SKILL_LEVEL_2	Sonraki Seviye: %d (Max. %d-%d)
-TOOLTIP_NORMAL_DAMAGE_GUARD	Saldýrý hasarý %%%d þansla engellendi	SA
-TOOLTIP_NORMAL_HIT_DAMAGE_BONUS_BOSS_OR_MORE	Patronlara karþý saldýrý hasarý +%%%d	SA
-TOOLTIP_NORMAL_HIT_DEFEND_BONUS_BOSS_OR_MORE	Patronlardan saldýrý hasarý -%%%d	SA
-TOOLTIP_PARTY_INFO_GRADE_UP1	Grup üyesi %d den fazla.
-TOOLTIP_PARTY_INFO_GRADE_UP2	Saldýrý Seviyesi +%d
+TOOLTIP_NORMAL_DAMAGE_GUARD	SaldÄ±rÄ± hasarÄ± %%%d ÅŸansla engellendi	SA
+TOOLTIP_NORMAL_HIT_DAMAGE_BONUS_BOSS_OR_MORE	Patronlara karÅŸÄ± saldÄ±rÄ± hasarÄ± +%%%d	SA
+TOOLTIP_NORMAL_HIT_DEFEND_BONUS_BOSS_OR_MORE	Patronlardan saldÄ±rÄ± hasarÄ± -%%%d	SA
+TOOLTIP_PARTY_INFO_GRADE_UP1	Grup Ã¼yesi %d den fazla.
+TOOLTIP_PARTY_INFO_GRADE_UP2	SaldÄ±rÄ± Seviyesi +%d
 TOOLTIP_PARTY_INFO_GRADE_UP3	Savunma Seviyesi +%d
-TOOLTIP_PARTY_INFO_HEAL_18_LEVEL	Tüm grup üyelerine 60 dakika HP/SP Yüklenir.
-TOOLTIP_PARTY_INFO_HEAL_40_LEVEL	Tüm grup üyelerine 30 dakika HP/SP Yüklenir.
-TOOLTIP_PARTY_INFO_RECALL_12_LEVEL	Grup üyesi öldükten sonra 3 dakika beklemelisiniz.
-TOOLTIP_PARTY_INFO_RECALL_20_LEVEL	Ayný serverda olduðunuz zaman grup üyelerinizi çaðýrabilirsiniz.
-TOOLTIP_PARTY_INFO_SET_ATTACKER	Saldýrý Seviyesi +(Grup üye sayisi./2) %d Saldýrý birimi seçilebilir.
-TOOLTIP_PARTY_INFO_SET_TANKER	Savunma Seviyesi +(Grup üye sayisi)  1 Yakýn Dövüs Savasçýsý seçilebilir.
-TOOLTIP_PARTY_TITLE_GRADE_UP	[Saldýrý/Savunma yükseltildi]
-TOOLTIP_PARTY_TITLE_HEAL	[Yükleme]
-TOOLTIP_PARTY_TITLE_INFO_BONUS_EXP	%d Grup üyesi olduðunda %%%d bonus EXP alýrsýn.
+TOOLTIP_PARTY_INFO_HEAL_18_LEVEL	TÃ¼m grup Ã¼yelerine 60 dakika HP/SP YÃ¼klenir.
+TOOLTIP_PARTY_INFO_HEAL_40_LEVEL	TÃ¼m grup Ã¼yelerine 30 dakika HP/SP YÃ¼klenir.
+TOOLTIP_PARTY_INFO_RECALL_12_LEVEL	Grup Ã¼yesi Ã¶ldÃ¼kten sonra 3 dakika beklemelisiniz.
+TOOLTIP_PARTY_INFO_RECALL_20_LEVEL	AynÄ± serverda olduÄŸunuz zaman grup Ã¼yelerinizi Ã§aÄŸÄ±rabilirsiniz.
+TOOLTIP_PARTY_INFO_SET_ATTACKER	SaldÄ±rÄ± Seviyesi +(Grup Ã¼ye sayisi./2) %d SaldÄ±rÄ± birimi seÃ§ilebilir.
+TOOLTIP_PARTY_INFO_SET_TANKER	Savunma Seviyesi +(Grup Ã¼ye sayisi)  1 YakÄ±n DÃ¶vÃ¼s SavasÃ§Ä±sÄ± seÃ§ilebilir.
+TOOLTIP_PARTY_TITLE_GRADE_UP	[SaldÄ±rÄ±/Savunma yÃ¼kseltildi]
+TOOLTIP_PARTY_TITLE_HEAL	[YÃ¼kleme]
+TOOLTIP_PARTY_TITLE_INFO_BONUS_EXP	%d Grup Ã¼yesi olduÄŸunda %%%d bonus EXP alÄ±rsÄ±n.
 TOOLTIP_PARTY_TITLE_MEMBER_BONUS_EXP	[Bonus EXP]
-TOOLTIP_PARTY_TITLE_RECALL	[Çaðýr]
-TOOLTIP_PARTY_TITLE_SET_ATTACKER	[Saldýrý Birimi olarak ayarla]
-TOOLTIP_PARTY_TITLE_SET_TANKER	[Yakýn Dövüþ Savaþçýsý olarak belirle]
-TOOLTIP_PEPSI_EVENT	%5 EXP bonusu ve %5 daha yüksek bir nesne düþürme þansý.	SNA
+TOOLTIP_PARTY_TITLE_RECALL	[Ã‡aÄŸÄ±r]
+TOOLTIP_PARTY_TITLE_SET_ATTACKER	[SaldÄ±rÄ± Birimi olarak ayarla]
+TOOLTIP_PARTY_TITLE_SET_TANKER	[YakÄ±n DÃ¶vÃ¼ÅŸ SavaÅŸÃ§Ä±sÄ± olarak belirle]
+TOOLTIP_PEPSI_EVENT	%5 EXP bonusu ve %5 daha yÃ¼ksek bir nesne dÃ¼ÅŸÃ¼rme ÅŸansÄ±.	SNA
 TOOLTIP_POTION_PLUS_ATTBONUS_MONSTER	BONUS SAL. CANAVAR: +%%%d
 TOOLTIP_POTION_PLUS_ATT_POINT	SAL: +%d
 TOOLTIP_POTION_PLUS_ATT_POINT_PER	SAL: +%d%%
 TOOLTIP_POTION_PLUS_DEF_POINT	SAV: +%d
 TOOLTIP_POTION_PLUS_EXP_BONUS	EXP: +%d%%
-TOOLTIP_POTION_PLUS_HIT_DEFEND_POINT	HASAR DÝRENCÝ: +%d%%
-TOOLTIP_POTION_PLUS_RESIST_DARK	KARANLIK DÝRENCÝ: +%d%%
-TOOLTIP_POTION_PLUS_RESIST_EARTH	TOPRAK DÝRENCÝ : +%d%%
-TOOLTIP_POTION_PLUS_RESIST_ICE	BUZ DÝRENCÝ: +%d%%
-TOOLTIP_POTION_PLUS_RESIST_MAGIC	BÜYÜ DÝRENCÝ: +%d%%
-TOOLTIP_POTION_PLUS_STR_POINT	GÜÇ: +%d
-TOOLTIP_PVP_TOURNAMENT_ENTER	PvP turnuvasýna katýl
-TOOLTIP_PVP_TOURNAMENT_EXPBONUS	PvP Turnuvasý EXP +%d%%	SA
-TOOLTIP_REQUIREMENT_21_LEVEL	21.Seviyeye ulaþmýþ olmalýsýn.
-TOOLTIP_REQUIREMENT_41_LEVEL	41.Seviyeye ulaþmýþ olmalýsýn.
-TOOLTIP_REQUIREMENT_LEVEL	%d.Seviyeye ulaþmýþ olmalýsýn.
-TOOLTIP_RESIST_MAGIC_REDUCTION	Büyü bozma %%%d	SA
-TOOLTIP_SEALED	Ruha baðlý
+TOOLTIP_POTION_PLUS_HIT_DEFEND_POINT	HASAR DÄ°RENCÄ°: +%d%%
+TOOLTIP_POTION_PLUS_RESIST_DARK	KARANLIK DÄ°RENCÄ°: +%d%%
+TOOLTIP_POTION_PLUS_RESIST_EARTH	TOPRAK DÄ°RENCÄ° : +%d%%
+TOOLTIP_POTION_PLUS_RESIST_ICE	BUZ DÄ°RENCÄ°: +%d%%
+TOOLTIP_POTION_PLUS_RESIST_MAGIC	BÃœYÃœ DÄ°RENCÄ°: +%d%%
+TOOLTIP_POTION_PLUS_STR_POINT	GÃœÃ‡: +%d
+TOOLTIP_PVP_TOURNAMENT_ENTER	PvP turnuvasÄ±na katÄ±l
+TOOLTIP_PVP_TOURNAMENT_EXPBONUS	PvP TurnuvasÄ± EXP +%d%%	SA
+TOOLTIP_REQUIREMENT_21_LEVEL	21.Seviyeye ulaÅŸmÄ±ÅŸ olmalÄ±sÄ±n.
+TOOLTIP_REQUIREMENT_41_LEVEL	41.Seviyeye ulaÅŸmÄ±ÅŸ olmalÄ±sÄ±n.
+TOOLTIP_REQUIREMENT_LEVEL	%d.Seviyeye ulaÅŸmÄ±ÅŸ olmalÄ±sÄ±n.
+TOOLTIP_RESIST_MAGIC_REDUCTION	BÃ¼yÃ¼ bozma %%%d	SA
+TOOLTIP_SEALED	Ruha baÄŸlÄ±
 TOOLTIP_SECOND_ATTRIBUTE_BONUS	2. eklenen Bonus +%%%d	SA
 TOOLTIP_SET_ITEM	Set Bonusu	SNA
 TOOLTIP_SKILL	Beceriler	SNA
-TOOLTIP_SKILL_DAMAGE_AMSEOP	Suikast hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_BIPABU	Uçan týlsým hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_BONUS_BOSS_OR_MORE	Patronlara karþý beceri hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_BYEURAK	Þimþek çaðýrma hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_CHAIN	Þimþek pençesi hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_CHARYUN	Býçak çevirme hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_CHAYEOL	Yýrtma hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_GEOMPUNG	Kýlýç darbesi hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_GIGONGCHAM	Ruh vuruþu hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_GIGUNG	Zehirli ok hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_GONGDAB	Kurt atlayýþý hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_GUNGSIN	Þimþek saldýrýsý hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_GYOKSAN	Þiddetli vuruþ hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_HWAJO	Ateþli ok hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_HWAYEOMPOK	Alev vuruþu hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_KWANKYEOK	Rüzgar yaðmuru hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_MAHWAN	Karanlýk taþ hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_MARYUNG	Karanlýk vuruþ hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_NOEJEON	Þimþek atýþý hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_PABEOB	Büyü çözme hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_PAERYONG	Ejderha kükremesi hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_PALBANG	Kýlýç çevirme hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_PASWAE	Kurt pençesi hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_SALPOONG	Kurt nefesi hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_SAMYEON	Üç yönlü kesme hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_SANGONG	Zehirli bulut hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_SWAERYUNG	Parmak darbesi hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_TANHWAN	Hamle hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_YEONSA	Tekrarlanan atýþ hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_YONGBI	Ejderha atýþý hasarý +%%%d	SA
-TOOLTIP_SKILL_DAMAGE_YONGKWON	Ejderha dönüþü hasarý +%%%d	SA
-TOOLTIP_SKILL_DEFEND_BONUS_BOSS_OR_MORE	Patronlardan beceri hasarý -%%%d	SA
-TOOLTIP_SKILL_DURATION_INCREASE_EUNHYUNG	Kamuflaj süresi +%d sn	SA
-TOOLTIP_SKILL_DURATION_INCREASE_GEOMKYUNG	Hava kýlýcý süresi +%d sn	SA
-TOOLTIP_SKILL_DURATION_INCREASE_GYEONGGONG	Hafif adým süresi +%d sn	SA
-TOOLTIP_SKILL_DURATION_INCREASE_JEOKRANG	Kýrmýzý kurt ruhu süresi +%d sn	SA
+TOOLTIP_SKILL_DAMAGE_AMSEOP	Suikast hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_BIPABU	UÃ§an tÄ±lsÄ±m hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_BONUS_BOSS_OR_MORE	Patronlara karÅŸÄ± beceri hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_BYEURAK	ÅžimÅŸek Ã§aÄŸÄ±rma hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_CHAIN	ÅžimÅŸek penÃ§esi hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_CHARYUN	BÄ±Ã§ak Ã§evirme hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_CHAYEOL	YÄ±rtma hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_GEOMPUNG	KÄ±lÄ±Ã§ darbesi hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_GIGONGCHAM	Ruh vuruÅŸu hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_GIGUNG	Zehirli ok hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_GONGDAB	Kurt atlayÄ±ÅŸÄ± hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_GUNGSIN	ÅžimÅŸek saldÄ±rÄ±sÄ± hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_GYOKSAN	Åžiddetli vuruÅŸ hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_HWAJO	AteÅŸli ok hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_HWAYEOMPOK	Alev vuruÅŸu hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_KWANKYEOK	RÃ¼zgar yaÄŸmuru hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_MAHWAN	KaranlÄ±k taÅŸ hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_MARYUNG	KaranlÄ±k vuruÅŸ hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_NOEJEON	ÅžimÅŸek atÄ±ÅŸÄ± hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_PABEOB	BÃ¼yÃ¼ Ã§Ã¶zme hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_PAERYONG	Ejderha kÃ¼kremesi hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_PALBANG	KÄ±lÄ±Ã§ Ã§evirme hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_PASWAE	Kurt penÃ§esi hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_SALPOONG	Kurt nefesi hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_SAMYEON	ÃœÃ§ yÃ¶nlÃ¼ kesme hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_SANGONG	Zehirli bulut hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_SWAERYUNG	Parmak darbesi hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_TANHWAN	Hamle hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_YEONSA	Tekrarlanan atÄ±ÅŸ hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_YONGBI	Ejderha atÄ±ÅŸÄ± hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DAMAGE_YONGKWON	Ejderha dÃ¶nÃ¼ÅŸÃ¼ hasarÄ± +%%%d	SA
+TOOLTIP_SKILL_DEFEND_BONUS_BOSS_OR_MORE	Patronlardan beceri hasarÄ± -%%%d	SA
+TOOLTIP_SKILL_DURATION_INCREASE_EUNHYUNG	Kamuflaj sÃ¼resi +%d sn	SA
+TOOLTIP_SKILL_DURATION_INCREASE_GEOMKYUNG	Hava kÄ±lÄ±cÄ± sÃ¼resi +%d sn	SA
+TOOLTIP_SKILL_DURATION_INCREASE_GYEONGGONG	Hafif adÄ±m sÃ¼resi +%d sn	SA
+TOOLTIP_SKILL_DURATION_INCREASE_JEOKRANG	KÄ±rmÄ±zÄ± kurt ruhu sÃ¼resi +%d sn	SA
 TOOLTIP_THIRD_ATTRIBUTE_BONUS	3. eklenen Bonus +%%%d	SA
-TOOLTIP_UNSEAL_LEFT_TIME	Ruhtan ayrýlma: %dH %dM sonra
-TOOLTIP_USE_SKILL_AMSEOP_HP_ABSORB	Suikast kullanýmda %%%d HP emer	SA
-TOOLTIP_USE_SKILL_BIPABU_NEXT_COOLTIME_DECREASE_10PER	Uçan týlsým soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_BIPABU_NEXT_COOLTIME_DECREASE_20PER	Uçan týlsým soðuma süresi: -%d saniye, %% 20 þansla	SA
-TOOLTIP_USE_SKILL_BYEURAK_HP_ABSORB	Þimþek çaðýrma kullanýmýnda maksimum %%%d HP emersin.	SA
-TOOLTIP_USE_SKILL_CHAIN_HP_ABSORB	Þimþek pençesi kullanýmýnda %%%d HP emer	SA
-TOOLTIP_USE_SKILL_CHARYUN_STUN	Býçak çevirme düþmanlarý %%%d þansla sersemletir	SA
-TOOLTIP_USE_SKILL_CHAYEOL_CRITICAL_PCT	Yýrtma kullanýmýnda kritik saldýrý þansýný %d sn artýr	SA
-TOOLTIP_USE_SKILL_CHAYEOL_HP_ABSORB	Yýrtma kullanýmýnda %%%d HP emer	SA
-TOOLTIP_USE_SKILL_CHEONGRANG_CASTING_SPEED	Çivit kurt ruhu kullanýmýnda sihir hýzýný %d sn artýr	SA
-TOOLTIP_USE_SKILL_CHEONGRANG_MOV_SPEED	Çivit kurt ruhu kullanýmýnda hareket hýzýný %d sn artýr	SA
-TOOLTIP_USE_SKILL_CHUNKEON_CASTING_SPEED	Güçlü beden kullanýmýnda sihir hýzýný %d sn artýr	SA
-TOOLTIP_USE_SKILL_GEOMPUNG_NEXT_COOLTIME_DECREASE_10PER	Kýlýç darbesi soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_GEOMPUNG_NEXT_COOLTIME_DECREASE_20PER	Kýlýç darbesi soðuma süresi: -%d saniye, %%20 þansla	SA
-TOOLTIP_USE_SKILL_GICHEON_ATT_GRADE_BONUS	Ejderha yardýmý kullanýmýnda %d sn saldýrý bonusu al	SA
-TOOLTIP_USE_SKILL_GIGONGCHAM_STUN	Ruh vuruþu, düþmanlarý %%%d þansla sersemletir	SA
-TOOLTIP_USE_SKILL_GIGUNG_ATT_GRADE_BONUS	Zehirli ok kullanýmýnda %d sn saldýrý bonusu al	SA
-TOOLTIP_USE_SKILL_GIHYEOL_ATT_GRADE_BONUS	Yaþama isteði kullanýmýnda %d sn saldýrý bonusu al	SA
-TOOLTIP_USE_SKILL_GONGDAB_KNOCKBACK	Kurt atlayýþý düþmanlara %%%d þansla misilleme yapar	SA
-TOOLTIP_USE_SKILL_GONGDAB_STUN	Kurt atlayýþý, düþmanlarý %%%d þansla sersemletir	SA
-TOOLTIP_USE_SKILL_GUNGSIN_NEXT_COOLTIME_DECREASE_10PER	Þimþek saldýrýsý soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_GUNGSIN_NEXT_COOLTIME_DECREASE_20PER	Þimþek saldýrýsý soðuma süresi: -%d saniye, %%20 þansla	SA
-TOOLTIP_USE_SKILL_GWIGEOM_DEF_BONUS	Büyülü keskinlik kullanýmýnda %d sn savunma bonusu al	SA
-TOOLTIP_USE_SKILL_GYOKSAN_KNOCKBACK	Þiddetli vuruþ, düþmanlara %%%d þansla misilleme yapar	SA
-TOOLTIP_USE_SKILL_HOSIN_DEF_BONUS	Kutsama kullanýmýnda %d sn savunma bonusu al	SA
-TOOLTIP_USE_SKILL_HWAYEOMPOK_KNOCKBACK	Alev vuruþu, düþmanlara %%%d þansla misilleme yapar	SA
-TOOLTIP_USE_SKILL_JEOKRANG_DEF_BONUS	Kýrmýzý kurt ruhu kullanýmýnda %d sn savunma bonusu al	SA
-TOOLTIP_USE_SKILL_JEONGEOP_ATT_GRADE_BONUS	Þifa kullanýmýnda %d sn saldýrý bonusu al	SA
-TOOLTIP_USE_SKILL_JEUNGRYEOK_DEF_BONUS	Saldýrý+ kullanýmýnda %d sn savunma bonusu al	SA
-TOOLTIP_USE_SKILL_KWANKYEOK_KNOCKBACK	Ok yaðmuru, düþmanlara %%%d þansla misilleme yapar	SA
-TOOLTIP_USE_SKILL_KWANKYEOK_NEXT_COOLTIME_DECREASE_10PER	Ok yaðmuru soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_KWANKYEOK_NEXT_COOLTIME_DECREASE_20PER	Ok yaðmuru soðuma süresi: -%d saniye, %%20 þansla	SA
-TOOLTIP_USE_SKILL_MAHWAN_STUN	Karanlýk taþ, düþmanlarý %%%d þansla sersemletir	SA
-TOOLTIP_USE_SKILL_MANASHILED_CASTING_SPEED	Karanlýk koruma kullanýmýnda sihir hýzýný %d sn artýr	SA
-TOOLTIP_USE_SKILL_MARYUNG_NEXT_COOLTIME_DECREASE_10PER	Karanlýk vuruþ soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_MARYUNG_NEXT_COOLTIME_DECREASE_20PER	Karanlýk vuruþ soðuma süresi: -%d saniye, %%20 þansla	SA
-TOOLTIP_USE_SKILL_MUYEONG_ATT_GRADE_BONUS	Ateþ hayaleti kullanýmýnda %d sn saldýrý bonusu al	SA
-TOOLTIP_USE_SKILL_NOEGEOM_ATT_GRADE_BONUS	Kýlýç çemberi kullanýmýnda %d sn saldýrý bonusu al	SA
-TOOLTIP_USE_SKILL_NOEJEON_NEXT_COOLTIME_DECREASE_10PER	Þimþek atma soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_NOEJEON_NEXT_COOLTIME_DECREASE_20PER	Þimþek atma soðuma süresi: -%d saniye, %%20 þansla	SA
-TOOLTIP_USE_SKILL_PABEOB_STUN	Büyü çözme, düþmanlarý %%%d þansla sersemletir	SA
-TOOLTIP_USE_SKILL_PAERYONG_HP_ABSORB	Ejderha kükremesi kullanýmda %%%d HP emer	SA
-TOOLTIP_USE_SKILL_PALBANG_HP_ABSORB	Kýlýç çevirme kullanýmda %%%d HP emer	SA
-TOOLTIP_USE_SKILL_PASWAE_NEXT_COOLTIME_DECREASE_10PER	Kurt pençesi soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_PASWAE_NEXT_COOLTIME_DECREASE_20PER	Kurt pençesi soðuma süresi: -%d saniye, %%20 þansla	SA
-TOOLTIP_USE_SKILL_PASWAE_SP_ABSORB	Kurt pençesi kullanýmda %%%d SP emer	SA
-TOOLTIP_USE_SKILL_SALPOONG_NEXT_COOLTIME_DECREASE_10PER	Kurt nefesi soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_SALPOONG_NEXT_COOLTIME_DECREASE_20PER	Kurt nefesi soðuma süresi: -%d saniye, %%20 þansla	SA
-TOOLTIP_USE_SKILL_SAMYEON_NEXT_COOLTIME_DECREASE_10PER	Üç yönlü kesme soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_SAMYEON_NEXT_COOLTIME_DECREASE_20PER	Üç yönlü kesme soðuma süresi: -%d saniye, %%20 þansla	SA
-TOOLTIP_USE_SKILL_SAMYEON_STUN	Üç yönlü kesme, düþmanlarý %%%d þansla sersemletir	SA
-TOOLTIP_USE_SKILL_SANGONG_ATT_GRADE_BONUS	Zehirli bulut kullanýmýnda %d sn saldýrý bonusu al	SA
-TOOLTIP_USE_SKILL_SEOMJEON_KNOCKBACK	Sinsi zehir, düþmanlara %%%d þansla misilleme yapar	SA
-TOOLTIP_USE_SKILL_SWAERYUNG_KNOCKBACK	Parmak darbesi, düþmanlara %%%d þansla misilleme yapar	SA
-TOOLTIP_USE_SKILL_TERROR_ATT_GRADE_BONUS	Dehþet kullanýmýnda %d sn saldýrý bonusu al	SA
-TOOLTIP_USE_SKILL_TUSOK_HP_ABSORB	Hayalet vuruþu kullanýmda %%%d HP emer	SA
-TOOLTIP_USE_SKILL_YEONSA_HP_ABSORB	Tekrarlanan atýþ kullanýmda %%%d HP emer	SA
-TOOLTIP_USE_SKILL_YONGBI_HP_ABSORB	Ejderha atýþý kullanýmda %%%d HP emer	SA
-TOOLTIP_USE_SKILL_YONGKWON_NEXT_COOLTIME_DECREASE_10PER	Ejderha dönüþü soðuma süresi: -%d sn, %%10 þansla	SA
-TOOLTIP_USE_SKILL_YONGKWON_NEXT_COOLTIME_DECREASE_20PER	Ejderha dönüþü soðuma süresi: -%d saniye, %%20 þansla	SA
+TOOLTIP_UNSEAL_LEFT_TIME	Ruhtan ayrÄ±lma: %dH %dM sonra
+TOOLTIP_USE_SKILL_AMSEOP_HP_ABSORB	Suikast kullanÄ±mda %%%d HP emer	SA
+TOOLTIP_USE_SKILL_BIPABU_NEXT_COOLTIME_DECREASE_10PER	UÃ§an tÄ±lsÄ±m soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_BIPABU_NEXT_COOLTIME_DECREASE_20PER	UÃ§an tÄ±lsÄ±m soÄŸuma sÃ¼resi: -%d saniye, %% 20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_BYEURAK_HP_ABSORB	ÅžimÅŸek Ã§aÄŸÄ±rma kullanÄ±mÄ±nda maksimum %%%d HP emersin.	SA
+TOOLTIP_USE_SKILL_CHAIN_HP_ABSORB	ÅžimÅŸek penÃ§esi kullanÄ±mÄ±nda %%%d HP emer	SA
+TOOLTIP_USE_SKILL_CHARYUN_STUN	BÄ±Ã§ak Ã§evirme dÃ¼ÅŸmanlarÄ± %%%d ÅŸansla sersemletir	SA
+TOOLTIP_USE_SKILL_CHAYEOL_CRITICAL_PCT	YÄ±rtma kullanÄ±mÄ±nda kritik saldÄ±rÄ± ÅŸansÄ±nÄ± %d sn artÄ±r	SA
+TOOLTIP_USE_SKILL_CHAYEOL_HP_ABSORB	YÄ±rtma kullanÄ±mÄ±nda %%%d HP emer	SA
+TOOLTIP_USE_SKILL_CHEONGRANG_CASTING_SPEED	Ã‡ivit kurt ruhu kullanÄ±mÄ±nda sihir hÄ±zÄ±nÄ± %d sn artÄ±r	SA
+TOOLTIP_USE_SKILL_CHEONGRANG_MOV_SPEED	Ã‡ivit kurt ruhu kullanÄ±mÄ±nda hareket hÄ±zÄ±nÄ± %d sn artÄ±r	SA
+TOOLTIP_USE_SKILL_CHUNKEON_CASTING_SPEED	GÃ¼Ã§lÃ¼ beden kullanÄ±mÄ±nda sihir hÄ±zÄ±nÄ± %d sn artÄ±r	SA
+TOOLTIP_USE_SKILL_GEOMPUNG_NEXT_COOLTIME_DECREASE_10PER	KÄ±lÄ±Ã§ darbesi soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_GEOMPUNG_NEXT_COOLTIME_DECREASE_20PER	KÄ±lÄ±Ã§ darbesi soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_GICHEON_ATT_GRADE_BONUS	Ejderha yardÄ±mÄ± kullanÄ±mÄ±nda %d sn saldÄ±rÄ± bonusu al	SA
+TOOLTIP_USE_SKILL_GIGONGCHAM_STUN	Ruh vuruÅŸu, dÃ¼ÅŸmanlarÄ± %%%d ÅŸansla sersemletir	SA
+TOOLTIP_USE_SKILL_GIGUNG_ATT_GRADE_BONUS	Zehirli ok kullanÄ±mÄ±nda %d sn saldÄ±rÄ± bonusu al	SA
+TOOLTIP_USE_SKILL_GIHYEOL_ATT_GRADE_BONUS	YaÅŸama isteÄŸi kullanÄ±mÄ±nda %d sn saldÄ±rÄ± bonusu al	SA
+TOOLTIP_USE_SKILL_GONGDAB_KNOCKBACK	Kurt atlayÄ±ÅŸÄ± dÃ¼ÅŸmanlara %%%d ÅŸansla misilleme yapar	SA
+TOOLTIP_USE_SKILL_GONGDAB_STUN	Kurt atlayÄ±ÅŸÄ±, dÃ¼ÅŸmanlarÄ± %%%d ÅŸansla sersemletir	SA
+TOOLTIP_USE_SKILL_GUNGSIN_NEXT_COOLTIME_DECREASE_10PER	ÅžimÅŸek saldÄ±rÄ±sÄ± soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_GUNGSIN_NEXT_COOLTIME_DECREASE_20PER	ÅžimÅŸek saldÄ±rÄ±sÄ± soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_GWIGEOM_DEF_BONUS	BÃ¼yÃ¼lÃ¼ keskinlik kullanÄ±mÄ±nda %d sn savunma bonusu al	SA
+TOOLTIP_USE_SKILL_GYOKSAN_KNOCKBACK	Åžiddetli vuruÅŸ, dÃ¼ÅŸmanlara %%%d ÅŸansla misilleme yapar	SA
+TOOLTIP_USE_SKILL_HOSIN_DEF_BONUS	Kutsama kullanÄ±mÄ±nda %d sn savunma bonusu al	SA
+TOOLTIP_USE_SKILL_HWAYEOMPOK_KNOCKBACK	Alev vuruÅŸu, dÃ¼ÅŸmanlara %%%d ÅŸansla misilleme yapar	SA
+TOOLTIP_USE_SKILL_JEOKRANG_DEF_BONUS	KÄ±rmÄ±zÄ± kurt ruhu kullanÄ±mÄ±nda %d sn savunma bonusu al	SA
+TOOLTIP_USE_SKILL_JEONGEOP_ATT_GRADE_BONUS	Åžifa kullanÄ±mÄ±nda %d sn saldÄ±rÄ± bonusu al	SA
+TOOLTIP_USE_SKILL_JEUNGRYEOK_DEF_BONUS	SaldÄ±rÄ±+ kullanÄ±mÄ±nda %d sn savunma bonusu al	SA
+TOOLTIP_USE_SKILL_KWANKYEOK_KNOCKBACK	Ok yaÄŸmuru, dÃ¼ÅŸmanlara %%%d ÅŸansla misilleme yapar	SA
+TOOLTIP_USE_SKILL_KWANKYEOK_NEXT_COOLTIME_DECREASE_10PER	Ok yaÄŸmuru soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_KWANKYEOK_NEXT_COOLTIME_DECREASE_20PER	Ok yaÄŸmuru soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_MAHWAN_STUN	KaranlÄ±k taÅŸ, dÃ¼ÅŸmanlarÄ± %%%d ÅŸansla sersemletir	SA
+TOOLTIP_USE_SKILL_MANASHILED_CASTING_SPEED	KaranlÄ±k koruma kullanÄ±mÄ±nda sihir hÄ±zÄ±nÄ± %d sn artÄ±r	SA
+TOOLTIP_USE_SKILL_MARYUNG_NEXT_COOLTIME_DECREASE_10PER	KaranlÄ±k vuruÅŸ soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_MARYUNG_NEXT_COOLTIME_DECREASE_20PER	KaranlÄ±k vuruÅŸ soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_MUYEONG_ATT_GRADE_BONUS	AteÅŸ hayaleti kullanÄ±mÄ±nda %d sn saldÄ±rÄ± bonusu al	SA
+TOOLTIP_USE_SKILL_NOEGEOM_ATT_GRADE_BONUS	KÄ±lÄ±Ã§ Ã§emberi kullanÄ±mÄ±nda %d sn saldÄ±rÄ± bonusu al	SA
+TOOLTIP_USE_SKILL_NOEJEON_NEXT_COOLTIME_DECREASE_10PER	ÅžimÅŸek atma soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_NOEJEON_NEXT_COOLTIME_DECREASE_20PER	ÅžimÅŸek atma soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_PABEOB_STUN	BÃ¼yÃ¼ Ã§Ã¶zme, dÃ¼ÅŸmanlarÄ± %%%d ÅŸansla sersemletir	SA
+TOOLTIP_USE_SKILL_PAERYONG_HP_ABSORB	Ejderha kÃ¼kremesi kullanÄ±mda %%%d HP emer	SA
+TOOLTIP_USE_SKILL_PALBANG_HP_ABSORB	KÄ±lÄ±Ã§ Ã§evirme kullanÄ±mda %%%d HP emer	SA
+TOOLTIP_USE_SKILL_PASWAE_NEXT_COOLTIME_DECREASE_10PER	Kurt penÃ§esi soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_PASWAE_NEXT_COOLTIME_DECREASE_20PER	Kurt penÃ§esi soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_PASWAE_SP_ABSORB	Kurt penÃ§esi kullanÄ±mda %%%d SP emer	SA
+TOOLTIP_USE_SKILL_SALPOONG_NEXT_COOLTIME_DECREASE_10PER	Kurt nefesi soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_SALPOONG_NEXT_COOLTIME_DECREASE_20PER	Kurt nefesi soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_SAMYEON_NEXT_COOLTIME_DECREASE_10PER	ÃœÃ§ yÃ¶nlÃ¼ kesme soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_SAMYEON_NEXT_COOLTIME_DECREASE_20PER	ÃœÃ§ yÃ¶nlÃ¼ kesme soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
+TOOLTIP_USE_SKILL_SAMYEON_STUN	ÃœÃ§ yÃ¶nlÃ¼ kesme, dÃ¼ÅŸmanlarÄ± %%%d ÅŸansla sersemletir	SA
+TOOLTIP_USE_SKILL_SANGONG_ATT_GRADE_BONUS	Zehirli bulut kullanÄ±mÄ±nda %d sn saldÄ±rÄ± bonusu al	SA
+TOOLTIP_USE_SKILL_SEOMJEON_KNOCKBACK	Sinsi zehir, dÃ¼ÅŸmanlara %%%d ÅŸansla misilleme yapar	SA
+TOOLTIP_USE_SKILL_SWAERYUNG_KNOCKBACK	Parmak darbesi, dÃ¼ÅŸmanlara %%%d ÅŸansla misilleme yapar	SA
+TOOLTIP_USE_SKILL_TERROR_ATT_GRADE_BONUS	DehÅŸet kullanÄ±mÄ±nda %d sn saldÄ±rÄ± bonusu al	SA
+TOOLTIP_USE_SKILL_TUSOK_HP_ABSORB	Hayalet vuruÅŸu kullanÄ±mda %%%d HP emer	SA
+TOOLTIP_USE_SKILL_YEONSA_HP_ABSORB	Tekrarlanan atÄ±ÅŸ kullanÄ±mda %%%d HP emer	SA
+TOOLTIP_USE_SKILL_YONGBI_HP_ABSORB	Ejderha atÄ±ÅŸÄ± kullanÄ±mda %%%d HP emer	SA
+TOOLTIP_USE_SKILL_YONGKWON_NEXT_COOLTIME_DECREASE_10PER	Ejderha dÃ¶nÃ¼ÅŸÃ¼ soÄŸuma sÃ¼resi: -%d sn, %%10 ÅŸansla	SA
+TOOLTIP_USE_SKILL_YONGKWON_NEXT_COOLTIME_DECREASE_20PER	Ejderha dÃ¶nÃ¼ÅŸÃ¼ soÄŸuma sÃ¼resi: -%d saniye, %%20 ÅŸansla	SA
 TOOLTIP_WOLFMAN	Lycan
 UI_BOLD_FONT	Tahoma:12b
 UI_UNKNOWN	Bilinmeyen
-UNLIMIT_ENTER_CZ_QUESTION	Zodyak tapýnaðýna %d dakikalýðýna girebilirsin. Bunu kullanmak istiyor musun?
+UNLIMIT_ENTER_CZ_QUESTION	Zodyak tapÄ±naÄŸÄ±na %d dakikalÄ±ÄŸÄ±na girebilirsin. Bunu kullanmak istiyor musun?
 UPDATE_TIME	Tarih
-UPLOAD_MARK_CHECK_NEED_RECONNECT	Upload yeniden baþlatýlmalý.
-USE_SKILL_ERROR_UNKNOWN	Bilinmeyen Beceri Hatasý: %s
+UPLOAD_MARK_CHECK_NEED_RECONNECT	Upload yeniden baÅŸlatÄ±lmalÄ±.
+USE_SKILL_ERROR_UNKNOWN	Bilinmeyen Beceri HatasÄ±: %s

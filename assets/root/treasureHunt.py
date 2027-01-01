@@ -27,7 +27,7 @@ OPEN_SLOT_DATA_BY_REWARD_TYPE = {
 	0: (0, 1, 2, 5, 6, 7, 10, 11, 12),
 	1: (0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18),
 	2: (0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23, 24),
-	3: tuple(xrange(REWARD_LIST_COUNT)),
+	3: tuple(range(REWARD_LIST_COUNT)),
 }
 
 _DEFAULT_REWARD_TABLE = (
@@ -76,7 +76,7 @@ def __ParseEventRewardGroup(handle):
 	inGroup = False
 	entries = {}
 
-	for lineIndex in xrange(lineCount):
+	for lineIndex in range(lineCount):
 		line = app.GetTextFileLine(handle, lineIndex)
 		if not line:
 			continue
@@ -109,7 +109,7 @@ def __ParseEventRewardGroup(handle):
 		return None
 
 	table = []
-	for index in xrange(REWARD_LIST_COUNT):
+	for index in range(REWARD_LIST_COUNT):
 		table.append(entries.get(index, (0, 0)))
 	return table
 
@@ -153,7 +153,7 @@ def GetRewardCount(slotIndex):
 
 
 def GetSlotRewardType(slotIndex):
-	for rewardType, slotList in SLOT_REWARD_TYPE_DATA.iteritems():
+	for rewardType, slotList in SLOT_REWARD_TYPE_DATA.items():
 		if slotIndex in slotList:
 			return rewardType
 	return REWARD_LIST_TYPE_NORMAL

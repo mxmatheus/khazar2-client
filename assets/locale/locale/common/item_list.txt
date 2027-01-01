@@ -6816,16 +6816,6 @@
 5167	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
 5168	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
 5169	WEAPON	icon/item/5160.tga	d:/ymir work/item/weapon/05160.gr2
-6120	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6121	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6122	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6123	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6124	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6125	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6126	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6127	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6128	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
-6129	WEAPON	icon/item/6120.tga	d:/ymir work/item/weapon/06120.gr2
 7300	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
 7301	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
 7302	WEAPON	icon/item/7300.tga	d:/ymir work/item/weapon/07300.gr2
