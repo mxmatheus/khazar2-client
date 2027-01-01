@@ -215,7 +215,7 @@ JewelAccessoryInfos = [
 		[ 50638,	14560,	16560,	17560 ],	
 	]
 def GET_ACCESSORY_MATERIAL_VNUM(vnum, subType):
-	if vnum in (14240, 16240):
+	if vnum // 10 in (1424, 1624):
 		return 50639
 	ret = vnum
 	item_base = (vnum // 10) * 10
@@ -258,7 +258,7 @@ def GET_ACCESSORY_MATERIAL_VNUM(vnum, subType):
 ## Belt socket system is identical to accessories, so must use hardcoding approach similar to accessory handling
 
 def GET_BELT_MATERIAL_VNUM(vnum, subType = 0):
-	return 50639 if vnum == 18100 else 18900
+	return 50639 if vnum // 10 == 1810 else 18900
 
 ##################################################################
 ## Auto-potions (HP: #72723 ~ #72726, SP: #72727 ~ #72730)

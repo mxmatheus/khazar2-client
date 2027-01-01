@@ -5935,6 +5935,33 @@
 40945	Kızıl Kıyamet Çanı	When Razador’s bell rings, embers glow in the fortress walls.
 40946	Kızıl Kıyamet Yelpazesi	Razador’s fan raises flames from a handful of ash.
 89024	Sınırsız Beceri Parşomeni	Right-click to keep timed skill buffs active for 7 days.
-18100	Amber Belt	Crafted by the Weapon Master. Can hold three amber ores.
-14240	Amber Bracelet	Crafted by the Weapon Master. Can hold three amber ores.
-16240	Amber Necklace	Crafted by the Weapon Master. Can hold three amber ores.
+18100	Amber Belt+0	Crafted by the Weapon Master. Can hold three amber ores.
+14240	Amber Bracelet+0	Crafted by the Weapon Master. Can hold three amber ores.
+16240	Amber Necklace+0	Crafted by the Weapon Master. Can hold three amber ores.
+18101	Amber Belt+1	Crafted by the Weapon Master. Can hold three amber ores.
+18102	Amber Belt+2	Crafted by the Weapon Master. Can hold three amber ores.
+18103	Amber Belt+3	Crafted by the Weapon Master. Can hold three amber ores.
+18104	Amber Belt+4	Crafted by the Weapon Master. Can hold three amber ores.
+18105	Amber Belt+5	Crafted by the Weapon Master. Can hold three amber ores.
+18106	Amber Belt+6	Crafted by the Weapon Master. Can hold three amber ores.
+18107	Amber Belt+7	Crafted by the Weapon Master. Can hold three amber ores.
+18108	Amber Belt+8	Crafted by the Weapon Master. Can hold three amber ores.
+18109	Amber Belt+9	Crafted by the Weapon Master. Can hold three amber ores.
+14241	Amber Bracelet+1	Crafted by the Weapon Master. Can hold three amber ores.
+14242	Amber Bracelet+2	Crafted by the Weapon Master. Can hold three amber ores.
+14243	Amber Bracelet+3	Crafted by the Weapon Master. Can hold three amber ores.
+14244	Amber Bracelet+4	Crafted by the Weapon Master. Can hold three amber ores.
+14245	Amber Bracelet+5	Crafted by the Weapon Master. Can hold three amber ores.
+14246	Amber Bracelet+6	Crafted by the Weapon Master. Can hold three amber ores.
+14247	Amber Bracelet+7	Crafted by the Weapon Master. Can hold three amber ores.
+14248	Amber Bracelet+8	Crafted by the Weapon Master. Can hold three amber ores.
+14249	Amber Bracelet+9	Crafted by the Weapon Master. Can hold three amber ores.
+16241	Amber Necklace+1	Crafted by the Weapon Master. Can hold three amber ores.
+16242	Amber Necklace+2	Crafted by the Weapon Master. Can hold three amber ores.
+16243	Amber Necklace+3	Crafted by the Weapon Master. Can hold three amber ores.
+16244	Amber Necklace+4	Crafted by the Weapon Master. Can hold three amber ores.
+16245	Amber Necklace+5	Crafted by the Weapon Master. Can hold three amber ores.
+16246	Amber Necklace+6	Crafted by the Weapon Master. Can hold three amber ores.
+16247	Amber Necklace+7	Crafted by the Weapon Master. Can hold three amber ores.
+16248	Amber Necklace+8	Crafted by the Weapon Master. Can hold three amber ores.
+16249	Amber Necklace+9	Crafted by the Weapon Master. Can hold three amber ores.

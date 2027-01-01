@@ -2287,9 +2287,9 @@ class ItemToolTip(ToolTip):
 		affectList1=[0, max(1, affectValue1 * 10 // 100), max(2, affectValue1 * 20 // 100), max(3, affectValue1 * 40 // 100)]
 
 		affectType2, affectValue2 = item.GetAffect(1)
-		if itemVnum == 18100:
+		if itemVnum // 10 == 1810:
 			affectList1 = [0, 2, 4, 7]
-		if itemVnum in (14240, 16240):
+		if itemVnum // 10 in (1424, 1624):
 			affectList2 = [0, 2, 4, 7]
 		elif itemVnum // 10 in (1422, 1622) and affectType2 == item.APPLY_ATTBONUS_MONSTER:
 			affectList2 = [0, 1, 2, 5]
