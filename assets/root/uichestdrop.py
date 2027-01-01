@@ -67,30 +67,48 @@ class ChestDropWindow(ui.ScriptWindow):
 		self.wndItem = wndItem
 		self.pageTitle = ui.TextLine()
 		self.pageTitle.SetParent(self)
-		self.pageTitle.SetPosition(172, 80)
+		self.pageTitle.SetPosition(167, 80)
 		self.pageTitle.SetHorizontalAlignCenter()
 		self.currencyWidgets = []
 		self.currencyAmounts = {}
-		for kind, x, title, icon in ((1, 94, "YANG", "razador_yang"), (2, 240, "EXP", "razador_exp")):
+		for kind, x, title, icon, accent in (
+			(1, 90, "YANG", "razador_yang", 0xFFFFD786),
+			(2, 244, "EXP", "razador_exp", 0xFFA1DEFF),
+		):
+			self.__CurrencyBar(x - 70, 101, 140, 151, 0xE616171A)
+			self.__CurrencyBar(x - 70, 101, 140, 2, accent)
+			self.__CurrencyBar(x - 69, 103, 138, 52, 0x6626272A)
+			image = ui.ImageBox()
+			image.SetParent(self)
+			image.SetPosition(x - 45, 112)
+			image.LoadImage("icon/item/" + icon + ".tga")
+			self.currencyWidgets.append(image)
 			heading = ui.TextLine()
 			heading.SetParent(self)
 			heading.SetHorizontalAlignCenter()
-			heading.SetPosition(x, 104)
+			heading.SetPosition(x + 18, 121)
 			heading.SetText(title)
-			heading.SetPackedFontColor(0xFFFFDB86 if kind == 1 else 0xFF9ADFFF)
-			image = ui.ImageBox()
-			image.SetParent(self)
-			image.SetPosition(x - 16, 124)
-			image.LoadImage("icon/item/" + icon + ".tga")
-			self.currencyWidgets.extend((heading, image))
+			heading.SetPackedFontColor(accent)
+			self.currencyWidgets.append(heading)
 			self.currencyAmounts[kind] = []
 			for index in range(3):
+				y = 155 + index * 31
+				self.__CurrencyBar(x - 59, y, 118, 1, 0x504C5056)
 				line = ui.TextLine()
 				line.SetParent(self)
-				line.SetPosition(x, 166 + index * 22)
+				line.SetPosition(x, y + 8)
 				line.SetHorizontalAlignCenter()
+				line.SetPackedFontColor(0xFFF5F2EB)
 				self.currencyAmounts[kind].append(line)
 				self.currencyWidgets.append(line)
+
+	def __CurrencyBar(self, x, y, width, height, color):
+		bar = ui.Bar()
+		bar.SetParent(self)
+		bar.SetPosition(x, y)
+		bar.SetSize(width, height)
+		bar.SetColor(color)
+		self.currencyWidgets.append(bar)
 
 	def Close(self):
 		self.OverOutItem()
@@ -245,7 +263,7 @@ class ChestDropWindow(ui.ScriptWindow):
 				continue
 			item.SelectItem(vnum)
 			height = item.GetItemSize()[1]
-			if vnum < 10000 or vnum in (11290, 11490, 11690, 11890, 13140, 14200, 16200, 17200, 18080):
+			if item.GetItemType() in (item.ITEM_TYPE_WEAPON, item.ITEM_TYPE_ARMOR, item.ITEM_TYPE_BELT):
 				equipment.append((-height, vnum, value))
 			else:
 				rewards.append((-height, vnum, value))

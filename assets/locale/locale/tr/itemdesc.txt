@@ -5364,8 +5364,8 @@
 71221	Kaşmir Paketi	Bu paket ile kendi dükkanına özel bir görünüm verebilirsin.
 71222	Nirvana ejderhası	Mühür, Nirvana Ejderha'nı çağırır. +%20 hareket hızı ve +1.500 HP sağlar.
 71223	Samsara ejderhası	Mühür, Samsara Ejderha'nı çağırır. +%20 hareket hızı ve +1.500 HP sağlar.
-71226	Kızıl Kıyamet Bineği	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-71227	Ölüm Bineği	Süre: 7 gün. Canavarlara karşı güçlü +%10, metinlere karşı güçlü +%15.
+71226	Kızıl Kıyamet Bineği	Razadör’ün bineği, kalenin kızgın taşlarında ilk kez koştu.
+71227	Ölüm Bineği	Azrail’in bineği, mahzenin taşlarına tek bir ayak izi bırakmaz.
 71228	Lav cehennemi keleri	Bu mühürle ateşli kertenkele bineğini yanına çağırabilirsin. Sana canavarlara karşı %15 güç verir ve hareket hızını 20 puan artırır.
 71229	Buz cehennemi keleri	Bu mühürle dondurucu kertenkele bineğini yanına çağırabilirsin. Sana canavarlara karşı %15 güç verir ve hareket hızını 20 puan artırır.
 71231	Beyaz tavşan	Bu mühürle mucizevi beyaz tavşanını yanına çağırabilirsin. Sana canavarlara karşı %15 güç ve +20 hareket hızı verir.
@@ -5967,23 +5967,24 @@
 9997	Buz Tılsımı+167
 9998	Buz Tılsımı+168
 9999	Buz Tılsımı+169
-41911	Azrail Zırhı (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-41912	Azrail Zırhı (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-45911	Azrail Saçı (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-45912	Azrail Saçı (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40921	Azrail Kılıcı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40922	Azrail Hançeri	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40923	Azrail Yayı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40924	Azrail Palası	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40925	Azrail Çanı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-40926	Azrail Yelpazesi	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%10.
-41915	Kızıl Kıyamet Zırhı (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-41916	Kızıl Kıyamet Zırhı (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-45915	Kızıl Kıyamet Saç Modeli (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-45916	Kızıl Kıyamet Saç Modeli (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-40941	Kızıl Kıyamet Kılıcı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-40942	Kızıl Kıyamet Hançeri	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-40943	Kızıl Kıyamet Yayı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-40944	Kızıl Kıyamet Çift El Kılıcı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-40945	Kızıl Kıyamet Çanı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
-40946	Kızıl Kıyamet Yelpazesi	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+41911	Azrail Zırhı (E)	Azrail bu zırhı, ölüler diyarının kapısındaki son nöbetinde giydi.
+41912	Azrail Zırhı (K)	Azrail bu zırhı, ölüler diyarının kapısındaki son nöbetinde giydi.
+45911	Azrail Saçı (E)	Azrail’in geçtiği yerde rüzgâr durur. Yalnızca bu saçlar dalgalanır.
+45912	Azrail Saçı (K)	Azrail’in geçtiği yerde rüzgâr durur. Yalnızca bu saçlar dalgalanır.
+40921	Azrail Kılıcı	Azrail’in kılıcı, son nefesin ardından bir an daha parıldar.
+40922	Azrail Hançeri	Azrail bu hançeri, mahzenin en sessiz gölgesinden dövdü.
+40923	Azrail Yayı	Azrail’in yayından çıkan ok, hedefinden önce gölgesine ulaşır.
+40924	Azrail Palası	Azrail bu palayla mahzenin demir kapısını ikiye ayırdı.
+40925	Azrail Çanı	Azrail’in çanı bir kez çaldığında mahzendeki bütün mumlar söner.
+40926	Azrail Yelpazesi	Azrail’in yelpazesi, mezar taşlarının arasından soğuk bir rüzgâr çağırır.
+41915	Kızıl Kıyamet Zırhı (E)	Razadör’ün zırhında, kalenin ilk yangınından kalan bir köz saklı.
+41916	Kızıl Kıyamet Zırhı (K)	Razadör’ün zırhında, kalenin ilk yangınından kalan bir köz saklı.
+45915	Kızıl Kıyamet Saç Modeli (E)	Razadör’ün alevleri bu saçlara kızıl bir iz bıraktı.
+45916	Kızıl Kıyamet Saç Modeli (K)	Razadör’ün alevleri bu saçlara kızıl bir iz bıraktı.
+40941	Kızıl Kıyamet Kılıcı	Razadör’ün kılıcı, sönmüş bir ocağın küllerini yeniden tutuşturur.
+40942	Kızıl Kıyamet Hançeri	Razadör bu hançeri, kalesinde eriyen ilk demirden dövdü.
+40943	Kızıl Kıyamet Yayı	Razadör’ün yayının kirişi gerildiğinde havada kıvılcımlar uçuşur.
+40944	Kızıl Kıyamet Çift El Kılıcı	Razadör bu kılıcı, kalenin kapısını tutan zincirlerden dövdü.
+40945	Kızıl Kıyamet Çanı	Razadör’ün çanı çaldığında kalenin duvarlarında közler parlar.
+40946	Kızıl Kıyamet Yelpazesi	Razadör’ün yelpazesi, bir avuç külden alevler yükseltir.
+89024	Sınırsız Beceri Parşomeni	Sağ tıkla ve 7 gün boyunca süreli beceri güçlendirmelerini etkin tut.

@@ -5263,8 +5263,8 @@
 71223	Samsara ejderhası	Mühür, Samsara Ejderha'nı çağırır. +%20 hareket hızı ve +1.500 HP sağlar.
 71224	Manni	Bu mühürle güçlü bir mamutu çağırırsın. Binicisine canavarlara karşı +%15 güç ve +1.500 HP verir.
 71225	Manu	Bu mühürle güçlü bir mamutu çağırırsın. Binicisine canavarlara karşı +%15 güç ve +1.500 HP verir.
-71226	Kızıl Kıyamet Bineği	7 days. Strong against monsters and Metins +20%.
-71227	Ölüm Bineği	7 days. Strong against monsters +10% and Metins +15%.
+71226	Kızıl Kıyamet Bineği	Razador’s mount first ran across the scorching stones of the fortress.
+71227	Ölüm Bineği	Azrael’s mount leaves no tracks on the stones of the crypt.
 71228	Lav cehennemi keleri	Bu mühürle ateşli kertenkele bineğini yanına çağırabilirsin. Sana canavarlara karşı %15 güç verir ve hareket hızını 20 puan artırır.
 71229	Buz cehennemi keleri	Bu mühürle dondurucu kertenkele bineğini yanına çağırabilirsin. Sana canavarlara karşı %15 güç verir ve hareket hızını 20 puan artırır.
 71231	Beyaz tavşan	Bu mühürle mucizevi beyaz tavşanını yanına çağırabilirsin. Sana canavarlara karşı %15 güç ve +20 hareket hızı verir.
@@ -5914,23 +5914,24 @@
 9997	Buz Tılsımı+167
 9998	Buz Tılsımı+168
 9999	Buz Tılsımı+169
-41911	Azrail Zırhı (E)	7 days. Strong against monsters and Metins +10%.
-41912	Azrail Zırhı (K)	7 days. Strong against monsters and Metins +10%.
-45911	Azrail Saçı (E)	7 days. Strong against monsters and Metins +10%.
-45912	Azrail Saçı (K)	7 days. Strong against monsters and Metins +10%.
-40921	Azrail Kılıcı	7 days. Strong against monsters and Metins +10%.
-40922	Azrail Hançeri	7 days. Strong against monsters and Metins +10%.
-40923	Azrail Yayı	7 days. Strong against monsters and Metins +10%.
-40924	Azrail Palası	7 days. Strong against monsters and Metins +10%.
-40925	Azrail Çanı	7 days. Strong against monsters and Metins +10%.
-40926	Azrail Yelpazesi	7 days. Strong against monsters and Metins +10%.
-41915	Kızıl Kıyamet Zırhı (E)	7 days. Strong against monsters and Metins +20%.
-41916	Kızıl Kıyamet Zırhı (K)	7 days. Strong against monsters and Metins +20%.
-45915	Kızıl Kıyamet Saç Modeli (E)	7 days. Strong against monsters and Metins +20%.
-45916	Kızıl Kıyamet Saç Modeli (K)	7 days. Strong against monsters and Metins +20%.
-40941	Kızıl Kıyamet Kılıcı	7 days. Strong against monsters and Metins +20%.
-40942	Kızıl Kıyamet Hançeri	7 days. Strong against monsters and Metins +20%.
-40943	Kızıl Kıyamet Yayı	7 days. Strong against monsters and Metins +20%.
-40944	Kızıl Kıyamet Çift El Kılıcı	7 days. Strong against monsters and Metins +20%.
-40945	Kızıl Kıyamet Çanı	7 days. Strong against monsters and Metins +20%.
-40946	Kızıl Kıyamet Yelpazesi	7 days. Strong against monsters and Metins +20%.
+41911	Azrail Zırhı (E)	Azrael wore this armour on his last watch at the gates of the dead.
+41912	Azrail Zırhı (K)	Azrael wore this armour on his last watch at the gates of the dead.
+45911	Azrail Saçı (E)	The wind falls still when Azrael passes. Only these locks keep moving.
+45912	Azrail Saçı (K)	The wind falls still when Azrael passes. Only these locks keep moving.
+40921	Azrail Kılıcı	Azrael’s sword glows for one heartbeat after the final breath.
+40922	Azrail Hançeri	Azrael forged this dagger from the quietest shadow in the crypt.
+40923	Azrail Yayı	An arrow from Azrael’s bow reaches its target’s shadow first.
+40924	Azrail Palası	Azrael split the iron gate of the crypt with this blade.
+40925	Azrail Çanı	One ring of Azrael’s bell snuffs out every candle in the crypt.
+40926	Azrail Yelpazesi	Azrael’s fan calls a cold wind from between the gravestones.
+41915	Kızıl Kıyamet Zırhı (E)	An ember from the fortress’s first fire still burns in Razador’s armour.
+41916	Kızıl Kıyamet Zırhı (K)	An ember from the fortress’s first fire still burns in Razador’s armour.
+45915	Kızıl Kıyamet Saç Modeli (E)	Razador’s flames left a crimson streak in these locks.
+45916	Kızıl Kıyamet Saç Modeli (K)	Razador’s flames left a crimson streak in these locks.
+40941	Kızıl Kıyamet Kılıcı	Razador’s sword can rekindle the ashes of a cold hearth.
+40942	Kızıl Kıyamet Hançeri	Razador forged this dagger from the first iron to melt in his fortress.
+40943	Kızıl Kıyamet Yayı	Sparks fly when the string of Razador’s bow is drawn.
+40944	Kızıl Kıyamet Çift El Kılıcı	Razador forged this blade from the chains of the fortress gate.
+40945	Kızıl Kıyamet Çanı	When Razador’s bell rings, embers glow in the fortress walls.
+40946	Kızıl Kıyamet Yelpazesi	Razador’s fan raises flames from a handful of ash.
+89024	Sınırsız Beceri Parşomeni	Right-click to keep timed skill buffs active for 7 days.
