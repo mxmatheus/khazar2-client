@@ -79,6 +79,7 @@ class Interface(object):
 		self.inputDialog = None
 		self.tipBoard = None
 		self.bigBoard = None
+		self.missionBoard = None
 		# MR-11: Suppress quest button when quest dialog is open to prevent quest button flashing
 		self.questButtonSuppressed = False
 		# MR-11: -- END OF -- Suppress quest button when quest dialog is open to prevent quest button flashing
@@ -366,6 +367,9 @@ class Interface(object):
 
 		self.bigBoard = uiTip.BigBoard()
 		self.bigBoard.Hide()
+
+		self.missionBoard = uiTip.MissionBoard()
+		self.missionBoard.Hide()
 
 	def __MakeWebWindow(self):
 		import uiWeb
@@ -687,6 +691,8 @@ class Interface(object):
 		del self.wndGameButton
 		del self.tipBoard
 		del self.bigBoard
+		if hasattr(self, "missionBoard"):
+			del self.missionBoard
 		del self.wndItemSelect
 		if getattr(app, "ENABLE_SWITCHBOT", 0) and hasattr(self, "wndSwitchbot"):
 			del self.wndSwitchbot

@@ -1796,6 +1796,18 @@ class GameWindow(ui.ScriptWindow):
 	def BINARY_SetTipMessage(self, message):
 		self.interface.tipBoard.SetTip(message)		
 
+	def BINARY_SetMissionMessage(self, message):
+		if getattr(self.interface, "missionBoard", None):
+			self.interface.missionBoard.SetMission(message)
+
+	def BINARY_SetSubMissionMessage(self, message):
+		if getattr(self.interface, "missionBoard", None):
+			self.interface.missionBoard.SetSubMission(message)
+
+	def BINARY_CleanMissionMessage(self):
+		if getattr(self.interface, "missionBoard", None):
+			self.interface.missionBoard.CleanMission()
+
 	def BINARY_AppendNotifyMessage(self, type):
 		if not type in localeInfo.NOTIFY_MESSAGE:
 			return

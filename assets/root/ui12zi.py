@@ -141,9 +141,11 @@ class FloorLimitTimeWindow(ui.ScriptWindow):
 
 	def Open(self):
 		self.btnJump.Hide()
-		self.CoolTimeImage.SetCoolTime(self.CoolTime)
-		self.CoolTimeImage.SetStartCoolTime(self.startTime)
-		
+		if hasattr(self.CoolTimeImage, "SetCoolTime"):
+			self.CoolTimeImage.SetCoolTime(self.CoolTime)
+		if hasattr(self.CoolTimeImage, "SetStartCoolTime"):
+			self.CoolTimeImage.SetStartCoolTime(self.startTime)
+
 		self.Show()
 
 	def OnUpdate(self):
@@ -172,7 +174,10 @@ class FloorLimitTimeWindow(ui.ScriptWindow):
 
 	def Show12ziJumpButton(self):
 		self.btnJump.Show()
-		self.btnJump.EnableFlash()
+		if hasattr(self.btnJump, "EnableFlash"):
+			self.btnJump.EnableFlash()
+		elif hasattr(self.btnJump, "Flash"):
+			self.btnJump.Flash()
 		
 	def PressJumpButton(self):
 		#self.btnJump.DisableFlash()
@@ -230,7 +235,8 @@ class Reward12ziWindow(ui.ScriptWindow):
 		pos_x, pos_y = wndMgr.GetMousePosition()
 
 		self.buttontooltip.ClearToolTip()
-		self.buttontooltip.SetThinBoardSize(11 * arglen)
+		if hasattr(self.buttontooltip, "SetThinBoardSize"):
+			self.buttontooltip.SetThinBoardSize(11 * arglen)
 		self.buttontooltip.SetToolTipPosition(pos_x + 50, pos_y + 50)
 		self.buttontooltip.AppendTextLine(arg, 0xffffffff)
 		self.buttontooltip.Show()
@@ -272,6 +278,10 @@ class Reward12ziWindow(ui.ScriptWindow):
 	def OnUpdate(self):
 		self.ButtonToolTipProgress()
 
+	def _BindImgEvent(self, widget, fn, arg):
+		widget.SAFE_SetStringEvent("MOUSE_OVER_IN", lambda _fn=fn, _a=arg: _fn("mouse_over_in", _a))
+		widget.SAFE_SetStringEvent("MOUSE_OVER_OUT", lambda _fn=fn: _fn("mouse_over_out", ""))
+
 	def __LoadWindow(self):
 		try:
 			pyScrLoader = ui.PythonScriptLoader()
@@ -285,45 +295,30 @@ class Reward12ziWindow(ui.ScriptWindow):
 		
 		self.tooltipItem = uiToolTip.ItemToolTip()
 
-		self.GetChild("bg_weekly_row").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_WEEKLY)
-		self.GetChild("bg_weekly_row").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
-		
-		self.GetChild("bg_weekly_column").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_WEEKLY)
-		self.GetChild("bg_weekly_column").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
+		self._BindImgEvent(self.GetChild("bg_weekly_row"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_WEEKLY)
+		self._BindImgEvent(self.GetChild("bg_weekly_column"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_WEEKLY)
 		
 		for i in range(6):
-			self.GetChild("bg_weekly_row_%d" % (i+1)).SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", self.WEEKLY_ROW_LIST[i])
-			self.GetChild("bg_weekly_row_%d" % (i+1)).SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
-			self.GetChild("bg_weekly_column_%d" % (i+1)).SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", self.WEEKLY_COLUMN_LIST[i])
-			self.GetChild("bg_weekly_column_%d" % (i+1)).SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
+			self._BindImgEvent(self.GetChild("bg_weekly_row_%d" % (i+1)), self.EventProgress, self.WEEKLY_ROW_LIST[i])
+			self._BindImgEvent(self.GetChild("bg_weekly_column_%d" % (i+1)), self.EventProgress, self.WEEKLY_COLUMN_LIST[i])
 
-		self.GetChild("bg_charm_12zi").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_12ZI)
-		self.GetChild("bg_charm_12zi").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
+		self._BindImgEvent(self.GetChild("bg_charm_12zi"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_12ZI)
 
 		for i in range(self.COLUMN_SIZE):
-			self.GetChild("bg_charm_12zi_%d" % (i+1)).SetEvent(ui.__mem_func__(self.ItemToolTipEvent), "mouse_over_in", self.COLUMN_ITEM_LIST[i])
-			self.GetChild("bg_charm_12zi_%d" % (i+1)).SetEvent(ui.__mem_func__(self.ItemToolTipEvent), "mouse_over_out", "")
+			self._BindImgEvent(self.GetChild("bg_charm_12zi_%d" % (i+1)), self.ItemToolTipEvent, self.COLUMN_ITEM_LIST[i])
 
-		self.GetChild("bg_charm_10gan").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_10GAN)
-		self.GetChild("bg_charm_10gan").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
+		self._BindImgEvent(self.GetChild("bg_charm_10gan"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_10GAN)
 
 		for i in range(self.ROW_SIZE):
-			self.GetChild("bg_charm_10gan_%d" % (i+1)).SetEvent(ui.__mem_func__(self.ItemToolTipEvent), "mouse_over_in", self.ROW_ITEM_LIST[i])
-			self.GetChild("bg_charm_10gan_%d" % (i+1)).SetEvent(ui.__mem_func__(self.ItemToolTipEvent), "mouse_over_out", "")
+			self._BindImgEvent(self.GetChild("bg_charm_10gan_%d" % (i+1)), self.ItemToolTipEvent, self.ROW_ITEM_LIST[i])
 
-		self.GetChild("bg_count_slot_row").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_12ZI_COUNT)
-		self.GetChild("bg_count_slot_row").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
-		self.GetChild("bg_count_slot_column").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_10GAN_COUNT)
-		self.GetChild("bg_count_slot_column").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
-		self.GetChild("bg_need_count_slot_row").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_12ZI_NEED_COUNT)
-		self.GetChild("bg_need_count_slot_row").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
-		self.GetChild("bg_need_count_slot_column").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_10GAN_NEED_COUNT)
-		self.GetChild("bg_need_count_slot_column").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
+		self._BindImgEvent(self.GetChild("bg_count_slot_row"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_12ZI_COUNT)
+		self._BindImgEvent(self.GetChild("bg_count_slot_column"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_10GAN_COUNT)
+		self._BindImgEvent(self.GetChild("bg_need_count_slot_row"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_12ZI_NEED_COUNT)
+		self._BindImgEvent(self.GetChild("bg_need_count_slot_column"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_10GAN_NEED_COUNT)
 	
-		self.GetChild("YellowInactive").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_YELLOW_BOX)
-		self.GetChild("YellowInactive").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
-		self.GetChild("GreenInactive").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_in", localeInfo.CZ_REWARD_TOOLTIP_GREEN_BOX)
-		self.GetChild("GreenInactive").SetEvent(ui.__mem_func__(self.EventProgress), "mouse_over_out", "")
+		self._BindImgEvent(self.GetChild("YellowInactive"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_YELLOW_BOX)
+		self._BindImgEvent(self.GetChild("GreenInactive"), self.EventProgress, localeInfo.CZ_REWARD_TOOLTIP_GREEN_BOX)
 
 		self.btnYellow = self.GetChild("YellowButton")
 		# self.btnYellow.SetAlwaysToolTip(True)
