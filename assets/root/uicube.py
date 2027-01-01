@@ -209,7 +209,9 @@ class CubeWindow(ui.ScriptWindow):
 		for index, (vnum, count) in enumerate(self.cubeResultInfos):
 			item.SelectItem(vnum)
 			kind = item.GetItemType()
-			if kind == item.ITEM_TYPE_WEAPON:
+			if (3800 <= vnum <= 3869) or (3900 <= vnum <= 3959):
+				category = "Kadim Silahlar"
+			elif kind == item.ITEM_TYPE_WEAPON:
 				category = localeInfo.CUBE_WEAPONS
 			elif kind == item.ITEM_TYPE_METIN:
 				category = localeInfo.CUBE_STONES
