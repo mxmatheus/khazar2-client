@@ -6905,3 +6905,13 @@
 16247	ETC	icon/item/16240.tga
 16248	ETC	icon/item/16240.tga
 16249	ETC	icon/item/16240.tga
+3900	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3901	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3902	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3903	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3904	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3905	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3906	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3907	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3908	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2
+3909	WEAPON	icon/item/03160.tga	d:/ymir work/item/weapon/03160.gr2

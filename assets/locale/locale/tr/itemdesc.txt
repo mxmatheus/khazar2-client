@@ -6018,3 +6018,13 @@
 16247	Kehribar Kolye+7	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
 16248	Kehribar Kolye+8	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
 16249	Kehribar Kolye+9	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
+3900	Kadim Kin Kılıcı+0	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3901	Kadim Kin Kılıcı+1	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3902	Kadim Kin Kılıcı+2	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3903	Kadim Kin Kılıcı+3	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3904	Kadim Kin Kılıcı+4	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3905	Kadim Kin Kılıcı+5	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3906	Kadim Kin Kılıcı+6	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3907	Kadim Kin Kılıcı+7	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3908	Kadim Kin Kılıcı+8	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.
+3909	Kadim Kin Kılıcı+9	Kadim ateşle dövülmüş efsanevi çift el kılıç. Canavarlara ve Metin taşlarına karşı yıkıcı güç verir.

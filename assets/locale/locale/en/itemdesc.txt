@@ -5965,3 +5965,13 @@
 16247	Amber Necklace+7	Crafted by the Weapon Master. Can hold three amber ores.
 16248	Amber Necklace+8	Crafted by the Weapon Master. Can hold three amber ores.
 16249	Amber Necklace+9	Crafted by the Weapon Master. Can hold three amber ores.
+3900	Ancient Grudge Sword+0	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3901	Ancient Grudge Sword+1	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3902	Ancient Grudge Sword+2	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3903	Ancient Grudge Sword+3	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3904	Ancient Grudge Sword+4	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3905	Ancient Grudge Sword+5	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3906	Ancient Grudge Sword+6	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3907	Ancient Grudge Sword+7	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3908	Ancient Grudge Sword+8	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.
+3909	Ancient Grudge Sword+9	A legendary two-handed blade forged in ancient fire. Grants devastating power against monsters and Metin stones.

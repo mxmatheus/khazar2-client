@@ -1036,6 +1036,11 @@ class ItemToolTip(ToolTip):
 		if self.__IsPolymorphItem(itemVnum):
 			self.__SetPolymorphItemTitle(metinSlot[0])
 		else:
+			if 3900 <= itemVnum <= 3909:
+				item.SelectItem(itemVnum)
+				self.AppendTextLine("[Kadim Silah]", 0xFFFFAA22)
+				self.SetTitle("|cffffaa22%s" % item.GetItemName())
+				return
 			evo, evo_name, _, evo_color = self.__GetWeaponEvolutionInfo(itemVnum)
 			if evo > 0:
 				item.SelectItem(itemVnum)
