@@ -6,8 +6,8 @@ ROOT = "d:/ymir work/ui/game/12zi/bead/"
 window = {
 	"name" : "BeadWindow",
 
-	"x" : SCREEN_WIDTH - 134,
-	"y" : 0,
+	"x" : SCREEN_WIDTH - 178,
+	"y" : 6,
 
 	"width" : 30,
 	"height" : 30,
@@ -28,14 +28,15 @@ window = {
 		},
 		{
 			"name" : "Beadcount",
-			"type" : "numberline",
+			"type" : "text",
 			"horizontal_align" : "right",
-			
+			"text" : "0",
+			"outline" : 1,
 			"x" : 18,
-			"y" : 20,
+			"y" : 18,
 		},
 	),
 }
 
-if localeInfo.IsARABIC():
+if getattr(localeInfo, "IsARABIC", lambda: False)():
 	window["x"] = SCREEN_WIDTH - 43

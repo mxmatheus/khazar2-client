@@ -44,6 +44,6 @@ window = {
 	),
 }
 
-if localeInfo.IsARABIC():
+if getattr(localeInfo, "IsARABIC", lambda: False)():
 	window["x"] = SCREEN_WIDTH - 146
 

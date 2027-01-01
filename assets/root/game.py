@@ -1974,6 +1974,8 @@ class GameWindow(ui.ScriptWindow):
 		if getattr(app, "ENABLE_TREASURE_HUNT", 0):
 			serverCommandList["treasure_hunt_event"] = self.__TreasureHuntEvent
 			serverCommandList["ex_enable_treasure_hunt_event"] = self.__TreasureHuntEvent
+		serverCommandList["Bead_count"] = self.__BeadCount
+		serverCommandList["Bead_time"] = self.__BeadTime
 
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in list(serverCommandList.items()):
@@ -2417,4 +2419,12 @@ class GameWindow(ui.ScriptWindow):
 			except Exception as e:
 				import dbg
 				dbg.TraceError("GameWindow.TreasureHuntProcess failed type=%s err=%s" % (str(packetType), str(e)))
+
+	def __BeadCount(self, value):
+		if self.interface and getattr(self.interface, "wndBead", None):
+			self.interface.wndBead.SetBeadCount(int(value))
+
+	def __BeadTime(self, value):
+		if self.interface and getattr(self.interface, "wndBead", None):
+			self.interface.wndBead.NextBeadUpdateTime(int(value))
 

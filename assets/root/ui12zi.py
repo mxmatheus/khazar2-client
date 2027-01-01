@@ -20,7 +20,7 @@ class MapTextToolTip(ui.Window):
 		textLine.SetParent(self)
 		textLine.SetOutline()
 
-		if localeInfo.IsARABIC():
+		if getattr(localeInfo, "IsARABIC", lambda: False)():
 			textLine.SetHorizontalAlignLeft()
 		else:
 			textLine.SetHorizontalAlignRight()
@@ -77,24 +77,25 @@ class BeadWindow(ui.ScriptWindow):
 
 	def OnUpdate(self):
 		if True == self.BeadIcon.IsIn():
-			curTime = app.GetGlobalTime()/1000
-			leftTime = max(0, self.nextBeadUpdateTime - curTime)
+			curTime = app.GetGlobalTime() // 1000
+			leftTime = max(0, int(self.nextBeadUpdateTime - curTime))
 			if leftTime == 0:
 				self.tooltipInfo.SetText(localeInfo.BEAD)
 			else:
-				self.tooltipInfo.SetText(localeInfo.BEAD_TIME_REMAINING_TO_GET % (leftTime/60))
+				self.tooltipInfo.SetText(localeInfo.BEAD_TIME_REMAINING_TO_GET % (leftTime // 60))
 
+			(pos_x, pos_y) = self.BeadIcon.GetGlobalPosition()
+			self.tooltipInfo.SetTooltipPosition(pos_x - 20, pos_y + 36)
 			self.tooltipInfo.Show()
 		else:
 			self.tooltipInfo.Hide()
 		self.beadInfo.SetPosition(19, 20)
 
 	def NextBeadUpdateTime(self, value):
-		curTime = app.GetGlobalTime()/1000
-		self.nextBeadUpdateTime = (app.GetGlobalTime()/1000) + value
+		self.nextBeadUpdateTime = (app.GetGlobalTime() // 1000) + int(value)
 
 	def SetBeadCount(self, value):
-		self.beadInfo.SetNumber("%d" % value)
+		self.beadInfo.SetText("%d" % value)
 		if not self.beadInfo.IsShow():
 			self.beadInfo.Show()
 
@@ -349,7 +350,7 @@ class Reward12ziWindow(ui.ScriptWindow):
 		self.YellowRewardCount = self.GetChild("YellowRewardCount")
 		self.GreenRewardCount = self.GetChild("GreenRewardCount")
 
-		if localeInfo.IsARABIC():
+		if getattr(localeInfo, "IsARABIC", lambda: False)():
 			self.GetChild("BgImage").LeftRightReverse()
 			self.GetChild("bg_count_slot_row").LeftRightReverse()
 			self.GetChild("bg_need_count_slot_row").LeftRightReverse()
@@ -372,7 +373,7 @@ class Reward12ziWindow(ui.ScriptWindow):
 
 			for i in range(self.ROW_SIZE):
 				TempText = ui.MakeTextLine(self.GetChild("10gan%d" % (i+1)))
-				if localeInfo.IsARABIC():
+				if getattr(localeInfo, "IsARABIC", lambda: False)():
 					TempText.SetPosition( 28, 7)
 				else:
 					TempText.SetPosition( -28, 7)
@@ -387,7 +388,7 @@ class Reward12ziWindow(ui.ScriptWindow):
 				for j in range(self.ROW_SIZE):
 					if i%2 == j%2:
 						if j%2 == 0:
-							if localeInfo.IsARABIC():
+							if getattr(localeInfo, "IsARABIC", lambda: False)():
 								CheckButton = ui.MakeButton(self.CheckButtonWindow, 311-i*28, j*28, "", "d:/ymir work/ui/game/12zi/reward/", "check_yellow.sub", "clear_yellow.sub", "clear_yellow.sub")
 							else:
 								CheckButton = ui.MakeButton(self.CheckButtonWindow, i*28, j*28, "", "d:/ymir work/ui/game/12zi/reward/", "check_yellow.sub", "clear_yellow.sub", "clear_yellow.sub")
@@ -399,7 +400,7 @@ class Reward12ziWindow(ui.ScriptWindow):
 							CheckButton.SetHideToolTipEvent(ui.__mem_func__(self.OverOutToolTipButton))
 							self.InsertChild("%d_%d" % (i,j), CheckButton)
 						else:
-							if localeInfo.IsARABIC():
+							if getattr(localeInfo, "IsARABIC", lambda: False)():
 								CheckButton = ui.MakeButton(self.CheckButtonWindow, 311-i*28, j*28, "", "d:/ymir work/ui/game/12zi/reward/", "check_green.sub", "clear_green.sub", "clear_green.sub")
 							else:
 								CheckButton = ui.MakeButton(self.CheckButtonWindow, i*28, j*28, "", "d:/ymir work/ui/game/12zi/reward/", "check_green.sub", "clear_green.sub", "clear_green.sub")

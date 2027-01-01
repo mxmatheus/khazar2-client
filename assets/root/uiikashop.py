@@ -24,6 +24,23 @@ AUCTION_MIN_RAISE_PERCENTAGE = 10
 RESTORE_DURATION_COST = 1000000
 MOVE_SHOP_ENTITY_COST = 100000
 SLOT_SIZE = 32
+
+def FormatShortDHM(minutes):
+	try:
+		minutes = int(minutes)
+	except Exception:
+		return "0dk"
+	if minutes <= 0:
+		return "0dk"
+	days = minutes // (24 * 60)
+	rem = minutes % (24 * 60)
+	hours = rem // 60
+	mins = rem % 60
+	if days > 0:
+		return "%dg %ds %ddk" % (days, hours, mins)
+	if hours > 0:
+		return "%ds %ddk" % (hours, mins)
+	return "%ddk" % mins
 MIN_OFFER_PCT = 30 # private offer min % of selling price
 YANG_PER_CHEQUE = 100000000
 
@@ -1616,11 +1633,15 @@ class IkarusShopBusinessBoard(IkashopBoardWithTitleBar):
 			# autodetecting empty slot
 			items = [(sitem['vnum'], sitem['cell']) for sitem in self.shopInfo['items'].values()]
 			if slot == None:
-				slot = ikashop.GetFirstEmptyCell(item.GetItemSize()[1], items)
+				if app.EXTEND_IKASHOP_ULTIMATE:
+					slot = ikashop.GetFirstEmptyCell(item.GetItemSize()[1], items, self.shopInfo['lock'])
+				else:
+					slot = ikashop.GetFirstEmptyCell(item.GetItemSize()[1], items)
 
 				# checking for busy space
 				if slot == None:
 					self.OpenPopupDialog(locale.IKASHOP_BUSINESS_CANNOT_SELL_ITEM_NO_SPACE)
+					return
 
 			# checking shop space
 			else:
@@ -1970,7 +1991,7 @@ class IkarusShopBusinessBoard(IkashopBoardWithTitleBar):
 	def OpenShopOwner(self, data):
 		# refreshing duration
 		if data['duration'] > 0:
-			self.durationText.SetText(locale.SecondToDHM(data['duration']*60))
+			self.durationText.SetText(FormatShortDHM(data['duration']))
 			self.durationExpiredIcon.Hide()
 			if not app.EXTEND_IKASHOP_ULTIMATE:
 				self.durationIncreaseButton.Hide()
@@ -1982,7 +2003,7 @@ class IkarusShopBusinessBoard(IkashopBoardWithTitleBar):
 		if app.EXTEND_IKASHOP_ULTIMATE:
 			self.decorationBox.Show() if data['decoration'] != 0\
 				else self.decorationBox.Hide()
-			self.decorationTime.SetText(locale.SecondToDHM(data['decoration_time']*60))
+			self.decorationTime.SetText(FormatShortDHM(data['decoration_time']))
 
 
 		# ordering items by cell and storing info
@@ -4159,15 +4180,13 @@ class IkaShopTitleBoard(ui.ThinBoard):
 		try:
 			dist = ikashop.GetMainCharacterDistance(self.vid)
 			if dist < 0 or dist > getattr(ikashop, "MAX_VIEW_DISTANCE", 5000):
-				self.Hide()
+				self.SetPosition(-2000, -2000)
 				return
 			x, y = ikashop.GetProjectPosition(self.vid, 190)
 			if x == -100 and y == -100:
-				self.Hide()
+				self.SetPosition(-2000, -2000)
 				return
 			self.SetPosition(x - self.GetWidth() // 2, y - self.GetHeight() // 2)
-			if not self.IsShow():
-				self.Show()
 		except Exception:
 			pass
 
@@ -4180,6 +4199,7 @@ def CreateIkaShopTitleBoard(vid, ownerID, title):
 	if board:
 		board.ownerID = ownerID
 		board.SetTitleText(title)
+		board.Show()
 	else:
 		_ikashopTitleBoards[vid] = IkaShopTitleBoard(vid, ownerID, title)
 

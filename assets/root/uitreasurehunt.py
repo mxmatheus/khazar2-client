@@ -269,7 +269,7 @@ class TreasureHuntUtil(object):
 		elif data and "%" in message:
 			message = message % data
 
-		if chat_type == chat.CHAT_TYPE_BIG_NOTICE:
+		if chat_type == getattr(chat, "CHAT_TYPE_BIG_NOTICE", chat.CHAT_TYPE_NOTICE):
 			if interface and interface.bigBoard:
 				interface.bigBoard.SetTip(message)
 			else:
@@ -1414,7 +1414,7 @@ class AccumulatedRewardListWindow(ui.ScriptWindow):
 			restrictedCount = self.descRestrictedCount
 			if restrictedCount <= 0:
 				restrictedCount = ACCUMULATED_DESC_RESTRICTED_COUNT
-			if localeInfo.IsARABIC():
+			if getattr(localeInfo, "IsARABIC", lambda: False)():
 				event.SetEventSetWidth(
 					self.descIndex, self.descBoard.GetWidth() - 20)
 			else:

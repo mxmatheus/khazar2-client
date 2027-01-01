@@ -644,11 +644,12 @@ class InventoryWindow(ui.ScriptWindow):
 		fx = ui.AniImageBox()
 		fx.SetParent(self.DSSButton)
 		fx.AddFlag("not_pick")
-		fx.SetPosition(-8, -8)
 		fx.SetSize(54, 50)
 		fx.SetDelay(7)
 		for i in range(32):
 			fx.AppendImage("d:/ymir work/ui/dragonsoul/active/dss_%02d.tga" % i)
+		# SetPosition MUST be called after AppendImage so CAniImageBox::OnChangePosition updates all frame instances.
+		fx.SetPosition(-8, -8)
 		fx.Hide()
 		self.dssActiveFx = fx
 
@@ -657,6 +658,7 @@ class InventoryWindow(ui.ScriptWindow):
 			return
 
 		if isActive:
+			self.dssActiveFx.SetPosition(-8, -8)
 			self.dssActiveFx.Show()
 		else:
 			self.dssActiveFx.Hide()

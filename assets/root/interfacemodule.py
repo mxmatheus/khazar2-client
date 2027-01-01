@@ -52,6 +52,10 @@ if getattr(app, "BL_67_ATTR", 0):
 if getattr(app, "ENABLE_TREASURE_HUNT", 0):
 	import uitreasurehunt
 	import uitreasurehuntdungeon
+try:
+	import ui12zi
+except Exception:
+	ui12zi = None
 import miniMap
 # ACCESSORY_REFINE_ADD_METIN_STONE
 import uiselectitem
@@ -277,6 +281,14 @@ class Interface(object):
 				self.wndIkashopShopSkin = uiikashop.IkarusShopSkinBoard()
 		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
 			self.wndPortableBio = uiportablebiologist.PortableBiologistWindow()
+		self.wndBead = None
+		if ui12zi:
+			try:
+				self.wndBead = ui12zi.BeadWindow()
+				self.wndBead.Show()
+			except Exception as e:
+				import dbg
+				dbg.TraceError("BeadWindow init failed: %s" % str(e))
 		
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
@@ -441,6 +453,9 @@ class Interface(object):
 	################################
 
 	def Close(self):
+		if getattr(self, "wndBead", None):
+			self.wndBead.Destroy()
+			self.wndBead = None
 		if self.dlgWhisperWithoutTarget:
 			self.dlgWhisperWithoutTarget.Destroy()
 			del self.dlgWhisperWithoutTarget
