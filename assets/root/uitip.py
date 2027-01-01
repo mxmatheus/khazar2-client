@@ -382,6 +382,8 @@ class MissionBoard(ui.Bar):
 		if self.missionText is None:
 			self.missionFullText = text
 		else:
+			if text.startswith("@") and len(text) >= 5 and text[1:5].isdigit():
+				text = text[5:]
 			self.missionFullText = str(self.missionText) + text
 
 		preflowMode = self.flowMode
@@ -401,6 +403,9 @@ class MissionBoard(ui.Bar):
 		if text == "":
 			self.CleanMission()
 			return
+
+		if text.startswith("@") and len(text) >= 5 and text[1:5].isdigit():
+			text = text[5:]
 
 		self.missionText = text
 		self.missionFullText = text
