@@ -1850,7 +1850,7 @@
 53523	Rabbit Cage	The little rabbit Cooper is hiding in this cage.
 53526		
 54702	Razador's Chest	This chest was recovered from the Red Dragon Fortress. It contains a truly magnificent treasure. This item is tradeable.
-54703	Nemere's Chest	This chest was recovered from Nemere's Watchtower. It contains a truly magnificent treasure. This item is tradeable.
+54703	Nemere's Chest	This chest was recovered from Nemere's Watchtower. It contains a truly magnificent treasure. This item is tradeable. Can be opened three times.
 60001	Gall	A dogged body fluid which is won from the liver.
 60002	Note from Storage Guard	The parchment bears the energetic handwriting of the storage guard.
 60003	Heroic Symbol	An item which is not passed on with levity.
@@ -4934,7 +4934,7 @@
 50567	Şimşek Çağırma Güçlendir	Bu kitap sana şimşek çağırma güçlendirme becerisini öğretir.
 50568	Kurt Nefesi Güçlendirme	Bu kitap sana kurt nefesi güçlendirme becerisini öğretir.
 50619	Turmalin Madeni	Lonca ocağı kullanılarak bu madenden bir turmalin üretilebilir.
-50639	Turmalin	Gözleri büyüleyen bu cevher gökkuşağı renklerinde ışıldıyor. Mücevher üretiminde kullanılabilir.
+50639	Amber Ore	Adds 2%, 2% and 3% monster damage to amber equipment.
 50911	Sudak Balığı Suşi	Küçük parçalar halinde sunulan ve çiğ balık ile soğutulmuş pirinçten yapılan özel bir yemek.
 50912	Sazan Balığı Suşi	Küçük parçalar halinde sunulan ve çiğ balık ile soğutulmuş pirinçten yapılan özel bir yemek.
 50913	Som Balığı Suşi	Küçük parçalar halinde sunulan ve çiğ balık ile soğutulmuş pirinçten yapılan özel bir yemek. 60 saniye boyunca saldırı değerini 100 artırır.
@@ -5935,3 +5935,6 @@
 40945	Kızıl Kıyamet Çanı	When Razador’s bell rings, embers glow in the fortress walls.
 40946	Kızıl Kıyamet Yelpazesi	Razador’s fan raises flames from a handful of ash.
 89024	Sınırsız Beceri Parşomeni	Right-click to keep timed skill buffs active for 7 days.
+18100	Amber Belt	Crafted by the Weapon Master. Can hold three amber ores.
+14240	Amber Bracelet	Crafted by the Weapon Master. Can hold three amber ores.
+16240	Amber Necklace	Crafted by the Weapon Master. Can hold three amber ores.

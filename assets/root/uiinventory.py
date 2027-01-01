@@ -1299,7 +1299,7 @@ class InventoryWindow(ui.ScriptWindow):
 					return True
 				# MR-10: -- END OF -- Add belt support for accessory sockets
 			elif "USE_PUT_INTO_ACCESSORY_SOCKET" == useType:								
-				if self.__CanPutAccessorySocket(dstSlotPos, srcItemVNum):
+				if self.__CanPutAccessorySocket(dstSlotPos, srcItemVNum) or (srcItemVNum == 50639 and self.__CanPutBeltSocket(dstSlotPos, srcItemVNum)):
 					return True
 			elif "USE_PUT_INTO_BELT_SOCKET" == useType:								
 				# MR-10: Add belt support for accessory sockets

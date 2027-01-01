@@ -753,7 +753,7 @@ class ItemToolTip(ToolTip):
 				self.AppendTextLine("Fiyata göre sıralama ve teklif aktif.", self.POSITIVE_COLOR)
 				self.AppendTextLine("Ticarete ve pazara açıktır.", self.POSITIVE_COLOR)
 
-		if itemVnum == 89019:
+		if itemVnum in (89019, 54703):
 			self.AppendSpace(3)
 			self.AppendTextLine(localeInfo.RAZADOR_CHEST_REMAINING % metinSlot[0], 0xFF9BFF83)
 
@@ -1282,7 +1282,7 @@ class ItemToolTip(ToolTip):
 			self.__AppendAffectInformation()
 			self.__AppendAttributeInformation(attrSlot)
 
-			self.__AppendAccessoryMetinSlotInfo(metinSlot, constInfo.GET_BELT_MATERIAL_VNUM(itemVnum))
+			self.__AppendAccessoryMetinSlotInfo(metinSlot, constInfo.GET_BELT_MATERIAL_VNUM(itemVnum), itemVnum)
 
 		## Costume Item ##
 		elif 0 != isCostumeItem:
@@ -2287,7 +2287,11 @@ class ItemToolTip(ToolTip):
 		affectList1=[0, max(1, affectValue1 * 10 // 100), max(2, affectValue1 * 20 // 100), max(3, affectValue1 * 40 // 100)]
 
 		affectType2, affectValue2 = item.GetAffect(1)
-		if itemVnum // 10 in (1422, 1622) and affectType2 == item.APPLY_ATTBONUS_MONSTER:
+		if itemVnum == 18100:
+			affectList1 = [0, 2, 4, 7]
+		if itemVnum in (14240, 16240):
+			affectList2 = [0, 2, 4, 7]
+		elif itemVnum // 10 in (1422, 1622) and affectType2 == item.APPLY_ATTBONUS_MONSTER:
 			affectList2 = [0, 1, 2, 5]
 		else:
 			affectList2 = [0, max(1, affectValue2 * 10 // 100), max(2, affectValue2 * 20 // 100), max(3, affectValue2 * 40 // 100)]

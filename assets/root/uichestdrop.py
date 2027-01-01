@@ -188,15 +188,15 @@ class ChestDropWindow(ui.ScriptWindow):
 		for _ in range(openCount):
 			net.SendItemUsePacket(window_type, cell)
 
-		if player.GetItemIndex(window_type, cell) == 89019 and player.GetItemMetinSocket(window_type, cell, 0) > 1:
+		if player.GetItemIndex(window_type, cell) in (89019, 54703) and player.GetItemMetinSocket(window_type, cell, 0) > 1:
 			return
 		if itemCountCheck <= openCount:
 			self.Close()
 
 	def OnUpdate(self):
-		if self.currentChest == 89019:
+		if self.currentChest in (89019, 54703):
 			window, cell = self.invItemPos
-			if player.GetItemIndex(window, cell) != 89019:
+			if player.GetItemIndex(window, cell) != self.currentChest:
 				self.Close()
 				return
 			self.openItemSlot.SetSlotCount(0, player.GetItemMetinSocket(window, cell, 0))
@@ -214,7 +214,7 @@ class ChestDropWindow(ui.ScriptWindow):
 		if window_type != 0:
 			itemVnum = player.GetItemIndex(window_type, cell)
 			itemCount = player.GetItemCount(window_type, cell)
-			if itemVnum == 89019:
+			if itemVnum in (89019, 54703):
 				itemCount = player.GetItemMetinSocket(window_type, cell, 0)
 			self.openItemSlot.SetItemSlot(0, itemVnum, itemCount)
 			self.SlotBG.Show()
@@ -223,7 +223,7 @@ class ChestDropWindow(ui.ScriptWindow):
 			self.openButton2.Show()
 			self.openButton3.Show()
 			self.openButton4.Show()
-			if itemVnum == 89019:
+			if itemVnum in (89019, 54703):
 				self.openButton1.SetPosition(105, 38)
 				self.openButton2.Hide()
 				self.openButton3.Hide()
@@ -244,16 +244,16 @@ class ChestDropWindow(ui.ScriptWindow):
 			self.currentChest = chestVnum
 		if self.currentChest not in self.chestDrop:
 			return
-		if self.currentChest == 89019:
-			self.__ArrangeRazador()
+		if self.currentChest in (89019, 54703):
+			self.__ArrangeDungeonChest()
 		if 2 in self.chestDrop[self.currentChest]:
 			self.EnableMultiPage()
 		else:
 			self.EnableSinglePage()
 		self.RefreshItemSlot()
 
-	def __ArrangeRazador(self):
-		entries = [value for page in self.chestDrop[89019].values() for value in page.values()]
+	def __ArrangeDungeonChest(self):
+		entries = [value for page in self.chestDrop[self.currentChest].values() for value in page.values()]
 		pages = {1: {}, 2: {}, 3: {}}
 		equipment, rewards = [], []
 		for value in entries:
@@ -282,14 +282,14 @@ class ChestDropWindow(ui.ScriptWindow):
 				else:
 					continue
 				break
-		self.chestDrop[89019] = pages
+		self.chestDrop[self.currentChest] = pages
 
 	def RefreshItemSlot(self):
 		self.pageTitle.Hide()
 		for line in self.currencyWidgets:
 			line.Hide()
 		self.wndItem.Show()
-		if self.currentChest == 89019:
+		if self.currentChest in (89019, 54703):
 			titles = (localeInfo.RAZADOR_EQUIPMENT, localeInfo.RAZADOR_REWARDS, localeInfo.RAZADOR_CURRENCY)
 			self.pageTitle.SetText("%s  %d/3" % (titles[self.currentPage - 1], self.currentPage))
 			self.pageTitle.Show()
@@ -298,7 +298,7 @@ class ChestDropWindow(ui.ScriptWindow):
 				for widget in self.currencyWidgets:
 					widget.Show()
 				for kind, lines in self.currencyAmounts.items():
-					amounts = sorted(units for currency, units in self.chestDrop[89019][3].values() if currency == kind)
+					amounts = sorted(units for currency, units in self.chestDrop[self.currentChest][3].values() if currency == kind)
 					for index, line in enumerate(lines):
 						if index < len(amounts):
 							line.SetText(format(amounts[index] * 100000, ",").replace(",", "."))

@@ -41,7 +41,6 @@ def FormatShortDHM(minutes):
 	if hours > 0:
 		return "%ds %ddk" % (hours, mins)
 	return "%ddk" % mins
-MIN_OFFER_PCT = 30 # private offer min % of selling price
 YANG_PER_CHEQUE = 100000000
 
 ENABLE_DEFAULT_UI_BOARD = 1
@@ -2280,12 +2279,6 @@ class IkarusShopGuestBoard(IkashopBoardWithTitleBar):
 				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_MUST_BE_LOWER_THAN_PRICE)
 				return True
 
-			# checking for min offer price
-			minoffer = priceTotal * MIN_OFFER_PCT / 100
-			if valueTotal < minoffer:
-				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_MUST_BE_HIGHER_THAN_PCT_OF_PRICE.format(MIN_OFFER_PCT))
-				return True
-
 			# checking owned cash
 			if value[0] > player.GetElk() or value[1] > player.GetCheque():
 				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_NOT_ENOUGH_MONEY)
@@ -2294,12 +2287,6 @@ class IkarusShopGuestBoard(IkashopBoardWithTitleBar):
 		else:
 			if value[0] >= price:
 				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_MUST_BE_LOWER_THAN_PRICE)
-				return True
-
-			# checking for min offer price
-			minoffer = price * MIN_OFFER_PCT / 100
-			if value[0] < minoffer:
-				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_MUST_BE_HIGHER_THAN_PCT_OF_PRICE.format(MIN_OFFER_PCT))
 				return True
 
 			# checking owned cash
@@ -3146,12 +3133,6 @@ class IkarusSearchShopItem(IkarusShopWindow):
 				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_MUST_BE_LOWER_THAN_PRICE)
 				return True
 
-			# checking for min offer price
-			minoffer = priceTotal * MIN_OFFER_PCT / 100
-			if valueTotal < minoffer:
-				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_MUST_BE_HIGHER_THAN_PCT_OF_PRICE.format(MIN_OFFER_PCT))
-				return True
-
 			# checking owned cash
 			if value[0] > player.GetElk() or value[1] > player.GetCheque():
 				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_NOT_ENOUGH_MONEY)
@@ -3160,12 +3141,6 @@ class IkarusSearchShopItem(IkarusShopWindow):
 		else:
 			if value[0] >= price:
 				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_MUST_BE_LOWER_THAN_PRICE)
-				return True
-
-			# checking for min offer price
-			minoffer = price * MIN_OFFER_PCT / 100
-			if value[0] < minoffer:
-				self.OpenPopupDialog(locale.IKASHOP_SHOP_GUEST_OFFER_MUST_BE_HIGHER_THAN_PCT_OF_PRICE.format(MIN_OFFER_PCT))
 				return True
 
 			# checking owned cash

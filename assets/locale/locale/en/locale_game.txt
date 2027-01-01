@@ -960,6 +960,7 @@ QUICKSLOT_SWITCH_BUTTON_DESC_0	Changes the selected quick slot bar (%s)
 TOOLTIP_AZRAEL_SET	Azrael Set (4/5) - Magic/Melee Attack +10%, Monsters +5%, EXP +75%	SNA
 TOOLTIP_AZRAEL_SET_FULL	Azrael Set (5/5) - Magic/Melee Attack +10%, Monsters +10%, EXP +100%	SNA
 TOOLTIP_RAZADOR_SET	Crimson Apocalypse Set (5/5) - Magic/Melee Attack +10%, Monsters +5%, Metins +10%, Bosses +10%	SNA
+TOOLTIP_PERFECT_SKILLS	Perfect Skill Set (6/6) - Metins +10%, Bosses +10%	SNA
 TOOLTIP_UNLIMITED_SKILLS	Unlimited Skill Scroll	SNA
 RAZADOR_CHEST_REMAINING	Remaining: %d
 CUBE_WEAPONS	Weapons

@@ -629,6 +629,7 @@ class AffectShower(ui.Window):
 		553 : ("TOOLTIP_AZRAEL_SET_FULL", "icon/item/set_bonus.tga"),
 		556 : ("TOOLTIP_RAZADOR_SET", "icon/item/set_bonus.tga"),
 		557 : ("TOOLTIP_UNLIMITED_SKILLS", "icon/item/89024.tga"),
+		558 : ("TOOLTIP_PERFECT_SKILLS", "icon/item/set_bonus.tga"),
 		chr.AFFECT_POISON : ("SKILL_TOXICDIE", "d:/ymir work/ui/skill/common/affect/poison.sub"),
 		chr.AFFECT_SLOW : ("SKILL_SLOW", "d:/ymir work/ui/skill/common/affect/slow.sub"),
 		chr.AFFECT_STUN : ("SKILL_STUN", "d:/ymir work/ui/skill/common/affect/stun.sub"),

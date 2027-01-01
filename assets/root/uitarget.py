@@ -189,8 +189,8 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 				if not any(v == vnum for v, _ in groups[key]):
 					groups[key].append((vnum, count))
 
-			if self.race_vnum == 6091:
-				rewards = (89019, 50513, 70102, 89014, 100500, 900010, 89017, 25041)
+			if self.race_vnum in (6091, 6191):
+				rewards = (89019 if self.race_vnum == 6091 else 54703, 50513, 70102, 89014, 100500, 900010, 89017, 25041)
 				order.sort(key=lambda key: rewards.index(key[1]) if key[1] in rewards else len(rewards))
 
 			if self.race_vnum == 2598 or 8001 <= self.race_vnum <= 8114:

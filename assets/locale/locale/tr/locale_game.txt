@@ -1155,6 +1155,7 @@ POINT_MAGIC_DEF_GRADE	Büyü Savunması +%d
 QUICKSLOT_EXPAND_BUTTON_TOOLTIP	Genişlet: Tüm beceri ve eşyaları hızlı slotlarda gör (4x8)
 QUICKSLOT_SHRINK_BUTTON_TOOLTIP	Daralt: Yalnızca tek hızlı slot çubuğunu gör (1x8)
 QUICKSLOT_SWITCH_BUTTON_DESC_0	Seçili hızlı slot çubuğunu değiştirir (%s)
+TOOLTIP_PERFECT_SKILLS	Beceri Seti (6/6 P) - Metinlere Karşı Güçlü +%10, Patronlara Karşı Güçlü +%10	SNA
 TOOLTIP_UNLIMITED_SKILLS	Sınırsız Beceri Parşomeni	SNA
 RAZADOR_CHEST_REMAINING	Kalan: %d
 CUBE_WEAPONS	Silahlar
