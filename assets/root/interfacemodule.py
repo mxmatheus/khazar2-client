@@ -282,6 +282,8 @@ class Interface(object):
 		if getattr(app, "ENABLE_PORTABLE_BIOLOGIST", 0):
 			self.wndPortableBio = uiportablebiologist.PortableBiologistWindow()
 		self.wndBead = None
+		self.wnd12ziTimer = None
+		self.wnd12ziReward = None
 		if ui12zi:
 			try:
 				self.wndBead = ui12zi.BeadWindow()
@@ -289,6 +291,19 @@ class Interface(object):
 			except Exception as e:
 				import dbg
 				dbg.TraceError("BeadWindow init failed: %s" % str(e))
+			try:
+				self.wnd12ziTimer = ui12zi.FloorLimitTimeWindow()
+				self.wnd12ziTimer.Hide()
+			except Exception as e:
+				import dbg
+				dbg.TraceError("FloorLimitTimeWindow init failed: %s" % str(e))
+			try:
+				self.wnd12ziReward = ui12zi.Reward12ziWindow()
+				self.wnd12ziReward.SetItemToolTip(self.tooltipItem)
+				self.wnd12ziReward.Hide()
+			except Exception as e:
+				import dbg
+				dbg.TraceError("Reward12ziWindow init failed: %s" % str(e))
 		
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
@@ -456,6 +471,12 @@ class Interface(object):
 		if getattr(self, "wndBead", None):
 			self.wndBead.Destroy()
 			self.wndBead = None
+		if getattr(self, "wnd12ziTimer", None):
+			self.wnd12ziTimer.Destroy()
+			self.wnd12ziTimer = None
+		if getattr(self, "wnd12ziReward", None):
+			self.wnd12ziReward.Destroy()
+			self.wnd12ziReward = None
 		if self.dlgWhisperWithoutTarget:
 			self.dlgWhisperWithoutTarget.Destroy()
 			del self.dlgWhisperWithoutTarget
@@ -2139,6 +2160,35 @@ class Interface(object):
 	def RefreshVisibleCostume(self):
 		if self.wndInventory:
 			self.wndInventory.RefreshVisibleCostume()
+
+	def OpenUI12zi(self, yellowmark, greenmark, yellowreward, greenreward, goldreward):
+		if getattr(self, "wnd12ziReward", None):
+			self.wnd12ziReward.Open(yellowmark, greenmark, yellowreward, greenreward, goldreward)
+
+	def Refresh12ziTimer(self, currentFloor, jumpCount, limitTime, elapseTime):
+		if self.wndMiniMap:
+			self.wndMiniMap.Hide()
+		if getattr(self, "wnd12ziTimer", None):
+			self.wnd12ziTimer.Open()
+			self.wnd12ziTimer.Refresh12ziTimer(currentFloor, jumpCount, limitTime, elapseTime)
+
+	def Show12ziJumpButton(self):
+		if getattr(self, "wnd12ziTimer", None):
+			self.wnd12ziTimer.Show12ziJumpButton()
+
+	def Hide12ziTimer(self):
+		if getattr(self, "wnd12ziTimer", None):
+			self.wnd12ziTimer.Hide()
+		if self.wndMiniMap:
+			self.wndMiniMap.Show()
+
+	def SetBeadCount(self, value):
+		if getattr(self, "wndBead", None):
+			self.wndBead.SetBeadCount(int(value))
+
+	def NextBeadUpdateTime(self, value):
+		if getattr(self, "wndBead", None):
+			self.wndBead.NextBeadUpdateTime(int(value))
 
 if __name__ == "__main__":
 

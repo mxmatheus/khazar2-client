@@ -1976,6 +1976,10 @@ class GameWindow(ui.ScriptWindow):
 			serverCommandList["ex_enable_treasure_hunt_event"] = self.__TreasureHuntEvent
 		serverCommandList["Bead_count"] = self.__BeadCount
 		serverCommandList["Bead_time"] = self.__BeadTime
+		serverCommandList["ZodiacTime"] = self.__ZodiacTime
+		serverCommandList["ZodiacTimeClear"] = self.__ZodiacTimeClear
+		serverCommandList["NextFloorButton"] = self.__NextFloorButton
+		serverCommandList["OpenUI12zi"] = self.__OpenUI12zi
 
 		self.serverCommander=stringCommander.Analyzer()
 		for serverCommandItem in list(serverCommandList.items()):
@@ -2427,4 +2431,20 @@ class GameWindow(ui.ScriptWindow):
 	def __BeadTime(self, value):
 		if self.interface and getattr(self.interface, "wndBead", None):
 			self.interface.wndBead.NextBeadUpdateTime(int(value))
+
+	def __ZodiacTime(self, currentFloor, jumpCount, limitTime, elapseTime=0):
+		if self.interface:
+			self.interface.Refresh12ziTimer(int(currentFloor), int(jumpCount), int(limitTime), int(elapseTime))
+
+	def __ZodiacTimeClear(self):
+		if self.interface:
+			self.interface.Hide12ziTimer()
+
+	def __NextFloorButton(self):
+		if self.interface:
+			self.interface.Show12ziJumpButton()
+
+	def __OpenUI12zi(self, yellowmark, greenmark, yellowreward, greenreward, goldreward):
+		if self.interface:
+			self.interface.OpenUI12zi(int(yellowmark, 16), int(greenmark, 16), int(yellowreward), int(greenreward), int(goldreward))
 

@@ -6,8 +6,8 @@ ROOT = "d:/ymir work/ui/game/12zi/bead/"
 window = {
 	"name" : "BeadWindow",
 
-	"x" : SCREEN_WIDTH - 178,
-	"y" : 6,
+	"x" : SCREEN_WIDTH - 138,
+	"y" : 34,
 
 	"width" : 30,
 	"height" : 30,

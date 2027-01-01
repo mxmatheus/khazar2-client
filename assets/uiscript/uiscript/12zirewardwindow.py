@@ -182,8 +182,10 @@ window = {
 				},
 				{
 					"name" : "YellowRewardCount",
-					"type" : "numberline",
+					"type" : "text",
 					"horizontal_align" : "right",
+					"text" : "0",
+					"outline" : 1,
 
 					"x" : 11+60,
 					"y" : 430+12,
@@ -210,8 +212,10 @@ window = {
 				},
 				{
 					"name" : "GreenRewardCount",
-					"type" : "numberline",
+					"type" : "text",
 					"horizontal_align" : "right",
+					"text" : "0",
+					"outline" : 1,
 
 					"x" : 99+60,
 					"y" : 430+12,

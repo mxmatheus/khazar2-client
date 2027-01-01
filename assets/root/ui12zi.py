@@ -393,7 +393,7 @@ class Reward12ziWindow(ui.ScriptWindow):
 							else:
 								CheckButton = ui.MakeButton(self.CheckButtonWindow, i*28, j*28, "", "d:/ymir work/ui/game/12zi/reward/", "check_yellow.sub", "clear_yellow.sub", "clear_yellow.sub")
 
-							index = i/2+(j/2)*6
+							index = i//2+(j//2)*6
 							self.CHECK_BUTTON[0][index] = CheckButton
 							CheckButton.SAFE_SetEvent(self.PressCheckButton, index)
 							CheckButton.SetShowToolTipEvent(ui.__mem_func__(self.OverInToolTipButton), localeInfo.CZ_REWARD_TOOLTIP_COMPLETABLE)
@@ -405,7 +405,7 @@ class Reward12ziWindow(ui.ScriptWindow):
 							else:
 								CheckButton = ui.MakeButton(self.CheckButtonWindow, i*28, j*28, "", "d:/ymir work/ui/game/12zi/reward/", "check_green.sub", "clear_green.sub", "clear_green.sub")
 
-							index = i/2+(j/2)*6
+							index = i//2+(j//2)*6
 							self.CHECK_BUTTON[1][index] = CheckButton
 							CheckButton.SAFE_SetEvent(self.PressCheckButton, 30+index)
 							CheckButton.SetShowToolTipEvent(ui.__mem_func__(self.OverInToolTipButton), localeInfo.CZ_REWARD_TOOLTIP_COMPLETABLE)
@@ -478,7 +478,7 @@ class Reward12ziWindow(ui.ScriptWindow):
 			for j in range(self.ROW_SIZE):
 				if i%2 == j%2:
 					color = i%2
-					index = i/2+(j/2)*6
+					index = i//2+(j//2)*6
 					if color == 0:
 						if yellowmark & (1<<index):
 							self.CHECK_BUTTON[color][index].SetAlwaysToolTip(False)
@@ -551,8 +551,8 @@ class Reward12ziWindow(ui.ScriptWindow):
 			self.btnAll.Disable()
 			self.btnAll.SetShowToolTipEvent(ui.__mem_func__(self.OverInToolTipButton), localeInfo.CZ_REWARD_TOOLTIP_ALL_BOX)
 
-		self.YellowRewardCount.SetNumber("%d" % (yellowreward))
-		self.GreenRewardCount.SetNumber("%d" % (greenreward))
+		self.YellowRewardCount.SetText("%d" % (yellowreward))
+		self.GreenRewardCount.SetText("%d" % (greenreward))
 		self.YellowRewardCount.SetPosition(429, 442)
 		self.GreenRewardCount.SetPosition(341, 442)
 
