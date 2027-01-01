@@ -597,11 +597,11 @@ Group HairData
 		}
 	Group HairData81
 	{
-		SpecialPath			d:/ymir work/pc2/warrior/
+		SpecialPath			"d:/ymir work/pc2/warrior/"
 		HairIndex			488
-		Model				hair/hair_52_1.gr2
-		SourceSkin			hair/hair_52_1.dds
-		TargetSkin			hair/hair_52_1.dds
+		Model				"hair/hair_52_1.gr2"
+		SourceSkin			"hair/hair_52_1.dds"
+		TargetSkin			"hair/hair_52_1.dds"
 	}
 }
 
@@ -806,11 +806,11 @@ Group ShapeData
 	}
 	Group ShapeData26
 	{
-		SpecialPath			d:/ymir work/pc2/warrior/
+		SpecialPath			"d:/ymir work/pc2/warrior/"
 		ShapeIndex			25
-		Model				warrior_6_1.GR2
-		SourceSkin			warrior_6_1.dds
-		TargetSkin			warrior_6_1.dds
+		Model				"warrior_6_1.gr2"
+		SourceSkin			"warrior_6_1.dds"
+		TargetSkin			"warrior_6_1.dds"
 	}
 	Group ShapeData27
 	{
