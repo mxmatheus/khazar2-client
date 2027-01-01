@@ -290,16 +290,16 @@
 297	WEAPON	icon/item/00290.tga	d:/ymir work/item/weapon/00290.gr2
 298	WEAPON	icon/item/00290.tga	d:/ymir work/item/weapon/00290.gr2
 299	WEAPON	icon/item/00290.tga	d:/ymir work/item/weapon/00290.gr2
-300	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-301	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-302	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-303	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-304	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-305	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-306	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-307	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-308	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
-309	WEAPON	icon/item/00300.tga	d:/ymir work/item/weapon/00300.gr2
+300	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+301	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+302	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+303	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+304	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+305	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+306	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+307	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+308	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
+309	WEAPON	icon/item/300.tga	d:/ymir work/item/weapon/00300.gr2
 1000	WEAPON	icon/item/01000.tga	d:/ymir work/item/weapon/01000.gr2
 1001	WEAPON	icon/item/01000.tga	d:/ymir work/item/weapon/01000.gr2
 1002	WEAPON	icon/item/01000.tga	d:/ymir work/item/weapon/01000.gr2
@@ -480,16 +480,16 @@
 1177	WEAPON	icon/item/01170.tga	d:/ymir work/item/weapon/01170.gr2
 1178	WEAPON	icon/item/01170.tga	d:/ymir work/item/weapon/01170.gr2
 1179	WEAPON	icon/item/01170.tga	d:/ymir work/item/weapon/01170.gr2
-1180	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1181	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1182	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1183	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1184	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1185	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1186	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1187	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1188	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
-1189	WEAPON	icon/item/01180.tga	d:/ymir work/item/weapon/01180.gr2
+1180	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1181	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1182	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1183	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1184	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1185	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1186	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1187	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1188	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
+1189	WEAPON	icon/item/1180.tga	d:/ymir work/item/weapon/01180.gr2
 2000	WEAPON	icon/item/02000.tga	d:/ymir work/item/weapon/02000.gr2
 2001	WEAPON	icon/item/02000.tga	d:/ymir work/item/weapon/02000.gr2
 2002	WEAPON	icon/item/02000.tga	d:/ymir work/item/weapon/02000.gr2
@@ -910,16 +910,16 @@
 3217	WEAPON	icon/item/03210.tga	d:/ymir work/item/weapon/03210.gr2
 3218	WEAPON	icon/item/03210.tga	d:/ymir work/item/weapon/03210.gr2
 3219	WEAPON	icon/item/03210.tga	d:/ymir work/item/weapon/03210.gr2
-3220	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3221	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3222	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3223	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3224	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3225	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3226	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3227	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3228	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
-3229	WEAPON	icon/item/03220.tga	d:/ymir work/item/weapon/03220.gr2
+3220	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3221	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3222	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3223	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3224	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3225	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3226	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3227	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3228	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
+3229	WEAPON	icon/item/3220.tga	d:/ymir work/item/weapon/03220.gr2
 4000	WEAPON	icon/item/04000.tga	d:/ymir work/item/weapon/04000.gr2
 4001	WEAPON	icon/item/04000.tga	d:/ymir work/item/weapon/04000.gr2
 4002	WEAPON	icon/item/04000.tga	d:/ymir work/item/weapon/04000.gr2
@@ -6866,16 +6866,6 @@
 19897	ARMOR	icon/item/19890.tga
 19898	ARMOR	icon/item/19890.tga
 19899	ARMOR	icon/item/19890.tga
-21200	ARMOR	icon/item/21200.tga
-21201	ARMOR	icon/item/21200.tga
-21202	ARMOR	icon/item/21200.tga
-21203	ARMOR	icon/item/21200.tga
-21204	ARMOR	icon/item/21200.tga
-21205	ARMOR	icon/item/21200.tga
-21206	ARMOR	icon/item/21200.tga
-21207	ARMOR	icon/item/21200.tga
-21208	ARMOR	icon/item/21200.tga
-21209	ARMOR	icon/item/21200.tga
 33032	ETC	icon/item/33025.tga
 33033	ETC	icon/item/33033.tga
 45314	ETC	icon/item/45314.tga

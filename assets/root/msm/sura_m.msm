@@ -495,10 +495,11 @@ Group HairData
 		}
 	Group HairData67
 	{
+		SpecialPath			d:/ymir work/pc/sura/
 		HairIndex			487
-		Model				"hair/hair_52_1.gr2"
-		SourceSkin			"hair/hair_52_1.dds"
-		TargetSkin			"hair/hair_52_1.dds"
+		Model				hair/hair_52_1.gr2
+		SourceSkin			hair/hair_52_1.dds
+		TargetSkin			hair/hair_52_1.dds
 	}
 }
 
@@ -732,11 +733,11 @@ Group ShapeData
 	}
 	Group ShapeData26
 	{
-		SpecialPath			"d:/ymir work/pc/sura/"
+		SpecialPath			d:/ymir work/pc/sura/
 		ShapeIndex			25
-		Model				"sura_6_1.GR2"
-		SourceSkin			"sura_6_1.dds"
-		TargetSkin			"sura_6_1.dds"
+		Model				sura_6_1.GR2
+		SourceSkin			sura_6_1.dds
+		TargetSkin			sura_6_1.dds
 	}
 	
 	Group ShapeData27
