@@ -5364,8 +5364,8 @@
 71221	Kaşmir Paketi	Bu paket ile kendi dükkanına özel bir görünüm verebilirsin.
 71222	Nirvana ejderhası	Mühür, Nirvana Ejderha'nı çağırır. +%20 hareket hızı ve +1.500 HP sağlar.
 71223	Samsara ejderhası	Mühür, Samsara Ejderha'nı çağırır. +%20 hareket hızı ve +1.500 HP sağlar.
-71226	Kahverengi dövüş tülüsü	Bu mühürle kahverengi bir Dövüş Devesi çağırırsın. Binicisine +20 hareket hızı ve +1.500 HP verir.
-71227	Siyah dövüş tülüsü	Bu mühürle siyah bir Dövüş Devesi çağırırsın. Binicisine +20 hareket hızı ve +1.500 HP verir.
+71226	Kızıl Kıyamet Bineği	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+71227	Ölüm Bineği	Süre: 7 gün. Canavarlara karşı güçlü +%10, metinlere karşı güçlü +%15.
 71228	Lav cehennemi keleri	Bu mühürle ateşli kertenkele bineğini yanına çağırabilirsin. Sana canavarlara karşı %15 güç verir ve hareket hızını 20 puan artırır.
 71229	Buz cehennemi keleri	Bu mühürle dondurucu kertenkele bineğini yanına çağırabilirsin. Sana canavarlara karşı %15 güç verir ve hareket hızını 20 puan artırır.
 71231	Beyaz tavşan	Bu mühürle mucizevi beyaz tavşanını yanına çağırabilirsin. Sana canavarlara karşı %15 güç ve +20 hareket hızı verir.
@@ -5967,3 +5967,23 @@
 9997	Buz Tılsımı+167
 9998	Buz Tılsımı+168
 9999	Buz Tılsımı+169
+41911	Azrail Zırhı (E)	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+41912	Azrail Zırhı (K)	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+45911	Azrail Saçı (E)	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+45912	Azrail Saçı (K)	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40921	Azrail Kılıcı	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40922	Azrail Hançeri	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40923	Azrail Yayı	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40924	Azrail Palası	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40925	Azrail Çanı	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+40926	Azrail Yelpazesi	Süre: 30 gün. Canavarlara ve metinlere karşı güçlü +%10.
+41915	Kızıl Kıyamet Zırhı (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+41916	Kızıl Kıyamet Zırhı (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+45915	Kızıl Kıyamet Saç Modeli (E)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+45916	Kızıl Kıyamet Saç Modeli (K)	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+40941	Kızıl Kıyamet Kılıcı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+40942	Kızıl Kıyamet Hançeri	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+40943	Kızıl Kıyamet Yayı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+40944	Kızıl Kıyamet Çift El Kılıcı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+40945	Kızıl Kıyamet Çanı	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.
+40946	Kızıl Kıyamet Yelpazesi	Süre: 7 gün. Canavarlara ve metinlere karşı güçlü +%20.

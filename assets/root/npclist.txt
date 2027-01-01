@@ -1296,7 +1296,9 @@
 20114	lion_white	
 20246	christmas_2016_mammoth	
 20247	christmas_2016_mammoth_iblis
+20248	christmas_2016_mammoth_death
 0	christmas_2016_mammoth_iblis	christmas_2016_mammoth
+0	christmas_2016_mammoth_death	christmas_2016_mammoth
 20115	boar_2	
 20116	dog_god_2	
 20117	fire_tiger_2	

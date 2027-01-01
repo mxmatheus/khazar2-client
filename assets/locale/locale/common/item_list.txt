@@ -6882,3 +6882,4 @@
 45315	ETC	icon/item/45315.tga
 45316	ETC	icon/item/45314.tga
 45317	ETC	icon/item/45315.tga
+71227	ETC	icon/item/71227.tga

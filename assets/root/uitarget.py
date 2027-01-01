@@ -204,7 +204,7 @@ if getattr(app, "ENABLE_SEND_TARGET_INFO", 0):
 						return (0, priority.index(vnum))
 					if key[0] in ("book", "metin"):
 						return (1, vnum)
-					if vnum == 71225:
+					if vnum == 71227:
 						return (3, 0)
 					item.SelectItem(vnum)
 					kind = item.GetItemType()
