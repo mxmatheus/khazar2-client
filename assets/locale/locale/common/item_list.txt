@@ -6875,8 +6875,8 @@
 71227	ETC	icon/item/71227.tga
 89024	ETC	icon/item/89024.tga
 18100	ETC	icon/item/18100.tga
-14240	ETC	icon/item/14240.tga
-16240	ETC	icon/item/16240.tga
+14240	ARMOR	icon/item/14240.tga
+16240	ARMOR	icon/item/16240.tga
 50639	ETC	icon/item/50639.tga
 18101	ETC	icon/item/18100.tga
 18102	ETC	icon/item/18100.tga

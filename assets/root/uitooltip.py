@@ -1537,6 +1537,8 @@ class ItemToolTip(ToolTip):
 						self.AppendMallItemLastTime(metinSlot[0], item.GetLimitValue(1))
 
 		elif item.ITEM_TYPE_QUEST == itemType:
+			if itemVnum == 53011:
+				self.__AppendAffectInformation()
 			bHasRealtimeFlag = 0
 			for i in range(item.LIMIT_MAX_NUM):
 				(limitType, limitValue) = item.GetLimit(i)
@@ -2916,6 +2918,17 @@ class SkillToolTip(ToolTip):
 					self.AppendTextLine(localeInfo.TOOLTIP_NEED_GSP % (needGSP), self.DISABLE_COLOR)
 
 	def AppendSkillDataNew(self, slotIndex, skillIndex, skillGrade, skillLevel, skillCurrentPercentage, skillNextPercentage):
+		if skillIndex in (164, 165, 166):
+			grade = player.GetSkillGrade(slotIndex)
+			level = min(40, player.GetSkillLevel(slotIndex) + (0, 19, 29, 39)[grade])
+			label = (localeInfo.TOOLTIP_APPLY_ATTBONUS_MONSTER, localeInfo.TOOLTIP_APPLY_ATTBONUS_METIN, localeInfo.TOOLTIP_APPLY_ATTBONUS_BOSS)[skillIndex - 164]
+			self.AppendSpace(5)
+			self.AppendTextLine(label(level), self.ENABLE_COLOR)
+			if level < 40:
+				self.AppendTextLine(localeInfo.TOOLTIP_NEXT_SKILL_LEVEL_1 % (level + 1, 40), self.DISABLE_COLOR)
+				self.AppendTextLine(label(level + 1), self.DISABLE_COLOR)
+			return
+
 
 		self.skillMaxLevelStartDict = { 0 : 17, 1 : 7, 2 : 10, }
 		self.skillMaxLevelEndDict = { 0 : 20, 1 : 10, 2 : 10, }

@@ -106,6 +106,8 @@ class AttachMetinDialog(ui.ScriptWindow):
 
 		for i in range(player.METIN_SOCKET_MAX_NUM):
 			slotData = metinSlot[i]
+			if not slotData and (3800 <= itemIndex <= 3869 or 3900 <= itemIndex <= 3959):
+				slotData = player.METIN_SOCKET_TYPE_SILVER
 
 			if self.CanAttachMetin(slotData, metinSubType):
 				metinSlot[i] = metinIndex

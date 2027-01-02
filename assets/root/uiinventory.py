@@ -922,7 +922,7 @@ class InventoryWindow(ui.ScriptWindow):
 			attachedItemCount = mouseModule.mouseController.GetAttachedItemCount()
 			attachedItemIndex = mouseModule.mouseController.GetAttachedItemIndex()
 
-			if attachedSlotType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1)):
+			if attachedSlotType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1), getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1)):
 				itemCount = player.GetItemCount(attachedSlotPos)
 				attachedCount = mouseModule.mouseController.GetAttachedItemCount()
 				if getattr(self, "multiSplitMode", False) and getattr(self, "multiSplitCount", 0) > 0:
@@ -985,7 +985,7 @@ class InventoryWindow(ui.ScriptWindow):
 			attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
 			attachedItemVID = mouseModule.mouseController.GetAttachedItemIndex()
 
-			if attachedSlotType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1)):
+			if attachedSlotType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1), getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1)):
 				self.__DropSrcItemToDestItemInInventory(attachedItemVID, attachedSlotPos, itemSlotIndex)
 
 			mouseModule.mouseController.DeattachObject()
@@ -1224,7 +1224,7 @@ class InventoryWindow(ui.ScriptWindow):
 
 		if mouseModule.mouseController.isAttached():
 			attachedItemType = mouseModule.mouseController.GetAttachedType()
-			if attachedItemType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1)):
+			if attachedItemType in (player.SLOT_TYPE_INVENTORY, getattr(player, "SLOT_TYPE_EFSUN_INVENTORY", -1), getattr(player, "SLOT_TYPE_STONE_INVENTORY", -1)):
 
 				attachedSlotPos = mouseModule.mouseController.GetAttachedSlotNumber()
 				attachedItemVNum = mouseModule.mouseController.GetAttachedItemIndex()

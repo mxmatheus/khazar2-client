@@ -2414,17 +2414,17 @@
 900015	Gümüş Coin Parçacığı	20 adet biriktiğinde otomatik 1 Gümüş Coin olur.
 900016	Altın Coin Parçacığı	20 adet biriktiğinde otomatik 1 Altın Coin olur.
 900017	Bronz Coin Parçacığı	20 adet biriktiğinde otomatik 1 Bronz Coin olur.
-41903	Christmas 2026 Costume (M)	Special Christmas 2026 costume.
-41904	Christmas 2026 Costume (F)	Special Christmas 2026 costume.
-45903	Christmas 2026 Hair (M)	Special Christmas 2026 hairstyle.
-45904	Christmas 2026 Hair (F)	Special Christmas 2026 hairstyle.
-40908	Christmas 2026 Sword	Special Christmas 2026 weapon skin.
-40909	Christmas 2026 Dagger	Special Christmas 2026 weapon skin.
-40910	Christmas 2026 Bow	Special Christmas 2026 weapon skin.
-40911	Christmas 2026 Twohand	Special Christmas 2026 weapon skin.
-40912	Christmas 2026 Bell	Special Christmas 2026 weapon skin.
-40913	Christmas 2026 Fan	Special Christmas 2026 weapon skin.
-40914	Christmas 2026 Sura Sword	Special Christmas 2026 weapon skin.
+41903	Yeni Oyuncu Zırhı (E)	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+41904	Yeni Oyuncu Zırhı (K)	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+45903	Yeni Oyuncu Saçı (E)	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+45904	Yeni Oyuncu Saçı (K)	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40908	Yeni Oyuncu Kılıcı	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40909	Yeni Oyuncu Hançeri	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40910	Yeni Oyuncu Yayı	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40911	Yeni Oyuncu Palası	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40912	Yeni Oyuncu Çanı	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40913	Yeni Oyuncu Yelpazesi	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40914	Yeni Oyuncu Bıçağı	Başlangıç paketinden çıkan yeni oyuncu kostümü.
 51997	Search Shop Glass	Lets you search items across shops and warp directly to the seller. Remote purchase is disabled.
 51998	Private Shop Key	Unlocks a locked slot in your offline shop. Use CTRL + Right Click to use 10 at once.
 51999	Search Shop Premium	Enables price sorting and remote purchasing features in the Search Shop.
@@ -5241,7 +5241,7 @@
 71221	Kaşmir Paketi	Bu paket ile kendi dükkanına özel bir görünüm verebilirsin.
 71222	Nirvana ejderhası	Mühür, Nirvana Ejderha'nı çağırır. +%20 hareket hızı ve +1.500 HP sağlar.
 71223	Samsara ejderhası	Mühür, Samsara Ejderha'nı çağırır. +%20 hareket hızı ve +1.500 HP sağlar.
-71224	Manni	Bu mühürle güçlü bir mamutu çağırırsın. Binicisine canavarlara karşı +%15 güç ve +1.500 HP verir.
+71224	Yeni Oyuncu Bineği	Başlangıç paketinden çıkan, 7 gün süreli binek.
 71225	Manu	Bu mühürle güçlü bir mamutu çağırırsın. Binicisine canavarlara karşı +%15 güç ve +1.500 HP verir.
 71226	Kızıl Kıyamet Bineği	Razador’s mount first ran across the scorching stones of the fortress.
 71227	Ölüm Bineği	Azrael’s mount leaves no tracks on the stones of the crypt.

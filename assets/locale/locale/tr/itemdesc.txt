@@ -2684,22 +2684,22 @@
 900015	Gümüş Coin Parçacığı	20 adet biriktiğinde otomatik 1 Gümüş Coin olur.
 900016	Altın Coin Parçacığı	20 adet biriktiğinde otomatik 1 Altın Coin olur.
 900017	Bronz Coin Parçacığı	20 adet biriktiğinde otomatik 1 Bronz Coin olur.
-71224	Manu (Kırmızı)	7 günlük binek mührü.
+71224	Yeni Oyuncu Bineği	Başlangıç paketinden çıkan, 7 gün süreli binek.
 71225	Siyah Manu	Siyah ve altın işlemeli binek mührü. Süresi 7 gündür.
 50350	Canavar Avcısı Kitabı	Canavar Avcısı pasif becerisini +1 yükseltir (Maks. 40).
 50351	Metin Avcısı Kitabı	Metin Avcısı pasif becerisini +1 yükseltir (Maks. 40).
 50352	Patron Avcısı Kitabı	Patron Avcısı pasif becerisini +1 yükseltir (Maks. 40).
-41903	Noel 2026 Zırhı (E)	Özel Noel 2026 kostümü.
-41904	Noel 2026 Zırhı (K)	Özel Noel 2026 kostümü.
-45903	Noel 2026 Saçı (E)	Özel Noel 2026 saç stili.
-45904	Noel 2026 Saçı (K)	Özel Noel 2026 saç stili.
-40908	Noel 2026 Kılıcı	Özel Noel 2026 silah kostümü.
-40909	Noel 2026 Hançeri	Özel Noel 2026 silah kostümü.
-40910	Noel 2026 Yayı	Özel Noel 2026 silah kostümü.
-40911	Noel 2026 Palası	Özel Noel 2026 silah kostümü.
-40912	Noel 2026 Çanı	Özel Noel 2026 silah kostümü.
-40913	Noel 2026 Yelpazesi	Özel Noel 2026 silah kostümü.
-40914	Noel 2026 Sura Kılıcı	Özel Noel 2026 silah kostümü.
+41903	Yeni Oyuncu Zırhı (E)	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+41904	Yeni Oyuncu Zırhı (K)	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+45903	Yeni Oyuncu Saçı (E)	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+45904	Yeni Oyuncu Saçı (K)	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40908	Yeni Oyuncu Kılıcı	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40909	Yeni Oyuncu Hançeri	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40910	Yeni Oyuncu Yayı	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40911	Yeni Oyuncu Palası	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40912	Yeni Oyuncu Çanı	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40913	Yeni Oyuncu Yelpazesi	Başlangıç paketinden çıkan yeni oyuncu kostümü.
+40914	Yeni Oyuncu Bıçağı	Başlangıç paketinden çıkan yeni oyuncu kostümü.
 51997	Ticaret Camı	Pazarlarda eşya aramanı ve satıcının yanına ışınlanmanı sağlar. Uzaktan satın alma özelliği yoktur.
 51998	Çevrimdışı Pazar Anahtarı	Çevrimdışı pazarındaki kilitli bir yuvayı açar. CTRL + Sağ Tık ile aynı anda 10 adet kullanılabilir.
 51999	Ticaret Camı (Premium)	Ticaret Camı'nda fiyata göre sıralama ve uzaktan satın alma özelliğini etkinleştirir.

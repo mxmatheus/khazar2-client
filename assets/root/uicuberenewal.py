@@ -241,7 +241,10 @@ class CubeRenewalWindows(ui.ScriptWindow):
 			elif kind == item.ITEM_TYPE_METIN:
 				category = localeInfo.CUBE_STONES
 			elif kind == item.ITEM_TYPE_ARMOR:
-				category = localeInfo.CUBE_ARMOR if item.GetItemSubType() == item.ARMOR_BODY else localeInfo.CUBE_JEWELS
+				if item.GetItemSubType() == item.ARMOR_HEAD:
+					category = localeInfo.PRIVATESHOPSEARCH_HEAD
+				else:
+					category = localeInfo.CUBE_ARMOR if item.GetItemSubType() == item.ARMOR_BODY else localeInfo.CUBE_JEWELS
 			else:
 				category = localeInfo.CUBE_OTHER
 			name = item.GetItemName()
