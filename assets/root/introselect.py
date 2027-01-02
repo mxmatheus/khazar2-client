@@ -81,9 +81,10 @@ class SelectCharacterWindow(ui.Window):
 			(x, y) = app.GetCursorPosition()
 			grp.SetCursorPosition(x, y)
 
-			chr.Deform()
-			chr.Render()
-			effect.Render()
+			if any(chr.HasInstance(i) for i in range(4)):
+				chr.Deform()
+				chr.Render()
+				effect.Render()
 
 			grp.RestoreViewport()
 			grp.PopState()
@@ -606,6 +607,8 @@ class SelectCharacterWindow(ui.Window):
 			self.btnStart.Show()
 			self.btnDelete.Show()
 			self.btnCreate.Hide()
+			self.btnLeft.Show()
+			self.btnRight.Show()
 
 			playTime=net.GetAccountCharacterSlotDataInteger(self.slot, net.ACCOUNT_CHARACTER_SLOT_PLAYTIME)
 			level=net.GetAccountCharacterSlotDataInteger(self.slot, net.ACCOUNT_CHARACTER_SLOT_LEVEL)
@@ -674,6 +677,18 @@ class SelectCharacterWindow(ui.Window):
 		self.CharacterSTR.SetText("")
 		self.CharacterDEX.SetText("")
 		self.GuildName.SetText(localeInfo.SELECT_NOT_JOIN_GUILD)
+
+		hasAnyChar = False
+		for s in range(self.SLOT_COUNT):
+			if 0 != self.GetCharacterSlotID(s):
+				hasAnyChar = True
+				break
+		if hasAnyChar:
+			self.btnLeft.Show()
+			self.btnRight.Show()
+		else:
+			self.btnLeft.Hide()
+			self.btnRight.Hide()
 
 	## Event
 	def OnKeyDown(self, key):
