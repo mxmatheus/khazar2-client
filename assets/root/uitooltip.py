@@ -1016,7 +1016,7 @@ class ItemToolTip(ToolTip):
 			return (0, "", 0, 0)
 		wt = getattr(self, "itemWindowType", player.INVENTORY)
 		si = getattr(self, "itemSlotIndex", -1)
-		if si < 0:
+		if wt is None or si < 0:
 			return (0, "", 0, 0)
 		evo = min(max(0, player.GetItemEvolution(wt, si)), 5)
 		if evo <= 0:

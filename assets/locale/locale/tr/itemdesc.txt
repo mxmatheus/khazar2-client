@@ -3612,26 +3612,6 @@
 125200	Mitsi ejderha yakutu
 125300	Mitsi ejderha yakutu
 125400	Mitsi ejderha yakutu
-12690	Ejderha Çeliği Kaskı +0
-12691	Ejderha Çeliği Kaskı +1
-12692	Ejderha Çeliği Kaskı +2
-12693	Ejderha Çeliği Kaskı +3
-12694	Ejderha Çeliği Kaskı +4
-12695	Ejderha Çeliği Kaskı +5
-12696	Ejderha Çeliği Kaskı +6
-12697	Ejderha Çeliği Kaskı +7
-12698	Ejderha Çeliği Kaskı +8
-12699	Ejderha Çeliği Kaskı +9
-12700	Ejderha Kapüşonu +0
-12701	Ejderha Kapüşonu +1
-12702	Ejderha Kapüşonu +2
-12703	Ejderha Kapüşonu +3
-12704	Ejderha Kapüşonu +4
-12705	Ejderha Kapüşonu +5
-12706	Ejderha Kapüşonu +6
-12707	Ejderha Kapüşonu +7
-12708	Ejderha Kapüşonu +8
-12709	Ejderha Kapüşonu +9
 12710	Ejderha Zırhı Kaskı +0
 12711	Ejderha Zırhı Kaskı +1
 12712	Ejderha Zırhı Kaskı +2
@@ -5988,33 +5968,3 @@
 40945	Kızıl Kıyamet Çanı	Razadör’ün çanı çaldığında kalenin duvarlarında közler parlar.
 40946	Kızıl Kıyamet Yelpazesi	Razadör’ün yelpazesi, bir avuç külden alevler yükseltir.
 89024	Sınırsız Beceri Parşomeni	Sağ tıkla ve 7 gün boyunca süreli beceri güçlendirmelerini etkin tut.
-18100	Kehribar Kemer+0	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14240	Kehribar Bilezik+0	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16240	Kehribar Kolye+0	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18101	Kehribar Kemer+1	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18102	Kehribar Kemer+2	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18103	Kehribar Kemer+3	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18104	Kehribar Kemer+4	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18105	Kehribar Kemer+5	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18106	Kehribar Kemer+6	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18107	Kehribar Kemer+7	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18108	Kehribar Kemer+8	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-18109	Kehribar Kemer+9	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14241	Kehribar Bilezik+1	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14242	Kehribar Bilezik+2	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14243	Kehribar Bilezik+3	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14244	Kehribar Bilezik+4	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14245	Kehribar Bilezik+5	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14246	Kehribar Bilezik+6	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14247	Kehribar Bilezik+7	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14248	Kehribar Bilezik+8	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-14249	Kehribar Bilezik+9	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16241	Kehribar Kolye+1	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16242	Kehribar Kolye+2	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16243	Kehribar Kolye+3	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16244	Kehribar Kolye+4	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16245	Kehribar Kolye+5	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16246	Kehribar Kolye+6	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16247	Kehribar Kolye+7	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16248	Kehribar Kolye+8	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.
-16249	Kehribar Kolye+9	Silah Ustası tarafından işlenen kehribar. Üç cevherle güçlendirilebilir.

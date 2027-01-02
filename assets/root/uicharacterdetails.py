@@ -58,6 +58,11 @@ class Title:
 		return LABEL_GAP
 
 class Label:
+	HUNTER_POINTS = {
+		item.GetApplyPoint(item.APPLY_ATTBONUS_MONSTER): 164,
+		item.GetApplyPoint(item.APPLY_ATTBONUS_METIN): 165,
+		item.GetApplyPoint(item.APPLY_ATTBONUS_BOSS): 166,
+	}
 	def __init__(self, parent, mask, text, tooltip_text, type):
 		self.type = type
 		
@@ -118,7 +123,18 @@ class Label:
 		return LABEL_GAP * 2
 	
 	def Refresh(self):
-		self.label_value.SetText(str(player.GetStatus(self.type)))
+		value = player.GetStatus(self.type)
+		if self.type in self.HUNTER_POINTS:
+			skillIndex = self.HUNTER_POINTS[self.type]
+			try:
+				slot = player.GetSkillSlotIndex(skillIndex)
+			except RuntimeError:
+				slot = None
+			if slot is not None:
+				grade = player.GetSkillGrade(slot)
+				if grade == 3:
+					value = max(value, 40)
+		self.label_value.SetText(str(value))
 
 class CharacterDetailsUI(ui.ScriptWindow):
 	def __init__(self, parent):
