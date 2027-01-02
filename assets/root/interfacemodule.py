@@ -268,7 +268,7 @@ class Interface(object):
 			wndBattlePassButton.SetUpVisual("d:/ymir work/battle_pass/1open_battlepass.tga")
 			wndBattlePassButton.SetOverVisual("d:/ymir work/battle_pass/1open_battlepass_over.tga")
 			wndBattlePassButton.SetDownVisual("d:/ymir work/battle_pass/1open_battlepass_down.tga")
-			wndBattlePassButton.SetPosition(wndMgr.GetScreenWidth() - 117, 185)
+			wndBattlePassButton.SetPosition(wndMgr.GetScreenWidth() - 117, 202)
 			wndBattlePassButton.SetEvent(ui.__mem_func__(self.OpenBattlePass))
 			wndBattlePassButton.Hide()
 			self.wndBattlePassButton = wndBattlePassButton

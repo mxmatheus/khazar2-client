@@ -78,7 +78,7 @@ class AtlasWindow(ui.ScriptWindow):
 		ui.ScriptWindow.__del__(self)
 
 	def SetMapName(self, mapName):
-		self.board.SetTitleName(localeInfo.MINIMAP_ZONE_NAME_DICT[mapName])
+		self.board.SetTitleName(localeInfo.MINIMAP_ZONE_NAME_DICT.get(mapName, mapName))
 
 	def LoadWindow(self):
 		try:
@@ -332,6 +332,7 @@ class MiniMap(ui.ScriptWindow):
 			self.serverInfo = self.GetChild("ServerInfo")
 			self.miniMapTime = self.GetChild("Vectors1")
 			self.miniMapDate = self.GetChild("Vectors2")
+			self.miniMapFPS = self.GetChild("FPSInfo")
 		except:
 			import exception
 			exception.Abort("MiniMap.LoadWindow.Bind")
@@ -394,6 +395,10 @@ class MiniMap(ui.ScriptWindow):
 			self.miniMapTime.SetText(time.strftime("|cffffe082%H:%M:%S"))
 		if hasattr(self, "miniMapDate") and self.miniMapDate:
 			self.miniMapDate.SetText(time.strftime("|cffffe082%d.%m.%Y"))
+		if hasattr(self, "miniMapFPS") and self.miniMapFPS:
+			fps = app.GetRenderFPS()
+			color = "|cff44ff44" if fps >= 60 else "|cffff4444"
+			self.miniMapFPS.SetText("%sFPS: %d" % (color, fps))
 
 		if self.tooltipInfo:
 			if True == self.MiniMapWindow.IsIn():

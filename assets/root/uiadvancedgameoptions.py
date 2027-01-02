@@ -903,6 +903,13 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 							_bind_group("gfx_fxaa", 2, systemSetting.IsGfxFXAA, systemSetting.SetGfxFXAA)
 							_bind_group("gfx_ssao", 2, systemSetting.IsGfxSSAO, systemSetting.SetGfxSSAO)
 							_bind_group("gfx_pointlights", 2, systemSetting.IsGfxPointLights, systemSetting.SetGfxPointLights)
+						if hasattr(systemSetting, "GetFPSLimit"):
+							self.fpsLimitValues = (60, 144, 240, 0)
+							self.fpsLimitButtons = []
+							for i, val in enumerate(self.fpsLimitValues):
+								b = GetObject("gfx_fps_%d" % i)
+								b.SAFE_SetEvent(self.__OnClickFPSLimit, val)
+								self.fpsLimitButtons.append(b)
 						self.RefreshGraphicsOptions()
 						self.UpdateScrollBar()
 		except Exception as msg:
@@ -1345,6 +1352,21 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 				self.__ClickRadioButton(btns, int(getter()))
 			except Exception:
 				pass
+		if getattr(self, "fpsLimitButtons", None) and hasattr(systemSetting, "GetFPSLimit"):
+			try:
+				cur = int(systemSetting.GetFPSLimit())
+				idx = self.fpsLimitValues.index(cur) if cur in self.fpsLimitValues else 1
+				self.__ClickRadioButton(self.fpsLimitButtons, idx)
+			except Exception:
+				pass
+
+	def __OnClickFPSLimit(self, value):
+		try:
+			systemSetting.SetFPSLimit(int(value))
+			systemSetting.SaveConfig()
+		except Exception:
+			pass
+		self.RefreshGraphicsOptions()
 
 	def __OnClickGfxOption(self, prefix, index, setter):
 		try:
@@ -1380,6 +1402,21 @@ class AdvancedGameOptionsWindow(ui.BoardWithTitleBar):
 				self.__ClickRadioButton(btns, int(getter()))
 			except Exception:
 				pass
+		if getattr(self, "fpsLimitButtons", None) and hasattr(systemSetting, "GetFPSLimit"):
+			try:
+				cur = int(systemSetting.GetFPSLimit())
+				idx = self.fpsLimitValues.index(cur) if cur in self.fpsLimitValues else 1
+				self.__ClickRadioButton(self.fpsLimitButtons, idx)
+			except Exception:
+				pass
+
+	def __OnClickFPSLimit(self, value):
+		try:
+			systemSetting.SetFPSLimit(int(value))
+			systemSetting.SaveConfig()
+		except Exception:
+			pass
+		self.RefreshGraphicsOptions()
 
 	def __OnClickGfxOption(self, prefix, index, setter):
 		try:

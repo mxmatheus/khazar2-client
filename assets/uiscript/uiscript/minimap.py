@@ -49,6 +49,15 @@ window = {
 					"y" : 170,
 					"text" : "",
 				},
+				{
+					"name" : "FPSInfo",
+					"type" : "text",
+					"text_horizontal_align" : "center",
+					"outline" : 1,
+					"x" : 70,
+					"y" : 185,
+					"text" : "",
+				},
 				## MiniMapWindow
 				{
 					"name" : "MiniMapWindow",

@@ -63,19 +63,24 @@ window = {
 	"width" : 371,
 	"height" : 404,
 	"children" : (
-		# 1. Genel Profil
+		# 1. Genel Profil & FPS Limiti
 		{
 			"name" : "gfx_profile_window",
 			"type" : "window",
 			"x" : 0,
 			"y" : 4,
 			"width" : 365,
-			"height" : 56,
+			"height" : 82,
 			"children" : (
 				_title("gfx_profile_title_img", "title_gfx_profile", "Genel Grafik Profili"),
 				_radio("gfx_profile_0", OPTION_START_X, 32, "Klasik"),
 				_radio("gfx_profile_1", OPTION_START_X + 100, 32, "Yeni Nesil"),
 				_radio("gfx_profile_2", OPTION_START_X + 215, 32, "Ozel"),
+				_label("gfx_fps_lbl", 12, 57, "FPS Limiti:"),
+				_radio("gfx_fps_0", 78, 56, "60"),
+				_radio("gfx_fps_1", 136, 56, "144"),
+				_radio("gfx_fps_2", 198, 56, "240"),
+				_radio("gfx_fps_3", 262, 56, "Sinirsiz"),
 			),
 		},
 		# 2. Atmosfer & Gokyuzu
@@ -83,7 +88,7 @@ window = {
 			"name" : "gfx_atmosphere_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : 62,
+			"y" : 88,
 			"width" : 365,
 			"height" : 158,
 			"children" : (
@@ -113,7 +118,7 @@ window = {
 			"name" : "gfx_post_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : 222,
+			"y" : 248,
 			"width" : 365,
 			"height" : 182,
 			"children" : (
@@ -148,7 +153,7 @@ window = {
 			"name" : "gfx_world_window",
 			"type" : "window",
 			"x" : 0,
-			"y" : 406,
+			"y" : 432,
 			"width" : 365,
 			"height" : 234,
 			"children" : (
